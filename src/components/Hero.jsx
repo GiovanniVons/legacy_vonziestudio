@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
     const containerRef = useRef(null);
@@ -28,7 +29,7 @@ const Hero = () => {
             <div
                 className="absolute inset-0 z-0 h-full w-full bg-cover bg-center bg-no-repeat scale-105"
                 style={{
-                    backgroundImage: 'url("https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=2674&ixlib=rb-4.0.3")' // Dark forest path
+                    backgroundImage: 'url("/assets/vonzie-home-hero.jpg")' // User uploaded premium restaurant interior
                 }}
             />
 
@@ -42,23 +43,23 @@ const Hero = () => {
                     <h1 className="text-background flex flex-col gap-2">
                         <span
                             ref={textRef1}
-                            className="font-heading font-bold text-3xl md:text-5xl lg:text-6xl tracking-tight"
+                            className="font-heading font-bold text-2xl md:text-3xl lg:text-4xl tracking-tight"
                         >
-                            Your restaurant website is the
+                            Your website is the
                         </span>
                         <span
                             ref={textRef2}
-                            className="font-drama italic text-6xl md:text-8xl lg:text-[9rem] leading-none pr-4"
+                            className="font-drama italic text-6xl md:text-8xl lg:text-[9rem] leading-[0.8] pr-4"
                         >
                             Instrument to more guests.
                         </span>
                     </h1>
 
-                    <div ref={btnRef} className="mt-12">
-                        <button className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center gap-2 group">
+                    <div ref={btnRef} className="mt-12 inline-block">
+                        <Link to="/contact" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
                             <span className="relative z-10">Request a project</span>
                             <span className="hover-bg bg-white/20"></span>
-                        </button>
+                        </Link>
                         <p className="mt-6 font-data text-background/60 text-sm max-w-md leading-relaxed">
                             Vonzie Studio — building websites exclusively for restaurants.
                         </p>

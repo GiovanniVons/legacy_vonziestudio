@@ -113,71 +113,71 @@ const TelemetryTypewriter = () => {
     );
 };
 
-// Cursor Protocol Scheduler Component
-const CursorProtocolScheduler = () => {
-    const cursorRef = useRef(null);
-    const cellRef = useRef(null);
-    const btnRef = useRef(null);
+// Reactor Core Visualizer Component
+const ReactorCoreVisualizer = () => {
+    const coreRef = useRef(null);
+    const ring1Ref = useRef(null);
+    const ring2Ref = useRef(null);
+    const ring3Ref = useRef(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+            // Spin rings
+            gsap.to(ring1Ref.current, { rotation: 360, duration: 4, repeat: -1, ease: 'linear', transformOrigin: "50% 50%" });
+            gsap.to(ring2Ref.current, { rotation: -360, duration: 8, repeat: -1, ease: 'linear', transformOrigin: "50% 50%" });
+            gsap.to(ring3Ref.current, { rotation: 360, duration: 15, repeat: -1, ease: 'linear', transformOrigin: "50% 50%" });
 
-            // Cursor enters
-            tl.to(cursorRef.current, { x: 40, y: 40, opacity: 1, duration: 0.8, ease: 'power2.inOut' })
-                // Moves to Wednesday
-                .to(cursorRef.current, { x: 140, y: 80, duration: 1, ease: 'power2.inOut' })
-                // Click press on cell
-                .to(cursorRef.current, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 })
-                .to(cellRef.current, { backgroundColor: '#CC5833', color: '#F2F0E9', duration: 0.2 }, "-=0.2")
-                // Move to save button
-                .to(cursorRef.current, { x: 90, y: 150, duration: 0.8, ease: 'power2.inOut' })
-                // Click press on button
-                .to(cursorRef.current, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 })
-                .to(btnRef.current, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 }, "-=0.2")
-                // Fade out
-                .to(cursorRef.current, { opacity: 0, y: "+=20", duration: 0.4 })
-                // Reset cell for next sequence
-                .to(cellRef.current, { backgroundColor: 'transparent', color: '#2E4036', duration: 0.4 }, "-=0.4");
+            // Pulse core
+            gsap.to(coreRef.current, {
+                scale: 1.2,
+                opacity: 0.8,
+                duration: 0.5,
+                yoyo: true,
+                repeat: -1,
+                ease: 'sine.inOut'
+            });
         });
 
         return () => ctx.revert();
     }, []);
 
     return (
-        <div className="h-48 relative mb-6 pt-4 flex flex-col items-center">
-            <div className="grid grid-cols-7 gap-1 w-full max-w-[200px] mb-6 relative">
-                {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
-                    <div
-                        key={i}
-                        ref={i === 3 ? cellRef : null}
-                        className={`
-              w-6 h-6 rounded-md flex items-center justify-center font-data text-xs
-              ${i === 3 ? 'text-primary' : 'text-textdark/40'}
-            `}
-                    >
-                        {day}
-                    </div>
-                ))}
+        <div className="h-48 relative mb-6 flex items-center justify-center overflow-hidden">
+            <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-background border border-primary/10 px-2 py-1 xl:px-3 xl:py-1.5 rounded-full shadow-sm z-20">
+                <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-accent animate-pulse" />
+                <span className="font-data text-[8px] md:text-[10px] tracking-widest text-primary uppercase font-bold">110% Overclocked</span>
             </div>
 
-            <div
-                ref={btnRef}
-                className="px-4 py-1.5 rounded-full border border-primary/20 font-data text-xs text-primary"
-            >
-                Optimize Schedule
-            </div>
+            {/* Reactor Core */}
+            <div className="relative w-32 h-32 flex items-center justify-center">
 
-            {/* Animated SVG Cursor */}
-            <svg
-                ref={cursorRef}
-                className="absolute top-0 left-0 w-6 h-6 opacity-0 z-10 drop-shadow-md text-textdark"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                style={{ transformOrigin: 'top left' }}
-            >
-                <path d="M4 2v20l5.83-5.83L14 22l3-3-4.17-5.83H20L4 2z" stroke="white" strokeWidth="1" />
-            </svg>
+                {/* Outer Ring */}
+                <svg ref={ring3Ref} className="absolute inset-0 w-full h-full text-primary/20" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" />
+                </svg>
+
+                {/* Middle Ring */}
+                <svg ref={ring2Ref} className="absolute inset-2 w-28 h-28 text-primary/40" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="15 10 5 10" />
+                </svg>
+
+                {/* Inner Ring */}
+                <svg ref={ring1Ref} className="absolute inset-6 w-20 h-20 text-accent/80" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="20 15" />
+                </svg>
+
+                {/* Core Center Pulse */}
+                <div
+                    ref={coreRef}
+                    className="absolute w-5 h-5 bg-accent rounded-full shadow-[0_0_20px_rgba(204,88,51,0.9)]"
+                />
+
+                {/* Crosshairs */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+                    <div className="w-[140%] h-[1px] bg-primary" />
+                    <div className="absolute h-[140%] w-[1px] bg-primary" />
+                </div>
+            </div>
         </div>
     );
 };
@@ -188,10 +188,10 @@ const Features = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="mb-20">
                     <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-4">
-                        Integrated Application Ecosystem
+                        The era of faster and better without compromise has arrived.
                     </h2>
                     <p className="font-data text-textdark/60 max-w-xl leading-relaxed">
-                        Our deliverables natively embed proprietary modules to replace costly third-party subscriptions.
+                        7 Years of webdesign experience compressed into an AI workflow to build the foundation of your website in one day.
                     </p>
                 </div>
 
@@ -216,7 +216,7 @@ const Features = () => {
 
                     {/* Card 3 */}
                     <div className="bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
-                        <CursorProtocolScheduler />
+                        <ReactorCoreVisualizer />
                         <h3 className="font-heading font-bold text-2xl text-primary mb-2">Harder. Better.</h3>
                         <p className="font-sans text-sm text-textdark/70">
                             Faster, stronger is what we do. Our automated protocol schedulers optimize every interaction to maximize conversions.

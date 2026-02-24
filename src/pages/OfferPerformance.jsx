@@ -50,9 +50,6 @@ const OfferPerformance = () => {
                 </p>
 
                 <div className="fade-up bg-background/5 border border-white/10 rounded-[3rem] p-8 md:p-12 shadow-2xl relative overflow-hidden mb-16">
-                    <div className="absolute top-0 right-12 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
-                        RECOMMENDED
-                    </div>
                     <div className="flex flex-col md:flex-row gap-12 items-start justify-between">
                         <div className="w-full md:w-2/3">
                             <h3 className="font-heading text-3xl font-bold text-background mb-6">The Performance Matrix</h3>
@@ -87,6 +84,28 @@ const OfferPerformance = () => {
                     <p className="text-background/70 leading-relaxed">
                         The web is not static. A successful operational instrument requires continuous tuning over time. We install heatmaps and analytics specifically looking for user friction points—optimizing the booking path and menu layout every quarter to squeeze maximum ROI from your digital presence.
                     </p>
+                </div>
+
+                <div className="fade-up mt-16 bg-background/5 border border-white/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                    <h3 className="font-heading text-2xl font-bold text-background mb-6">What the monthly retainer includes:</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Secure Hosting</p>
+                            <p className="text-sm text-background/70">Enterprise-grade server infrastructure and continuous uptime monitoring.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Ecosystem Access</p>
+                            <p className="text-sm text-background/70">Full licenses for Vonzie ReMesa, Nexus, and all proprietary integrations.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Ongoing Maintenance</p>
+                            <p className="text-sm text-background/70">Routine performance updates, security patches, and localized SEO indexing.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Performance Analytics</p>
+                            <p className="text-sm text-background/70">Continuous user-flow telemetry to ensure max conversion rates.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

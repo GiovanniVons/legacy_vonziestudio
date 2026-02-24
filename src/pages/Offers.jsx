@@ -4,6 +4,22 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Layers, ShieldCheck, Activity, Maximize } from 'lucide-react';
 import SEO from '../components/SEO';
+import FAQSchema from '../components/FAQSchema';
+
+const offersFaqs = [
+    {
+        question: "How much does a restaurant website setup cost?",
+        answer: "Our Essential tier for small cafes starts at a one-time setup fee of €500. For performance venues, the setup is €2,500, and multi-location setups are custom quoted."
+    },
+    {
+        question: "What is included in the monthly retainer?",
+        answer: "The retainer covers enterprise-grade hosting, licenses for Vonzie ReMesa (bookings) and Nexus (GDPR), continuous telemetry, ongoing maintenance, and routine SEO updates."
+    },
+    {
+        question: "What is the implementation pipeline for a new website?",
+        answer: "We start with an automated onboard diagnostic, follow with a high-density strategic briefing, move into rapid design & development, and then launch with constant telemetry tracking."
+    }
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -147,7 +163,7 @@ const Offers = () => {
                             Technical Ecosystem
                         </h2>
                         <p className="font-sans text-background/60 text-lg">
-                            Our bespoke tooling eliminates third-party dependencies and reduces monthly overhead.
+                            Our bespoke tooling eliminates third-party dependencies and reduces monthly overhead. Keeping the data of you and your guests within our walls without compromising it to third-parties.
                         </p>
                     </div>
 
@@ -191,7 +207,7 @@ const Offers = () => {
                     <div className="process-step relative pl-10 md:pl-16">
                         <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-background border-2 border-primary/30 flex items-center justify-center font-data text-xs text-primary font-bold">2</div>
                         <h3 className="font-heading font-bold text-2xl text-primary mb-2">Strategic Briefing</h3>
-                        <p className="text-textdark/70 max-w-xl">A detailed, high-density tactical discussion to align precisely on the architectural roadmap and final deliverables.</p>
+                        <p className="text-textdark/70 max-w-xl">High-speed, high-density tactical discussion to align precisely on the architectural roadmap and final deliverables built to not waste your time.</p>
                     </div>
 
                     <div className="process-step relative pl-10 md:pl-16">
@@ -207,31 +223,43 @@ const Offers = () => {
                     </div>
 
                 </div>
+
+                {/* Additional Philosophy block for speed */}
+                <div className="mt-16 bg-primary/5 rounded-[2rem] p-8 md:p-10 border border-primary/10 max-w-3xl text-center md:text-left flex flex-col md:flex-row items-center gap-6">
+                    <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-accent flex-shrink-0">
+                        <Activity size={32} />
+                    </div>
+                    <div>
+                        <h4 className="font-heading font-bold text-2xl text-primary mb-1">Extra: Built for Velocity</h4>
+                        <p className="text-textdark/70 text-sm">We build and launch as fast as possible. True success comes from gathering real-life data as fast as possible.</p>
+                    </div>
+                </div>
             </div>
 
             {/* Add-ons */}
             <div className="max-w-7xl mx-auto px-6 text-center">
                 <h2 className="font-heading font-bold text-3xl text-primary tracking-tight mb-12">Optional Expansions</h2>
-                <div className="flex flex-wrap justify-center gap-4">
-                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
-                        <p className="font-sans font-bold text-primary mb-1">Full Branding Package</p>
-                        <p className="font-data text-xs text-textdark/50">€1,000</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                        <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Full Branding Package</p>
+                        <p className="font-data text-sm text-textdark/60">€1,000</p>
                     </div>
-                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
-                        <p className="font-sans font-bold text-primary mb-1">Web Experience Upgrade</p>
-                        <p className="font-data text-xs text-textdark/50">€5,000</p>
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                        <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Web Experience Upgrade</p>
+                        <p className="font-data text-sm text-textdark/60">€5,000</p>
                     </div>
-                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
-                        <p className="font-sans font-bold text-primary mb-1">Professional Copywriting</p>
-                        <p className="font-data text-xs text-textdark/50">€200 / page</p>
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                        <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Professional Copywriting</p>
+                        <p className="font-data text-sm text-textdark/60">€200 / page</p>
                     </div>
-                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
-                        <p className="font-sans font-bold text-primary mb-1">Geolocation Translation</p>
-                        <p className="font-data text-xs text-textdark/50">€500 + €45/mo</p>
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                        <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Geolocation Translation</p>
+                        <p className="font-data text-sm text-textdark/60">€500 + €45/mo</p>
                     </div>
                 </div>
             </div>
 
+            <FAQSchema faqs={offersFaqs} />
         </div>
     );
 };

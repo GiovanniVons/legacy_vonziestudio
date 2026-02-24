@@ -76,7 +76,7 @@ const Projects = () => {
                         <Link
                             key={project.id}
                             to={`/projects/${project.id}`}
-                            className={`fade-up group block relative overflow-hidden rounded-[2rem] bg-textdark/5 border border-primary/10 transition-colors hover:bg-textdark/10 ${index === 0 ? 'md:col-span-2' : ''} bg-background`}
+                            className={`project-card group block relative overflow-hidden rounded-[3rem] bg-background border border-primary/20 shadow-sm transition-colors duration-300 hover:shadow-2xl hover:border-accent/40 ${index === 0 ? 'md:col-span-2' : ''}`}
                         >
                             <div className={`relative w-full overflow-hidden ${index === 0 ? 'h-[60vh]' : 'h-[40vh]'}`}>
                                 <div className="absolute inset-0 bg-primary/20 z-20 group-hover:bg-transparent transition-colors duration-500" />

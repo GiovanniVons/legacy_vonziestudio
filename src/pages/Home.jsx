@@ -4,6 +4,22 @@ import Features from '../components/Features';
 import Philosophy from '../components/Philosophy';
 import Protocol from '../components/Protocol';
 import Pricing from '../components/Pricing';
+import FAQSchema from '../components/FAQSchema';
+
+const homeFaqs = [
+    {
+        question: "What does Vonzie Studio do?",
+        answer: "Vonzie Studio designs and builds high-performance, custom web architecture exclusively for the hospitality and restaurant industry."
+    },
+    {
+        question: "How fast can you build a restaurant website?",
+        answer: "With our streamlined AI-powered workflow, we can design, build, and launch a fully customized restaurant website in just 24 hours."
+    },
+    {
+        question: "Do you use templates for your websites?",
+        answer: "No, we do not use generic templates. Every site is custom-built with high-end cinematic design tailored specifically to your restaurant's brand."
+    }
+];
 
 const Home = () => {
     return (
@@ -19,6 +35,8 @@ const Home = () => {
                 <Protocol />
                 <Pricing />
             </div>
+
+            <FAQSchema faqs={homeFaqs} />
         </>
     );
 };

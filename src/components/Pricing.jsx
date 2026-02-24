@@ -27,7 +27,7 @@ const Pricing = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-20">
                     <h2 className="font-heading font-bold text-4xl md:text-6xl text-primary tracking-tight mb-4">
-                        Membership
+                        Collaboration foundations
                     </h2>
                     <p className="font-data text-textdark/60 max-w-xl mx-auto uppercase tracking-widest text-sm">
                         Choose the architecture that aligns with your restaurant's volume.

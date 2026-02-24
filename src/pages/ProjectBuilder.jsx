@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ChevronRight, ArrowLeft } from 'lucide-react';
+import { ChevronRight, ArrowLeft, Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const questions = [
@@ -33,12 +33,21 @@ const questions = [
     }
 ];
 
+const addonOptions = [
+    { id: 'creative', title: 'Web Experience Upgrade', desc: 'ALL-OUT interactive website experience.', price: '€5,000' },
+    { id: 'copywriting', title: 'Professional Copywriting', desc: 'Done by a professional copywriter.', price: '€200 / page' },
+    { id: 'branding', title: 'Full Branding Package', desc: 'Visual identity system for consistency including logo.', price: '€1,000' },
+    { id: 'translation', title: 'Geolocation Translation', desc: 'Up to 3 languages translated, served based on visitor location.', price: '€500 + €45/mo' }
+];
+
 const ProjectBuilder = () => {
     const [currentStep, setCurrentStep] = useState(0);
     const [scores, setScores] = useState({ small: 0, performance: 0, enterprise: 0 });
+    const [selectedAddons, setSelectedAddons] = useState([]);
     const [isFinished, setIsFinished] = useState(false);
 
     const contentRef = useRef(null);
+    const totalSteps = questions.length + 1; // +1 for the addons step
 
     useEffect(() => {
         // Animate content on step change
@@ -56,14 +65,18 @@ const ProjectBuilder = () => {
             performance: scores.performance + weight.performance,
             enterprise: scores.enterprise + weight.enterprise,
         };
-
         setScores(newScores);
+        setCurrentStep(currentStep + 1);
+    };
 
-        if (currentStep < questions.length - 1) {
-            setCurrentStep(currentStep + 1);
-        } else {
-            setIsFinished(true);
-        }
+    const toggleAddon = (id) => {
+        setSelectedAddons(prev =>
+            prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+        );
+    };
+
+    const handleFinishAddons = () => {
+        setIsFinished(true);
     };
 
     const getResult = () => {
@@ -80,8 +93,18 @@ const ProjectBuilder = () => {
 
     const resetBuilder = () => {
         setScores({ small: 0, performance: 0, enterprise: 0 });
+        setSelectedAddons([]);
         setCurrentStep(0);
         setIsFinished(false);
+    };
+
+    const buildContactUrl = () => {
+        const tier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
+        let url = `/contact?tier=${tier}`;
+        if (selectedAddons.length > 0) {
+            url += `&addons=${selectedAddons.join(',')}`;
+        }
+        return url;
     };
 
     return (
@@ -93,35 +116,83 @@ const ProjectBuilder = () => {
                     <div className="w-full h-1 bg-primary/10 rounded-full mb-12 overflow-hidden">
                         <div
                             className="h-full bg-accent transition-all duration-500 ease-out"
-                            style={{ width: `${((currentStep) / questions.length) * 100}%` }}
+                            style={{ width: `${((currentStep) / totalSteps) * 100}%` }}
                         />
                     </div>
                 )}
 
                 <div ref={contentRef} className="flex-grow flex flex-col justify-center">
                     {!isFinished ? (
-                        <>
-                            <p className="font-data text-xs text-primary/50 tracking-widest font-bold mb-4">
-                                QUESTION {currentStep + 1} OF {questions.length}
-                            </p>
-                            <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-8 leading-tight">
-                                {questions[currentStep].title}
-                            </h2>
+                        currentStep < questions.length ? (
+                            // Core Diagnostic Questions
+                            <>
+                                <p className="font-data text-xs text-primary/50 tracking-widest font-bold mb-4 uppercase">
+                                    Step {currentStep + 1} of {totalSteps}
+                                </p>
+                                <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-8 leading-tight">
+                                    {questions[currentStep].title}
+                                </h2>
 
-                            <div className="space-y-3">
-                                {questions[currentStep].options.map((option, i) => (
-                                    <button
-                                        key={i}
-                                        onClick={() => handleSelect(option.weight)}
-                                        className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
-                                    >
-                                        <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
-                                        <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
-                                    </button>
-                                ))}
-                            </div>
-                        </>
+                                <div className="space-y-3">
+                                    {questions[currentStep].options.map((option, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => handleSelect(option.weight)}
+                                            className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                        >
+                                            <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
+                                            <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
+                                        </button>
+                                    ))}
+                                </div>
+                            </>
+                        ) : (
+                            // Add-ons Selection Step
+                            <>
+                                <p className="font-data text-xs text-primary/50 tracking-widest font-bold mb-4 uppercase">
+                                    Step {currentStep + 1} of {totalSteps} — Optional
+                                </p>
+                                <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4 leading-tight">
+                                    Select Add-on Services (One-time fees)
+                                </h2>
+                                <p className="text-primary/70 mb-8">
+                                    Enhance your architecture with specialized components.
+                                </p>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                                    {addonOptions.map((addon) => {
+                                        const isSelected = selectedAddons.includes(addon.id);
+                                        return (
+                                            <button
+                                                key={addon.id}
+                                                onClick={() => toggleAddon(addon.id)}
+                                                className={`text-left p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden ${isSelected ? 'bg-primary/5 border-accent shadow-sm' : 'bg-background/50 border-primary/10 hover:border-primary/30'}`}
+                                            >
+                                                <div className="flex justify-between items-start mb-2">
+                                                    <div>
+                                                        <span className={`font-sans font-bold block ${isSelected ? 'text-primary' : 'text-primary/80'}`}>{addon.title}</span>
+                                                        <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">{addon.price}</span>
+                                                    </div>
+                                                    <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
+                                                        <Check size={14} />
+                                                    </div>
+                                                </div>
+                                                <p className="text-sm text-primary/60 leading-snug">{addon.desc}</p>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                <button
+                                    onClick={handleFinishAddons}
+                                    className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 hover:bg-primary/90"
+                                >
+                                    <span className="relative z-10">Compile Results</span>
+                                </button>
+                            </>
+                        )
                     ) : (
+                        // Final Results View
                         <div className="text-center">
                             <div className="w-16 h-16 rounded-full bg-primary/5 mx-auto flex items-center justify-center mb-6">
                                 <div className="w-4 h-4 rounded-full bg-accent animate-pulse" />
@@ -130,12 +201,29 @@ const ProjectBuilder = () => {
                             <h2 className="font-heading font-bold text-4xl mb-4 text-primary">Based on your parameters, we recommend:</h2>
                             <div className="bg-primary text-background rounded-[2rem] p-8 my-8 shadow-xl">
                                 <h3 className="font-heading font-bold text-3xl mb-2">{getResult()}</h3>
-                                <p className="font-sans text-background/70">{getSubResult()}</p>
+                                <p className="font-sans text-background/70 mb-4">{getSubResult()}</p>
+
+                                {selectedAddons.length > 0 && (
+                                    <div className="border-t border-background/20 pt-4 mt-4 text-left">
+                                        <p className="font-data text-[10px] tracking-widest uppercase text-background/50 mb-2">Included Add-ons:</p>
+                                        <ul className="space-y-1">
+                                            {selectedAddons.map(id => {
+                                                const addon = addonOptions.find(a => a.id === id);
+                                                return (
+                                                    <li key={id} className="text-sm flex items-start justify-between gap-4 text-background/90 py-1">
+                                                        <span className="flex items-center gap-2"><Plus size={14} className="text-accent shrink-0" /> {addon?.title}</span>
+                                                        <span className="font-data text-xs opacity-70">{addon?.price}</span>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                                 <Link
-                                    to={`/contact?tier=${scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential'}`}
+                                    to={buildContactUrl()}
                                     className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90"
                                 >
                                     <span className="relative z-10">Proceed to Application</span>

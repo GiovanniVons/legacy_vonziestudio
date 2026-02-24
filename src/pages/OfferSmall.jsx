@@ -85,6 +85,28 @@ const OfferSmall = () => {
                         We skip the drawn out agency meetings. Complete our automated onboarding diagnostic, deliver your brand assets and menu, and we deploy your fully operational digital instrument within 24 hours. Your restaurant doesn't stop, neither should your tech.
                     </p>
                 </div>
+
+                <div className="fade-up mt-16 bg-white/50 border border-primary/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                    <h3 className="font-heading text-2xl font-bold text-primary mb-6">What the monthly retainer includes:</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Secure Hosting</p>
+                            <p className="text-sm text-textdark/70">Enterprise-grade server infrastructure and continuous uptime monitoring.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Ecosystem Access</p>
+                            <p className="text-sm text-textdark/70">Full licenses for Vonzie ReMesa, Nexus, and all proprietary integrations.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Ongoing Maintenance</p>
+                            <p className="text-sm text-textdark/70">Routine performance updates, security patches, and localized SEO indexing.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Performance Analytics</p>
+                            <p className="text-sm text-textdark/70">Continuous user-flow telemetry to ensure max conversion rates.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );

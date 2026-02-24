@@ -38,8 +38,8 @@ const Navbar = () => {
                 )}
                 style={{ width: 'max-content', minWidth: '320px', maxWidth: '100%' }}
             >
-                <Link to="/" className="font-sans font-bold text-foreground text-sm tracking-tight mr-12 hover:text-primary transition-colors">
-                    Vonzie Studio
+                <Link to="/" className="mr-12 hover:opacity-80 transition-opacity">
+                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio Logo" className="h-5 w-auto" />
                 </Link>
                 <div className="flex items-center gap-6">
                     <Link to="/our-offers/offer" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">Offers</Link>
@@ -62,8 +62,8 @@ const Footer = () => {
             <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6">
 
                 <div className="lg:col-span-2">
-                    <Link to="/" className="text-4xl md:text-5xl font-sans font-bold tracking-tighter mb-6 block hover:text-primary transition-colors">
-                        Vonzie<span className="font-serif italic font-normal text-primary">Studio</span>
+                    <Link to="/" className="mb-8 block hover:opacity-80 transition-opacity">
+                        <img src="/assets/vonzie-logo-brand.svg" alt="Vonzie Studio Logo" className="h-10 w-auto" />
                     </Link>
                     <p className="text-foreground/60 max-w-sm mb-12">
                         Restaurant websites built for the now and beyond. We run your website, you run your restaurant.
@@ -84,7 +84,7 @@ const Footer = () => {
                         <li><Link to="/our-offers/small-restaurant-and-cafe" className="hover:text-primary transition-colors">Cafe & Small Restaurants</Link></li>
                         <li><Link to="/our-offers/performance-restaurants" className="hover:text-primary transition-colors">Performance Venues</Link></li>
                         <li><Link to="/our-offers/multi-location-restaurants" className="hover:text-primary transition-colors">Multi-Location</Link></li>
-                        <li><Link to="/builder" className="hover:text-primary transition-colors text-primary italic font-serif text-lg ml-[-2px]">Start Your Build -></Link></li>
+                        <li><Link to="/builder" className="hover:text-primary transition-colors text-primary italic font-serif text-lg ml-[-2px]">Start Your Build &rarr;</Link></li>
                     </ul>
                 </div>
 
@@ -92,6 +92,7 @@ const Footer = () => {
                     <h4 className="font-sans font-bold text-foreground mb-6 uppercase text-sm tracking-wider">Company</h4>
                     <ul className="space-y-4 text-foreground/60 text-sm">
                         <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
+                        <li><Link to="/features" className="hover:text-primary transition-colors">Features</Link></li>
                         <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
                         <li><Link to="/search" className="hover:text-primary transition-colors">Search</Link></li>
                     </ul>

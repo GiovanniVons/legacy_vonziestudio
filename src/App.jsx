@@ -11,6 +11,7 @@ import Projects from './pages/Projects';
 import ProjectDogHouse from './pages/ProjectDogHouse';
 import Contact from './pages/Contact';
 import ProjectBuilder from './pages/ProjectBuilder';
+import FeaturesIndex from './pages/FeaturesIndex';
 
 import ProjectPigstone from './pages/ProjectPigstone';
 
@@ -21,6 +22,7 @@ function App() {
                 <Route element={<Layout />}>
                     <Route path="/" element={<Home />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/features" element={<FeaturesIndex />} />
                     <Route path="/offers" element={<Offers />} />
                     <Route path="/our-offers/small-restaurant-and-cafe" element={<OfferSmall />} />
                     <Route path="/our-offers/performance-restaurants" element={<OfferPerformance />} />

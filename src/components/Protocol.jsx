@@ -53,7 +53,7 @@ const Protocol = () => {
         {
             step: "02",
             title: "The Architecture Build",
-            desc: "One day assembly using pre-compiled, high-fidelity restaurant blocks.",
+            desc: "One day assembly using a precisely crafted system to build your restaurant website architecture.",
             graphic: (
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
                     <div className="grid grid-cols-5 gap-2 opacity-50">
@@ -74,7 +74,7 @@ const Protocol = () => {
         {
             step: "03",
             title: "The Final Optimization",
-            desc: "Performance indexing and telemetry activation. Go live.",
+            desc: "Measure, optimize performance and enhance local findability.",
             graphic: (
                 <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
                     <path
@@ -96,8 +96,8 @@ const Protocol = () => {
     return (
         <section id="protocol" ref={containerRef} className="relative w-full bg-background pt-32 pb-64">
             <div className="max-w-7xl mx-auto px-6 mb-24">
-                <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight">
-                    Sticky Stacking Archive
+                <h2 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-primary tracking-tight">
+                    Restaurant website architecture <span className="font-data text-accent text-lg md:text-2xl align-top">[_protocols]</span>
                 </h2>
             </div>
 
