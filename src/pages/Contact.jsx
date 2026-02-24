@@ -16,6 +16,45 @@ const Contact = () => {
     const [searchParams] = useSearchParams();
     const [selectedTier, setSelectedTier] = useState('');
     const [includedAddons, setIncludedAddons] = useState([]);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState(null);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        setSubmitStatus(null);
+
+        // --- WEB3FORMS CONFIGURATION ---
+        // 1. Get your free access key from https://web3forms.com
+        // 2. Paste it below
+        const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+
+        const formData = new FormData(e.target);
+        formData.append("access_key", ACCESS_KEY);
+        formData.append("subject", "New Project Inquiry - Vonzie Studio");
+        formData.append("Selected Tier", selectedTier || "None selected");
+        formData.append("Selected Add-ons", includedAddons.map(a => a.title).join(", ") || "None selected");
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });
+            const data = await response.json();
+            if (data.success) {
+                setSubmitStatus("success");
+                e.target.reset();
+            } else {
+                console.error("Form error:", data);
+                setSubmitStatus("error");
+            }
+        } catch (error) {
+            console.error("Fetch error:", error);
+            setSubmitStatus("error");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     useEffect(() => {
         // Read the tier param from the URL when the component mounts
@@ -122,86 +161,109 @@ const Contact = () => {
                 {/* Decorative corner */}
                 <div className="absolute -top-12 -right-12 w-40 h-40 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.1),transparent_70%)] rounded-full blur-xl pointer-events-none" />
 
-                <form className="relative z-10 flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+                {submitStatus === 'success' ? (
+                    <div className="relative z-10 flex flex-col items-center justify-center py-20 text-center pb-24 h-full animate-in fade-in duration-500">
+                        <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center text-accent mb-6">
+                            <Check size={40} />
+                        </div>
+                        <h3 className="font-heading text-3xl text-primary font-bold mb-4">Transmission Received</h3>
+                        <p className="font-sans text-textdark/70 max-w-sm mb-8 mx-auto">We've received your inquiry. The studio will review your project parameters and revert within 24 hours.</p>
+                        <button onClick={() => setSubmitStatus(null)} className="font-data text-xs text-accent uppercase tracking-widest font-bold hover:text-primary transition-colors">Send Another Message</button>
+                    </div>
+                ) : (
+                    <form className="relative z-10 flex flex-col gap-6" onSubmit={handleSubmit}>
 
-                    {/* Target Architecture Selection (Dynamic from URL) */}
-                    <div className="flex flex-col gap-3 mb-2 pb-6 border-b border-primary/10">
-                        <label className="font-data text-xs font-bold text-primary tracking-wider flex items-center gap-2">
-                            TARGET ARCHITECTURE <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                        </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            {tiers.map((tier) => (
-                                <button
-                                    key={tier.value}
-                                    type="button"
-                                    onClick={() => setSelectedTier(tier.value)}
-                                    className={`
+                        {/* Target Architecture Selection (Dynamic from URL) */}
+                        <div className="flex flex-col gap-3 mb-2 pb-6 border-b border-primary/10">
+                            <label className="font-data text-xs font-bold text-primary tracking-wider flex items-center gap-2">
+                                TARGET ARCHITECTURE <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                {tiers.map((tier) => (
+                                    <button
+                                        key={tier.value}
+                                        type="button"
+                                        onClick={() => setSelectedTier(tier.value)}
+                                        className={`
                     p-4 rounded-xl font-sans text-sm border flex flex-col gap-1 transition-all duration-300 relative text-left
                     ${selectedTier === tier.value
-                                            ? 'bg-primary text-background border-primary shadow-md'
-                                            : 'bg-background/50 border-primary/20 text-primary/70 hover:border-accent hover:text-primary'}
+                                                ? 'bg-primary text-background border-primary shadow-md'
+                                                : 'bg-background/50 border-primary/20 text-primary/70 hover:border-accent hover:text-primary'}
                   `}
-                                >
-                                    <div className="flex items-center justify-between w-full">
-                                        <span className={selectedTier === tier.value ? 'font-bold' : 'font-medium'}>{tier.label}</span>
-                                        {selectedTier === tier.value && <Check size={16} className="text-accent" />}
-                                    </div>
-                                    <span className={`text-xs ${selectedTier === tier.value ? 'text-background/80' : 'text-primary/50'}`}>
-                                        {tier.subtext}
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Pre-Selected Add-ons Render */}
-                    {includedAddons.length > 0 && (
-                        <div className="flex flex-col gap-3 mb-2 pb-6 border-b border-primary/10">
-                            <label className="font-data text-xs font-bold text-primary tracking-wider">REQUESTED ADD-ONS</label>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {includedAddons.map((addon) => (
-                                    <div key={addon.id} className="bg-primary/5 border border-accent/20 rounded-xl p-4 flex items-start gap-3 relative overflow-hidden">
-                                        <div className="w-5 h-5 rounded bg-accent text-background flex items-center justify-center shrink-0 mt-0.5">
-                                            <Plus size={14} />
+                                    >
+                                        <div className="flex items-center justify-between w-full">
+                                            <span className={selectedTier === tier.value ? 'font-bold' : 'font-medium'}>{tier.label}</span>
+                                            {selectedTier === tier.value && <Check size={16} className="text-accent" />}
                                         </div>
-                                        <div className="flex-1">
-                                            <div className="flex items-center justify-between mb-1">
-                                                <p className="font-sans font-bold text-primary text-sm">{addon.title}</p>
-                                                <span className="font-data text-[10px] text-accent font-bold tracking-widest uppercase">{addon.price}</span>
-                                            </div>
-                                            <p className="text-xs text-primary/60">{addon.desc}</p>
-                                        </div>
-                                    </div>
+                                        <span className={`text-xs ${selectedTier === tier.value ? 'text-background/80' : 'text-primary/50'}`}>
+                                            {tier.subtext}
+                                        </span>
+                                    </button>
                                 ))}
                             </div>
                         </div>
-                    )}
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="flex flex-col gap-2">
-                            <label className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
-                            <input type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
+                        {/* Pre-Selected Add-ons Render */}
+                        {includedAddons.length > 0 && (
+                            <div className="flex flex-col gap-3 mb-2 pb-6 border-b border-primary/10">
+                                <label className="font-data text-xs font-bold text-primary tracking-wider">REQUESTED ADD-ONS</label>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {includedAddons.map((addon) => (
+                                        <div key={addon.id} className="bg-primary/5 border border-accent/20 rounded-xl p-4 flex items-start gap-3 relative overflow-hidden">
+                                            <div className="w-5 h-5 rounded bg-accent text-background flex items-center justify-center shrink-0 mt-0.5">
+                                                <Plus size={14} />
+                                            </div>
+                                            <div className="flex-1">
+                                                <div className="flex items-center justify-between mb-1">
+                                                    <p className="font-sans font-bold text-primary text-sm">{addon.title}</p>
+                                                    <span className="font-data text-[10px] text-accent font-bold tracking-widest uppercase">{addon.price}</span>
+                                                </div>
+                                                <p className="text-xs text-primary/60">{addon.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {submitStatus === 'error' && (
+                            <div className="p-4 bg-red-50 text-red-600 rounded-xl font-sans text-sm border border-red-100">
+                                Failed to send transmission. Please check your connection or contact us directly via email.
+                            </div>
+                        )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="flex flex-col gap-2">
+                                <label className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
+                                <input name="Restaurant Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
+                                <input name="Contact Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
+                            </div>
                         </div>
+
                         <div className="flex flex-col gap-2">
-                            <label className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
-                            <input type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
+                            <label className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
+                            <input name="Email" required type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
                         </div>
-                    </div>
 
-                    <div className="flex flex-col gap-2">
-                        <label className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
-                        <input type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
-                    </div>
+                        <div className="flex flex-col gap-2">
+                            <label className="font-data text-xs font-bold text-primary tracking-wider">PROJECT SUMMARY</label>
+                            <textarea name="Project Details" required rows="4" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full resize-none" placeholder="We need to upgrade our booking flow and redesign the menu..."></textarea>
+                        </div>
 
-                    <div className="flex flex-col gap-2">
-                        <label className="font-data text-xs font-bold text-primary tracking-wider">PROJECT SUMMARY</label>
-                        <textarea rows="4" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full resize-none" placeholder="We need to upgrade our booking flow and redesign the menu..."></textarea>
-                    </div>
+                        {/* Bot Protection */}
+                        <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
 
-                    <button type="submit" className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 mt-4 hover:bg-primary/90">
-                        <span className="relative z-10 flex items-center gap-2">Transmit Request <ArrowRight size={18} /></span>
-                    </button>
-                </form>
+                        <button disabled={isSubmitting} type="submit" className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 mt-4 hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed">
+                            <span className="relative z-10 flex items-center gap-2">
+                                {isSubmitting ? 'Transmitting...' : 'Transmit Request'}
+                                {!isSubmitting && <ArrowRight size={18} />}
+                            </span>
+                        </button>
+                    </form>
+                )}
             </div>
 
         </div>
