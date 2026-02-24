@@ -92,7 +92,6 @@ const Footer = () => {
                     <h4 className="font-sans font-bold text-foreground mb-6 uppercase text-sm tracking-wider">Company</h4>
                     <ul className="space-y-4 text-foreground/60 text-sm">
                         <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
-                        <li><Link to="/features" className="hover:text-primary transition-colors">Features</Link></li>
                         <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
                         <li><Link to="/search" className="hover:text-primary transition-colors">Search</Link></li>
                     </ul>

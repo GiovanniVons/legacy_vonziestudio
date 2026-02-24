@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Layers, ShieldCheck, Activity, Maximize } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSchema from '../components/FAQSchema';
+import OfferFeatures from '../components/OfferFeatures';
 
 const offersFaqs = [
     {
@@ -235,6 +236,9 @@ const Offers = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Detailed Features List By Tier */}
+            <OfferFeatures />
 
             {/* Add-ons */}
             <div className="max-w-7xl mx-auto px-6 text-center">
