@@ -1,0 +1,118 @@
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
+
+const Projects = () => {
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from(".fade-up", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.1
+            });
+            gsap.fromTo(".project-card",
+                { y: 40, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    stagger: 0.1,
+                    ease: "power3.out",
+                    delay: 0.2,
+                    clearProps: "all"
+                }
+            );
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
+
+    const projects = [
+        {
+            id: 'the-dog-house-bali',
+            title: 'The Dog House Bali',
+            client: 'The Dog House Cafe',
+            category: 'Food & Beverage',
+            description: 'A "Conscious Cafe" in Canggu requiring a digital platform to bridge premium free-range dining with a philanthropic mission.',
+            image: '/assets/projects/doghousebali.png' // Utilizing local asset
+        },
+        {
+            id: 'pigstone-taphouse',
+            title: 'Pigstone Taphouse',
+            client: 'Pigstone Taphouse',
+            category: 'Hospitality / Craft Brewery',
+            description: 'A multi-concept venue in Kedungu featuring craft beers, authentic Italian cuisine, and a unique lifestyle hub combining a skate bowl and live music.',
+            image: '/assets/projects/pigstone.jpg'
+        }
+    ];
+
+    return (
+        <div ref={containerRef} className="pt-32 pb-40 px-6 font-sans min-h-screen">
+            <SEO
+                title="Vonzie Studio Case Studies & Featured Work"
+                description="Explore our latest digital architecture builds. See how we help premium restaurants, cafes, and hospitality groups capture more reservations online."
+            />
+            <div className="max-w-6xl mx-auto">
+                <div className="mb-20">
+                    <span className="fade-up inline-block text-sm text-accent font-data tracking-widest uppercase mb-4">
+                        Case Studies
+                    </span>
+                    <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                        Featured Projects
+                    </h1>
+                    <p className="fade-up text-xl text-textdark/70 max-w-2xl">
+                        A selection of digital instruments built exclusively for ambitious hospitality brands.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    {projects.map((project, index) => (
+                        <Link
+                            key={project.id}
+                            to={`/projects/${project.id}`}
+                            className={`fade-up group block relative overflow-hidden rounded-[2rem] bg-textdark/5 border border-primary/10 transition-colors hover:bg-textdark/10 ${index === 0 ? 'md:col-span-2' : ''} bg-background`}
+                        >
+                            <div className={`relative w-full overflow-hidden ${index === 0 ? 'h-[60vh]' : 'h-[40vh]'}`}>
+                                <div className="absolute inset-0 bg-primary/20 z-20 group-hover:bg-transparent transition-colors duration-500" />
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-10"
+                                />
+                            </div>
+
+                            <div className="p-8 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                                <div>
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <span className="font-data text-xs px-3 py-1 bg-primary/10 text-primary rounded-full uppercase font-bold tracking-widest">
+                                            {project.category}
+                                        </span>
+                                    </div>
+                                    <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-3 group-hover:text-accent transition-colors">
+                                        {project.title}
+                                    </h2>
+                                    <p className="text-textdark/70 text-lg max-w-xl line-clamp-2">
+                                        {project.description}
+                                    </p>
+                                </div>
+                                <div className="flex-shrink-0">
+                                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-accent group-hover:text-background transition-colors">
+                                        <ArrowRight size={20} className="group-hover:-rotate-45 transition-transform" />
+                                    </div>
+                                </div>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Projects;

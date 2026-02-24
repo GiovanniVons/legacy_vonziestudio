@@ -1,0 +1,93 @@
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { Check, ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
+
+const OfferSmall = () => {
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from(".fade-up", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.1
+            });
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
+
+    const features = [
+        "5-page on-brand website",
+        "Delivered in 1 day",
+        "Integrated menu (no PDFs)",
+        "Vonzie ReMesa Booking integration",
+        "Basic SEO & Local search optimization",
+        "Vonzie Nexus GDPR compliance",
+        "Custom domain setup"
+    ];
+
+    return (
+        <div ref={containerRef} className="pt-32 pb-40 px-6 font-sans min-h-screen">
+            <SEO
+                title="Essential Architecture for Small Restaurants | Vonzie Studio"
+                description="Fast, affordable web architecture designed for local cafes, bistros, and single-location restaurants delivered in just 24 hours."
+            />
+            <div className="max-w-4xl mx-auto">
+                <Link to="/offers" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-12 transition-colors">
+                    ← Back to Architecture Tiers
+                </Link>
+
+                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                    Small Restaurants & Cafes
+                </h1>
+                <p className="fade-up text-xl text-textdark/70 mb-12 max-w-2xl">
+                    The Essential Tier is designed for local cafes, bistros, and single-location spots requiring an immediate, high-fidelity upgrade to capture digital foot traffic reliably.
+                </p>
+
+                <div className="fade-up bg-white/50 border border-primary/10 rounded-[3rem] p-8 md:p-12 shadow-sm relative overflow-hidden mb-16">
+                    <div className="flex flex-col md:flex-row gap-12 items-start justify-between">
+                        <div className="w-full md:w-2/3">
+                            <h3 className="font-heading text-3xl font-bold text-primary mb-6">What's included in the package?</h3>
+                            <ul className="space-y-4 mb-8">
+                                {features.map((feature, i) => (
+                                    <li key={i} className="flex items-start gap-4 text-textdark/80">
+                                        <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                                            <Check size={14} />
+                                        </div>
+                                        <span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="w-full md:w-1/3 bg-background rounded-3xl p-8 border border-primary/10 shrink-0">
+                            <p className="font-data text-xs text-textdark/50 tracking-widest font-bold mb-2 uppercase">Investment</p>
+                            <p className="font-heading text-4xl font-bold text-primary mb-1">€500</p>
+                            <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">one-time setup fee</p>
+
+                            <p className="font-heading text-2xl font-bold text-primary mb-1">+ €125</p>
+                            <p className="font-sans text-sm text-textdark/60 mb-8">monthly retainer</p>
+
+                            <Link to="/contact?tier=essential" className="magnetic-button flex justify-center items-center w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/90 transition-colors">
+                                <span className="relative z-10 flex items-center gap-2">Initiate Build <ArrowRight size={16} /></span>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="fade-up max-w-2xl">
+                    <h3 className="font-heading text-2xl font-bold text-primary mb-4">Built in a Single Day.</h3>
+                    <p className="text-textdark/70 leading-relaxed">
+                        We skip the drawn out agency meetings. Complete our automated onboarding diagnostic, deliver your brand assets and menu, and we deploy your fully operational digital instrument within 24 hours. Your restaurant doesn't stop, neither should your tech.
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default OfferSmall;

@@ -1,0 +1,239 @@
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Layers, ShieldCheck, Activity, Maximize } from 'lucide-react';
+import SEO from '../components/SEO';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const Offers = () => {
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from(".fade-up", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.15,
+                ease: "power3.out",
+                delay: 0.1
+            });
+
+            gsap.from(".process-step", {
+                x: -40,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".process-container",
+                    start: "top 70%"
+                }
+            });
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
+
+    return (
+        <div ref={containerRef} className="pt-32 pb-24 font-sans">
+            <SEO
+                title="Vonzie Studio Offers & Pricing | Web Architecture Tiers"
+                description="Flexible, scalable web architecture exclusively for hospitality brands. View our tiers for small cafes, performance-driven restaurants, and multi-location chains."
+            />
+            {/* Header */}
+            <div className="max-w-7xl mx-auto px-6 mb-24 text-center">
+                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                    Architectural Tiers
+                </h1>
+                <p className="fade-up font-data text-textdark/60 text-sm tracking-widest uppercase mb-12">
+                    Systems designed for scale
+                </p>
+                <Link to="/builder" className="fade-up inline-block magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90">
+                    <span className="relative z-10">Start Project Builder</span>
+                    <span className="hover-bg bg-white/20"></span>
+                </Link>
+            </div>
+
+            {/* Service Tiers */}
+            <div className="max-w-7xl mx-auto px-6 mb-32">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    {/* Small Tier */}
+                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                        <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_01</span>
+                        <h3 className="font-heading font-bold text-3xl text-primary mb-2">Small Restaurants & Cafes</h3>
+                        <p className="text-textdark/60 text-sm mb-6">Best for local cafes, bistros, and single-location spots requiring an immediate upgrade.</p>
+                        <div className="mb-8">
+                            <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
+                                €500 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
+                            </p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">+ €125/month retainer</p>
+                        </div>
+
+                        <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> 5-page on-brand website</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Delivered in 1 day</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Integrated menu (no PDFs)</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Booking solution integration</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> SEO & Local search optimization</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR compliant</li>
+                        </ul>
+                        <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
+                            <span className="relative z-10">View Offer Details</span>
+                        </Link>
+                    </div>
+
+                    {/* Performance Tier */}
+                    <div className="fade-up bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col h-full relative xl:-mt-6 xl:-mb-6 z-10">
+                        <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
+                            RECOMMENDED
+                        </div>
+                        <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_02</span>
+                        <h3 className="font-heading font-bold text-4xl mb-2 text-background">Performance</h3>
+                        <p className="text-background/60 text-sm mb-6">Growth-focused restaurants wanting highly customized design and deep data analytics.</p>
+                        <div className="mb-8 border-b border-white/10 pb-8">
+                            <p className="font-heading text-5xl font-bold flex items-baseline gap-1 text-background">
+                                €2,500 <span className="text-xl font-normal text-background/50 font-sans tracking-tight">setup</span>
+                            </p>
+                            <p className="font-data text-xs text-background/50 mt-1">+ €250/month (min. 12-month commit)</p>
+                        </div>
+
+                        <ul className="space-y-4 mb-10 flex-grow text-sm text-background/80">
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Fully custom design & dev (Webflow)</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Quarterly heatmap optimizations</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Advanced analytics support</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Full Mesa & Nexus integration</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Delivered in 4 weeks</li>
+                        </ul>
+                        <Link to="/our-offers/performance-restaurants" className="magnetic-button flex items-center justify-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90 transition-colors">
+                            <span className="relative z-10">View Offer Details</span>
+                        </Link>
+                    </div>
+
+                    {/* Multi-Location */}
+                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                        <span className="font-data text-textdark/40 font-bold text-sm tracking-widest mb-4">TIER_03</span>
+                        <h3 className="font-heading font-bold text-3xl text-primary mb-2">Multi-Location & Chains</h3>
+                        <p className="text-textdark/60 text-sm mb-6">Enterprise-grade systems for multi-location brands needing central architecture.</p>
+                        <div className="mb-8">
+                            <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
+                                Custom
+                            </p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">Starting from ~€30k+</p>
+                        </div>
+
+                        <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Scalable platform architecture</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Brand consistency controls</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Location-specific SEO structuring</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Custom API integrations</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Dedicated account management</li>
+                        </ul>
+                        <Link to="/our-offers/multi-location-restaurants" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
+                            <span className="relative z-10">View Offer Details</span>
+                        </Link>
+
+                    </div>
+                </div>
+            </div>
+
+            {/* Proprietary Tools ecosystem */}
+            <div className="bg-textdark py-32 px-6 mb-32 rounded-[3rem] mx-4 md:mx-auto max-w-[96%] relative overflow-hidden">
+                <div className="max-w-7xl mx-auto relative z-10">
+                    <div className="mb-20 max-w-2xl">
+                        <h2 className="font-heading font-bold text-4xl md:text-5xl text-background tracking-tight mb-4">
+                            Technical Ecosystem
+                        </h2>
+                        <p className="font-sans text-background/60 text-lg">
+                            Our bespoke tooling eliminates third-party dependencies and reduces monthly overhead.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                            <Layers className="text-accent mb-6 w-10 h-10" />
+                            <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie ReMesa</h3>
+                            <p className="text-sm text-background/60">Intelligent reservation management with real-time availability and predictive no-show reduction.</p>
+                        </div>
+                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                            <ShieldCheck className="text-accent mb-6 w-10 h-10" />
+                            <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Nexus</h3>
+                            <p className="text-sm text-background/60">Automated GDPR & privacy compliance, localized cookie consent, and dynamic policy generation.</p>
+                        </div>
+                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                            <Activity className="text-accent mb-6 w-10 h-10" />
+                            <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Manager</h3>
+                            <p className="text-sm text-background/60">Centralized hub for asynchronous client communication, task requests, and milestone tracking.</p>
+                        </div>
+                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                            <Maximize className="text-accent mb-6 w-10 h-10" />
+                            <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Compress</h3>
+                            <p className="text-sm text-background/60">Server-side media optimization engine ensuring sub-second load times for massive cinematic imagery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* The Onboarding Process */}
+            <div className="process-container max-w-5xl mx-auto px-6 mb-32">
+                <h2 className="font-heading font-bold text-4xl text-primary tracking-tight mb-16 text-center">Implementation Pipeline</h2>
+
+                <div className="relative border-l border-primary/20 ml-4 md:ml-12 space-y-16 py-8">
+
+                    <div className="process-step relative pl-10 md:pl-16">
+                        <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-background border-2 border-accent flex items-center justify-center font-data text-xs text-accent font-bold">1</div>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Automated Onboarding</h3>
+                        <p className="text-textdark/70 max-w-xl">Guided intelligent questionnaire to securely log your vision, collect brand assets, and format your menu data before we even speak.</p>
+                    </div>
+
+                    <div className="process-step relative pl-10 md:pl-16">
+                        <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-background border-2 border-primary/30 flex items-center justify-center font-data text-xs text-primary font-bold">2</div>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Strategic Briefing</h3>
+                        <p className="text-textdark/70 max-w-xl">A detailed, high-density tactical discussion to align precisely on the architectural roadmap and final deliverables.</p>
+                    </div>
+
+                    <div className="process-step relative pl-10 md:pl-16">
+                        <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-background border-2 border-primary/30 flex items-center justify-center font-data text-xs text-primary font-bold">3</div>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Design & Development</h3>
+                        <p className="text-textdark/70 max-w-xl">Custom build phase executed rapidly. Visibility maintained via a real-time dashboard tracking our progression against milestones.</p>
+                    </div>
+
+                    <div className="process-step relative pl-10 md:pl-16">
+                        <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-primary flex items-center justify-center font-data text-xs text-background font-bold shadow-[0_0_15px_rgba(46,64,54,0.4)]">4</div>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Launch & Optimize</h3>
+                        <p className="text-textdark/70 max-w-xl">The instrument goes live. Continuous tuning and telemetry applied based on real-world guest interaction and conversion data.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            {/* Add-ons */}
+            <div className="max-w-7xl mx-auto px-6 text-center">
+                <h2 className="font-heading font-bold text-3xl text-primary tracking-tight mb-12">Optional Expansions</h2>
+                <div className="flex flex-wrap justify-center gap-4">
+                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
+                        <p className="font-sans font-bold text-primary mb-1">Full Branding Package</p>
+                        <p className="font-data text-xs text-textdark/50">€1,000</p>
+                    </div>
+                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
+                        <p className="font-sans font-bold text-primary mb-1">Web Experience Upgrade</p>
+                        <p className="font-data text-xs text-textdark/50">€5,000</p>
+                    </div>
+                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
+                        <p className="font-sans font-bold text-primary mb-1">Professional Copywriting</p>
+                        <p className="font-data text-xs text-textdark/50">€200 / page</p>
+                    </div>
+                    <div className="border border-primary/20 bg-white/50 px-6 py-4 rounded-2xl">
+                        <p className="font-sans font-bold text-primary mb-1">Geolocation Translation</p>
+                        <p className="font-data text-xs text-textdark/50">€500 + €45/mo</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    );
+};
+
+export default Offers;
