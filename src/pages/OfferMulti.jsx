@@ -22,13 +22,12 @@ const OfferMulti = () => {
     }, []);
 
     const features = [
-        "Scalable Headless CMS architecture",
-        "Centralized Brand consistency controls",
-        "Granular location-specific SEO structuring",
-        "Custom external API integrations (POS, CRM, Delivery)",
-        "Dedicated VIP account management & Slack channel",
-        "Continuous uptime & performance monitoring",
-        "Multi-language & regional localization support"
+        "Everything in Tier_01 & Tier_02",
+        "Enterprise-Grade Custom CMS",
+        "Centralized Reservation Hub",
+        "Maximum Security Protocols",
+        "Advanced Multi-Localization & GEO-Routing",
+        "Built-In Navigation Portals"
     ];
 
     return (

@@ -29,7 +29,7 @@ const tiers = [
         isHighlighted: true,
         features: [
             { title: 'Vonzie ReMesa Integration', desc: 'Native, high-conversion restaurant reservation management.' },
-            { title: 'Advanced Quarterly Analytics', desc: 'Deep-dive performance analysis and iterative data optimization.' },
+            { title: 'Quarterly Optimization Rounds', desc: 'Deep-dive performance analysis followed by actual architectural and UI optimizations based on the gathered data.' },
             { title: 'Social Proof Syndication', desc: 'Integrated guest reviews and seamless hooks to external review applications.' },
             { title: 'Third-Party Ecosystem Hooks', desc: 'Optional deep integration with external apps (Guestplan, Zenchef, etc.).' },
         ]

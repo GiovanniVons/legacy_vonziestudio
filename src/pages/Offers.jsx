@@ -90,12 +90,12 @@ const Offers = () => {
                         </div>
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> 5-page on-brand website</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Delivered in 1 day</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Integrated menu (no PDFs)</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Booking solution integration</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> SEO & Local search optimization</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR compliant</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Bespoke Restaurant Architecture</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> High-Velocity Hosting</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Dynamic Menu Engine</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR & Privacy Protocols</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Conversion-Driven Copywriting</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Dual-Performance Localization</li>
                         </ul>
                         <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
                             <span className="relative z-10">View Offer Details</span>
@@ -118,11 +118,11 @@ const Offers = () => {
                         </div>
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-background/80">
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Fully custom design & dev (Webflow)</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Quarterly heatmap optimizations</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Advanced analytics support</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Full Mesa & Nexus integration</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Delivered in 4 weeks</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Everything in Tier_01 Architecture</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Vonzie ReMesa Reservation Integration</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Quarterly Optimization Rounds</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Social Proof Syndication</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Ecosystem Integrations (Guestplan, etc.)</li>
                         </ul>
                         <Link to="/our-offers/performance-restaurants" className="magnetic-button flex items-center justify-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90 transition-colors">
                             <span className="relative z-10">View Offer Details</span>
@@ -142,11 +142,11 @@ const Offers = () => {
                         </div>
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Scalable platform architecture</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Brand consistency controls</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Location-specific SEO structuring</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Custom API integrations</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Dedicated account management</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Everything in Tier_01 & Tier_02</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Enterprise-Grade Custom CMS</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Centralized Reservation Hub</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Maximum Security Protocols</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Advanced Multi-Localization</li>
                         </ul>
                         <Link to="/our-offers/multi-location-restaurants" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
                             <span className="relative z-10">View Offer Details</span>

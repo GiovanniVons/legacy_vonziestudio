@@ -22,13 +22,11 @@ const OfferPerformance = () => {
     }, []);
 
     const features = [
-        "Fully custom design & dev (Webflow)",
-        "Quarterly heatmap & conversion optimizations",
-        "Advanced analytics & visitor routing support",
-        "Full Vonzie ReMesa & Nexus integration",
-        "Delivered in precisely 4 weeks",
-        "Extensive CMS structure for deep content",
-        "Dedicated tactical briefing sessions"
+        "Everything in Tier_01 Architecture",
+        "Vonzie ReMesa Reservation Integration",
+        "Quarterly Optimization Rounds",
+        "Social Proof Syndication",
+        "Third-Party Ecosystem Hooks"
     ];
 
     return (

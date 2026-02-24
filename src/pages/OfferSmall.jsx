@@ -22,13 +22,14 @@ const OfferSmall = () => {
     }, []);
 
     const features = [
-        "5-page on-brand website",
-        "Delivered in 1 day",
-        "Integrated menu (no PDFs)",
-        "Vonzie ReMesa Booking integration",
-        "Basic SEO & Local search optimization",
-        "Vonzie Nexus GDPR compliance",
-        "Custom domain setup"
+        "Bespoke Restaurant Architecture",
+        "High-Velocity Hosting & Custom Domain",
+        "GDPR & Privacy Protocols (Vonzie Nexus)",
+        "Dynamic Menu Engine (No PDFs)",
+        "Comprehensive Page Routing",
+        "Managed Site & Menu Edits",
+        "Conversion-Driven Copywriting",
+        "Dual-Performance Localization"
     ];
 
     return (
