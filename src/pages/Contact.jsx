@@ -27,7 +27,7 @@ const Contact = () => {
         // --- WEB3FORMS CONFIGURATION ---
         // 1. Get your free access key from https://web3forms.com
         // 2. Paste it below
-        const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+        const ACCESS_KEY = "11e4cfd8-644d-4ef8-8dcc-64bb0622376f";
 
         const formData = new FormData(e.target);
         formData.append("access_key", ACCESS_KEY);
