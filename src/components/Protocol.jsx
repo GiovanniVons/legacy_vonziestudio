@@ -21,7 +21,7 @@ const Protocol = () => {
                     scrollTrigger: {
                         trigger: cardsRef.current[index + 1],
                         start: "top bottom",
-                        end: "top top",
+                        end: "top center",
                         scrub: true,
                     }
                 });

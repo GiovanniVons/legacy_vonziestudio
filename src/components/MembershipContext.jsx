@@ -24,12 +24,15 @@ const MembershipContext = () => {
 
 
     return (
-        <section
-            className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/membership-background.jpg')" }}
-        >
+        <section className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-textdark">
+            {/* Background image implemented via img tag for reliable mobile viewport rendering */}
+            <img
+                src="/assets/membership-background.jpg"
+                alt="Membership Background"
+                className="absolute inset-0 w-full h-full object-cover object-center z-0"
+            />
             {/* Dark Gradient Overlay for Readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-textdark/95 via-textdark/70 to-transparent z-0"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-textdark/95 via-textdark/70 to-transparent z-0 pointer-events-none"></div>
 
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                 {/* Header Content */}
@@ -40,7 +43,7 @@ const MembershipContext = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="max-w-3xl mb-16 md:mb-24 mt-32 md:mt-48"
                 >
-                    <p className="font-data text-xs md:text-sm font-bold tracking-widest text-primary/60 uppercase mb-4">
+                    <p className="font-data text-xs md:text-sm font-bold tracking-widest text-[#F2F0E9]/80 uppercase mb-4">
                         The Model
                     </p>
                     <h2 className="font-heading font-bold text-4xl md:text-6xl text-background tracking-tighter leading-none mb-8">
@@ -62,7 +65,7 @@ const MembershipContext = () => {
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true, margin: "-50px" }}
                             transition={{ duration: 0.8, delay: index * 0.15, ease: "easeOut" }}
-                            className="bg-gradient-to-br from-background/20 to-background/5 border border-background/20 backdrop-blur-md rounded-2xl p-8 hover:bg-background/20 hover:border-accent/40 transition-all duration-500 group"
+                            className="bg-gradient-to-br from-background/20 to-background/5 border border-background/20 rounded-2xl p-8 hover:bg-background/20 hover:border-accent/40 transition-colors duration-500 group"
                         >
                             <div className="w-12 h-12 rounded-xl bg-primary/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-accent transition-all duration-500">
                                 {feature.icon}
