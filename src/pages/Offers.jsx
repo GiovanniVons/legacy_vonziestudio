@@ -6,6 +6,7 @@ import { Layers, ShieldCheck, Activity, Maximize } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQSchema from '../components/FAQSchema';
 import OfferFeatures from '../components/OfferFeatures';
+import MembershipContext from '../components/MembershipContext';
 
 const offersFaqs = [
     {
@@ -67,10 +68,12 @@ const Offers = () => {
                 <p className="fade-up font-data text-textdark/60 text-sm tracking-widest uppercase mb-12">
                     Systems designed for scale
                 </p>
-                <Link to="/builder" className="fade-up inline-block magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90">
-                    <span className="relative z-10">Start Project Builder</span>
-                    <span className="hover-bg bg-white/20"></span>
-                </Link>
+                <div className="fade-up inline-block">
+                    <Link to="/builder" className="magnetic-button block bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90">
+                        <span className="relative z-10">Start Project Builder</span>
+                        <span className="hover-bg bg-white/20"></span>
+                    </Link>
+                </div>
             </div>
 
             {/* Service Tiers */}
@@ -155,6 +158,9 @@ const Offers = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Why a Membership Section */}
+            <MembershipContext />
 
             {/* Proprietary Tools ecosystem */}
             <div className="bg-textdark py-32 px-6 mb-32 rounded-[3rem] mx-4 md:mx-auto max-w-[96%] relative overflow-hidden">
