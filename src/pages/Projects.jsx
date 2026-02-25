@@ -35,6 +35,15 @@ const Projects = () => {
 
     const projects = [
         {
+            id: 'plaza-de-vogel',
+            title: 'Plaza de Vogel',
+            client: 'Plaza de Vogel',
+            category: 'Family Restaurant & Cafeteria',
+            tier: 'Tier_02',
+            description: 'A robust dual-purpose platform balancing online ordering velocity with relaxed dining reservations, managed entirely by a custom Webflow architecture.',
+            image: '/assets/plaza de vogel.avif'
+        },
+        {
             id: 'the-big-meat-bali',
             title: 'The Big Meat',
             client: 'The Big Meat Bali',

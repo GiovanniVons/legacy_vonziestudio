@@ -11,6 +11,7 @@ import Projects from './pages/Projects';
 import ProjectDogHouse from './pages/ProjectDogHouse';
 import ProjectPigstone from './pages/ProjectPigstone';
 import ProjectBigMeat from './pages/ProjectBigMeat';
+import ProjectPlaza from './pages/ProjectPlaza';
 import Contact from './pages/Contact';
 import ProjectBuilder from './pages/ProjectBuilder';
 
@@ -29,6 +30,7 @@ function App() {
                     <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
                     <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />
                     <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
+                    <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/builder" element={<ProjectBuilder />} />
                 </Route>
