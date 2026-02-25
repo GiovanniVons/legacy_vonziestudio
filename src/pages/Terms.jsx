@@ -27,17 +27,17 @@ const Terms = () => {
                 description="Official Terms and Conditions for Vonzie Studio's website development, hosting, and digital ecosystem services."
             />
 
-            <div className="max-w-4xl mx-auto px-6">
-                <Link to="/" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-12 transition-colors">
+            <div className="max-w-3xl mx-auto px-6">
+                <Link to="/" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors">
                     ← Back to Home
                 </Link>
 
-                <div className="fade-up mb-16 border-b border-primary/10 pb-12">
-                    <h1 className="font-heading font-bold text-4xl md:text-6xl text-primary tracking-tight mb-6">
+                <div className="fade-up mb-24 border-b border-primary/10 pb-16">
+                    <h1 className="font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-8">
                         Terms and Conditions
                     </h1>
-                    <div className="text-textdark/60 space-y-2 font-data text-sm">
-                        <p className="font-sans font-bold text-primary text-base mb-4 block">Effective Date: February 1, 2026</p>
+                    <div className="text-textdark/60 space-y-3 font-data text-sm tracking-wide">
+                        <p className="font-sans font-bold text-primary text-base mb-6 block">Effective Date: February 1, 2026</p>
                         <p>Vonzie Media (trading as Vonzie Studio)</p>
                         <p>Stationsstraat 5, 4571 LA Axel, The Netherlands</p>
                         <p>Phone: +31 643668000</p>
@@ -46,7 +46,7 @@ const Terms = () => {
                     </div>
                 </div>
 
-                <div className="prose prose-lg md:prose-xl prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-h2:text-4xl prose-h2:mt-24 prose-h2:mb-8 prose-h2:pb-6 prose-h2:border-b-2 prose-h2:border-primary/10 prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-6 prose-h3:font-sans prose-p:text-textdark/70 prose-p:leading-[2.2] prose-p:mb-8 prose-li:text-textdark/70 prose-li:marker:text-accent prose-li:mb-4 prose-ul:mt-8 prose-ul:mb-12 prose-strong:text-primary max-w-none fade-up pb-32">
+                <div className="prose prose-lg md:prose-xl prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-h2:text-4xl md:prose-h2:text-4xl prose-h2:mt-32 prose-h2:mb-10 prose-h2:pb-6 prose-h2:border-b-2 prose-h2:border-primary/10 prose-h3:text-2xl prose-h3:mt-16 prose-h3:mb-6 prose-h3:text-primary/90 prose-h3:font-sans prose-p:text-textdark/80 prose-p:leading-loose prose-p:mb-10 prose-p:font-light prose-li:text-textdark/80 prose-li:font-light prose-li:leading-loose prose-li:marker:text-accent prose-li:mb-6 prose-ul:mt-10 prose-ul:mb-16 prose-strong:text-primary prose-strong:font-bold max-w-none fade-up pb-32">
                     <p>
                         These Terms and Conditions ("Terms") govern your access to and use of website design, development, hosting, maintenance, and related services ("Website Services"), as well as access to Vonzie ReMesa, Vonzie Nexus, Vonzie Manager, and any future applications ("SaaS Applications") provided by Vonzie Studio. By submitting a project request, signing a proposal, paying any fee, or using our services, you ("Client") accept these Terms in full. If you do not agree, do not use our services.
                     </p>
