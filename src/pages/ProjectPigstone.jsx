@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import SEO from '../components/SEO';
 
 const ProjectPigstone = () => {
@@ -74,10 +74,20 @@ const ProjectPigstone = () => {
                     Pigstone Taphouse
                 </h1>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-y border-primary/10">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 py-8 border-y border-primary/10">
                     <div>
                         <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Client</p>
                         <p className="font-bold text-primary">Pigstone Taphouse</p>
+                    </div>
+                    <div>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Architecture</p>
+                        <p className="font-bold text-accent">Tier_01</p>
+                    </div>
+                    <div>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Live Site</p>
+                        <a href="https://pigstonetaphouse.vonzie-host.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:text-accent transition-colors flex items-center gap-1 group">
+                            Visit Site <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </a>
                     </div>
                     <div>
                         <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Location</p>

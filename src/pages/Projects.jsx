@@ -35,20 +35,31 @@ const Projects = () => {
 
     const projects = [
         {
-            id: 'the-dog-house-bali',
-            title: 'The Dog House Bali',
-            client: 'The Dog House Cafe',
-            category: 'Food & Beverage',
-            description: 'A "Conscious Cafe" in Canggu requiring a digital platform to bridge premium free-range dining with a philanthropic mission.',
-            image: '/assets/projects/doghousebali.png' // Utilizing local asset
+            id: 'the-big-meat-bali',
+            title: 'The Big Meat',
+            client: 'The Big Meat Bali',
+            category: 'Premium Butchery & Steakhouse',
+            tier: 'Tier_01',
+            description: 'A "0% Vegan" fast-loading digital storefront managing high-traffic reservations and butchery operations for a highly specialized small-concept venue.',
+            image: '/assets/projects/bigmeat.jpg'
         },
         {
             id: 'pigstone-taphouse',
             title: 'Pigstone Taphouse',
             client: 'Pigstone Taphouse',
             category: 'Hospitality / Craft Brewery',
+            tier: 'Tier_01',
             description: 'A multi-concept venue in Kedungu featuring craft beers, authentic Italian cuisine, and a unique lifestyle hub combining a skate bowl and live music.',
             image: '/assets/projects/pigstone.jpg'
+        },
+        {
+            id: 'the-dog-house-bali',
+            title: 'The Dog House Bali',
+            client: 'The Dog House Cafe',
+            category: 'Food & Beverage',
+            tier: 'Tier_01',
+            description: 'A "Conscious Cafe" in Canggu requiring a digital platform to bridge premium free-range dining with a philanthropic mission.',
+            image: '/assets/projects/doghousebali.png'
         }
     ];
 
@@ -89,7 +100,10 @@ const Projects = () => {
 
                             <div className="p-8 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                                 <div>
-                                    <div className="flex items-center gap-3 mb-4">
+                                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                                        <span className="font-data text-xs px-3 py-1 bg-accent border border-accent text-background rounded-full uppercase font-bold tracking-widest shadow-sm">
+                                            {project.tier}
+                                        </span>
                                         <span className="font-data text-xs px-3 py-1 bg-primary/10 text-primary rounded-full uppercase font-bold tracking-widest">
                                             {project.category}
                                         </span>

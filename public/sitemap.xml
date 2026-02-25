@@ -49,6 +49,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://vonzie.studio/projects/the-big-meat-bali</loc>
+        <lastmod>2026-02-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://vonzie.studio/about</loc>
         <lastmod>2026-02-25</lastmod>
         <changefreq>monthly</changefreq>
