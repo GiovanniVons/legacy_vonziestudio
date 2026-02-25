@@ -31,8 +31,8 @@ const ProjectBigMeat = () => {
             desc: "A clean, visually-driven menu that allows guests to quickly browse Australian meat cuts, sides, and butchery offerings."
         },
         {
-            title: "Integrated ReMesa Reservations",
-            desc: "Implementation of a direct reservation system that allows the small-concept venue to manage its seating capacity effectively without losing revenue to third-party commissions."
+            title: "Integrated Booking Workflows",
+            desc: "Implementation of a direct reservation link that allows the small-concept venue to manage its seating capacity effectively without losing revenue to third-party commissions."
         },
         {
             title: "Direct WhatsApp Integration",
