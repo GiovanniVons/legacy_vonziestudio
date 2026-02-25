@@ -105,7 +105,7 @@ const ProjectDogHouse = () => {
             </div>
 
             {/* Hero Image */}
-            <div className="w-full mb-24 px-4 md:px-6 fade-up">
+            <div className="w-full max-w-6xl mx-auto mb-24 px-4 md:px-6 fade-up">
                 <div className="w-full aspect-video rounded-[3rem] overflow-hidden">
                     <img
                         src="/assets/projects/desktop-design.jpg"
