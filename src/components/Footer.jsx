@@ -34,9 +34,9 @@ const Footer = () => {
                     </div>
                     <div className="flex flex-col gap-4">
                         <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">LEGAL</span>
-                        <a href="#" className="text-background/60 hover:text-background transition-colors block">Privacy Policy</a>
-                        <a href="#" className="text-background/60 hover:text-background transition-colors block">Terms of Service</a>
-                        <a href="#" className="text-background/60 hover:text-background transition-colors block">Cookie Directive</a>
+                        <a href="https://nexus.vonzie.app/p/6543/vonzie-studio/privacy" target="_blank" rel="noopener noreferrer" className="text-background/60 hover:text-background transition-colors block">Privacy Policy</a>
+                        <Link to="/terms" className="text-background/60 hover:text-background transition-colors block">Terms of Service</Link>
+                        <a href="https://nexus.vonzie.app/p/6543/vonzie-studio/cookie" target="_blank" rel="noopener noreferrer" className="text-background/60 hover:text-background transition-colors block">Cookie Directive</a>
                     </div>
                 </div>
             </div>

@@ -13,6 +13,7 @@ import ProjectPigstone from './pages/ProjectPigstone';
 import ProjectBigMeat from './pages/ProjectBigMeat';
 import ProjectPlaza from './pages/ProjectPlaza';
 import Contact from './pages/Contact';
+import Terms from './pages/Terms';
 import ProjectBuilder from './pages/ProjectBuilder';
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
                     <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/builder" element={<ProjectBuilder />} />
+                    <Route path="/terms" element={<Terms />} />
                 </Route>
             </Routes>
         </BrowserRouter>
