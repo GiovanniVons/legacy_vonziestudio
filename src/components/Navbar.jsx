@@ -117,14 +117,13 @@ const Navbar = () => {
             {/* Mobile Full Screen Overlay Menu */}
             <div
                 ref={menuRef}
-                className="fixed inset-0 bg-background/98 backdrop-blur-xl z-50 invisible opacity-0 flex flex-col justify-between h-[100dvh] w-screen m-0 pt-32 pb-8 px-6 overflow-y-auto overscroll-none"
-                style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', transform: 'none' }}
+                className="fixed inset-0 bg-background z-50 invisible opacity-0 flex flex-col justify-between h-[100dvh] w-full pt-24 pb-8 px-6 overflow-hidden"
             >
                 {/* Decorative background blur */}
-                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none translate-y-1/3 -translate-x-1/3" />
+                <div className="absolute top-0 right-0 w-[80vw] h-[80vw] max-w-[400px] max-h-[400px] bg-accent/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
+                <div className="absolute bottom-0 left-0 w-[80vw] h-[80vw] max-w-[400px] max-h-[400px] bg-primary/5 rounded-full blur-3xl pointer-events-none translate-y-1/3 -translate-x-1/3" />
 
-                <div className="flex flex-col w-full z-10 flex-1 justify-center mt-4">
+                <div className="flex flex-col w-full z-10 flex-1 justify-center relative">
                     <p className="font-data text-[10px] font-bold text-accent tracking-widest uppercase mb-4 mobile-link">Navigation</p>
 
                     {[
@@ -134,7 +133,7 @@ const Navbar = () => {
                         { name: 'Projects', path: '/projects' },
                         { name: 'Contact', path: '/contact' }
                     ].map((item, index) => (
-                        <div key={item.name} className="mobile-link w-full border-b border-primary/10 py-4">
+                        <div key={item.name} className="mobile-link w-full border-b border-primary/10 py-3">
                             <Link
                                 to={item.path}
                                 onClick={handleLinkClick}
@@ -149,7 +148,7 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                <div className="mobile-link w-full z-10 pt-8 mt-4 shrink-0">
+                <div className="mobile-link w-full z-10 pt-6 mt-4 shrink-0 relative">
                     <Link to="/builder" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-2xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
                         <span className="font-sans font-medium text-[15px]">Project Builder</span>
                         <span className="font-sans font-medium text-lg group-hover:translate-x-1 transition-transform">→</span>
