@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ShieldCheck, Zap } from 'lucide-react';
-import membershipBg from '../assets/images/membership-background.jpg';
 
 const MembershipContext = () => {
     const features = [
@@ -27,7 +26,7 @@ const MembershipContext = () => {
     return (
         <section
             className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${membershipBg})` }}
+            style={{ backgroundImage: "url('/assets/membership-background.jpg')" }}
         >
             {/* Dark Gradient Overlay for Readability */}
             <div className="absolute inset-0 bg-gradient-to-t from-textdark/95 via-textdark/70 to-transparent z-0"></div>
