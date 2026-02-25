@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { X, Menu } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -71,9 +72,9 @@ const Navbar = () => {
                     }
         `}
             >
-                <Link to="/" className="flex items-center">
+                <Link to="/" className="flex items-center relative z-[60]" onClick={() => setIsMenuOpen(false)}>
                     <img
-                        src={isScrolled ? "/assets/vonzie-logo-brand.svg" : "/assets/vonzie-logo-white.svg"}
+                        src={isMenuOpen || isScrolled ? "/assets/vonzie-logo-brand.svg" : "/assets/vonzie-logo-white.svg"}
                         alt="Vonzie Studio"
                         className="h-4 md:h-5 w-auto transition-opacity duration-300"
                     />
@@ -100,12 +101,15 @@ const Navbar = () => {
 
                     {/* Mobile Hamburger Toggle */}
                     <button
-                        className="md:hidden flex flex-col justify-center items-center w-8 h-8 z-[60] relative"
+                        className="md:hidden flex justify-center items-center w-8 h-8 z-[60] relative"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         aria-label="Toggle Menu"
                     >
-                        <span className={`w-6 h-0.5 transition-all duration-300 block ${isMenuOpen ? 'bg-background rotate-45 translate-y-1' : (isScrolled ? 'bg-primary' : 'bg-background')} rounded-sm mb-1.5`} />
-                        <span className={`w-6 h-0.5 transition-all duration-300 block ${isMenuOpen ? 'bg-background -rotate-45 -translate-y-1' : (isScrolled ? 'bg-primary' : 'bg-background')} rounded-sm`} />
+                        {isMenuOpen ? (
+                            <X size={28} className="text-primary transition-all duration-300" />
+                        ) : (
+                            <Menu size={28} className={`${isScrolled ? 'text-primary' : 'text-background'} transition-colors duration-300`} />
+                        )}
                     </button>
                 </div>
             </nav>
@@ -113,25 +117,43 @@ const Navbar = () => {
             {/* Mobile Full Screen Overlay Menu */}
             <div
                 ref={menuRef}
-                className="fixed inset-0 bg-primary/95 backdrop-blur-2xl z-50 invisible opacity-0 flex flex-col justify-center items-center h-screen w-screen m-0"
+                className="fixed inset-0 bg-background/98 backdrop-blur-xl z-50 invisible opacity-0 flex flex-col justify-between h-[100dvh] w-screen m-0 pt-32 pb-8 px-6 overflow-y-auto overscroll-none"
                 style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', transform: 'none' }}
             >
-                {/* Decorative background circle */}
-                <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
+                {/* Decorative background blur */}
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
+                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none translate-y-1/3 -translate-x-1/3" />
 
-                <div className="flex flex-col items-center space-y-8 font-heading text-4xl font-bold tracking-tighter text-background">
-                    <Link to="/" onClick={handleLinkClick} className="mobile-link hover:text-accent transition-colors">Home</Link>
-                    <Link to="/about" onClick={handleLinkClick} className="mobile-link hover:text-accent transition-colors">About</Link>
-                    <Link to="/offers" onClick={handleLinkClick} className="mobile-link hover:text-accent transition-colors">Offers</Link>
-                    <Link to="/projects" onClick={handleLinkClick} className="mobile-link hover:text-accent transition-colors">Projects</Link>
-                    <Link to="/contact" onClick={handleLinkClick} className="mobile-link hover:text-accent transition-colors">Contact</Link>
+                <div className="flex flex-col w-full z-10 flex-1 justify-center mt-4">
+                    <p className="font-data text-[10px] font-bold text-accent tracking-widest uppercase mb-4 mobile-link">Navigation</p>
 
-                    <div className="mobile-link mt-8 pt-8 border-t border-background/10 w-full flex justify-center">
-                        <Link to="/builder" onClick={handleLinkClick} className="bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg w-full text-center">
-                            Launch Project Builder
-                        </Link>
-                    </div>
+                    {[
+                        { name: 'Home', path: '/' },
+                        { name: 'About', path: '/about' },
+                        { name: 'Offers', path: '/offers' },
+                        { name: 'Projects', path: '/projects' },
+                        { name: 'Contact', path: '/contact' }
+                    ].map((item, index) => (
+                        <div key={item.name} className="mobile-link w-full border-b border-primary/10 py-4">
+                            <Link
+                                to={item.path}
+                                onClick={handleLinkClick}
+                                className="flex items-baseline gap-3 group w-full"
+                            >
+                                <span className="font-data text-[10px] font-bold text-primary/40 tracking-widest transition-colors duration-300 group-hover:text-accent">0{index + 1}</span>
+                                <span className="font-heading text-3xl font-bold tracking-tighter text-primary transition-colors duration-300 group-hover:text-accent">
+                                    {item.name}
+                                </span>
+                            </Link>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="mobile-link w-full z-10 pt-8 mt-4 shrink-0">
+                    <Link to="/builder" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-2xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
+                        <span className="font-sans font-medium text-[15px]">Project Builder</span>
+                        <span className="font-sans font-medium text-lg group-hover:translate-x-1 transition-transform">→</span>
+                    </Link>
                 </div>
             </div>
         </div>
