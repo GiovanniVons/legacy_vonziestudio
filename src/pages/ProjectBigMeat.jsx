@@ -85,7 +85,7 @@ const ProjectBigMeat = () => {
                     </div>
                     <div>
                         <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Live Site</p>
-                        <a href="https://thebigmeatbali.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:text-accent transition-colors flex items-center gap-1 group">
+                        <a href="https://thebigmeat.vonzie-host.com" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:text-accent transition-colors flex items-center gap-1 group">
                             Visit Site <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </a>
                     </div>
@@ -105,8 +105,8 @@ const ProjectBigMeat = () => {
             </div>
 
             {/* Hero Image */}
-            <div className="w-full h-[60vh] md:h-[80vh] mb-24 px-4 md:px-6 fade-up">
-                <div className="w-full h-full rounded-[3rem] overflow-hidden">
+            <div className="w-full mb-24 px-4 md:px-6 fade-up">
+                <div className="w-full aspect-video rounded-[3rem] overflow-hidden">
                     <img
                         src="/assets/projects/bigmeat.jpg"
                         alt="The Big Meat Bali Steakhouse"
