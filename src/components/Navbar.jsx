@@ -39,8 +39,12 @@ const Navbar = () => {
                     }
         `}
             >
-                <Link to="/" className="font-heading font-bold text-xl tracking-tight">
-                    Vonzie Studio
+                <Link to="/" className="flex items-center">
+                    <img
+                        src={isScrolled ? "/assets/vonzie-logo-brand.svg" : "/assets/vonzie-logo-white.svg"}
+                        alt="Vonzie Studio"
+                        className="h-6 md:h-7 w-auto transition-opacity duration-300"
+                    />
                 </Link>
 
                 <div className="hidden md:flex items-center space-x-8 font-data text-sm">
