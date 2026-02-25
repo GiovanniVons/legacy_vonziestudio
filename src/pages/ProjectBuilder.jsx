@@ -162,22 +162,37 @@ const ProjectBuilder = () => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                                     {addonOptions.map((addon) => {
                                         const isSelected = selectedAddons.includes(addon.id);
+                                        const currentTier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
+                                        const isDisabled = addon.id === 'creative' && currentTier === 'essential';
+
                                         return (
                                             <button
                                                 key={addon.id}
-                                                onClick={() => toggleAddon(addon.id)}
-                                                className={`text-left p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden ${isSelected ? 'bg-primary/5 border-accent shadow-sm' : 'bg-background/50 border-primary/10 hover:border-primary/30'}`}
+                                                onClick={() => !isDisabled && toggleAddon(addon.id)}
+                                                disabled={isDisabled}
+                                                className={`text-left p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden 
+                                                    ${isDisabled ? 'bg-primary/5 border-primary/10 opacity-60 cursor-not-allowed' :
+                                                        isSelected ? 'bg-primary/5 border-accent shadow-sm' :
+                                                            'bg-background/50 border-primary/10 hover:border-primary/30'}
+                                                `}
                                             >
                                                 <div className="flex justify-between items-start mb-2">
                                                     <div>
                                                         <span className={`font-sans font-bold block ${isSelected ? 'text-primary' : 'text-primary/80'}`}>{addon.title}</span>
                                                         <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">{addon.price}</span>
                                                     </div>
-                                                    <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
-                                                        <Check size={14} />
-                                                    </div>
+                                                    {!isDisabled && (
+                                                        <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
+                                                            <Check size={14} />
+                                                        </div>
+                                                    )}
                                                 </div>
                                                 <p className="text-sm text-primary/60 leading-snug">{addon.desc}</p>
+                                                {isDisabled && (
+                                                    <p className="text-[10px] font-data font-bold text-accent uppercase tracking-widest mt-2 border-t border-primary/10 pt-2">
+                                                        * Only relevant for Tier 02 and above
+                                                    </p>
+                                                )}
                                             </button>
                                         );
                                     })}

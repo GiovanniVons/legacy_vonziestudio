@@ -75,6 +75,56 @@ const Contact = () => {
         }
     }, [searchParams]);
 
+    // Cleanup incompatible addons if Tier changes to Tier 1
+    useEffect(() => {
+        if (selectedTier === 'essential') {
+            setIncludedAddons(prev => prev.filter(addon => addon.id !== 'creative'));
+        }
+    }, [selectedTier]);
+
+    // Dynamic Pricing Engine
+    const calculateEstimate = () => {
+        let oneTimeFee = 0;
+        let monthlyFee = 0;
+        let pageCount = '';
+        let pageMultiplier = 1;
+
+        // Base Tier Processing
+        if (selectedTier === 'essential') {
+            oneTimeFee += 500;
+            monthlyFee += 125;
+            pageCount = '4-5 avg pages';
+            pageMultiplier = 5;
+        } else if (selectedTier === 'performance') {
+            oneTimeFee += 2500;
+            monthlyFee += 250;
+            pageCount = '~10 avg pages';
+            pageMultiplier = 10;
+        } else if (selectedTier === 'enterprise') {
+            oneTimeFee += 30000;
+            pageCount = '50+ custom pages';
+            pageMultiplier = 50;
+        }
+
+        // Addon Processing
+        includedAddons.forEach(addon => {
+            if (addon.id === 'creative' && selectedTier !== 'essential') { // Double check constraint
+                oneTimeFee += 5000;
+            } else if (addon.id === 'copywriting') {
+                oneTimeFee += (200 * pageMultiplier);
+            } else if (addon.id === 'branding') {
+                oneTimeFee += 1000;
+            } else if (addon.id === 'translation') {
+                oneTimeFee += 500;
+                monthlyFee += 45;
+            }
+        });
+
+        return { oneTimeFee, monthlyFee, pageCount };
+    };
+
+    const estimate = calculateEstimate();
+
     useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.from(".contact-elem", {
@@ -252,6 +302,46 @@ const Contact = () => {
                             <label className="font-data text-xs font-bold text-primary tracking-wider">PROJECT SUMMARY</label>
                             <textarea name="Project Details" required rows="4" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full resize-none" placeholder="We need to upgrade our booking flow and redesign the menu..."></textarea>
                         </div>
+
+                        {/* Project Scope Estimate Block */}
+                        {(selectedTier) && (
+                            <div className="mt-4 p-6 bg-primary/5 border border-primary/10 rounded-2xl relative overflow-hidden">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-xl -mr-10 -mt-10 pointer-events-none" />
+
+                                <div className="flex items-center gap-2 mb-4">
+                                    <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                                    <h4 className="font-data text-xs font-bold text-primary tracking-wider">PROJECT SCOPE ESTIMATE</h4>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4 mb-4 pb-4 border-b border-primary/10">
+                                    <div>
+                                        <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Architecture Scale</p>
+                                        <p className="font-sans font-bold text-sm text-primary">{estimate.pageCount}</p>
+                                    </div>
+                                    {selectedTier === 'enterprise' ? (
+                                        <div className="col-span-1">
+                                            <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
+                                            <p className="font-heading font-bold text-xl text-primary">€{estimate.oneTimeFee.toLocaleString()}+</p>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div>
+                                                <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
+                                                <p className="font-heading font-bold text-xl text-primary">€{estimate.oneTimeFee.toLocaleString()}</p>
+                                            </div>
+                                            <div>
+                                                <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mt-4 mb-1">Monthly Retainer</p>
+                                                <p className="font-heading font-bold text-lg text-primary">€{estimate.monthlyFee.toLocaleString()}<span className="text-sm font-normal text-primary/60">/mo</span></p>
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+
+                                <p className="font-sans text-[10px] text-primary/60 leading-relaxed italic">
+                                    * Note: This is an automated estimate of your scope based on inputs ({selectedTier} + {includedAddons.length} addons). No payments are required until a formal project proposal is verified and kickoff commences. Tier 03 and specific custom features may require a tailored quote.
+                                </p>
+                            </div>
+                        )}
 
                         {/* Bot Protection */}
                         <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
