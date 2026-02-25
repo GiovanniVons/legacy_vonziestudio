@@ -186,11 +186,11 @@ const Features = () => {
     return (
         <section id="features" className="py-32 px-6 bg-background">
             <div className="max-w-7xl mx-auto">
-                <div className="mb-20">
-                    <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-4">
+                <div className="mb-20 md:text-center md:mx-auto md:flex md:flex-col md:items-center">
+                    <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-4 md:max-w-3xl">
                         The era of faster and better without compromise has arrived.
                     </h2>
-                    <p className="font-data text-textdark/60 max-w-xl leading-relaxed">
+                    <p className="font-data text-textdark/60 max-w-xl leading-relaxed md:max-w-2xl">
                         7 Years of webdesign experience compressed into an AI workflow to build the foundation of your website in one day.
                     </p>
                 </div>

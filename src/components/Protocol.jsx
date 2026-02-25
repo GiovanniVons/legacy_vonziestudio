@@ -95,8 +95,8 @@ const Protocol = () => {
 
     return (
         <section id="protocol" ref={containerRef} className="relative w-full bg-background pt-32 pb-64">
-            <div className="max-w-7xl mx-auto px-6 mb-24">
-                <h2 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-primary tracking-tight">
+            <div className="max-w-7xl mx-auto px-6 mb-24 md:text-center md:flex md:flex-col md:items-center">
+                <h2 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-primary tracking-tight max-w-4xl">
                     Restaurant website architecture <span className="font-data text-accent text-lg md:text-2xl align-top">[_protocols]</span>
                 </h2>
             </div>
