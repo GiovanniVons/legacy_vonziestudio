@@ -32,22 +32,21 @@ const Terms = () => {
                     ← Back to Home
                 </Link>
 
-                <div className="fade-up mb-16">
+                <div className="fade-up mb-16 border-b border-primary/10 pb-12">
                     <h1 className="font-heading font-bold text-4xl md:text-6xl text-primary tracking-tight mb-6">
                         Terms and Conditions
                     </h1>
-                    <div className="text-textdark/60 space-y-2">
-                        <p className="font-bold text-primary">Effective Date: February 1, 2026</p>
+                    <div className="text-textdark/60 space-y-2 font-data text-sm">
+                        <p className="font-sans font-bold text-primary text-base mb-4 block">Effective Date: February 1, 2026</p>
                         <p>Vonzie Media (trading as Vonzie Studio)</p>
                         <p>Stationsstraat 5, 4571 LA Axel, The Netherlands</p>
                         <p>Phone: +31 643668000</p>
                         <p>Email: admin@vonzie.studio or hello@vonzie.studio</p>
-                        <p>Accounting Email: billing@vonzie.studio</p>
                         <p>KVK: 77311051 | BTW ID: NL003179820B88</p>
                     </div>
                 </div>
 
-                <div className="prose prose-lg prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-p:text-textdark/70 prose-li:text-textdark/70 max-w-none fade-up">
+                <div className="prose prose-lg md:prose-xl prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6 prose-h2:pb-4 prose-h2:border-b prose-h2:border-primary/5 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-4 prose-h3:font-sans prose-p:text-textdark/70 prose-p:leading-relaxed prose-li:text-textdark/70 prose-li:marker:text-accent prose-strong:text-primary max-w-none fade-up pb-32">
                     <p>
                         These Terms and Conditions ("Terms") govern your access to and use of website design, development, hosting, maintenance, and related services ("Website Services"), as well as access to Vonzie ReMesa, Vonzie Nexus, Vonzie Manager, and any future applications ("SaaS Applications") provided by Vonzie Studio. By submitting a project request, signing a proposal, paying any fee, or using our services, you ("Client") accept these Terms in full. If you do not agree, do not use our services.
                     </p>
