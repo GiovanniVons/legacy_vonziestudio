@@ -111,7 +111,7 @@ const Terms = () => {
                     <ul>
                         <li><strong>Initial Term:</strong> 12 months minimum (or as specified in proposal/contract). Auto-renews monthly for basic retainers or quarterly (3-month cycles) for performance retainers.</li>
                         <li><strong>Cancellation:</strong> Written notice (email) at least 30 days before renewal. Early termination: Pay remaining minimum term fees + any outstanding amounts.</li>
-                        <li>We may terminate immediately for breach, non-payment (>14 days), or illegal use.</li>
+                        <li>We may terminate immediately for breach, non-payment (&gt;14 days), or illegal use.</li>
                         <li><strong>Post-termination:</strong> Access to SaaS/website revoked. Since projects are leased, all content and designs remain our IP. Website/data export (e.g., for migration) is possible upon request (additional fee); process, format, timeline, and details will be communicated clearly in writing with the Client, specific to their situation and following legal requirements. Data deletion per Privacy Policy. Backups and retention follow legal basis.</li>
                     </ul>
 
