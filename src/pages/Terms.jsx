@@ -46,7 +46,7 @@ const Terms = () => {
                     </div>
                 </div>
 
-                <div className="prose prose-lg md:prose-xl prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6 prose-h2:pb-4 prose-h2:border-b prose-h2:border-primary/5 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-4 prose-h3:font-sans prose-p:text-textdark/70 prose-p:leading-relaxed prose-li:text-textdark/70 prose-li:marker:text-accent prose-strong:text-primary max-w-none fade-up pb-32">
+                <div className="prose prose-lg md:prose-xl prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-h2:text-4xl prose-h2:mt-24 prose-h2:mb-8 prose-h2:pb-6 prose-h2:border-b-2 prose-h2:border-primary/10 prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-6 prose-h3:font-sans prose-p:text-textdark/70 prose-p:leading-[2.2] prose-p:mb-8 prose-li:text-textdark/70 prose-li:marker:text-accent prose-li:mb-4 prose-ul:mt-8 prose-ul:mb-12 prose-strong:text-primary max-w-none fade-up pb-32">
                     <p>
                         These Terms and Conditions ("Terms") govern your access to and use of website design, development, hosting, maintenance, and related services ("Website Services"), as well as access to Vonzie ReMesa, Vonzie Nexus, Vonzie Manager, and any future applications ("SaaS Applications") provided by Vonzie Studio. By submitting a project request, signing a proposal, paying any fee, or using our services, you ("Client") accept these Terms in full. If you do not agree, do not use our services.
                     </p>
