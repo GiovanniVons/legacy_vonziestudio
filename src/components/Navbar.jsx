@@ -43,7 +43,7 @@ const Navbar = () => {
                     <img
                         src={isScrolled ? "/assets/vonzie-logo-brand.svg" : "/assets/vonzie-logo-white.svg"}
                         alt="Vonzie Studio"
-                        className="h-6 md:h-7 w-auto transition-opacity duration-300"
+                        className="h-4 md:h-5 w-auto transition-opacity duration-300"
                     />
                 </Link>
 
