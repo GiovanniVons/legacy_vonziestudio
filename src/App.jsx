@@ -12,6 +12,7 @@ import ProjectDogHouse from './pages/ProjectDogHouse';
 import ProjectPigstone from './pages/ProjectPigstone';
 import ProjectBigMeat from './pages/ProjectBigMeat';
 import Contact from './pages/Contact';
+import ProjectBuilder from './pages/ProjectBuilder';
 
 function App() {
     return (
