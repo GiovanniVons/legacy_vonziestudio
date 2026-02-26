@@ -108,8 +108,8 @@ const ProjectDogHouse = () => {
             <div className="w-full max-w-6xl mx-auto mb-24 px-4 md:px-6 fade-up">
                 <div className="w-full aspect-video rounded-[3rem] overflow-hidden">
                     <img
-                        src="/assets/projects/desktop-design.jpg"
-                        alt="The Dog House Bali Cafe"
+                        src="/assets/projects/doghousebali.png"
+                        alt="Hero section web design for The Dog House Cafe, featuring cinematic typography and conscious messaging"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -161,7 +161,9 @@ const ProjectDogHouse = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up">
                     <img
                         src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=2688&auto=format&fit=crop"
-                        alt="Dog in Bali"
+                        alt="Minimalist coastal web design aesthetics used for The Dog House Cafe digital platform in Bali"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -196,7 +198,9 @@ const ProjectDogHouse = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up bg-background">
                     <img
                         src="/assets/projects/doghousebali-noseedoils.jpg"
-                        alt="100% Healthy 0% Seed Oils"
+                        alt="High conversion landing page design highlighting the 100% Healthy 0% Seed Oils mission statement"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>

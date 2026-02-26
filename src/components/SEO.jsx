@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const SEO = ({ title, description, keywords, image, url }) => {
+const SEO = ({ title, description, keywords, image, url, schema }) => {
     const defaultTitle = "Vonzie Studio | Web Design for Restaurants";
     const defaultDescription = "Vonzie Studio crafts bespoke digital experiences for high-end restaurants, craft breweries, and hospitality groups. We build modern, high-performance websites for ambitious brands.";
     const defaultKeywords = "web design, restaurant marketing, hospitality digital agency, react websites, bali web design, hospitality group marketing";
@@ -27,6 +27,13 @@ const SEO = ({ title, description, keywords, image, url }) => {
             <meta property="twitter:title" content={title || defaultTitle} />
             <meta property="twitter:description" content={description || defaultDescription} />
             <meta property="twitter:image" content={image || defaultImage} />
+
+            {/* Custom Semantic Schema Injection */}
+            {schema && (
+                <script type="application/ld+json">
+                    {schema}
+                </script>
+            )}
         </Helmet>
     );
 };

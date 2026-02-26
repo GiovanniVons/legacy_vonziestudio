@@ -1,23 +1,28 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 
 const FAQSchema = ({ faqs }) => {
     if (!faqs || faqs.length === 0) return null;
 
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+            }
+        }))
+    };
+
     return (
-        <div className="hidden-seo-data" style={{ display: 'none' }}>
-            <div itemScope itemType="https://schema.org/FAQPage">
-                {faqs.map((faq, index) => (
-                    <div key={index} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-                        <h3 itemProp="name">{faq.question}</h3>
-                        <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                            <div itemProp="text">
-                                <p>{faq.answer}</p>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
+        <Helmet>
+            <script type="application/ld+json">
+                {JSON.stringify(schemaData)}
+            </script>
+        </Helmet>
     );
 };
 

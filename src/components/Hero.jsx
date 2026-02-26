@@ -56,8 +56,8 @@ const Hero = () => {
                     </h1>
 
                     <div ref={btnRef} className="mt-12 inline-block">
-                        <Link to="/contact" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
-                            <span className="relative z-10">Request a project</span>
+                        <Link to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
+                            <span className="relative z-10">Build your project</span>
                             <span className="hover-bg bg-white/20"></span>
                         </Link>
                         <p className="mt-6 font-data text-background/60 text-sm max-w-md leading-relaxed">

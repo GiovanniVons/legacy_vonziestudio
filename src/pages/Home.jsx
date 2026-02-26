@@ -5,6 +5,7 @@ import Philosophy from '../components/Philosophy';
 import Protocol from '../components/Protocol';
 import Pricing from '../components/Pricing';
 import FAQSchema from '../components/FAQSchema';
+import SEO from '../components/SEO';
 
 const homeFaqs = [
     {
@@ -24,6 +25,10 @@ const homeFaqs = [
 const Home = () => {
     return (
         <>
+            <SEO
+                title="Vonzie Studio | High-Performance Websites for Restaurants"
+                description="We design and develop custom, high-converting digital architecture exclusively for the hospitality industry. Scale your restaurant with Vonzie Studio."
+            />
             <Hero />
             <Features />
             <Philosophy />

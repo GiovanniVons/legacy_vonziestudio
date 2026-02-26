@@ -1,42 +1,71 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './layout/Layout';
-import Home from './pages/Home';
-import About from './pages/About';
-import Offers from './pages/Offers';
-import OfferSmall from './pages/OfferSmall';
-import OfferPerformance from './pages/OfferPerformance';
-import OfferMulti from './pages/OfferMulti';
-import Projects from './pages/Projects';
-import ProjectDogHouse from './pages/ProjectDogHouse';
-import ProjectPigstone from './pages/ProjectPigstone';
-import ProjectBigMeat from './pages/ProjectBigMeat';
-import ProjectPlaza from './pages/ProjectPlaza';
-import Contact from './pages/Contact';
-import Terms from './pages/Terms';
-import ProjectBuilder from './pages/ProjectBuilder';
+
+const Home = lazy(() => import('./pages/Home'));
+const About = lazy(() => import('./pages/About'));
+const Offers = lazy(() => import('./pages/Offers'));
+const OfferSmall = lazy(() => import('./pages/OfferSmall'));
+const OfferPerformance = lazy(() => import('./pages/OfferPerformance'));
+const OfferMulti = lazy(() => import('./pages/OfferMulti'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDogHouse = lazy(() => import('./pages/ProjectDogHouse'));
+const ProjectPigstone = lazy(() => import('./pages/ProjectPigstone'));
+const ProjectBigMeat = lazy(() => import('./pages/ProjectBigMeat'));
+const ProjectPlaza = lazy(() => import('./pages/ProjectPlaza'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Terms = lazy(() => import('./pages/Terms'));
+const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
+const Audit = lazy(() => import('./pages/Audit'));
+const Insights = lazy(() => import('./pages/Insights'));
+const ArticleRestaurantArchitecture = lazy(() => import('./pages/insights/ArticleRestaurantArchitecture'));
+const ArticleDigitalMenuVsPdf = lazy(() => import('./pages/insights/ArticleDigitalMenuVsPdf'));
+const ArticleAestheticArchitecture = lazy(() => import('./pages/insights/ArticleAestheticArchitecture'));
+const ArticleCafeArchitecture = lazy(() => import('./pages/insights/ArticleCafeArchitecture'));
+const ArticleTierOneValue = lazy(() => import('./pages/insights/ArticleTierOneValue'));
+const ArticleTierTwoValue = lazy(() => import('./pages/insights/ArticleTierTwoValue'));
+const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystematicSpeed'));
+const ArticleWebsiteClarity = lazy(() => import('./pages/insights/ArticleWebsiteClarity'));
 
 function App() {
     return (
         <BrowserRouter>
-            <Routes>
-                <Route element={<Layout />}>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/offers" element={<Offers />} />
-                    <Route path="/our-offers/small-restaurant-and-cafe" element={<OfferSmall />} />
-                    <Route path="/our-offers/performance-restaurants" element={<OfferPerformance />} />
-                    <Route path="/our-offers/multi-location-restaurants" element={<OfferMulti />} />
-                    <Route path="/projects" element={<Projects />} />
-                    <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
-                    <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />
-                    <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
-                    <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/builder" element={<ProjectBuilder />} />
-                    <Route path="/terms" element={<Terms />} />
-                </Route>
-            </Routes>
+            <Suspense fallback={
+                <div className="w-full h-screen bg-background flex flex-col items-center justify-center">
+                    <div className="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin opacity-50 mb-4"></div>
+                </div>
+            }>
+                <Routes>
+                    <Route element={<Layout />}>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/offers" element={<Offers />} />
+                        <Route path="/our-offers/small-restaurant-and-cafe" element={<OfferSmall />} />
+                        <Route path="/our-offers/performance-restaurants" element={<OfferPerformance />} />
+                        <Route path="/our-offers/multi-location-restaurants" element={<OfferMulti />} />
+                        <Route path="/projects" element={<Projects />} />
+                        <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
+                        <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />
+                        <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
+                        <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
+                        <Route path="/contact" element={<Contact />} />
+                        <Route path="/audit" element={<Audit />} />
+                        <Route path="/builder" element={<ProjectBuilder />} />
+                        <Route path="/terms" element={<Terms />} />
+
+                        {/* Knowledge Base Routes */}
+                        <Route path="/insights" element={<Insights />} />
+                        <Route path="/insights/restaurant-performance-architecture" element={<ArticleRestaurantArchitecture />} />
+                        <Route path="/insights/digital-menu-vs-pdf" element={<ArticleDigitalMenuVsPdf />} />
+                        <Route path="/insights/aesthetic-architecture" element={<ArticleAestheticArchitecture />} />
+                        <Route path="/insights/cafe-architecture" element={<ArticleCafeArchitecture />} />
+                        <Route path="/insights/essential-tier-value" element={<ArticleTierOneValue />} />
+                        <Route path="/insights/performance-tier-value" element={<ArticleTierTwoValue />} />
+                        <Route path="/insights/systematic-speed" element={<ArticleSystematicSpeed />} />
+                        <Route path="/insights/website-clarity" element={<ArticleWebsiteClarity />} />
+                    </Route>
+                </Routes>
+            </Suspense>
         </BrowserRouter>
     );
 }

@@ -111,7 +111,7 @@ const ProjectPlaza = () => {
                 <div className="w-full aspect-video rounded-[3rem] overflow-hidden bg-primary/5">
                     <img
                         src="/assets/plaza de vogel.avif"
-                        alt="Plaza de Vogel Hengstdijk Restaurant"
+                        alt="High traffic family restaurant and cafeteria web architecture built for Plaza de Vogel Hengstdijk"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -163,7 +163,9 @@ const ProjectPlaza = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up">
                     <img
                         src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2574&auto=format&fit=crop"
-                        alt="Family Restaurant Vibes"
+                        alt="Dynamic event booking form and family restaurant reservation system interface"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>

@@ -109,7 +109,7 @@ const ProjectPigstone = () => {
                 <div className="w-full aspect-video rounded-[3rem] overflow-hidden">
                     <img
                         src="/assets/projects/pigstone.jpg"
-                        alt="Pigstone Taphouse Kedungu Bali"
+                        alt="Atmospheric hospitality web design for Pigstone Taphouse combining craft brewery UI with Bali's coastal skate culture"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -161,7 +161,9 @@ const ProjectPigstone = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up">
                     <img
                         src="https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?q=80&w=2671&auto=format&fit=crop"
-                        alt="Wood-fired Pizza"
+                        alt="Segmented digital menu interface for authentic Italian cuisine and wood-fired pizzas"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -196,7 +198,9 @@ const ProjectPigstone = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up bg-background">
                     <img
                         src="https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?q=80&w=2574&auto=format&fit=crop"
-                        alt="Pigstone Skate Bowl Vibe"
+                        alt="Event integration module showcasing live bands and skate bowl sessions at Pigstone Taphouse"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>

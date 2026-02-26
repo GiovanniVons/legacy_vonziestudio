@@ -109,7 +109,7 @@ const ProjectBigMeat = () => {
                 <div className="w-full aspect-video rounded-[3rem] overflow-hidden">
                     <img
                         src="/assets/projects/bigmeat.jpg"
-                        alt="The Big Meat Bali Steakhouse"
+                        alt="Bold, conversion-focused landing page design for The Big Meat Bali steakhouse and butchery"
                         className="w-full h-full object-cover"
                     />
                 </div>
@@ -164,7 +164,9 @@ const ProjectBigMeat = () => {
                 <div className="w-full h-[50vh] mb-24 rounded-[2rem] overflow-hidden fade-up">
                     <img
                         src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=2670&auto=format&fit=crop"
-                        alt="Premium Steakhouse Cuts"
+                        alt="Interactive digital menu and butchery interface designed for mobile users booking tables at The Big Meat"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                     />
                 </div>

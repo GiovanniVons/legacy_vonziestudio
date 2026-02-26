@@ -2,33 +2,33 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ShieldCheck, Zap } from 'lucide-react';
 
+const features = [
+    {
+        icon: <ArrowUpRight size={24} className="text-background" />,
+        title: "Higher ROI",
+        description: "Continuous optimization ensures your website actively converts visitors into loyal guests."
+    },
+    {
+        icon: <ShieldCheck size={24} className="text-background" />,
+        title: "Full Website Management",
+        description: "We handle the technical ecosystem, security, and updates, so you can focus on the restaurant."
+    },
+    {
+        icon: <Zap size={24} className="text-background" />,
+        title: "Always Up-to-Date",
+        description: "Stay ahead of rapid shifts in AI, local search algorithms, and user expectations."
+    }
+];
+
 const MembershipContext = () => {
-    const features = [
-        {
-            icon: <ArrowUpRight size={24} className="text-background" />,
-            title: "Higher ROI",
-            description: "Continuous optimization ensures your website actively converts visitors into loyal guests."
-        },
-        {
-            icon: <ShieldCheck size={24} className="text-background" />,
-            title: "Full Website Management",
-            description: "We handle the technical ecosystem, security, and updates, so you can focus on the restaurant."
-        },
-        {
-            icon: <Zap size={24} className="text-background" />,
-            title: "Always Up-to-Date",
-            description: "Stay ahead of rapid shifts in AI, local search algorithms, and user expectations."
-        }
-    ];
-
-
-
     return (
         <section className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-textdark">
             {/* Background image implemented via img tag for reliable mobile viewport rendering */}
             <img
                 src="/assets/membership-background.jpg"
                 alt="Membership Background"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-center z-0"
             />
             {/* Dark Gradient Overlay for Readability */}
@@ -49,18 +49,21 @@ const MembershipContext = () => {
                     <h2 className="font-heading font-bold text-4xl md:text-6xl text-background tracking-tighter leading-none mb-8">
                         Why a <span className="font-drama italic text-accent font-normal px-2">Membership?</span>
                     </h2>
-                    <p className="font-sans text-background/80 text-lg md:text-xl leading-relaxed font-light">
-                        Building the foundation of the website is just the start. The real value comes from gathering data over time and making calculated iterations based on that data.
-                        <br /><br />
-                        Our membership model ensures your digital presence adapts alongside fast-moving changes in AI, search, and local findability. We get to know your users over time, and based on their behavior, we make informed decisions to maximize your ROI.
-                    </p>
+                    <div className="font-sans text-background/80 text-lg md:text-xl leading-relaxed font-light flex flex-col gap-6">
+                        <p>
+                            Building the foundation of the website is just the start. The real value comes from gathering data over time and making calculated iterations based on that data.
+                        </p>
+                        <p>
+                            Our membership model ensures your digital presence adapts alongside fast-moving changes in AI, search, and local findability. We get to know your users over time, and based on their behavior, we make informed decisions to maximize your ROI.
+                        </p>
+                    </div>
                 </motion.div>
 
                 {/* Feature Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                     {features.map((feature, index) => (
                         <motion.div
-                            key={index}
+                            key={feature.title}
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true, margin: "-50px" }}
