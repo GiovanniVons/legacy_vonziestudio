@@ -96,9 +96,9 @@ const Projects = () => {
                         <Link
                             key={project.id}
                             to={`/projects/${project.id}`}
-                            className={`project-card group block relative overflow-hidden rounded-[3rem] bg-background border border-primary/20 shadow-sm transition-colors duration-300 hover:shadow-2xl hover:border-accent/40 ${index === 0 ? 'md:col-span-2' : ''}`}
+                            className={`project-card group flex flex-col h-full relative overflow-hidden rounded-[3rem] bg-background border border-primary/20 shadow-sm transition-colors duration-300 hover:shadow-2xl hover:border-accent/40 ${index === 0 ? 'md:col-span-2' : ''}`}
                         >
-                            <div className={`relative w-full overflow-hidden ${index === 0 ? 'h-[60vh]' : 'h-[40vh]'}`}>
+                            <div className="relative w-full shrink-0 overflow-hidden aspect-video">
                                 <div className="absolute inset-0 bg-primary/20 z-20 group-hover:bg-transparent transition-colors duration-500" />
                                 <img
                                     src={project.image}
@@ -109,7 +109,7 @@ const Projects = () => {
                                 />
                             </div>
 
-                            <div className="p-8 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                            <div className="p-8 md:p-10 flex flex-col md:flex-row justify-between flex-grow items-start md:items-end gap-6">
                                 <div>
                                     <div className="flex flex-wrap items-center gap-3 mb-4">
                                         <span className="font-data text-xs px-3 py-1 bg-accent border border-accent text-background rounded-full uppercase font-bold tracking-widest shadow-sm">
