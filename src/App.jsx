@@ -13,6 +13,7 @@ const ProjectDogHouse = lazy(() => import('./pages/ProjectDogHouse'));
 const ProjectPigstone = lazy(() => import('./pages/ProjectPigstone'));
 const ProjectBigMeat = lazy(() => import('./pages/ProjectBigMeat'));
 const ProjectPlaza = lazy(() => import('./pages/ProjectPlaza'));
+const ProjectNagiKitchen = lazy(() => import('./pages/ProjectNagiKitchen'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
@@ -22,6 +23,9 @@ const ArticleRestaurantArchitecture = lazy(() => import('./pages/insights/Articl
 const ArticleDigitalMenuVsPdf = lazy(() => import('./pages/insights/ArticleDigitalMenuVsPdf'));
 const ArticleAestheticArchitecture = lazy(() => import('./pages/insights/ArticleAestheticArchitecture'));
 const ArticleCafeArchitecture = lazy(() => import('./pages/insights/ArticleCafeArchitecture'));
+const ArticleAISearch = lazy(() => import('./pages/insights/ArticleAISearch'));
+const ArticleThreePillars = lazy(() => import('./pages/insights/ArticleThreePillars'));
+const ArticleGoogleAds = lazy(() => import('./pages/insights/ArticleGoogleAds'));
 const ArticleTierOneValue = lazy(() => import('./pages/insights/ArticleTierOneValue'));
 const ArticleTierTwoValue = lazy(() => import('./pages/insights/ArticleTierTwoValue'));
 const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystematicSpeed'));
@@ -48,6 +52,7 @@ function App() {
                         <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />
                         <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
                         <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
+                        <Route path="/projects/nagi-kitchen" element={<ProjectNagiKitchen />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
@@ -59,6 +64,9 @@ function App() {
                         <Route path="/insights/digital-menu-vs-pdf" element={<ArticleDigitalMenuVsPdf />} />
                         <Route path="/insights/aesthetic-architecture" element={<ArticleAestheticArchitecture />} />
                         <Route path="/insights/cafe-architecture" element={<ArticleCafeArchitecture />} />
+                        <Route path="/insights/ai-search-infrastructure" element={<ArticleAISearch />} />
+                        <Route path="/insights/three-pillars-restaurant-architecture" element={<ArticleThreePillars />} />
+                        <Route path="/insights/google-ads-venue-architecture" element={<ArticleGoogleAds />} />
                         <Route path="/insights/essential-tier-value" element={<ArticleTierOneValue />} />
                         <Route path="/insights/performance-tier-value" element={<ArticleTierTwoValue />} />
                         <Route path="/insights/systematic-speed" element={<ArticleSystematicSpeed />} />

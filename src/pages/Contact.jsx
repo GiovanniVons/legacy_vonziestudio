@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Mail, MapPin, Instagram, Linkedin, ArrowRight, Check, Plus } from 'lucide-react';
+import { Mail, MapPin, ArrowRight, Check, Plus } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 
@@ -194,15 +194,6 @@ const Contact = () => {
                             <p className="font-sans text-sm text-textdark/50 mt-1">Europe</p>
                         </div>
                     </div>
-                </div>
-
-                <div className="contact-elem mt-16 pt-8 border-t border-primary/10 flex gap-6">
-                    <a href="#" className="w-10 h-10 rounded-full border border-primary/20 flex items-center justify-center text-textdark/60 hover:text-accent hover:border-accent transition-colors">
-                        <Instagram size={18} />
-                    </a>
-                    <a href="#" className="w-10 h-10 rounded-full border border-primary/20 flex items-center justify-center text-textdark/60 hover:text-accent hover:border-accent transition-colors">
-                        <Linkedin size={18} />
-                    </a>
                 </div>
             </div>
 

@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import SEO from '../components/SEO';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Insights = () => {
     const containerRef = useRef(null);
@@ -17,18 +20,22 @@ const Insights = () => {
                 ease: "power3.out",
                 delay: 0.1
             });
-            gsap.fromTo(".insight-card",
-                { y: 40, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 1,
-                    stagger: 0.1,
-                    ease: "power3.out",
-                    delay: 0.2,
-                    clearProps: "all"
-                }
-            );
+            ScrollTrigger.batch(".insight-card", {
+                onEnter: batch => gsap.fromTo(batch,
+                    { y: 40, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: "power3.out",
+                        overwrite: true,
+                        delay: 0.1,
+                        clearProps: "all"
+                    }
+                ),
+                start: "top 95%",
+            });
         }, containerRef);
         return () => ctx.revert();
     }, []);
@@ -40,6 +47,30 @@ const Insights = () => {
             category: 'Agency Economics',
             date: 'February 2026',
             description: 'Stop treating your website like a digital flyer. PR and Instagram are marketing. Your website is the sales engine responsible for converting human attention into booked revenue.',
+            readTime: '6 min read'
+        },
+        {
+            id: 'google-ads-venue-architecture',
+            title: 'Why Spending on Google Ads Without Tier 02 Architecture is Financial Arson',
+            category: 'Agency Economics',
+            date: 'February 2026',
+            description: 'Stop pouring thousands into Google Maps if your website takes 6 seconds to load. Why bespoke web architecture must precede digital advertising.',
+            readTime: '6 min read'
+        },
+        {
+            id: 'three-pillars-restaurant-architecture',
+            title: 'The 3 Non-Negotiable Pillars of Modern Restaurant Architecture',
+            category: 'Infrastructure Strategy',
+            date: 'February 2026',
+            description: 'The ultimate blueprint for hospitality websites. Why zero-friction reservations, native React menus, and aligned aesthetics are the only metrics that matter.',
+            readTime: '6 min read'
+        },
+        {
+            id: 'ai-search-infrastructure',
+            title: 'Why Any Website Built in 2025 or Earlier Needs an Infrastructure Upgrade',
+            category: 'Digital Strategy',
+            date: 'February 2026',
+            description: 'The era of generic restaurant templates is over. Why your current website is structurally invisible to AI search engines like Perplexity, and how to engineer bespoke architecture for the new discovery model.',
             readTime: '6 min read'
         },
         {
@@ -133,7 +164,7 @@ const Insights = () => {
                         <Link
                             key={article.id}
                             to={`/insights/${article.id}`}
-                            className="insight-card group block p-8 md:p-12 rounded-[2.5rem] bg-primary/5 border border-primary/10 transition-all duration-300 hover:bg-background hover:border-accent/40 hover:shadow-2xl"
+                            className="insight-card group block p-8 md:p-12 rounded-[2.5rem] bg-primary/5 border border-primary/10 transition-[background-color,border-color,box-shadow] duration-300 hover:bg-background hover:border-accent/40 hover:shadow-2xl"
                         >
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6">
                                 <div className="flex flex-wrap items-center gap-3">

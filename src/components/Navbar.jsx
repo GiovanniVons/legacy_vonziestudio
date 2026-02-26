@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { X, Menu } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import NavHighlight from './NavHighlight';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,7 +84,9 @@ const Navbar = () => {
                 <div className="hidden md:flex items-center space-x-8 font-data text-sm">
                     <Link to="/about" className="lift-hover hover:text-accent transition-colors">About</Link>
                     <Link to="/offers" className="lift-hover hover:text-accent transition-colors">Offers</Link>
-                    <Link to="/projects" className="lift-hover hover:text-accent transition-colors">Projects</Link>
+                    <Link to="/projects" className="lift-hover hover:text-accent transition-colors">
+                        <NavHighlight>Projects</NavHighlight>
+                    </Link>
                     <Link to="/contact" className="lift-hover hover:text-accent transition-colors">Contact</Link>
                 </div>
 
@@ -141,7 +144,7 @@ const Navbar = () => {
                             >
                                 <span className="font-data text-[10px] font-bold text-primary/40 tracking-widest transition-colors duration-300 group-hover:text-accent">0{index + 1}</span>
                                 <span className="font-heading text-3xl font-bold tracking-tighter text-primary transition-colors duration-300 group-hover:text-accent">
-                                    {item.name}
+                                    {item.name === 'Projects' ? <NavHighlight>{item.name}</NavHighlight> : item.name}
                                 </span>
                             </Link>
                         </div>

@@ -20,8 +20,8 @@ const Protocol = () => {
                     filter: "blur(20px)",
                     scrollTrigger: {
                         trigger: cardsRef.current[index + 1],
-                        start: "top bottom",
-                        end: "top center",
+                        start: "top center",
+                        end: "top top",
                         scrub: true,
                     }
                 });
