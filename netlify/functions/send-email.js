@@ -66,7 +66,7 @@ export const handler = async (event, context) => {
         // IMPORTANT: For local testing without a verified domain, use onboarding@resend.dev
         // In production, change to system@vonzie.studio
         const userEmailPromise = resend.emails.send({
-            from: 'Vonzie Studio <onboarding@resend.dev>',
+            from: 'Vonzie Studio <automation@vonzie.studio>',
             to: [email],
             subject: subject,
             html: htmlContent,
@@ -84,7 +84,7 @@ export const handler = async (event, context) => {
     `;
 
         const adminEmailPromise = resend.emails.send({
-            from: 'System <onboarding@resend.dev>',
+            from: 'System <automation@vonzie.studio>',
             to: ["admin@vonzie.studio"],
             subject: `New Inquiry: ${restaurant}`,
             html: adminHtmlContent,
