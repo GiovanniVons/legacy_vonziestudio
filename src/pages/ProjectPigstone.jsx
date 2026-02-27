@@ -64,6 +64,23 @@ const ProjectPigstone = () => {
             <SEO
                 title="Case Study: Pigstone Taphouse | Vonzie Studio Projects"
                 description="Explore how Vonzie Studio built the digital gateway for Pigstone Taphouse, blending a European craft brewery with Bali's coastal skate scene."
+                url="https://vonzie.studio/projects/pigstone-taphouse"
+                image="https://vonzie.studio/assets/projects/pigstone.jpg"
+                keywords="Pigstone Taphouse, Kedungu web design, Bali restaurant website, hospitality digital agency"
+                schema={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "CreativeWork",
+                    "name": "Pigstone Taphouse Case Study",
+                    "description": "Explore how Vonzie Studio built the digital gateway for Pigstone Taphouse, blending a European craft brewery with Bali's coastal skate scene.",
+                    "url": "https://vonzie.studio/projects/pigstone-taphouse",
+                    "image": "https://vonzie.studio/assets/projects/pigstone.jpg",
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Vonzie Studio"
+                    },
+                    "genre": "Web Design Case Study",
+                    "keywords": "Pigstone Taphouse, Kedungu web design, Bali restaurant website, hospitality digital agency"
+                })}
             />
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">

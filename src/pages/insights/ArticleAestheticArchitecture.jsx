@@ -50,6 +50,8 @@ const ArticleAestheticArchitecture = () => {
             <SEO
                 title="Aesthetic Web Architecture | Vonzie Notes"
                 description="How a generic website template destroys the perceived value of a premium dining experience. Translating physical ambiance into digital architecture."
+                url="https://vonzie.studio/insights/aesthetic-architecture"
+                keywords="aesthetic web design, restaurant web architecture, high-end hospitality marketing, digital luxury design"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleAestheticArchitecture = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         You spent €500,000 on Italian marble countertops and custom mid-century lighting. So why does your website look exactly like the fast-casual chain down the street?
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        A premium restaurant’s physical ambiance must translate directly into its digital architecture. If you use a generic, templated website for a €200 tasting menu, you instantly fracture the illusion of luxury. We use custom engineering, spatial typography, and cinematic easing physics to prove premium value before a guest ever steps foot inside.
                     </p>
                 </div>
 

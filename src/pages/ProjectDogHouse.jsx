@@ -64,6 +64,23 @@ const ProjectDogHouse = () => {
             <SEO
                 title="Case Study: The Dog House Bali | Vonzie Studio Projects"
                 description="Discover how Vonzie Studio designed and developed a high-conversion digital platform for The Dog House Bali, a conscious cafe in Canggu."
+                url="https://vonzie.studio/projects/the-dog-house-bali"
+                image="https://vonzie.studio/assets/projects/doghousebali.png"
+                keywords="The Dog House Bali, Canggu cafe website, conscious eating Bali, restaurant web design"
+                schema={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "CreativeWork",
+                    "name": "The Dog House Bali Case Study",
+                    "description": "Discover how Vonzie Studio designed and developed a high-conversion digital platform for The Dog House Bali, a conscious cafe in Canggu.",
+                    "url": "https://vonzie.studio/projects/the-dog-house-bali",
+                    "image": "https://vonzie.studio/assets/projects/doghousebali.png",
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Vonzie Studio"
+                    },
+                    "genre": "Web Design Case Study",
+                    "keywords": "The Dog House Bali, Canggu cafe website, conscious eating Bali, restaurant web design"
+                })}
             />
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">

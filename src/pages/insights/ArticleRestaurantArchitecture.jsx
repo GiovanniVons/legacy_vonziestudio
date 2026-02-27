@@ -50,6 +50,8 @@ const ArticleRestaurantArchitecture = () => {
             <SEO
                 title="Why Restaurants Must Abandon WordPress | Vonzie Architecture Notes"
                 description="Discover why high-volume hospitality groups are migrating from WordPress to decoupled React architecture to maximize reservation conversions and Core Web Vitals."
+                url="https://vonzie.studio/insights/restaurant-performance-architecture"
+                keywords="restaurant wordpress alternative, hospitality web design, decoupled react for restaurants, restaurant core web vitals"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleRestaurantArchitecture = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         The era of the $500 template site is over. For high-volume hospitality venues, milliseconds dictate reservation drop-offs. Here is the technical breakdown of why monolithic CMS platforms are costing you covers.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        High-volume hospitality groups are abandoning monolithic CMS platforms like WordPress due to catastrophic Cumulative Layout Shifts (CLS) and slow booking widget integrations. By decoupling the digital menu and reservation engine into a heavily cached native React structure, restaurants can completely eliminate load latency and capture reservations the millisecond intent peaks.
                     </p>
                 </div>
 

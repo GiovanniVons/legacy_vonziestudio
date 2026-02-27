@@ -46,6 +46,13 @@ export default defineConfig({
     server: {
         watch: {
             ignored: ['!**/tailwind.config.js']
+        },
+        proxy: {
+            '/.netlify/functions': {
+                target: 'http://localhost:8888',
+                changeOrigin: true,
+                secure: false,
+            }
         }
     }
 })

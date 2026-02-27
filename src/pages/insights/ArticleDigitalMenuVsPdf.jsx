@@ -50,6 +50,8 @@ const ArticleDigitalMenuVsPdf = () => {
             <SEO
                 title="Digital Menus vs. PDF Menus | Vonzie Architecture Notes"
                 description="Why QR code PDF menus destroy restaurant conversion rates. Learn how native decoupled React digital menus drive higher average order values and SEO visibility."
+                url="https://vonzie.studio/insights/digital-menu-vs-pdf"
+                keywords="restaurant pdf menu alternative, digital web app menu, restaurant QR code UX, decoupled react menu"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleDigitalMenuVsPdf = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Forcing guests to download a 5MB PDF to their phone is the digital equivalent of handing them a damp, unreadable paper menu. Here is the data behind why native Web-App menus dominate the hospitality space.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        QR code PDF menus destroy conversions. Forcing a guest to pinch-and-zoom a 5MB print file on a 6-inch screen creates immense friction under poor hospitality wifi. Shifting to an instantly loading, decoupled React native digital menu improves the user experience, unlocks granular engagement analytics, and increases Average Order Value (AOV) by up to 14%.
                     </p>
                 </div>
 

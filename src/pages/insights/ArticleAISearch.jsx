@@ -50,6 +50,8 @@ const ArticleAISearch = () => {
             <SEO
                 title="AI Search Infrastructure: The End of Generic Blogs | Vonzie Architecture Notes"
                 description="The old model of generic '5 Tips' blog posts is dead. AI engines summarize them instantly. To win now, hospitality brands need a Hyper-Niche Knowledge Base."
+                url="https://vonzie.studio/insights/ai-search-infrastructure"
+                keywords="restaurant AI search optimization, hospitality AEO, perplexity for restaurants, chatgpt search restaurant marketing"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleAISearch = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Yes, absolutely—you still need a website. But if your restaurant's digital architecture was built in 2025 or before, it is already obsolete.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        The old model of generic blog posts relies on outdated search engine algorithms. As AI endpoints (like Perplexity and ChatGPT Search) become the dominant discovery tools for high-intent diners, restaurants must pivot from basic CMS platforms to highly structured, decoupled 'Knowledge Bases'. If your site architecture doesn't feed exact, structured XML/JSON data directly to these AI agents, your restaurant effectively doesn't exist to them.
                     </p>
                 </div>
 

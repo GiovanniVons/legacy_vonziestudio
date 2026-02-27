@@ -64,6 +64,23 @@ const ProjectBigMeat = () => {
             <SEO
                 title="Case Study: The Big Meat | Vonzie Studio Projects"
                 description="Explore how Vonzie Studio built the digital storefront for The Big Meat Bali, a premium butchery and steakhouse in Pererenan."
+                url="https://vonzie.studio/projects/the-big-meat-bali"
+                image="https://vonzie.studio/assets/projects/bigmeat.jpg"
+                keywords="The Big Meat Bali, Pererenan steakhouse, Bali butchery website, hospitality web design"
+                schema={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "CreativeWork",
+                    "name": "The Big Meat Case Study",
+                    "description": "Explore how Vonzie Studio built the digital storefront for The Big Meat Bali, a premium butchery and steakhouse in Pererenan.",
+                    "url": "https://vonzie.studio/projects/the-big-meat-bali",
+                    "image": "https://vonzie.studio/assets/projects/bigmeat.jpg",
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Vonzie Studio"
+                    },
+                    "genre": "Web Design Case Study",
+                    "keywords": "The Big Meat Bali, Pererenan steakhouse, Bali butchery website, hospitality web design"
+                })}
             />
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">

@@ -30,6 +30,7 @@ const ArticleTierOneValue = lazy(() => import('./pages/insights/ArticleTierOneVa
 const ArticleTierTwoValue = lazy(() => import('./pages/insights/ArticleTierTwoValue'));
 const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystematicSpeed'));
 const ArticleWebsiteClarity = lazy(() => import('./pages/insights/ArticleWebsiteClarity'));
+const Success = lazy(() => import('./pages/Success'));
 
 function App() {
     return (
@@ -57,6 +58,7 @@ function App() {
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
                         <Route path="/terms" element={<Terms />} />
+                        <Route path="/success" element={<Success />} />
 
                         {/* Knowledge Base Routes */}
                         <Route path="/insights" element={<Insights />} />

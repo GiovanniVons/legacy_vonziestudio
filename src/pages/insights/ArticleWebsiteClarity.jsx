@@ -50,6 +50,8 @@ const ArticleWebsiteClarity = () => {
             <SEO
                 title="Website Clarity: Marketing vs Sales Engine | Vonzie Architecture Notes"
                 description="Why your restaurant website is failing to convert. The difference between marketing (Instagram, PR) and the actual sales engine (your custom web architecture)."
+                url="https://vonzie.studio/insights/website-clarity"
+                keywords="restaurant marketing strategy, website vs social media, hospitality digital sales engine, restaurant website conversion"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleWebsiteClarity = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Most hospitality operators treat their website like a digital flyer—a static brochure gathering dust on the internet. This is a fundamental misunderstanding of what a website actually does in your operational funnel.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        Instagram and PR are marketing tools designed to generate attention. Your website is fundamentally different: it is a Sales Engine designed to convert that attention into a transaction. Treating your website like a static "digital flyer" with unreadable PDFs and clunky widgets introduces massive friction exactly at the point of sale, destroying the ROI of your entire marketing budget.
                     </p>
                 </div>
 

@@ -50,6 +50,8 @@ const ArticleCafeArchitecture = () => {
             <SEO
                 title="Web Architecture for Cafés | Vonzie Notes"
                 description="Why your neighborhood café or diner actually needs enterprise-grade Next.js/React architecture to dominate local SEO and drive foot traffic."
+                url="https://vonzie.studio/insights/cafe-architecture"
+                keywords="cafe web design, local SEO for coffee shops, restaurant nextjs architecture, independent diner website"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleCafeArchitecture = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         A local coffee shop or 40-seat local diner doesn't need a complex 50-page web application. But the three pages they *do* need must be engineered to load instantly, ranking #1 in local AI search.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        Small cafes and local diners don’t need massive 50-page websites, but they do need zero-latency load speeds and perfectly structured local SEO. By migrating off clunky legacy templates to decoupled React architecture, independent restaurants can dominate foot traffic through instant Google Mobile performance and native Order-Ahead integrations.
                     </p>
                 </div>
 

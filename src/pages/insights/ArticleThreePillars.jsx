@@ -50,6 +50,8 @@ const ArticleThreePillars = () => {
             <SEO
                 title="The 3 Pillars of Restaurant Architecture | Vonzie Architecture Notes"
                 description="The ultimate blueprint for hospitality websites. Why reservations, native React menus, and aligned aesthetics are the only metrics that matter."
+                url="https://vonzie.studio/insights/three-pillars-restaurant-architecture"
+                keywords="restaurant website strategy, core web vitals hospitality, restaurant digital architecture, reservations integration"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleThreePillars = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Most restaurant websites fail because they try to do too much, poorly. Strip away the bloated marketing widgets and forced email popups. A hospitality website is an operational tool that requires exactly three engineered pillars to succeed.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        Most hospitality websites fail because they prioritize bloated marketing widgets over operational utility. A high-converting restaurant website requires exactly three engineered pillars: instant, decoupled reservations; dynamic, machine-readable native menus; and a 1:1 translation of the physical dining room’s premium aesthetic.
                     </p>
                 </div>
 

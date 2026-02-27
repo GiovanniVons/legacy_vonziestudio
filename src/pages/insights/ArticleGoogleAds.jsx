@@ -50,6 +50,8 @@ const ArticleGoogleAds = () => {
             <SEO
                 title="Google Ads & Venue Architecture | Vonzie Architecture Notes"
                 description="Why your restaurant is burning ad spend. The mathematical link between frictionless website architecture and profitable Google Ads."
+                url="https://vonzie.studio/insights/google-ads-venue-architecture"
+                keywords="restaurant google ads, hospitality digital marketing, restaurant website conversions, restaurant PPC"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleGoogleAds = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Every day, hospitality groups pour thousands of dollars into Google Search and Maps ads, only to send that highly qualified traffic directly into a digital brick wall.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        Spending thousands on Google Ads to drive traffic to a slow, unoptimized legacy website is financial arson. If your restaurant's website takes more than 3 seconds to load or suffers from layout shifts, you are paying Google to frustrate potential diners and hand them to your competitors. Frictionless architecture must precede digital advertising.
                     </p>
                 </div>
 

@@ -13,6 +13,7 @@ const SEO = ({ title, description, keywords, image, url, schema }) => {
             <title>{title || defaultTitle}</title>
             <meta name="description" content={description || defaultDescription} />
             {keywords && <meta name="keywords" content={keywords || defaultKeywords} />}
+            <link rel="canonical" href={url || defaultUrl} />
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />

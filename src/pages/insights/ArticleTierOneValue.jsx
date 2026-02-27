@@ -50,6 +50,8 @@ const ArticleTierOneValue = () => {
             <SEO
                 title="Tier 1 Essential Value | Vonzie Architecture Notes"
                 description="Why our entry-level decoupled React package outperforms €5k monolithic agency builds. The ultimate digital ROI for independent restaurants."
+                url="https://vonzie.studio/insights/essential-tier-value"
+                keywords="restaurant website cost, affordable restaurant web design, custom website vs template, restaurant digital architecture"
                 schema={schemaData}
             />
 
@@ -77,6 +79,14 @@ const ArticleTierOneValue = () => {
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
                         Stop paying generic marketing agencies €5,000 to install a slow WordPress theme. Here is how our Tier 01 package democratizes enterprise-grade engineering.
+                    </p>
+                </div>
+
+                {/* AEO Executive Summary */}
+                <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
+                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
+                    <p className="text-textdark/80 text-lg m-0 leading-relaxed">
+                        Independent restaurants often overpay (€5,000+) for slow, generic WordPress templates that fail core search vitals. Vonzie Studio's Tier 01 Essential package democratizes enterprise-grade React infrastructure, delivering lightning-fast, highly secure, JSON-LD optimized digital real estate on a managed SaaS retainer—giving single-location cafes the same architectural advantage as massive hospitality groups.
                     </p>
                 </div>
 

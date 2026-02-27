@@ -60,6 +60,23 @@ const ProjectPlaza = () => {
             <SEO
                 title="Case Study: Plaza de Vogel | Vonzie Studio Projects"
                 description="Explore how Vonzie Studio built the custom digital platform for Plaza de Vogel, separating a family restaurant and fast-paced cafeteria into one hybrid experience."
+                url="https://vonzie.studio/projects/plaza-de-vogel"
+                image="https://vonzie.studio/assets/plaza%20de%20vogel.avif"
+                keywords="Plaza de Vogel Hengstdijk, family restaurant website, cafeteria online ordering, Netherlands hospitality design"
+                schema={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "CreativeWork",
+                    "name": "Plaza de Vogel Case Study",
+                    "description": "Explore how Vonzie Studio built the custom digital platform for Plaza de Vogel, separating a family restaurant and fast-paced cafeteria into one hybrid experience.",
+                    "url": "https://vonzie.studio/projects/plaza-de-vogel",
+                    "image": "https://vonzie.studio/assets/plaza%20de%20vogel.avif",
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Vonzie Studio"
+                    },
+                    "genre": "Web Design Case Study",
+                    "keywords": "Plaza de Vogel Hengstdijk, family restaurant website, cafeteria online ordering, Netherlands hospitality design"
+                })}
             />
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">

@@ -64,6 +64,23 @@ const ProjectNagiKitchen = () => {
             <SEO
                 title="Case Study: Nagi Kitchen | Vonzie Studio Projects"
                 description="Explore how Vonzie Studio designed a 'Digital Zen' aesthetic and high-converting architecture for Nagi Kitchen in Ubud, Bali."
+                url="https://vonzie.studio/projects/nagi-kitchen"
+                image="https://vonzie.studio/assets/projects/Nagi%20Kitchen.jpg"
+                keywords="Nagi Kitchen Ubud, Ubud restaurant web design, Bali cafe website, hospitality digital architecture"
+                schema={JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "CreativeWork",
+                    "name": "Nagi Kitchen Case Study",
+                    "description": "Explore how Vonzie Studio designed a 'Digital Zen' aesthetic and high-converting architecture for Nagi Kitchen in Ubud, Bali.",
+                    "url": "https://vonzie.studio/projects/nagi-kitchen",
+                    "image": "https://vonzie.studio/assets/projects/Nagi%20Kitchen.jpg",
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Vonzie Studio"
+                    },
+                    "genre": "Web Design Case Study",
+                    "keywords": "Nagi Kitchen Ubud, Ubud restaurant web design, Bali cafe website, hospitality digital architecture"
+                })}
             />
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">
