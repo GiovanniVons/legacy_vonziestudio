@@ -72,7 +72,7 @@ export const handler = async (event, context) => {
             html: htmlContent,
         });
 
-        // 3. Send Notification to ADMIN explicitly to admin@vonzie.studio
+        // 3. Send Notification to ADMIN explicitly to vonziemedia@gmail.com
         const adminHtmlContent = `
       <h3>New Inquiry: ${restaurant}</h3>
       <p><strong>Name:</strong> ${name}</p>
@@ -85,7 +85,7 @@ export const handler = async (event, context) => {
 
         const adminEmailPromise = resend.emails.send({
             from: 'System <onboarding@robots.vonzie.studio>',
-            to: ["admin@vonzie.studio"],
+            to: ["vonziemedia@gmail.com"],
             subject: `New Inquiry: ${restaurant}`,
             html: adminHtmlContent,
         });
