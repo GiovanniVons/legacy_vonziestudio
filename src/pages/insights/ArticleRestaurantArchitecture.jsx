@@ -71,7 +71,7 @@ const ArticleRestaurantArchitecture = () => {
                         </div>
                     </div>
 
-                    <h1 className="font-heading font-bold text-5xl md:text-6xl text-primary tracking-tight mb-10 leading-[1.1]">
+                    <h1 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-10 leading-[1.1]">
                         Performance Architecture for Restaurants: Why We Abandoned WordPress
                     </h1>
 

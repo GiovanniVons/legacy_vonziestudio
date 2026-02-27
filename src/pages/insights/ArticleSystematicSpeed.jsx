@@ -71,7 +71,7 @@ const ArticleSystematicSpeed = () => {
                         </div>
                     </div>
 
-                    <h1 className="font-heading font-bold text-5xl md:text-6xl text-primary tracking-tight mb-10 leading-[1.1]">
+                    <h1 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-10 leading-[1.1]">
                         The "Built in a Day" Myth: How 7 Years of Engineering Compressed Restaurant Web Design
                     </h1>
 
