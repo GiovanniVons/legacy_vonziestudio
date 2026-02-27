@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 const Footer = () => {
     return (
@@ -16,22 +17,28 @@ const Footer = () => {
                         Digital instruments exclusively for restaurants.
                     </p>
 
-                    <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-max">
+                    <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-max mb-8">
                         <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
                         <span className="font-data text-[10px] tracking-widest uppercase text-background/80">System Operational</span>
                     </div>
+
+                    <Link to="/builder" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-accent/90 transition-all duration-300">
+                        Open Project Builder <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
                 </div>
 
-                <div className="md:w-1/2 grid grid-cols-2 gap-8 md:gap-4 md:flex md:justify-end md:gap-24 font-sans text-sm">
+                <div className="md:w-1/2 grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-4 md:flex justify-between font-sans text-sm">
                     <div className="flex flex-col gap-4">
                         <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">INDEX</span>
                         <Link to="/" className="text-background/60 hover:text-background transition-colors block">Home</Link>
                         <Link to="/about" className="text-background/60 hover:text-background transition-colors block">About</Link>
                         <Link to="/offers" className="text-background/60 hover:text-background transition-colors block">Offers</Link>
-                        <Link to="/projects" className="text-background/60 hover:text-background transition-colors block">Projects</Link>
-                        <Link to="/insights" className="text-background/60 hover:text-background transition-colors block">Architecture Notes</Link>
-                        <Link to="/builder" className="text-background/60 hover:text-background transition-colors block">Project Builder</Link>
                         <Link to="/contact" className="text-background/60 hover:text-background transition-colors block">Contact</Link>
+                    </div>
+                    <div className="flex flex-col gap-4">
+                        <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">MIND HUB</span>
+                        <Link to="/insights" className="text-background/60 hover:text-background transition-colors block">Architecture Notes</Link>
+                        <Link to="/projects" className="text-background/60 hover:text-background transition-colors block">Case Studies</Link>
                     </div>
                     <div className="flex flex-col gap-4">
                         <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">LEGAL</span>

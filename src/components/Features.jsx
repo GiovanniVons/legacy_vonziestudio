@@ -208,7 +208,7 @@ const Features = () => {
                     {/* Card 2 */}
                     <div className="bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <TelemetryTypewriter />
-                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Build in 1 day</h3>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Built in 1 day</h3>
                         <p className="font-sans text-sm text-textdark/70">
                             Website built in a single day. Our telemetry system monitors the build pipeline, accelerating your go-to-market.
                         </p>

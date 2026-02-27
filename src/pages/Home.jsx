@@ -4,6 +4,7 @@ import Features from '../components/Features';
 import Philosophy from '../components/Philosophy';
 import Protocol from '../components/Protocol';
 import Pricing from '../components/Pricing';
+import HomeInsights from '../components/HomeInsights';
 import FAQSchema from '../components/FAQSchema';
 import SEO from '../components/SEO';
 
@@ -41,6 +42,7 @@ const Home = () => {
                 <Pricing />
             </div>
 
+            <HomeInsights />
             <FAQSchema faqs={homeFaqs} />
         </>
     );
