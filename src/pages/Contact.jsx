@@ -25,6 +25,9 @@ const Contact = () => {
         setIsSubmitting(true);
         setSubmitStatus(null);
 
+        // Extract form data from the event target
+        const formData = new FormData(e.target);
+
         // --- RESEND SERVERLESS CONFIGURATION ---
         const payload = {
             restaurant: formData.get("Restaurant Name"),
