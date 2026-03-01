@@ -28,8 +28,7 @@ const OfferSmall = () => {
         "Dynamic Menu Engine (No PDFs)",
         "Comprehensive Page Routing",
         "Managed Site & Menu Edits",
-        "Conversion-Driven Copywriting",
-        "Dual-Performance Localization"
+        "Conversion-Driven Copywriting"
     ];
 
     return (

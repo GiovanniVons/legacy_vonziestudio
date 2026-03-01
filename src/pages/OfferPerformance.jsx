@@ -100,8 +100,8 @@ const OfferPerformance = () => {
                             <p className="text-sm text-background/70">Routine performance updates, security patches, and localized SEO indexing.</p>
                         </div>
                         <div>
-                            <p className="font-sans font-bold text-background mb-1">Performance Analytics</p>
-                            <p className="text-sm text-background/70">Continuous user-flow telemetry to ensure max conversion rates.</p>
+                            <p className="font-sans font-bold text-background mb-1">Quarterly Optimization Rounds</p>
+                            <p className="text-sm text-background/70">Data-driven review cycles to maximize conversion rates and optimize user flow.</p>
                         </div>
                     </div>
                 </div>

@@ -98,7 +98,6 @@ const Offers = () => {
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Dynamic Menu Engine</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR & Privacy Protocols</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Conversion-Driven Copywriting</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Dual-Performance Localization</li>
                         </ul>
                         <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
                             <span className="relative z-10">View Offer Details</span>

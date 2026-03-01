@@ -17,7 +17,7 @@ const tiers = [
             { title: 'Comprehensive Page Routing', desc: 'Builds feature: Homepage, About/Mission, Menu, Contact, and optional Team/Blog portals.' },
             { title: 'Managed Site & Menu Edits', desc: 'Built-in concierge service for effortless site alterations. Hand off the struggle to us.' },
             { title: 'Conversion-Driven Copywriting', desc: 'Sales-directed copy engineered directly from your raw brand assets.' },
-            { title: 'Dual-Performance Localization', desc: 'Primary website in English, engineered to perform flawlessly in local search and english markets.' },
+
             { title: 'Quarterly Visibility Optimization', desc: 'Local search telemetry and SEO tuned every three months.' },
         ]
     },
