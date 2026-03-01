@@ -107,12 +107,12 @@ const Contact = () => {
         // Base Tier Processing
         if (selectedTier === 'essential') {
             oneTimeFee += 500;
-            monthlyFee += 125;
+            monthlyFee += 50;
             pageCount = '4-5 avg pages';
             pageMultiplier = 5;
         } else if (selectedTier === 'performance') {
             oneTimeFee += 2500;
-            monthlyFee += 250;
+            monthlyFee += 175;
             pageCount = '~10 avg pages';
             pageMultiplier = 10;
         } else if (selectedTier === 'enterprise') {
@@ -155,8 +155,8 @@ const Contact = () => {
     }, []);
 
     const tiers = [
-        { value: 'essential', label: 'Tier 1: Essential', subtext: '€500 setup + €125/mo' },
-        { value: 'performance', label: 'Tier 2: Performance', subtext: '€2,500 setup + €250/mo' },
+        { value: 'essential', label: 'Tier 1: Essential', subtext: '€500 setup + €50/mo' },
+        { value: 'performance', label: 'Tier 2: Performance', subtext: '€2,500 setup + €175/mo' },
         { value: 'enterprise', label: 'Tier 3: Enterprise', subtext: 'Custom from €30k+' }
     ];
 

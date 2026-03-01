@@ -111,7 +111,7 @@ const ArticleTierTwoValue = () => {
 
                     <h2>Tier 02: Performance Infrastructure</h2>
                     <p>
-                        This exact problem is why we engineered the <strong>Tier 02: Performance</strong> package. Far beyond the entry-level baseline, this tier is structured for aggressive growth and margin optimization, built around a bespoke €2,500 architecture setup and unified via a comprehensive €250 quarterly optimization retainer.
+                        This exact problem is why we engineered the <strong>Tier 02: Performance</strong> package. Far beyond the entry-level baseline, this tier is structured for aggressive growth and margin optimization, built around a bespoke €2,500 architecture setup and unified via a comprehensive €175 quarterly optimization retainer.
                     </p>
                     <p>
                         Here is the technical reality of what that investment buys:
@@ -153,7 +153,7 @@ const ArticleTierTwoValue = () => {
                             If our Tier 02 Quarterly Optimization Rounds identify a mobile checkout friction point, and we restructure the React component to smooth out the flow—bumping the conversion rate from 2% to just 3.5%... That same traffic now drives 350 bookings, equating to €42,000 in monthly revenue.
                         </p>
                         <p className="text-xl text-primary font-bold mt-8">
-                            An €18,000 monthly swing is exactly why a €250/mo analytics retainer is the highest ROI investment on the market.
+                            An €18,000 monthly swing is exactly why a €175/mo analytics retainer is the highest ROI investment on the market.
                         </p>
                     </div>
 

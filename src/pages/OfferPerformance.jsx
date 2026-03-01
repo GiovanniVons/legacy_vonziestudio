@@ -67,7 +67,7 @@ const OfferPerformance = () => {
                             <p className="font-heading text-4xl font-bold text-primary mb-1">€2,500</p>
                             <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">custom setup build</p>
 
-                            <p className="font-heading text-2xl font-bold text-primary mb-1">+ €250</p>
+                            <p className="font-heading text-2xl font-bold text-primary mb-1">+ €175</p>
                             <p className="font-sans text-sm text-textdark/60 mb-8">monthly (12-mo commit)</p>
 
                             <Link to="/contact?tier=performance" className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90 transition-colors">

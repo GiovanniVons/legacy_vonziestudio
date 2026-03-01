@@ -46,7 +46,7 @@ const Pricing = () => {
                             <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
                                 €500 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
                             </p>
-                            <p className="font-data text-xs text-textdark/50 mt-1">+ €125/month retainer</p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">+ €50/month retainer (min. 12-month)</p>
                         </div>
                         <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button w-full border border-primary/20 bg-primary/5 flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/10 transition-colors text-primary">
                             <span className="relative z-10">View Offer Details</span>
@@ -67,7 +67,7 @@ const Pricing = () => {
                             <p className="font-heading text-5xl font-bold flex items-baseline gap-1 text-background">
                                 €2,500 <span className="text-xl font-normal text-background/50 font-sans tracking-tight">setup</span>
                             </p>
-                            <p className="font-data text-xs text-background/50 mt-1">+ €250/month (min. 12-month commit)</p>
+                            <p className="font-data text-xs text-background/50 mt-1">+ €175/month (min. 12-month commit)</p>
                         </div>
                         <Link to="/our-offers/performance-restaurants" className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90">
                             <span className="relative z-10 flex items-center justify-center gap-2">View Offer Details</span>

@@ -70,8 +70,8 @@ const OfferSmall = () => {
                             <p className="font-heading text-4xl font-bold text-primary mb-1">€500</p>
                             <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">one-time setup fee</p>
 
-                            <p className="font-heading text-2xl font-bold text-primary mb-1">+ €125</p>
-                            <p className="font-sans text-sm text-textdark/60 mb-8">monthly retainer</p>
+                            <p className="font-heading text-2xl font-bold text-primary mb-1">+ €50</p>
+                            <p className="font-sans text-sm text-textdark/60 mb-8">monthly retainer (min. 12 months)</p>
 
                             <Link to="/contact?tier=essential" className="magnetic-button flex justify-center items-center w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/90 transition-colors">
                                 <span className="relative z-10 flex items-center gap-2">Initiate Build <ArrowRight size={16} /></span>

@@ -89,7 +89,7 @@ const Offers = () => {
                             <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
                                 €500 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
                             </p>
-                            <p className="font-data text-xs text-textdark/50 mt-1">+ €125/month retainer</p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">+ €50/month retainer (min. 12-month)</p>
                         </div>
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
@@ -117,7 +117,7 @@ const Offers = () => {
                             <p className="font-heading text-5xl font-bold flex items-baseline gap-1 text-background">
                                 €2,500 <span className="text-xl font-normal text-background/50 font-sans tracking-tight">setup</span>
                             </p>
-                            <p className="font-data text-xs text-background/50 mt-1">+ €250/month (min. 12-month commit)</p>
+                            <p className="font-data text-xs text-background/50 mt-1">+ €175/month (min. 12-month commit)</p>
                         </div>
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-background/80">

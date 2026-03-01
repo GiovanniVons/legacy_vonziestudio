@@ -87,8 +87,8 @@ const ProjectBuilder = () => {
 
     const getSubResult = () => {
         if (scores.enterprise >= 5) return "Custom platform architecture starting from ~€30k+";
-        if (scores.performance >= 4) return "€2,500 setup + €250/mo. Delivered in 4 weeks.";
-        return "€500 setup + €125/mo. Delivered in 1 day.";
+        if (scores.performance >= 4) return "€2,500 setup + €175/mo. Delivered in 4 weeks.";
+        return "€500 setup + €50/mo. Delivered in 1 day.";
     };
 
     const resetBuilder = () => {
