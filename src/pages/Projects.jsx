@@ -20,21 +20,19 @@ const Projects = () => {
                 ease: "power3.out",
                 delay: 0.1
             });
+            gsap.set(".project-card", { y: 40, opacity: 0 });
+
             ScrollTrigger.batch(".project-card", {
-                onEnter: batch => gsap.fromTo(batch,
-                    { y: 40, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.8,
-                        stagger: 0.1,
-                        ease: "power3.out",
-                        overwrite: true,
-                        delay: 0.1,
-                        clearProps: "all"
-                    }
-                ),
-                start: "top 95%",
+                onEnter: batch => gsap.to(batch, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.15,
+                    ease: "power3.out",
+                    overwrite: true
+                }),
+                start: "top 85%",
+                once: true
             });
         }, containerRef);
         return () => ctx.revert();
