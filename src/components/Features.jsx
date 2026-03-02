@@ -122,6 +122,8 @@ const ReactorCoreVisualizer = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
+            if (!ring1Ref.current || !ring2Ref.current || !ring3Ref.current || !coreRef.current) return;
+
             // Spin rings
             gsap.to(ring1Ref.current, { rotation: 360, duration: 4, repeat: -1, ease: 'linear', transformOrigin: "50% 50%" });
             gsap.to(ring2Ref.current, { rotation: -360, duration: 8, repeat: -1, ease: 'linear', transformOrigin: "50% 50%" });

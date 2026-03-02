@@ -30,7 +30,11 @@ const ArticleTierOneValue = lazy(() => import('./pages/insights/ArticleTierOneVa
 const ArticleTierTwoValue = lazy(() => import('./pages/insights/ArticleTierTwoValue'));
 const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystematicSpeed'));
 const ArticleWebsiteClarity = lazy(() => import('./pages/insights/ArticleWebsiteClarity'));
+const ArticleWebflowArchitecture = lazy(() => import('./pages/insights/ArticleWebflowArchitecture'));
 const Success = lazy(() => import('./pages/Success'));
+
+// Blueprint Pages (standalone, no main layout)
+const MachineryBlueprint = lazy(() => import('./pages/blueprints/MachineryBlueprint'));
 
 function App() {
     return (
@@ -41,6 +45,9 @@ function App() {
                 </div>
             }>
                 <Routes>
+                    {/* Blueprint Pages — standalone dark theme, no main nav/footer */}
+                    <Route path="/machinery-blueprint" element={<MachineryBlueprint />} />
+
                     <Route element={<Layout />}>
                         <Route path="/" element={<Home />} />
                         <Route path="/about" element={<About />} />
@@ -73,6 +80,7 @@ function App() {
                         <Route path="/insights/performance-tier-value" element={<ArticleTierTwoValue />} />
                         <Route path="/insights/systematic-speed" element={<ArticleSystematicSpeed />} />
                         <Route path="/insights/website-clarity" element={<ArticleWebsiteClarity />} />
+                        <Route path="/insights/webflow-performance-architecture" element={<ArticleWebflowArchitecture />} />
                     </Route>
                 </Routes>
             </Suspense>

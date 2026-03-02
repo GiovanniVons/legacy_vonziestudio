@@ -30,7 +30,8 @@ const dynamicRoutes = [
     '/insights/essential-tier-value',
     '/insights/performance-tier-value',
     '/insights/systematic-speed',
-    '/insights/website-clarity'
+    '/insights/website-clarity',
+    '/machinery-blueprint'
 ];
 
 // https://vitejs.dev/config/

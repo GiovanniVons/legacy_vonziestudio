@@ -42,6 +42,14 @@ const Insights = () => {
 
     const articles = [
         {
+            id: 'webflow-performance-architecture',
+            title: 'Webflow for Hospitality: Engineering the Ultimate Collaborative CMS',
+            category: 'Infrastructure Strategy',
+            date: 'February 2026',
+            description: 'How modern hospitality groups use Webflow to bridge the gap between engineering and marketing, enabling dynamic menus, rapid content deployment, and quarterly conversion optimization.',
+            readTime: '5 min read'
+        },
+        {
             id: 'website-clarity',
             title: 'The Restaurant Website Misunderstanding: Marketing vs. The Sales Engine',
             category: 'Agency Economics',

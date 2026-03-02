@@ -10,6 +10,8 @@ const Hero = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
+            if (!textRef1.current || !textRef2.current || !btnRef.current) return;
+
             gsap.from([textRef1.current, textRef2.current, btnRef.current], {
                 y: 40,
                 opacity: 0,

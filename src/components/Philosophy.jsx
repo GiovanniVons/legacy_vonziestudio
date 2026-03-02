@@ -84,6 +84,8 @@ const Philosophy = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
+            if (!containerRef.current || !bgRef.current || !text1Ref.current || !text2Ref.current) return;
+
             // Background Parallax
             gsap.to(bgRef.current, {
                 y: '20%',
@@ -122,7 +124,7 @@ const Philosophy = () => {
             ref={containerRef}
             className="relative w-full py-40 overflow-hidden bg-textdark flex items-center justify-center min-h-[80vh]"
         >
-            <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.06),transparent_80%)] mix-blend-screen" />
+            <div ref={bgRef} className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.06),transparent_80%)] mix-blend-screen" />
 
             <div className="absolute inset-0 z-0 overflow-hidden pointer-events-auto">
                 <ParticleNetwork />
