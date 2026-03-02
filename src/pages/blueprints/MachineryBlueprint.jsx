@@ -35,7 +35,7 @@ const pillars = [
         body: 'Hospitality doesn\'t need bloated WordPress sites that take 3 months to build and constantly break. You need an industrial-grade digital storefront that works flawlessly.',
         fix: null,
         checklist: [
-            'Developed locally in Bali (Dalung) by an ex-chef who understands the industry.',
+            'Built by an ex-chef who understands the hospitality industry inside out.',
             'Built on React / modern edge infrastructure.',
             'Launched in one day.'
         ]
@@ -224,7 +224,7 @@ const MachineryBlueprint = () => {
 
             {/* Footer */}
             <footer className="text-center text-sm text-gray-600 pb-8 pt-12 relative z-10 font-data">
-                &copy; 2026 Vonzie Studio. Rotterdam / Bali.<br />
+                &copy; 2026 Vonzie Studio. Rotterdam, Netherlands.<br />
                 Giovanni Vons. Designer, Developer, Ex-Chef.
             </footer>
         </div>
