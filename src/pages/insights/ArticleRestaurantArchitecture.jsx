@@ -103,7 +103,7 @@ const ArticleRestaurantArchitecture = () => {
 
                     <h2>Decoupling the Menu from the Monolith</h2>
                     <p>
-                        Restaurant menus change rapidly—86ed items, seasonal shifts, sudden price increases. If your front-end rendering is tied directly to a heavy SQL database (like traditional CMS platforms), every menu view requires a database query.
+                        Restaurant menus change rapidly: 86ed items, seasonal shifts, sudden price increases. If your front-end rendering is tied directly to a heavy SQL database (like traditional CMS platforms), every menu view requires a database query.
                     </p>
                     <p>
                         Our Tier 02 Architecture separates the data from the paint. We deploy the front-end to a global CDN (Content Delivery Network). When a user views your menu, they are downloading static files locally from a server closest to them, rather than pinging a database in another hemisphere. The result? Sub-second menu loads, even on 3G.
@@ -123,7 +123,7 @@ const ArticleRestaurantArchitecture = () => {
 
                     <h2>Why It Matters to AI (AEO)</h2>
                     <p>
-                        With the rise of Answer Engines like Perplexity and SearchGPT, raw speed isn't enough; you need semantic clarity. Monoliths output "div soup"—deeply nested, unoptimized HTML structures that confuse AI crawlers.
+                        With the rise of Answer Engines like Perplexity and SearchGPT, raw speed isn't enough; you need semantic clarity. Monoliths output "div soup," deeply nested, unoptimized HTML structures that confuse AI crawlers.
                     </p>
                     <p>
                         Because we author our components from scratch, we inject pure Semantic HTML and structured JSON-LD into the root of the application. We guarantee that when an AI evaluates your site, it doesn't see a "blog theme," it sees a clearly defined "Restaurant Service" entity.

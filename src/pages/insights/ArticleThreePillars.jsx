@@ -119,7 +119,7 @@ const ArticleThreePillars = () => {
                         <h4 className="font-heading font-bold text-2xl text-primary mb-4">The Solution: Decoupled Online Booking</h4>
                         <ul className="mb-0 space-y-4 text-lg md:text-xl text-textdark/80">
                             <li className="flex items-start gap-4"><span className="text-accent mt-1">•</span> <span><strong>Direct API Integrations:</strong> The "Book Now" button cannot be hidden in a hamburger menu. It must be persistently docked to the viewport.</span></li>
-                            <li className="flex items-start gap-4"><span className="text-accent mt-1">•</span> <span><strong>Widget Loading Speed:</strong> It does not matter if you use SevenRooms, Resy, or OpenTable—if your website is built on a slow template (like Wix), the widget will lag, the page will shift (Cumulative Layout Shift), and the guest will abandon the booking mid-click.</span></li>
+                            <li className="flex items-start gap-4"><span className="text-accent mt-1">•</span> <span><strong>Widget Loading Speed:</strong> It does not matter if you use SevenRooms, Resy, or OpenTable; if your website is built on a slow template (like Wix), the widget will lag, the page will shift (Cumulative Layout Shift), and the guest will abandon the booking mid-click.</span></li>
                             <li className="flex items-start gap-4"><span className="text-accent mt-1">•</span> <span><strong>Private Dining Clarity:</strong> Clear, instant pathways for high-ticket corporate events without bouncing the user to a generic third-party form.</span></li>
                         </ul>
                     </div>
@@ -157,7 +157,7 @@ const ArticleThreePillars = () => {
                     </div>
 
                     <p>
-                        If your digital presence accomplishes these three exact pillars—locking in high-intent reservations via fast decoupled widgets, feeding structural menu data to AI search engines, and matching the physical aesthetic of your dining room—you have built a flawless hospitality sales engine.
+                        If your digital presence accomplishes these three exact pillars (locking in high-intent reservations via fast decoupled widgets, feeding structural menu data to AI search engines, and matching the physical aesthetic of your dining room) you have built a flawless hospitality sales engine.
                     </p>
 
 

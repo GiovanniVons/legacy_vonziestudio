@@ -24,7 +24,7 @@ const OfferMulti = () => {
     const features = [
         "Everything in Tier_01 & Tier_02",
         "Enterprise-Grade Custom CMS",
-        "Centralized Reservation Hub",
+        "Vonzie ReMesa Multi-Location",
         "Maximum Security Protocols",
         "Advanced Multi-Localization & GEO-Routing",
         "Built-In Navigation Portals"
@@ -81,28 +81,54 @@ const OfferMulti = () => {
                 <div className="fade-up max-w-2xl">
                     <h3 className="font-heading text-2xl font-bold text-primary mb-4">Scalability without the bloat.</h3>
                     <p className="text-textdark/70 leading-relaxed">
-                        When you expand from 5 to 50 locations, your infrastructure shouldn't break. The Enterprise tier brings bespoke Headless architecture—allowing your marketing team to control global brand messaging from a single CMS, while maintaining hyper-local SEO ranking for every individual venue address. Say goodbye to fragmented legacy platforms.
+                        When you expand from 5 to 50 locations, your infrastructure shouldn't break. The Enterprise tier brings bespoke Headless architecture, allowing your marketing team to control global brand messaging from a single CMS, while maintaining hyper-local SEO ranking for every individual venue address. Say goodbye to fragmented legacy platforms.
                     </p>
                 </div>
 
-                <div className="fade-up mt-16 bg-white/50 border border-primary/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                <div className="fade-up mt-16 bg-accent/5 border border-accent/20 rounded-[2rem] p-6 md:p-8">
+                    <div className="flex flex-col md:flex-row items-center gap-6">
+                        <div className="flex-shrink-0 text-center">
+                            <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled value per location</p>
+                            <p className="font-heading text-3xl font-bold text-primary">€100+/mo</p>
+                            <p className="text-xs text-textdark/50">if sourced independently</p>
+                        </div>
+                        <div className="md:border-l md:border-primary/10 md:pl-6 flex-grow">
+                            <p className="text-textdark/70 text-sm leading-relaxed">
+                                Your enterprise retainer includes centralized
+                                <strong className="text-primary"> Vonzie ReMesa</strong> licenses for all locations,
+                                <strong className="text-primary"> Vonzie Nexus</strong> compliance across every venue,
+                                dedicated hosting infrastructure, and continuous optimization. Tools that would cost hundreds per month per location if sourced independently.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="fade-up mt-8 bg-white/50 border border-primary/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
                     <h3 className="font-heading text-2xl font-bold text-primary mb-6">What the monthly retainer includes:</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div>
-                            <p className="font-sans font-bold text-primary mb-1">Secure Hosting</p>
-                            <p className="text-sm text-textdark/70">Enterprise-grade scalable server infrastructure and continuous uptime monitoring.</p>
+                            <p className="font-sans font-bold text-primary mb-1">Vonzie ReMesa Multi-Location</p>
+                            <p className="text-sm text-textdark/70">Unified reservation management across all locations with location-specific dashboards and aggregate analytics.</p>
                         </div>
                         <div>
-                            <p className="font-sans font-bold text-primary mb-1">Ecosystem Access</p>
-                            <p className="text-sm text-textdark/70">Full central licenses for Vonzie ReMesa, Nexus, and API endpoints.</p>
+                            <p className="font-sans font-bold text-primary mb-1">Vonzie Nexus (All Venues)</p>
+                            <p className="text-sm text-textdark/70">GDPR cookie consent and privacy compliance deployed across every location.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Scalable Hosting</p>
+                            <p className="text-sm text-textdark/70">Enterprise-grade infrastructure that scales with your portfolio.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Ongoing Maintenance</p>
-                            <p className="text-sm text-textdark/70">Routine performance updates, security patches, and localized SEO indexing per venue.</p>
+                            <p className="text-sm text-textdark/70">Security patches, content updates, and localized SEO indexing per venue.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Performance Analytics</p>
-                            <p className="text-sm text-textdark/70">Continuous user-flow telemetry to map aggregate network performance.</p>
+                            <p className="text-sm text-textdark/70">Aggregate network telemetry and per-venue conversion tracking.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Quarterly Optimization Rounds</p>
+                            <p className="text-sm text-textdark/70">Data-driven review cycles across all locations to maximize network-wide ROI.</p>
                         </div>
                     </div>
                 </div>

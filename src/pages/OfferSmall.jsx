@@ -24,6 +24,7 @@ const OfferSmall = () => {
     const features = [
         "Bespoke Restaurant Architecture",
         "High-Velocity Hosting & Custom Domain",
+        "Vonzie ReMesa Essential",
         "GDPR & Privacy Protocols (Vonzie Nexus)",
         "Dynamic Menu Engine (No PDFs)",
         "Comprehensive Page Routing",
@@ -86,24 +87,42 @@ const OfferSmall = () => {
                     </p>
                 </div>
 
-                <div className="fade-up mt-16 bg-white/50 border border-primary/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                <div className="fade-up mt-16 bg-accent/5 border border-accent/20 rounded-[2rem] p-6 md:p-8">
+                    <div className="flex flex-col md:flex-row items-center gap-6">
+                        <div className="flex-shrink-0 text-center">
+                            <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled monthly value</p>
+                            <p className="font-heading text-3xl font-bold text-primary">€55–€95</p>
+                            <p className="text-xs text-textdark/50">if purchased separately</p>
+                        </div>
+                        <div className="md:border-l md:border-primary/10 md:pl-6 flex-grow">
+                            <p className="text-textdark/70 text-sm leading-relaxed">
+                                Your €50/month retainer includes tools that would cost €55–€95/month separately:
+                                <strong className="text-primary"> Vonzie ReMesa</strong> (reservation management, normally €50/mo + per-cover fees) +
+                                <strong className="text-primary"> Vonzie Nexus</strong> (GDPR compliance, normally €5–€15/mo) +
+                                enterprise hosting + ongoing maintenance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="fade-up mt-8 bg-white/50 border border-primary/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
                     <h3 className="font-heading text-2xl font-bold text-primary mb-6">What the monthly retainer includes:</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         <div>
-                            <p className="font-sans font-bold text-primary mb-1">Secure Hosting</p>
-                            <p className="text-sm text-textdark/70">Enterprise-grade server infrastructure and continuous uptime monitoring.</p>
+                            <p className="font-sans font-bold text-primary mb-1">Vonzie ReMesa</p>
+                            <p className="text-sm text-textdark/70">Guest reservation management with no per-cover fees. Normally €50/mo at competitors.</p>
                         </div>
                         <div>
-                            <p className="font-sans font-bold text-primary mb-1">Ecosystem Access</p>
-                            <p className="text-sm text-textdark/70">Full licenses for Vonzie ReMesa, Nexus, and all proprietary integrations.</p>
+                            <p className="font-sans font-bold text-primary mb-1">Vonzie Nexus</p>
+                            <p className="text-sm text-textdark/70">GDPR cookie consent, privacy policies, and consent analytics. Normally €5–€15/mo.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-primary mb-1">Secure Hosting</p>
+                            <p className="text-sm text-textdark/70">Enterprise-grade CDN infrastructure with continuous uptime monitoring.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Ongoing Maintenance</p>
-                            <p className="text-sm text-textdark/70">Routine performance updates, security patches, and localized SEO indexing.</p>
-                        </div>
-                        <div>
-                            <p className="font-sans font-bold text-primary mb-1">Performance Analytics</p>
-                            <p className="text-sm text-textdark/70">Continuous user-flow telemetry to ensure max conversion rates.</p>
+                            <p className="text-sm text-textdark/70">Security patches, content updates, and localized SEO indexing.</p>
                         </div>
                     </div>
                 </div>

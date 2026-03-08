@@ -41,6 +41,7 @@ const Protocol = () => {
             step: "01",
             title: "The Diagnostic Intake",
             desc: "Instant requirement capture via automated protocol. No human bottleneck.",
+            timeline: "[~15 minutes]",
             graphic: (
                 <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_10s_linear_infinite] opacity-80">
                     <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="1" fill="none" strokeDasharray="4 8" />
@@ -54,6 +55,7 @@ const Protocol = () => {
             step: "02",
             title: "The Architecture Build",
             desc: "One day assembly using a precisely crafted system to build your restaurant website architecture.",
+            timeline: "[~24 hours]",
             graphic: (
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
                     <div className="grid grid-cols-5 gap-2 opacity-50">
@@ -75,6 +77,7 @@ const Protocol = () => {
             step: "03",
             title: "The Final Optimization",
             desc: "Measure, optimize performance and enhance local findability.",
+            timeline: "[Ongoing]",
             graphic: (
                 <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
                     <path
@@ -106,7 +109,7 @@ const Protocol = () => {
                     <div
                         key={i}
                         ref={addToRefs}
-                        className="sticky top-10 md:top-20 w-[90%] max-w-4xl h-[70vh] md:h-[80vh] bg-textdark text-background rounded-[2rem] p-8 md:p-16 mb-8 flex flex-col md:flex-row items-center border border-primary/20 shadow-2xl origin-top transition-colors"
+                        className="sticky top-10 md:top-20 w-[92%] max-w-6xl h-[70vh] md:h-[80vh] bg-textdark text-background rounded-[2rem] p-8 md:p-16 mb-8 flex flex-col md:flex-row items-center border border-primary/20 shadow-2xl origin-top transition-colors"
                         style={{ zIndex: i }}
                     >
                         {/* Left Content */}
@@ -120,6 +123,9 @@ const Protocol = () => {
                             <p className="font-sans text-background/60 text-lg md:text-xl max-w-sm">
                                 {proto.desc}
                             </p>
+                            <span className="font-data text-accent/60 text-sm tracking-widest mt-4 block">
+                                {proto.timeline}
+                            </span>
                         </div>
 
                         {/* Right Graphic area */}

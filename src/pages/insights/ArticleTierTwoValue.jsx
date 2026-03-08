@@ -150,7 +150,7 @@ const ArticleTierTwoValue = () => {
                             If your site pushes 10,000 visitors a month, and a static, outdated UI converts at 2% (200 bookings). At a €120 Average Order Value, that represents €24,000 in monthly digital revenue.
                         </p>
                         <p className="text-lg text-textdark/70 mb-0 italic border-l-2 border-primary/20 pl-4">
-                            If our Tier 02 Quarterly Optimization Rounds identify a mobile checkout friction point, and we restructure the React component to smooth out the flow—bumping the conversion rate from 2% to just 3.5%... That same traffic now drives 350 bookings, equating to €42,000 in monthly revenue.
+                            If our Tier 02 Quarterly Optimization Rounds identify a mobile checkout friction point, and we restructure the React component to smooth out the flow, bumping the conversion rate from 2% to just 3.5%... That same traffic now drives 350 bookings, equating to €42,000 in monthly revenue.
                         </p>
                         <p className="text-xl text-primary font-bold mt-8">
                             An €18,000 monthly swing is exactly why a €175/mo analytics retainer is the highest ROI investment on the market.

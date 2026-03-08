@@ -78,7 +78,7 @@ const ArticleWebsiteClarity = () => {
                     </h1>
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
-                        Most hospitality operators treat their website like a digital flyer—a static brochure gathering dust on the internet. This is a fundamental misunderstanding of what a website actually does in your operational funnel.
+                        Most hospitality operators treat their website like a digital flyer, a static brochure gathering dust on the internet. This is a fundamental misunderstanding of what a website actually does in your operational funnel.
                     </p>
                 </div>
 

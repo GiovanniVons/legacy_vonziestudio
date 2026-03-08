@@ -142,7 +142,7 @@ const ProjectDogHouse = () => {
                     </div>
                     <div className="md:w-2/3 text-textdark/70 text-lg leading-relaxed">
                         <p className="mb-6">
-                            The Dog House Bali is a "Conscious Cafe" located in the heart of Canggu. Built on the philosophy of "Conscious Cooking for Mindful Eaters," the establishment prioritizes high-quality, ethically sourced ingredients—specifically excluding seed oils and using only free-range produce.
+                            The Dog House Bali is a "Conscious Cafe" located in the heart of Canggu. Built on the philosophy of "Conscious Cooking for Mindful Eaters," the establishment prioritizes high-quality, ethically sourced ingredients, specifically excluding seed oils and using only free-range produce.
                         </p>
                         <p className="mb-6">
                             Beyond the plate, the cafe serves as a community hub with a mission: a portion of their revenue is dedicated to rescuing and supporting Bali's local dog population.
@@ -248,7 +248,7 @@ const ProjectDogHouse = () => {
                     <div className="bg-textdark text-background p-10 md:p-16 rounded-[3rem] relative overflow-hidden">
                         <span className="absolute top-4 left-6 text-9xl text-background/10 font-heading leading-none">"</span>
                         <p className="font-drama italic text-2xl md:text-3xl lg:text-4xl text-center relative z-10 leading-tight">
-                            Vonzie Studio took the 'Conscious Cooking' ethos and translated it into a 'Conscious Digital Experience.' By focusing on the unique health benefits and the social mission, the website doesn't just sell food—it sells a movement.
+                            Vonzie Studio took the 'Conscious Cooking' ethos and translated it into a 'Conscious Digital Experience.' By focusing on the unique health benefits and the social mission, the website doesn't just sell food; it sells a movement.
                         </p>
                     </div>
                 </div>

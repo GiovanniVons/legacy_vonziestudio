@@ -150,7 +150,7 @@ const ProjectBuilder = () => {
                             // Add-ons Selection Step
                             <>
                                 <p className="font-data text-xs text-primary/50 tracking-widest font-bold mb-4 uppercase">
-                                    Step {currentStep + 1} of {totalSteps} — Optional
+                                    Step {currentStep + 1} of {totalSteps} (Optional)
                                 </p>
                                 <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4 leading-tight">
                                     Select Add-on Services (One-time fees)

@@ -23,7 +23,7 @@ const OfferPerformance = () => {
 
     const features = [
         "Everything in Tier_01 Architecture",
-        "Vonzie ReMesa Reservation Integration",
+        "Vonzie ReMesa Growth Suite",
         "Quarterly Optimization Rounds",
         "Social Proof Syndication",
         "Third-Party Ecosystem Hooks"
@@ -80,28 +80,54 @@ const OfferPerformance = () => {
                 <div className="fade-up max-w-2xl">
                     <h3 className="font-heading text-2xl font-bold text-background mb-4">Constant Telemetry.</h3>
                     <p className="text-background/70 leading-relaxed">
-                        The web is not static. A successful operational instrument requires continuous tuning over time. We install heatmaps and analytics specifically looking for user friction points—optimizing the booking path and menu layout every quarter to squeeze maximum ROI from your digital presence.
+                        The web is not static. A successful operational instrument requires continuous tuning over time. We install heatmaps and analytics specifically looking for user friction points, optimizing the booking path and menu layout every quarter to squeeze maximum ROI from your digital presence.
                     </p>
                 </div>
 
-                <div className="fade-up mt-16 bg-background/5 border border-white/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                <div className="fade-up mt-16 bg-accent/10 border border-accent/20 rounded-[2rem] p-6 md:p-8">
+                    <div className="flex flex-col md:flex-row items-center gap-6">
+                        <div className="flex-shrink-0 text-center">
+                            <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled monthly value</p>
+                            <p className="font-heading text-3xl font-bold text-background">€145–€270</p>
+                            <p className="text-xs text-background/50">if purchased separately</p>
+                        </div>
+                        <div className="md:border-l md:border-background/10 md:pl-6 flex-grow">
+                            <p className="text-background/70 text-sm leading-relaxed">
+                                Your €175/month retainer includes tools that would cost €145–€270/month separately:
+                                <strong className="text-background"> Vonzie ReMesa Growth Suite</strong> (floor management, guest CRM, waitlist, analytics) +
+                                <strong className="text-background"> Vonzie Nexus</strong> (GDPR compliance) +
+                                enterprise hosting + quarterly optimization rounds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="fade-up mt-8 bg-background/5 border border-white/10 rounded-[2rem] p-8 md:p-12 shadow-sm">
                     <h3 className="font-heading text-2xl font-bold text-background mb-6">What the monthly retainer includes:</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Vonzie ReMesa Growth Suite</p>
+                            <p className="text-sm text-background/70">Floor management, guest CRM, smart waitlist, booking consolidation, and advanced analytics.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Vonzie Nexus</p>
+                            <p className="text-sm text-background/70">GDPR cookie consent, privacy policies, and consent analytics. Normally €5–€15/mo.</p>
+                        </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Secure Hosting</p>
-                            <p className="text-sm text-background/70">Enterprise-grade server infrastructure and continuous uptime monitoring.</p>
-                        </div>
-                        <div>
-                            <p className="font-sans font-bold text-background mb-1">Ecosystem Access</p>
-                            <p className="text-sm text-background/70">Full licenses for Vonzie ReMesa, Nexus, and all proprietary integrations.</p>
-                        </div>
-                        <div>
-                            <p className="font-sans font-bold text-background mb-1">Ongoing Maintenance</p>
-                            <p className="text-sm text-background/70">Routine performance updates, security patches, and localized SEO indexing.</p>
+                            <p className="text-sm text-background/70">Enterprise-grade CDN infrastructure with continuous uptime monitoring.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Quarterly Optimization Rounds</p>
                             <p className="text-sm text-background/70">Data-driven review cycles to maximize conversion rates and optimize user flow.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Performance Analytics</p>
+                            <p className="text-sm text-background/70">Heatmaps, user-flow telemetry, and conversion tracking across all touchpoints.</p>
+                        </div>
+                        <div>
+                            <p className="font-sans font-bold text-background mb-1">Ongoing Maintenance</p>
+                            <p className="text-sm text-background/70">Security patches, content updates, and localized SEO indexing.</p>
                         </div>
                     </div>
                 </div>

@@ -101,12 +101,12 @@ const ArticleAestheticArchitecture = () => {
                         However, the customer journey does not begin when they walk through your front door. It begins the moment they land on your website.
                     </p>
                     <p>
-                        If your digital presence is built on a generic drag-and-drop template—featuring clunky typography, stark white backgrounds, and unoptimized stock-looking layouts—you instantly fracture that illusion of premium value.
+                        If your digital presence is built on a generic drag-and-drop template, featuring clunky typography, stark white backgrounds, and unoptimized stock-looking layouts, you instantly fracture that illusion of premium value.
                     </p>
 
                     <div className="bg-primary/5 border-l-4 border-accent p-8 md:p-12 my-16 font-heading text-2xl md:text-3xl text-primary leading-tight italic not-prose relative">
                         <Quote size={48} className="absolute -top-6 -left-4 text-accent/20 rotate-180" />
-                        "A website should feel like the digital foyer of your physical restaurant. The lighting, the weight of the menus, the acoustics—all of this must be translated into code."
+                        "A website should feel like the digital foyer of your physical restaurant. The lighting, the weight of the menus, the acoustics: all of this must be translated into code."
                     </div>
 
                     <h2>Translating Physical Presence to Code</h2>

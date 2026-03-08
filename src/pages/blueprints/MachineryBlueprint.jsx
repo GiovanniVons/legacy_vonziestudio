@@ -46,7 +46,7 @@ const MachineryBlueprint = () => {
     const seoSchema = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Digital Architecture Blueprint — Machinery Bali",
+        "name": "Digital Architecture Blueprint | Machinery Bali",
         "description": "A diagnostic report analyzing Machinery Bali's digital footprint with a roadmap for AI-ready web architecture.",
         "publisher": {
             "@type": "Organization",
@@ -60,7 +60,7 @@ const MachineryBlueprint = () => {
             style={{ backgroundColor: '#0a0a0a', color: '#f5f5f5' }}>
 
             <SEO
-                title="Digital Architecture Blueprint | Machinery Bali — Vonzie Studio"
+                title="Digital Architecture Blueprint | Machinery Bali | Vonzie Studio"
                 description="An analysis of Machinery's current digital footprint, identifying invisible gaps costing local foot traffic, and a roadmap to fix them."
                 url="https://vonzie.studio/machinery-blueprint"
                 schema={seoSchema}

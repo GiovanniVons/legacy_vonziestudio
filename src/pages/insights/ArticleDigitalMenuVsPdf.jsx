@@ -126,7 +126,7 @@ const ArticleDigitalMenuVsPdf = () => {
 
                     <h2>Loading Speed & The Cellular Drop-off</h2>
                     <p>
-                        The average restaurant PDF menu is exported at print quality—routinely exceeding 4 to 8 Megabytes. If a patron is sitting in your dining room with a weak 3G/LTE signal, downloading an 8MB file can take upwards of 12 seconds. Every second of delay in the hospitality environment degrades the perceived quality of service.
+                        The average restaurant PDF menu is exported at print quality, routinely exceeding 4 to 8 Megabytes. If a patron is sitting in your dining room with a weak 3G/LTE signal, downloading an 8MB file can take upwards of 12 seconds. Every second of delay in the hospitality environment degrades the perceived quality of service.
                     </p>
                     <p>
                         Modern decoupled architecture (like the React infrastructures we build at Vonzie Studio) delivers the entire interactive menu in under <strong>50 Kilobytes of JSON data</strong>. It loads instantly, pre-caches the imagery, and feels as fluid as a native iOS app.

@@ -28,7 +28,7 @@ const ProjectPigstone = () => {
         },
         {
             title: "Segmented Digital Menus",
-            desc: "Real-time access to separate Breakfast, Food, Drink, and Dessert menus. This allows the kitchen to highlight specific items—like their signature Pappardelle Bolognese or craft beer selection—based on the time of day."
+            desc: "Real-time access to separate Breakfast, Food, Drink, and Dessert menus. This allows the kitchen to highlight specific items (like their signature Pappardelle Bolognese or craft beer selection) based on the time of day."
         },
         {
             title: "\"Play\" & Event Integration",
@@ -248,7 +248,7 @@ const ProjectPigstone = () => {
                     <div className="bg-textdark text-background p-10 md:p-16 rounded-[3rem] relative overflow-hidden">
                         <span className="absolute top-4 left-6 text-9xl text-background/10 font-heading leading-none">"</span>
                         <p className="font-drama italic text-2xl md:text-3xl lg:text-4xl text-center relative z-10 leading-tight">
-                            Vonzie Studio didn't just build a website; they built a digital gateway to the Kedungu lifestyle. By capturing the soul of Pigstone—from the skate bowl to the brew tank—the site invites users to experience the 'soul of paradise' before they even arrive.
+                            Vonzie Studio didn't just build a website; they built a digital gateway to the Kedungu lifestyle. By capturing the soul of Pigstone, from the skate bowl to the brew tank, the site invites users to experience the 'soul of paradise' before they even arrive.
                         </p>
                     </div>
                 </div>

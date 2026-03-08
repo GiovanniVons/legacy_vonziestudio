@@ -45,7 +45,7 @@ function App() {
                 </div>
             }>
                 <Routes>
-                    {/* Blueprint Pages — standalone dark theme, no main nav/footer */}
+                    {/* Blueprint Pages - standalone dark theme, no main nav/footer */}
                     <Route path="/machinery-blueprint" element={<MachineryBlueprint />} />
 
                     <Route element={<Layout />}>

@@ -39,9 +39,16 @@ const Pricing = () => {
                     <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
                         <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_01</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">Small Restaurants & Cafes</h3>
-                        <p className="font-sans text-textdark/60 text-sm mb-6">
+                        <p className="font-sans text-textdark/60 text-sm mb-4">
                             Best for local cafes, bistros, and single-location spots requiring an immediate upgrade.
                         </p>
+                        <ul className="font-sans text-xs text-textdark/50 space-y-1.5 mb-6">
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Custom restaurant website</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Vonzie ReMesa (guest management)</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Vonzie Nexus (GDPR & privacy)</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Enterprise hosting & SSL</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Monthly maintenance</li>
+                        </ul>
                         <div className="mb-8 mt-auto">
                             <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
                                 €500 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
@@ -60,9 +67,16 @@ const Pricing = () => {
                         </div>
                         <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_02</span>
                         <h3 className="font-heading font-bold text-4xl mb-2 text-background">Performance</h3>
-                        <p className="font-sans text-background/60 text-sm mb-6">
+                        <p className="font-sans text-background/60 text-sm mb-4">
                             Growth-focused restaurants wanting highly customized design and deep data analytics.
                         </p>
+                        <ul className="font-sans text-xs text-background/50 space-y-1.5 mb-6">
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Everything in Tier 1</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Custom UX/UI design</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />ReMesa Growth Suite</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Advanced analytics & heatmaps</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Quarterly optimization rounds</li>
+                        </ul>
                         <div className="mb-8 mt-auto">
                             <p className="font-heading text-5xl font-bold flex items-baseline gap-1 text-background">
                                 €2,500 <span className="text-xl font-normal text-background/50 font-sans tracking-tight">setup</span>
@@ -79,9 +93,16 @@ const Pricing = () => {
                     <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
                         <span className="font-data text-textdark/40 font-bold text-sm tracking-widest mb-4">TIER_03</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">Multi-Location & Chains</h3>
-                        <p className="font-sans text-textdark/60 text-sm mb-6">
+                        <p className="font-sans text-textdark/60 text-sm mb-4">
                             Enterprise-grade systems for multi-location brands needing central architecture.
                         </p>
+                        <ul className="font-sans text-xs text-textdark/50 space-y-1.5 mb-6">
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Multi-location architecture</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Centralized ReMesa Hub</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Per-venue Nexus compliance</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Dedicated account management</li>
+                            <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Custom integrations</li>
+                        </ul>
                         <div className="mb-8 mt-auto">
                             <p className="font-heading text-4xl font-bold flex items-baseline gap-1">
                                 Custom

@@ -237,7 +237,7 @@ const ProjectNagiKitchen = () => {
                     <div className="bg-textdark text-background p-10 md:p-16 rounded-[3rem] relative overflow-hidden">
                         <span className="absolute top-4 left-6 text-9xl text-background/10 font-heading leading-none">"</span>
                         <p className="font-drama italic text-2xl md:text-3xl lg:text-4xl text-center relative z-10 leading-tight">
-                            Nagi Kitchen offers a diverse culinary journey, but a complex menu shouldn't mean a complicated user experience. Vonzie Studio stripped away the digital noise, creating a platform that embodies the calmness of 'Nagi'—delivering a fast, beautiful, and highly functional website that turns casual browsers into seated guests.
+                            Nagi Kitchen offers a diverse culinary journey, but a complex menu shouldn't mean a complicated user experience. Vonzie Studio stripped away the digital noise, creating a platform that embodies the calmness of 'Nagi': delivering a fast, beautiful, and highly functional website that turns casual browsers into seated guests.
                         </p>
                     </div>
                 </div>

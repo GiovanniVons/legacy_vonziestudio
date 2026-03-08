@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Layers, ShieldCheck, Activity, Maximize } from 'lucide-react';
+import { Activity, Maximize } from 'lucide-react';
+import { RemesaIcon, NexusIcon } from '../assets/icons';
 import SEO from '../components/SEO';
 import FAQSchema from '../components/FAQSchema';
 import OfferFeatures from '../components/OfferFeatures';
@@ -15,7 +16,7 @@ const offersFaqs = [
     },
     {
         question: "What is included in the monthly retainer?",
-        answer: "The retainer covers enterprise-grade hosting, licenses for Vonzie ReMesa (bookings) and Nexus (GDPR), continuous telemetry, ongoing maintenance, and routine SEO updates."
+        answer: "Every monthly retainer includes full licenses for Vonzie ReMesa (reservation and guest management, no per-cover fees), Vonzie Nexus (GDPR compliance and cookie consent), enterprise-grade CDN hosting, continuous security monitoring, routine content updates, and localized SEO optimization. These tools alone cost €55–€95/month if sourced independently, making the retainer exceptional value."
     },
     {
         question: "What is the implementation pipeline for a new website?",
@@ -95,9 +96,9 @@ const Offers = () => {
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Bespoke Restaurant Architecture</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> High-Velocity Hosting</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Vonzie ReMesa Essential</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR & Privacy (Vonzie Nexus)</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Dynamic Menu Engine</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> GDPR & Privacy Protocols</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Conversion-Driven Copywriting</li>
                         </ul>
                         <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button flex items-center justify-center w-full border border-primary/20 bg-primary/5 px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
                             <span className="relative z-10">View Offer Details</span>
@@ -121,7 +122,7 @@ const Offers = () => {
 
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-background/80">
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Everything in Tier_01 Architecture</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Vonzie ReMesa Reservation Integration</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Vonzie ReMesa Growth Suite</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Quarterly Optimization Rounds</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Social Proof Syndication</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Ecosystem Integrations (Guestplan, etc.)</li>
@@ -146,7 +147,7 @@ const Offers = () => {
                         <ul className="space-y-4 mb-10 flex-grow text-sm text-textdark/80">
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Everything in Tier_01 & Tier_02</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Enterprise-Grade Custom CMS</li>
-                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Centralized Reservation Hub</li>
+                            <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Vonzie ReMesa Multi-Location</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Maximum Security Protocols</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-textdark/30 mt-1.5 flex-shrink-0" /> Advanced Multi-Localization</li>
                         </ul>
@@ -169,22 +170,31 @@ const Offers = () => {
                             Technical Ecosystem
                         </h2>
                         <p className="font-sans text-background/60 text-lg">
-                            Our bespoke tooling eliminates third-party dependencies and reduces monthly overhead. Keeping the data of you and your guests within our walls without compromising it to third-parties.
+                            Every retainer includes full access to our proprietary product suite: reservation management, GDPR compliance, client communication, and media optimization. Tools that would cost €70–€100/month separately at competitors are bundled into every tier at no additional cost.
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
-                            <Layers className="text-accent mb-6 w-10 h-10" />
+                            <RemesaIcon className="text-accent mb-6" size={40} />
                             <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie ReMesa</h3>
-                            <p className="text-sm text-background/60">Intelligent reservation management with real-time availability and predictive no-show reduction.</p>
+                            <p className="text-sm text-background/60">Intelligent reservation management with real-time availability, guest CRM, and predictive no-show reduction.</p>
+                            <div className="mt-4 pt-4 border-t border-white/10">
+                                <p className="font-data text-xs text-accent font-bold tracking-widest uppercase">Scales with your tier</p>
+                                <p className="text-xs text-background/40 mt-1">Essential → Growth → Multi-Location</p>
+                            </div>
                         </div>
                         <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
-                            <ShieldCheck className="text-accent mb-6 w-10 h-10" />
+                            <NexusIcon className="text-accent mb-6" size={40} />
                             <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Nexus</h3>
                             <p className="text-sm text-background/60">Automated GDPR & privacy compliance, localized cookie consent, and dynamic policy generation.</p>
+                            <div className="mt-4 pt-4 border-t border-white/10">
+                                <p className="font-data text-xs text-accent font-bold tracking-widest uppercase">Included in all tiers</p>
+                                <p className="text-xs text-background/40 mt-1">Competitors charge €5–€15/website/month</p>
+                            </div>
                         </div>
-                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors relative">
+                            <span className="absolute top-6 right-6 font-data text-[10px] font-bold tracking-widest uppercase text-background/60 bg-background/10 px-3 py-1 rounded-full">Coming Soon</span>
                             <Activity className="text-accent mb-6 w-10 h-10" />
                             <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Manager</h3>
                             <p className="text-sm text-background/60">Centralized hub for asynchronous client communication, task requests, and milestone tracking.</p>

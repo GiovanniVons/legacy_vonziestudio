@@ -1,9 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
     const containerRef = useRef(null);
+    const bgRef = useRef(null);
     const textRef1 = useRef(null);
     const textRef2 = useRef(null);
     const btnRef = useRef(null);
@@ -20,6 +24,20 @@ const Hero = () => {
                 ease: 'power3.out',
                 delay: 0.2
             });
+
+            // Scroll zoom-out effect on hero background
+            if (bgRef.current) {
+                gsap.to(bgRef.current, {
+                    scale: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true,
+                    }
+                });
+            }
         }, containerRef);
 
         return () => ctx.revert();
@@ -29,6 +47,7 @@ const Hero = () => {
         <section ref={containerRef} className="relative w-full h-[100dvh] overflow-hidden flex items-end">
             {/* Background Image - Dark Forest / Laboratory vibe */}
             <div
+                ref={bgRef}
                 className="absolute inset-0 z-0 h-full w-full bg-cover bg-center bg-no-repeat scale-105"
                 style={{
                     backgroundImage: 'url("/assets/vonzie-home-hero.jpg")' // User uploaded premium restaurant interior
@@ -51,7 +70,7 @@ const Hero = () => {
                         </span>
                         <span
                             ref={textRef2}
-                            className="font-drama italic text-6xl md:text-8xl lg:text-[9rem] leading-[0.8] pr-4"
+                            className="font-drama italic text-6xl md:text-8xl lg:text-[9rem] leading-[0.85] md:leading-[0.75] pr-4"
                         >
                             Instrument to more guests.
                         </span>
@@ -59,11 +78,11 @@ const Hero = () => {
 
                     <div ref={btnRef} className="mt-12 inline-block">
                         <Link to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
-                            <span className="relative z-10">Build your project</span>
+                            <span className="relative z-10">Start your project</span>
                             <span className="hover-bg bg-white/20"></span>
                         </Link>
                         <p className="mt-6 font-data text-background/60 text-sm max-w-md leading-relaxed">
-                            Vonzie Studio — building websites exclusively for restaurants.
+                            Vonzie Studio. Building websites exclusively for restaurants.
                         </p>
                     </div>
                 </div>

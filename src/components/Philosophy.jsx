@@ -56,9 +56,9 @@ const TypewriterEffect = () => {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-[220px] md:min-h-[260px] w-full mt-4 md:mt-8">
+        <div className="flex flex-col items-center justify-center min-h-[180px] md:min-h-[200px] w-full mt-2 md:mt-4">
             {/* Line 1: The Word */}
-            <div className="min-h-[80px] md:min-h-[100px] flex items-center justify-center w-full">
+            <div className="min-h-[60px] md:min-h-[80px] flex items-center justify-center w-full">
                 <span className="font-data text-2xl md:text-4xl lg:text-5xl text-accent tracking-widest uppercase px-2 transition-all duration-300">
                     {titlePart.length > 0 ? `[ ${titlePart} ]` : '[ ]'}
                     {textPart.length === 0 && <span className="inline-block w-1.5 h-[0.8em] bg-accent animate-pulse ml-2 align-middle translate-y-[-2px] opacity-80"></span>}
@@ -66,7 +66,7 @@ const TypewriterEffect = () => {
             </div>
 
             {/* Line 2: The Context */}
-            <div className="min-h-[80px] md:min-h-[100px] flex items-center justify-center w-full mt-4 md:mt-6">
+            <div className="min-h-[60px] md:min-h-[80px] flex items-center justify-center w-full mt-2 md:mt-4">
                 <span className="font-data text-xs md:text-sm tracking-widest uppercase text-background/80 max-w-2xl text-center transition-all duration-300">
                     {textPart}
                     {textPart.length > 0 && <span className="inline-block w-1.5 h-[0.8em] bg-accent animate-pulse ml-2 align-middle translate-y-[-2px] opacity-80"></span>}
@@ -124,7 +124,7 @@ const Philosophy = () => {
             ref={containerRef}
             className="relative w-full py-40 overflow-hidden bg-textdark flex items-center justify-center min-h-[80vh]"
         >
-            <div ref={bgRef} className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.06),transparent_80%)] mix-blend-screen" />
+            <div ref={bgRef} className="absolute inset-x-0 -top-[25%] h-[150%] z-0 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.08),rgba(204,88,51,0.02)_60%,transparent_100%)]" />
 
             <div className="absolute inset-0 z-0 overflow-hidden pointer-events-auto">
                 <ParticleNetwork />
@@ -143,7 +143,7 @@ const Philosophy = () => {
 
                 <div
                     ref={text2Ref}
-                    className="flex flex-col items-center justify-center w-full min-h-[160px] mt-8"
+                    className="flex flex-col items-center justify-center w-full mt-4"
                 >
                     <h2 className="font-heading font-bold text-5xl md:text-7xl lg:text-8xl text-background tracking-tight leading-none text-center">
                         Our focus:

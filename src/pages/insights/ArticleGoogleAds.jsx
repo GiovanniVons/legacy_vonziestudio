@@ -126,7 +126,7 @@ const ArticleGoogleAds = () => {
 
                     <h2>Solving Long-Tail Booking Intent</h2>
                     <p>
-                        When a hospitality group runs highly specific, long-tail ad campaigns—targeting searches like <em>"corporate private dining room downtown for 50 people"</em>—they are paying a premium for exactly targeted traffic.
+                        When a hospitality group runs highly specific, long-tail ad campaigns, targeting searches like <em>"corporate private dining room downtown for 50 people"</em>, they are paying a premium for exactly targeted traffic.
                     </p>
                     <p>
                         However, if that ad clicks through to the restaurant's generic, slow-loading homepage, the user is forced to hunt through clunky menus to find the private dining information. This breaks the fundamental law of ad conversion: <strong>Message Match.</strong>

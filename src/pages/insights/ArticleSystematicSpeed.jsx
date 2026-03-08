@@ -86,7 +86,7 @@ const ArticleSystematicSpeed = () => {
                 <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
                     <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">Executive Summary (TL;DR)</strong>
                     <p className="text-textdark/80 text-lg m-0 leading-relaxed">
-                        A "fast and cheap" 24-hour website build usually means a poor-quality, generic template. However, Vonzie Studio deploys bespoke, Tier 01 Restaurant Architecture in exactly 24 hours by utilizing a proprietary React infrastructure we spent seven years engineering—combining algorithmic data ingestion with battle-tested UX to deliver instant performance.
+                        A "fast and cheap" 24-hour website build usually means a poor-quality, generic template. However, Vonzie Studio deploys bespoke, Tier 01 Restaurant Architecture in exactly 24 hours by utilizing a proprietary React infrastructure we spent seven years engineering, combining algorithmic data ingestion with battle-tested UX to deliver instant performance.
                     </p>
                 </div>
 

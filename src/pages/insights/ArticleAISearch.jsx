@@ -78,7 +78,7 @@ const ArticleAISearch = () => {
                     </h1>
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
-                        Yes, absolutely—you still need a website. But if your restaurant's digital architecture was built in 2025 or before, it is already obsolete.
+                        Yes, absolutely, you still need a website. But if your restaurant's digital architecture was built in 2025 or before, it is already obsolete.
                     </p>
                 </div>
 
@@ -101,7 +101,7 @@ const ArticleAISearch = () => {
                         That era of the internet is violently over.
                     </p>
                     <p>
-                        With the widespread integration of AI search engines—like Perplexity, ChatGPT's browsing capabilities, and Google's evolving AI Overviews—the fundamental rules of discovery have inverted. <strong>Any website built using pre-2025 standards was engineered to feed a traditional text algorithm that is rapidly being replaced.</strong>
+                        With the widespread integration of AI search engines (like Perplexity, ChatGPT's browsing capabilities, and Google's evolving AI Overviews) the fundamental rules of discovery have inverted. <strong>Any website built using pre-2025 standards was engineered to feed a traditional text algorithm that is rapidly being replaced.</strong>
                     </p>
                     <p>
                         Diners are no longer sifting through ten blue links. They are asking AI engines highly contextual, multi-layered questions like, <em>"Find me a fine-dining spot downtown that has a dedicated private room for 12, serves natural wine, and has available reservations this Friday at 8 PM."</em>
@@ -125,7 +125,7 @@ const ArticleAISearch = () => {
 
                     <h2>Why Generic "Template" Sites Fail in the AI Era</h2>
                     <p>
-                        Legacy content management systems—like Squarespace, Wix, or standard WordPress setups—were designed for the 2018 web. They wrap your restaurant's crucial operational data in layers of slow, convoluted code and third-party plugins.
+                        Legacy content management systems, like Squarespace, Wix, or standard WordPress setups, were designed for the 2018 web. They wrap your restaurant's crucial operational data in layers of slow, convoluted code and third-party plugins.
                     </p>
                     <p>
                         When an AI crawler attempts to read a legacy site, it is often blocked by a generic SevenRooms widget, or it cannot scrape the ingredients list off a poorly formatted PDF menu. This creates friction. AI engines prioritize speed, certainty, and unique technical insight.
@@ -144,7 +144,7 @@ const ArticleAISearch = () => {
                         <li><strong className="tracking-wide">Last-Minute Planners</strong> who need zero-latency booking widgets on a mobile device while riding in a cab.</li>
                     </ul>
                     <p>
-                        If your infrastructure intercepts and answers these complex data points flawlessly, you aren't just generating "traffic"—you are guaranteeing reservations exactly at the moment of highest intent.
+                        If your infrastructure intercepts and answers these complex data points flawlessly, you aren't just generating "traffic." You are guaranteeing reservations exactly at the moment of highest intent.
                     </p>
 
                     <div className="bg-primary/5 border-l-4 border-accent p-8 md:p-12 my-16 font-heading text-2xl text-primary leading-tight italic not-prose relative">

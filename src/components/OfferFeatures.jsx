@@ -1,23 +1,22 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import { Check, ArrowRight, ShieldCheck, Activity, Globe } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const tiers = [
     {
         id: 'tier_01',
         title: 'Tier_01: Essential Architecture',
         description: 'The uncompromising baseline for every Vonzie Studio build.',
-        icon: <ShieldCheck className="w-6 h-6 text-accent" />,
         features: [
             { title: 'Bespoke Restaurant Architecture', desc: 'A digital presence built truly and uniquely for your venue.' },
             { title: 'High-Velocity Hosting', desc: 'Fast, stable, and secure infrastructure included.' },
             { title: 'Custom Domain Provision', desc: 'Includes a premium domain (e.g., .com) setup.' },
-            { title: 'Vonzie Nexus Integration', desc: 'GDPR compliance and privacy protocols built natively into the core.' },
+            { title: 'Vonzie ReMesa Essential', desc: 'Guest reservation management included. No per-cover fees, no transaction charges.' },
+            { title: 'Vonzie Nexus', desc: 'Full GDPR compliance, cookie consent, and privacy policy generation included. Normally €5–€15/mo at competitors.' },
             { title: 'Dynamic Menu Engines', desc: 'Seamless digital menus built for UX. No more static PDFs.' },
             { title: 'Comprehensive Page Routing', desc: 'Builds feature: Homepage, About/Mission, Menu, Contact, and optional Team/Blog portals.' },
             { title: 'Managed Site & Menu Edits', desc: 'Built-in concierge service for effortless site alterations. Hand off the struggle to us.' },
             { title: 'Conversion-Driven Copywriting', desc: 'Sales-directed copy engineered directly from your raw brand assets.' },
-
             { title: 'Quarterly Visibility Optimization', desc: 'Local search telemetry and SEO tuned every three months.' },
         ]
     },
@@ -25,10 +24,9 @@ const tiers = [
         id: 'tier_02',
         title: 'Tier_02: Performance Upgrades',
         description: 'Includes all Tier_01 architecture, accelerated with advanced conversion tools.',
-        icon: <Activity className="w-6 h-6 text-background" />,
         isHighlighted: true,
         features: [
-            { title: 'Vonzie ReMesa Integration', desc: 'Native, high-conversion restaurant reservation management.' },
+            { title: 'Vonzie ReMesa Growth Suite', desc: 'Advanced reservation analytics, floor management, guest CRM, smart waitlist, and booking consolidation. The full restaurant management platform.' },
             { title: 'Quarterly Optimization Rounds', desc: 'Deep-dive performance analysis followed by actual architectural and UI optimizations based on the gathered data.' },
             { title: 'Social Proof Syndication', desc: 'Integrated guest reviews and seamless hooks to external review applications.' },
             { title: 'Third-Party Ecosystem Hooks', desc: 'Optional deep integration with external apps (Guestplan, Zenchef, etc.).' },
@@ -38,10 +36,9 @@ const tiers = [
         id: 'tier_03',
         title: 'Tier_03: Enterprise Scale',
         description: 'Includes all Tier_01 & Tier_02 features. Engineered for multi-location empires.',
-        icon: <Globe className="w-6 h-6 text-primary" />,
         features: [
             { title: 'Enterprise-Grade CMS', desc: 'A custom-built Content Management System engineered for multi-location portfolios.' },
-            { title: 'Centralized Reservation Hub', desc: 'Custom platform to manage all locations via unified and location-specific interfaces.' },
+            { title: 'Vonzie ReMesa Multi-Location', desc: 'Unified reservation management across all locations with location-specific dashboards and aggregate analytics.' },
             { title: 'Maximum Security Protocols', desc: 'The highest possible safety, privacy, and encryption standards available.' },
             { title: 'Advanced Multi-Localization', desc: 'Deep GEO-location routing, dynamic multi-language support, and maximum findability.' },
             { title: 'Built-In Navigation Portals', desc: 'Advanced logical user routing designed for complex, multi-venue ecosystems.' },
@@ -87,18 +84,13 @@ const OfferFeatures = () => {
                         className={`feature-tier rounded-[2rem] overflow-hidden border ${tier.isHighlighted ? 'bg-primary border-primary text-background shadow-2xl relative z-10 scale-[1.02]' : 'bg-background border-primary/20 text-textdark'}`}
                     >
                         {/* Tier Header */}
-                        <div className={`p-8 md:p-12 border-b ${tier.isHighlighted ? 'border-background/10' : 'border-primary/10'} flex flex-col md:flex-row md:items-center justify-between gap-6`}>
-                            <div>
-                                <h3 className={`font-heading font-bold text-3xl mb-2 ${tier.isHighlighted ? 'text-background' : 'text-primary'}`}>
-                                    {tier.title}
-                                </h3>
-                                <p className={`font-data text-sm tracking-widest uppercase ${tier.isHighlighted ? 'text-accent' : 'text-textdark/50'}`}>
-                                    {tier.description}
-                                </p>
-                            </div>
-                            <div className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 ${tier.isHighlighted ? 'bg-background/10' : 'bg-primary/5'}`}>
-                                {tier.icon}
-                            </div>
+                        <div className={`p-8 md:p-12 border-b ${tier.isHighlighted ? 'border-background/10' : 'border-primary/10'}`}>
+                            <h3 className={`font-heading font-bold text-3xl mb-2 ${tier.isHighlighted ? 'text-background' : 'text-primary'}`}>
+                                {tier.title}
+                            </h3>
+                            <p className={`font-data text-sm tracking-widest uppercase ${tier.isHighlighted ? 'text-accent' : 'text-textdark/50'}`}>
+                                {tier.description}
+                            </p>
                         </div>
 
                         {/* Tier Features Grid */}

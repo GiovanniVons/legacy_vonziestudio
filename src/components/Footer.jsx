@@ -19,11 +19,11 @@ const Footer = () => {
 
                     <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-max mb-8">
                         <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        <span className="font-data text-[10px] tracking-widest uppercase text-background/80">System Operational</span>
+                        <span className="font-data text-[10px] tracking-widest uppercase text-background/80">Open For Projects</span>
                     </div>
 
                     <Link to="/builder" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-accent/90 transition-all duration-300">
-                        Open Project Builder <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                        Start Your Project <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                 </div>
 
