@@ -109,11 +109,11 @@ const Protocol = () => {
                     <div
                         key={i}
                         ref={addToRefs}
-                        className="sticky top-10 md:top-20 w-[92%] max-w-6xl h-[70vh] md:h-[80vh] bg-textdark text-background rounded-[2rem] p-8 md:p-16 mb-8 flex flex-col md:flex-row items-center border border-primary/20 shadow-2xl origin-top transition-colors"
+                        className="sticky top-10 md:top-20 w-[92%] max-w-6xl min-h-[70vh] md:min-h-[80vh] h-auto py-12 md:py-16 px-8 md:px-16 bg-textdark text-background rounded-[2rem] mb-8 flex flex-col md:flex-row items-center border border-primary/20 shadow-2xl origin-top transition-colors"
                         style={{ zIndex: i }}
                     >
                         {/* Left Content */}
-                        <div className="w-full md:w-1/2 h-full flex flex-col justify-center">
+                        <div className="w-full md:w-1/2 flex flex-col justify-center">
                             <span className="font-data text-accent font-bold text-sm tracking-widest mb-6 block">
                                 [PROTOCOL_{proto.step}]
                             </span>
@@ -129,7 +129,7 @@ const Protocol = () => {
                         </div>
 
                         {/* Right Graphic area */}
-                        <div className="w-full md:w-1/2 h-full flex items-center justify-center p-8 mt-8 md:mt-0 relative">
+                        <div className="w-full md:w-1/2 flex items-center justify-center py-8 md:py-0 mt-8 md:mt-0 relative">
                             <div className="w-full max-w-[280px] aspect-square rounded-full border border-background/10 bg-background/5 relative flex items-center justify-center p-12 overflow-hidden shadow-inner">
                                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.1),transparent_70%)]" />
                                 {proto.graphic}

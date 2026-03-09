@@ -101,30 +101,28 @@ const HomeCaseStudies = () => {
                             className="group relative block w-full rounded-[2rem] overflow-hidden border border-primary/10 hover:border-accent/30 transition-colors duration-500"
                         >
                             {/* Image */}
-                            <div className="relative w-full aspect-video overflow-hidden">
+                            <div className="relative w-full aspect-video overflow-hidden border-b border-primary/10">
                                 <img
                                     src={project.image}
                                     alt={project.title}
                                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                                 />
-                                {/* Gradient overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-textdark/90 via-textdark/20 to-transparent" />
                             </div>
 
-                            {/* Content overlay at bottom */}
-                            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                            {/* Content below image */}
+                            <div className="p-6 md:p-8 flex flex-col md:flex-row md:items-start md:justify-between gap-4 bg-background/50">
                                 <div>
-                                    <span className="font-data text-[10px] px-3 py-1 bg-accent/90 text-background rounded-full uppercase font-bold tracking-widest inline-block mb-4">
+                                    <span className="font-data text-[10px] px-3 py-1 border border-primary/20 text-primary rounded-full uppercase font-bold tracking-widest inline-block mb-3 md:mb-4">
                                         {project.category}
                                     </span>
-                                    <h3 className="font-heading font-bold text-3xl md:text-4xl text-background mb-2 group-hover:text-accent transition-colors duration-300">
+                                    <h3 className="font-heading font-bold text-2xl md:text-3xl text-primary mb-2 group-hover:text-accent transition-colors duration-300">
                                         {project.title}
                                     </h3>
-                                    <p className="font-sans text-background/70 text-sm md:text-base max-w-lg">
+                                    <p className="font-sans text-primary/70 text-sm md:text-base max-w-lg break-words">
                                         {project.description}
                                     </p>
                                 </div>
-                                <div className="font-data text-xs font-bold tracking-widest uppercase text-background/80 group-hover:text-accent transition-colors flex items-center gap-2 shrink-0">
+                                <div className="font-data text-xs font-bold tracking-widest uppercase text-primary/80 group-hover:text-accent transition-colors flex items-center gap-2 shrink-0 md:mt-1">
                                     View Study <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                                 </div>
                             </div>
