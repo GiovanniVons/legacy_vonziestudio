@@ -6,8 +6,6 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { ArrowRight } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
 function cn(...inputs) {
     return twMerge(clsx(inputs));
 }

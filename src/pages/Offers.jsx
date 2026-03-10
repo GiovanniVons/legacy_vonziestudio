@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Activity, Maximize } from 'lucide-react';
 import { RemesaIcon, NexusIcon } from '../assets/icons';
 import SEO from '../components/SEO';
@@ -23,8 +22,6 @@ const offersFaqs = [
         answer: "We start with an automated onboard diagnostic, follow with a high-density strategic briefing, move into rapid design & development, and then launch with constant telemetry tracking."
     }
 ];
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Offers = () => {
     const containerRef = useRef(null);

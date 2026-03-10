@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import SEO from '../components/SEO';
 import { allArticles } from '../data/articles';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ARTICLES_PER_PAGE = 9;
 

@@ -5,8 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Projects = () => {
     const containerRef = useRef(null);
 

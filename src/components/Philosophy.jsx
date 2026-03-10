@@ -1,9 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ParticleNetwork from './ParticleNetwork';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const phrases = [
     { title: "Results", text: "Measure and iterate" },

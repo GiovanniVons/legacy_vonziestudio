@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X, Menu } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import NavHighlight from './NavHighlight';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);

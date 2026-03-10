@@ -5,8 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { allArticles } from '../data/articles';
 
-gsap.registerPlugin(ScrollTrigger);
-
 // Take the 3 most recent articles across all categories
 const latestArticles = allArticles.slice(0, 3);
 
