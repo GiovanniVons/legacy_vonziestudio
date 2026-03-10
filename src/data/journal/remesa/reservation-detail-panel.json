@@ -1,0 +1,122 @@
+{
+  "slug": "reservation-detail-panel",
+  "title": "Building Remesa's reservation panel: one component, two modes, zero page loads",
+  "excerpt": "Every piece of information a host needs about a booking lives in a single slide-over panel. We built it to handle both viewing and editing without a single page navigation.",
+  "category": "Build Journal",
+  "readTime": 5,
+  "date": "2026-01-17",
+  "seoTitle": "Building Remesa's Reservation Detail Panel | Vonzie Studio Build Journal",
+  "seoDescription": "How we built a slide-over detail panel for Remesa's restaurant reservations. Guest search, allergy warnings, floor plan integration, and progressive disclosure in a single component.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A reservation row in a list can show the essentials: time, guest name, party size, status. But the moment a host needs to check a dietary restriction, reassign a table, add a note, or capture a deposit, they need the full picture. The question is where to put it. A separate page means losing context. A modal blocks the view. We chose a slide-over panel: it opens from the right, covers a third of the screen, and the reservation list stays visible underneath."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A 1200-line slide-over panel built on Radix Sheet that handles both creating new reservations and editing existing ones. It includes guest search with autocomplete, allergy warnings, date and time pickers filtered by restaurant hours, table assignment with an embedded floor plan viewer, deposit tracking, notes with quick tags and colored labels, and a footer that adapts its buttons based on the reservation state."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "one-component-two-modes",
+      "text": "One component, two modes"
+    },
+    {
+      "type": "paragraph",
+      "text": "The panel operates in two modes determined by a single value in a Zustand store. If a reservation ID is set, the panel opens in edit mode and fetches the existing data. If no ID is set, it opens in create mode with smart defaults: today's date, the nearest 15-minute time slot, party size of 2, and the source set to whichever entry point triggered the open. This means the same component can be opened from the reservation list, the floor plan manager, the dashboard quick-action buttons, or the walk-in shortcut. One store call, consistent behavior everywhere."
+    },
+    {
+      "type": "paragraph",
+      "text": "The entire form is managed by React Hook Form with a Zod schema that validates every field. The schema is the same in both modes. In edit mode, the form is pre-filled with the existing reservation data. In create mode, it starts with the defaults. The submit handler checks the mode and calls either the create or update mutation accordingly."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-guest-section",
+      "text": "The guest section"
+    },
+    {
+      "type": "paragraph",
+      "text": "The top of the panel is dedicated to the guest. In create mode, it shows a search input. As the host types, a debounced query fires after 300 milliseconds and returns matching guest profiles from the CRM. The dropdown shows the guest's name, email, and phone so the host can pick the right person quickly. Selecting a match auto-fills the guest fields and links the reservation to that profile. If no match exists, a new guest profile is created automatically when the reservation is saved."
+    },
+    {
+      "type": "paragraph",
+      "text": "In edit mode, the guest section transforms into a compact card showing the linked guest's name, tags, and visit count. If the guest has been seated three or more times, they carry an MVP badge. A small \"Change\" button lets the host swap the linked guest if needed, which flips the section back to search mode."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "The allergy warning",
+      "text": "If the linked guest has allergies or dietary restrictions on file, an amber warning banner appears immediately below the guest card. It lists the specific restrictions so the host sees them the moment they open the reservation. This is not buried in a tab or hidden behind a click. It is the first thing after the guest's name, because on a busy service, a missed allergy is the one mistake you cannot take back."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "date-time-party",
+      "text": "Date, time, and party size"
+    },
+    {
+      "type": "paragraph",
+      "text": "The details section uses three custom form fields. The date picker opens a calendar that respects the restaurant's timezone. The time picker shows only slots that fall within the restaurant's opening hours for the selected date, so staff cannot accidentally book a reservation at 3 AM. Party size uses a grid of buttons for 1 through 12 and switches to a manual numeric input for groups of 13 or more. The grid is fast for the common case. The manual input handles the uncommon one without cluttering the grid."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "table-assignment",
+      "text": "Table assignment with two modes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Table assignment offers two ways to pick a table. The list view shows two dropdown selects: pick a section, then pick a table within that section. Quick and keyboard-friendly. The floor plan view loads the restaurant's visual floor plan in a compact 250-pixel-tall viewer using Konva canvas, dynamically imported so the canvas library only loads when the host actually toggles to the floor plan tab. Tapping a table on the floor plan sets both the table and section in one action."
+    },
+    {
+      "type": "paragraph",
+      "text": "A toggle sits above the two modes so the host can switch freely. Both modes write to the same form fields. The floor plan viewer is read-only in the sense that it does not allow moving or editing tables. It only allows selection. The full editor lives in the settings page. Here, inside the reservation panel, the floor plan is just a visual way to pick a table."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "progressive-disclosure",
+      "text": "Progressive disclosure"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every reservation needs every field. A walk-in for two does not need deposit tracking. A phone booking does not need allergy warnings unless the guest has them on file. The panel uses progressive disclosure to keep the interface clean: the allergy banner only appears when the guest has restrictions. The deposit status card only appears when the reservation has a deposit associated with it. The \"Notify & Confirm\" button only appears when the reservation came from the waitlist. Fields that are not relevant simply do not render."
+    },
+    {
+      "type": "paragraph",
+      "text": "This means the panel adapts its height and complexity to the reservation it is showing. A simple confirmed booking might show six fields and a footer. A waitlisted reservation with a linked VIP guest who has celiac disease and an authorized deposit shows the full suite: allergy warning, deposit card with capture button, waitlist notification button, tags, labels, and notes. The component is the same. The content scales to the context."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "notes-tags-labels",
+      "text": "Notes, tags, and labels"
+    },
+    {
+      "type": "paragraph",
+      "text": "The bottom of the panel holds three annotation tools. Notes is a plain textarea for free-form text: \"Birthday dinner, surprise cake at 21:00\" or \"Allergic to shellfish, confirmed by phone.\" Note tags are quick-action pills that append common phrases to the notes field with one tap: \"Birthday,\" \"Anniversary,\" \"Business dinner,\" \"Window seat requested.\" Labels are colored dot pills that appear on the reservation row in the list view. They provide visual categorization at a glance without opening the panel."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-footer",
+      "text": "The footer"
+    },
+    {
+      "type": "paragraph",
+      "text": "The panel footer adapts its buttons based on context. In create mode, the primary button reads \"Create Reservation.\" In edit mode, it reads \"Update Reservation.\" A cancel button always appears. A delete button appears only in edit mode, styled as a ghost button on the far left to prevent accidental taps. Clicking delete opens a separate confirmation dialog, not an inline confirmation, because deleting a reservation is destructive and irreversible."
+    },
+    {
+      "type": "paragraph",
+      "text": "When the reservation is a waitlisted booking, a \"Notify & Confirm\" button appears between cancel and the primary action. This lets the host convert a waitlist entry to a confirmed reservation and trigger the notification email to the guest in a single action. The button only renders when the status is \"waitlist.\" In every other state, it is absent."
+    },
+    {
+      "type": "paragraph",
+      "text": "The reservation panel is the most complex single component in the admin interface. It touches guest profiles, availability data, floor plans, deposit tracking, and notification triggers. But from the host's perspective, it is just a side panel. Open it, see the reservation, make a change, close it. The complexity lives in the code. The simplicity lives in the experience."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "slug": "stripe-subscriptions-trials-tier-gating",
+  "title": "How we built Remesa's subscription system: Stripe, trials, and tier gating",
+  "excerpt": "Pricing is a product decision, not just a business one. We engineered three tiers with 14-day trials, Stripe-managed billing, and runtime feature gating that unlocks capabilities per plan.",
+  "category": "Build Journal",
+  "readTime": 10,
+  "date": "2026-02-09",
+  "seoTitle": "How We Built Remesa's Subscription System with Stripe & Tier Gating | Vonzie Studio",
+  "seoDescription": "How we built Remesa's subscription billing with Stripe Checkout, 14-day trials, webhook-driven status updates, and a single can() function for feature gating across three tiers.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Pricing is a product decision, not just a business one. Every tier boundary is a moment where a restaurant either gets what they need or hits a wall. We designed Remesa's three tiers around restaurant size: Essential for small cafes, Grow for independent restaurants, and Pro for larger operations. No per-cover fees. No surprise charges. A flat monthly price that does not punish success."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "Stripe Checkout for subscriptions with 6 price IDs (3 tiers, monthly and annual). A 14-day trial provisioned at onboarding with no credit card required. A webhook handler that maps Stripe events to internal subscription states. And a single useTier() hook with a can() function that gates every feature in the product, with server-side enforcement as a safety net."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-three-tiers",
+      "text": "The three tiers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential at 19 euros per month is for a small cafe with 20 to 40 seats. It covers online booking, email confirmations, a basic dashboard, and a guest database. Grow at 39 euros per month is the sweet spot for independent restaurants. It adds the embeddable widget, email reminders, waitlist, floor plan, guest notes and allergies, and operational analytics. Pro at 79 euros per month unlocks deposits, white-label branding, VIP tags, loyalty automation, AI briefing, webhooks, and unlimited staff seats."
+    },
+    {
+      "type": "paragraph",
+      "text": "Annual billing saves roughly 20 percent: 190, 390, and 790 euros per year. The pricing page shows annual prices as per-month equivalents so the comparison is instant. We built a cost calculator with an interactive slider that lets restaurant owners compare Remesa's flat pricing against per-cover platforms and see the savings at their volume."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-trial",
+      "text": "The 14-day trial"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every restaurant starts with a 14-day free trial on whichever plan they choose during onboarding. No credit card required. The trial is not a separate tier. It is a time-limited window where the restaurant gets full access to their chosen plan's features. A restaurant trialing Pro gets floor plans, deposits, AI briefings, and everything else Pro includes."
+    },
+    {
+      "type": "paragraph",
+      "text": "We track the trial with two timestamp columns on the restaurant record: trial_started_at and trial_ends_at. The subscription_status is set to \"trialing\" and the subscription_tier is set to whichever plan was chosen. A helper function checks whether the trial is still active by comparing trial_ends_at against the current time. Another function calculates remaining days for the banner in the admin shell."
+    },
+    {
+      "type": "paragraph",
+      "text": "When the trial expires, nothing is deleted. No data is purged. No account is locked out of viewing. The system simply stops accepting new bookings through the widget and the can() function starts returning false for every feature. The admin shell shows a red banner: \"Trial ended. New bookings are paused.\" The billing page shows a clear message: \"Subscribe below to resume accepting reservations. All your data is safe.\" The moment they subscribe, everything resumes instantly."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "The soft-lock design",
+      "text": "We deliberately chose a soft lock over a hard lock. A hard lock would block the admin entirely, preventing the restaurant from even seeing their data. A soft lock lets them browse their reservations, view their guest profiles, and review their settings. They just cannot accept new bookings. This respects the restaurant's data while creating a clear incentive to subscribe. The carrot is their existing setup. The stick is paused bookings."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "stripe-checkout",
+      "text": "Stripe Checkout and the customer portal"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a restaurant clicks \"Subscribe\" on the billing page, we create a Stripe Checkout Session in subscription mode with the selected price ID. The session includes the restaurant ID in both the session metadata and the subscription metadata so our webhook can identify which restaurant to update. Promotion codes are enabled. The success URL returns to the billing page with a query parameter that triggers a success toast."
+    },
+    {
+      "type": "paragraph",
+      "text": "After the initial subscription, all billing management happens through Stripe's hosted Customer Portal: upgrade, downgrade, cancel, update payment method, view invoices. We create a portal session and redirect. This means we do not build or maintain any billing UI beyond the initial checkout flow. Stripe handles the complexity of proration, plan changes, and payment retries. We just react to the webhooks."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-webhooks",
+      "text": "Four webhook events"
+    },
+    {
+      "type": "paragraph",
+      "text": "Our Stripe webhook handler processes four events. checkout.session.completed fires when a new subscription is created. It stores the Stripe customer ID and subscription ID on the restaurant record and sets the status to \"active.\" customer.subscription.updated fires on any plan change, status change, or renewal. It maps Stripe's subscription status to our internal status enum and resolves the new tier from the price ID."
+    },
+    {
+      "type": "paragraph",
+      "text": "invoice.payment_failed fires when a payment attempt fails. We set the subscription status to \"past_due,\" which shows a warning badge on the billing page. Stripe handles the retry schedule automatically. customer.subscription.deleted fires when a subscription is fully cancelled. This is where the cleverness lives."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a subscription is deleted, we set the tier to \"essential,\" the status to \"trialing,\" and trial_ends_at to the current timestamp. This looks counterintuitive. Why set it to \"trialing\" with an already-expired trial? Because our entire access control system branches on two conditions: is the status \"trialing\" and is trial_ends_at in the past. By reusing this existing check, a cancelled subscription is immediately soft-locked without needing a separate \"cancelled\" status branch throughout the codebase. No fresh trial. No free access. Instant lock."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-can-function",
+      "text": "The can() function"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every feature gate in the product flows through a single hook: useTier(). It returns the current tier, trial status, and a can() function. The can() function takes a feature name string and returns a boolean. If the trial has expired and there is no active subscription, can() returns false for everything, regardless of which tier is stored on the record. Otherwise, it checks whether the feature exists in that tier's feature list."
+    },
+    {
+      "type": "paragraph",
+      "text": "The feature matrix is a plain object mapping each tier to an array of feature strings and numeric limits. Essential has 6 features and allows 2 staff users. Grow inherits all of Essential's features and adds 8 more, with 5 staff users. Pro inherits all of Grow's and adds 16 more, with unlimited staff. The limit() function handles numeric gates like staff seats and language count."
+    },
+    {
+      "type": "paragraph",
+      "text": "Using can() consistently means no part of the codebase ever checks tier names directly. Nobody writes \"if tier === pro.\" They write \"if can('deposits').\" This decouples the feature from the tier. If we move deposits from Pro to Grow next quarter, it is a one-line change in the feature matrix, not a codebase-wide search and replace."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "server-side-enforcement",
+      "text": "Server-side enforcement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Client-side gating via can() controls what the user sees. Server-side gating via hasFeature() controls what actually executes. Every API route that performs a tier-gated action checks the restaurant's subscription tier independently. The deposit capture endpoint returns a 403 if the restaurant is not on Pro. The webhook configuration endpoint checks for the \"webhooks\" feature. The email crons skip restaurants below the required tier."
+    },
+    {
+      "type": "paragraph",
+      "text": "This dual-layer approach means the UI never presents an option the user cannot use, and the server never executes an action the tier does not allow. The client gate is the polite boundary. The server gate is the security boundary."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "downgrade-behavior",
+      "text": "What happens on downgrade"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a restaurant downgrades via the Stripe Portal, the webhook fires with the new price ID, we resolve the tier, and the database updates. On the next page load, useTier() fetches the new tier and can() starts returning false for features above the new tier. Higher-tier features become inaccessible, but no data is deleted. The floor plan layout stays in the database. Guest tags remain on profiles. Widget settings are preserved."
+    },
+    {
+      "type": "paragraph",
+      "text": "Staff seats work the same way. If a Pro restaurant with 8 users downgrades to Grow (limit of 5), the 8 existing users remain. They can all still log in. But the user management page shows a lock banner and prevents adding new users until the count drops below the limit. We chose not to force-remove users. That would be destructive and hostile. The restaurant can decide which accounts to deactivate on their own terms."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "upgrade-prompts",
+      "text": "Upgrade prompts, not paywalls"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a feature is gated, the UI does not show an empty page or a generic \"upgrade required\" error. We built each gated feature with its own UpgradePrompt component that explains what the feature does, which tier unlocks it, and includes a direct link to the billing page. The floor plan page on Essential shows a visual preview of the floor plan builder with a prompt explaining that it is available on Grow. The analytics page shows a sample chart behind a semi-transparent overlay."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is deliberate. A paywall says \"you cannot have this.\" An upgrade prompt says \"here is what you are missing and here is how to get it.\" The difference is whether the restaurant feels locked out or invited forward. Every gate is a sales opportunity, not a dead end."
+    },
+    {
+      "type": "paragraph",
+      "text": "The billing system is the least glamorous part of a SaaS product. But it touches every interaction. Every page the restaurant loads checks their tier. Every feature they try is gated by a single function. Every email they receive is filtered by their plan. We built it with a clean trial, clear tier boundaries, and graceful degradation on downgrade so that the restaurant always understands what they are paying for and what they are getting. No surprises. No hidden fees. No per-cover taxes on a busy Saturday night."
+    }
+  ]
+}

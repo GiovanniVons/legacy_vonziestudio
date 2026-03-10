@@ -14,6 +14,7 @@ const ProjectPigstone = lazy(() => import('./pages/ProjectPigstone'));
 const ProjectBigMeat = lazy(() => import('./pages/ProjectBigMeat'));
 const ProjectPlaza = lazy(() => import('./pages/ProjectPlaza'));
 const ProjectNagiKitchen = lazy(() => import('./pages/ProjectNagiKitchen'));
+const ProjectRemesa = lazy(() => import('./pages/ProjectRemesa'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
@@ -32,6 +33,7 @@ const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystem
 const ArticleWebsiteClarity = lazy(() => import('./pages/insights/ArticleWebsiteClarity'));
 const ArticleWebflowArchitecture = lazy(() => import('./pages/insights/ArticleWebflowArchitecture'));
 const Success = lazy(() => import('./pages/Success'));
+const JournalRemesaArticle = lazy(() => import('./pages/journal/JournalRemesaArticle'));
 
 // Blueprint Pages (standalone, no main layout)
 const MachineryBlueprint = lazy(() => import('./pages/blueprints/MachineryBlueprint'));
@@ -61,6 +63,7 @@ function App() {
                         <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
                         <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
                         <Route path="/projects/nagi-kitchen" element={<ProjectNagiKitchen />} />
+                        <Route path="/projects/remesa" element={<ProjectRemesa />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
@@ -81,6 +84,9 @@ function App() {
                         <Route path="/insights/systematic-speed" element={<ArticleSystematicSpeed />} />
                         <Route path="/insights/website-clarity" element={<ArticleWebsiteClarity />} />
                         <Route path="/insights/webflow-performance-architecture" element={<ArticleWebflowArchitecture />} />
+
+                        {/* Build Journal Routes */}
+                        <Route path="/insights/build-journal/remesa/:slug" element={<JournalRemesaArticle />} />
                     </Route>
                 </Routes>
             </Suspense>

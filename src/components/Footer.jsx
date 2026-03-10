@@ -38,6 +38,7 @@ const Footer = () => {
                     <div className="flex flex-col gap-4">
                         <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">MIND HUB</span>
                         <Link to="/insights" className="text-background/60 hover:text-background transition-colors block">Architecture Notes</Link>
+                        <Link to="/insights" state={{ filter: 'build-journal' }} className="text-background/60 hover:text-background transition-colors block">Build Journal</Link>
                         <Link to="/projects" className="text-background/60 hover:text-background transition-colors block">Case Studies</Link>
                     </div>
                     <div className="flex flex-col gap-4">

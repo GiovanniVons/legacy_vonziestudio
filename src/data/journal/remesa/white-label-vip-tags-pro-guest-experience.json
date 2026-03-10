@@ -1,0 +1,96 @@
+{
+  "slug": "white-label-vip-tags-pro-guest-experience",
+  "title": "Building Pro-tier guest tools: white-label branding, VIP tags, and data export",
+  "excerpt": "Pro restaurants want their software to disappear. We built white-label branding that removes every trace of Remesa from guest-facing touchpoints, custom VIP tags, and full CSV data export.",
+  "category": "Build Journal",
+  "readTime": 8,
+  "date": "2026-02-26",
+  "seoTitle": "Building Pro-Tier White-Label Branding & VIP Tags for Remesa | Vonzie Studio Build Journal",
+  "seoDescription": "How we built the Pro-tier guest experience tools in Remesa. White-label branding, custom VIP tags with colors, CSV export, and the design philosophy behind making software disappear.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "When a guest receives a confirmation email from a restaurant, it should feel like it came from the restaurant. Not from a software platform they have never heard of. For Essential and Grow restaurants, a small \"Powered by Remesa\" line in the footer is a fair trade for affordable software. But for Pro restaurants paying 79 euros a month, the software should be invisible. We designed Remesa's Pro tier to deliver exactly that: their brand, their voice, their experience."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "Three Pro-tier features that elevate the guest experience. White-label branding removes the Remesa name from all guest-facing emails and the booking widget. Custom VIP tags let restaurants categorize guests with colored labels. CSV export gives restaurants full data portability for their guest database and reservation history."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "white-label",
+      "text": "White-label: removing every trace"
+    },
+    {
+      "type": "paragraph",
+      "text": "White-label is a single toggle in the widget settings. When enabled, the \"Powered by Remesa\" footer is removed from every guest-facing email: confirmations, reminders, cancellations, waitlist notifications, and post-visit thank-yous. The booking widget drops its Remesa attribution. The guest never sees the platform name."
+    },
+    {
+      "type": "paragraph",
+      "text": "The implementation is a server-side check. Before every email is rendered, the system resolves whether the restaurant is on Pro and whether they have disabled the branding in their widget configuration. The function reads the branding settings from the widget_configurations table and returns a boolean. If the \"Powered by Remesa\" line should be shown, the email template includes a small centered text in the footer. If not, the footer renders empty."
+    },
+    {
+      "type": "paragraph",
+      "text": "Loyalty emails (birthday, anniversary, re-engagement) never show the Remesa footer regardless of tier. These are personal messages from the restaurant to their guest. Branding a birthday email with a platform name would undermine the intimacy of the message. Admin notification emails always show \"Remesa\" in the footer because those are internal, not guest-facing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "vip-tags",
+      "text": "Custom VIP tags"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every restaurant segments their guests differently. A wine bar might tag regulars as \"Wine Club\" and \"Tasting Event.\" A business-lunch restaurant might use \"Corporate\" and \"Press.\" A neighborhood bistro might tag \"Locals\" and \"Birthday regulars.\" Tags are how a restaurant describes the relationships that matter to their specific operation."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built the tag system using a dedicated guest_tags table with a name, a color from a curated palette of 10 options, and a position for drag-reorder. Tags are stored on the guest record as an array of tag IDs rather than a junction table. Adding or removing a tag is a single array update, not a row insert or delete. This makes tag operations fast and atomic."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tags appear as colored pill chips throughout the interface: in the guest list next to the guest's name, in the guest detail panel as an editable picker, and in the reservation panel when a guest is linked. The tag picker component is a dropdown with colored dots that supports multiple selection. Tags can be created, edited, and reordered in a dedicated settings page. System tags (created by the platform) are visible but not editable."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Tags in the AI briefing",
+      "text": "When the AI generates a daily briefing for Pro restaurants, it includes guest tags in its analysis. A reservation from a guest tagged \"Press\" or \"VIP\" gets highlighted in the notable guests section. The briefing does not just list names. It gives context: who is coming, what do they expect, and what should the team prepare for. Tags feed that context."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "csv-export",
+      "text": "CSV export: your data, your way out"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pro restaurants can export their entire guest database and their reservation history as CSV files. The guest export includes 17 columns: name, email, phone, company, title, birthday, language, full address, visit count, no-show count, MVP status, newsletter subscription, and source. The reservation export includes 13 columns: date, time, guest details, party size, status, source, table, notes, and flags."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built export as a deliberate data portability feature. A restaurant that decides to leave Remesa should be able to take their guest relationships with them. No lock-in. No data hostage situations. The export button generates the file in the browser from the current filtered view, so a restaurant can export all guests, just MVPs, or just guests from a specific source."
+    },
+    {
+      "type": "paragraph",
+      "text": "CSV import is available on all tiers, not just Pro. A restaurant switching to Remesa from another system or from a spreadsheet can bring their guest list with them on day one. The import dialog auto-detects column mappings from header names, deduplicates by email and phone, and creates guest profiles in bulk. Export is Pro because it is a portability feature. Import is universal because it is an onboarding feature."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "design-philosophy",
+      "text": "The design philosophy behind Pro"
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed Remesa's Pro features around a single principle: control. White-label gives the restaurant control over their brand presentation. Tags give them control over how they categorize relationships. Export gives them control over their data. Each feature answers the same question: does the restaurant own the experience, or does the software?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential and Grow restaurants get a complete reservation system. They can take bookings, manage guests, and run their floor. Pro restaurants get that plus the tools to make the system feel like theirs. The emails look like they came from the restaurant. The guest profiles carry the restaurant's own vocabulary. The data can leave whenever the restaurant decides to. The software does its job and stays out of the way."
+    }
+  ]
+}

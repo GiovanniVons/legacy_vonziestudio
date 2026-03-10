@@ -1,0 +1,38 @@
+{
+  "slug": "how-to-reduce-no-shows-without-punishing-guests",
+  "title": "How we designed Remesa to reduce no-shows without punishing guests",
+  "excerpt": "The knee-jerk reaction to no-shows is punishment. We built a three-layer system instead: automated reminders, smart deposits, and waitlist recovery -- protecting revenue while keeping the guest experience warm.",
+  "category": "Restaurant Operations",
+  "readTime": 7,
+  "date": "2026-02-28",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "No-shows are one of the most frustrating aspects of running a restaurant. Industry data shows that 10 to 20 percent of reservations result in no-shows on any given night. For a 50-seat restaurant, that is 5 to 10 empty seats that could have generated revenue."
+    },
+    {
+      "type": "paragraph",
+      "text": "The knee-jerk reaction is to punish: charge hefty cancellation fees, require credit cards upfront, or blacklist repeat offenders. But punitive measures often backfire. They create friction for good-faith guests and can damage your reputation with harsh online reviews."
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed Remesa around a three-layer approach that reduces no-shows while keeping the guest experience warm and welcoming."
+    },
+    {
+      "type": "paragraph",
+      "text": "Layer 1: Automated Reminders. The simplest and most effective intervention. We built Remesa to send automatic email reminders 24 hours and 2 hours before the reservation. Each reminder includes a one-tap cancel or modify link, making it effortless for guests to free up their table if plans change. This single feature typically reduces no-shows by 20 to 30 percent."
+    },
+    {
+      "type": "paragraph",
+      "text": "Layer 2: Smart Deposits. For peak times (Friday and Saturday dinner, holidays, large parties), even a small deposit of 5 to 10 euros per person dramatically reduces no-shows. We integrated Stripe to hold deposits with manual capture, meaning the charge only processes if the guest does not show. The psychology is powerful: people who commit money commit attendance."
+    },
+    {
+      "type": "paragraph",
+      "text": "Layer 3: Waitlist Recovery. Even with reminders and deposits, some no-shows are inevitable. We built a smart waitlist that automatically notifies the next party in line when a cancellation occurs, turning a potential revenue loss into a filled table. The guest who cancels gets a smooth exit; the waitlisted guest gets a delightful surprise."
+    },
+    {
+      "type": "paragraph",
+      "text": "Together, these three layers create a system that respects guests while protecting restaurant revenue. No blacklists, no aggressive fees, no adversarial dynamics. Just smart, automatic, human-centered hospitality technology."
+    }
+  ]
+}

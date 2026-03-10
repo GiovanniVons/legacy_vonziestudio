@@ -1,0 +1,164 @@
+{
+  "slug": "building-the-booking-widget-flow",
+  "title": "Designing a booking flow guests actually complete: Remesa's 6-step widget",
+  "excerpt": "A booking form should feel like a conversation, not a tax return. We designed an accordion-based widget that fits on any website, works in five languages, and weighs under 50KB.",
+  "category": "Build Journal",
+  "readTime": 8,
+  "date": "2026-01-10",
+  "seoTitle": "Designing Remesa's Embeddable Booking Widget | Vonzie Studio Build Journal",
+  "seoDescription": "How we designed and built Remesa's embeddable booking widget. Accordion-based flow, five languages, anti-spam protection, and a 50KB bundle target.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Most online reservation forms present the guest with a wall of fields: date, time, party size, name, email, phone, special requests, terms and conditions. All visible at once. All demanding attention simultaneously. For the guest, it feels like filling out a government form to eat dinner. We wanted the booking experience to feel like a short conversation: one question at a time, with each answer leading naturally to the next."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "An accordion-based booking widget that guides guests through party size, date, and time selection in three auto-advancing panels, then collects their details and confirms the reservation. It embeds on any website with a single script tag, works in five languages, and includes built-in spam protection."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-accordion-flow",
+      "text": "The accordion flow"
+    },
+    {
+      "type": "paragraph",
+      "text": "The first step of the widget contains three collapsible sections: Guests, Date, and Time. They open in sequence. The Guests section is open when the widget loads. After the guest picks a party size (quick-select buttons for 1 through 8, or a stepper for groups up to 20), the Date section auto-opens after a 150-millisecond delay. That delay is deliberate. It gives the button's visual feedback time to complete before the next panel animates in. Without it, the transition feels rushed."
+    },
+    {
+      "type": "paragraph",
+      "text": "The date section shows a calendar grid computed entirely client-side. Days where the restaurant is closed are greyed out. Past dates are blocked. Today's date gets an underline as a visual anchor. Navigating between months fetches fresh availability data from the server, cached for five minutes at the CDN level. When the guest picks a date, the time section auto-opens with the same 150-millisecond courtesy delay."
+    },
+    {
+      "type": "paragraph",
+      "text": "The time section groups available slots into Morning, Afternoon, and Evening. Periods with no available slots are simply omitted. While the data loads, three skeleton rows pulse to indicate content is arriving. If every slot is taken, the section transforms into a waitlist flow instead of showing an empty state."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sections cannot be opened out of order. A guest cannot jump to Time without first selecting both a party size and a date. Completed sections collapse and show their selected values in the header, so the guest always sees a summary of what they have chosen."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "The CSS grid animation trick",
+      "text": "The accordion expand and collapse animation uses CSS grid-template-rows transitioning between 0fr and 1fr. This produces a smooth height animation without measuring the element's actual height in JavaScript. No max-height hacks, no layout thrashing. The transition runs at 300ms with a cubic-bezier easing curve."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-details-form",
+      "text": "The details form"
+    },
+    {
+      "type": "paragraph",
+      "text": "After selecting guests, date, and time, a summary chip appears at the top of the next screen showing the selections. The form collects name, email, phone (optionally required), special requests, and dietary needs or allergies. If the restaurant has configured custom questions (like \"Occasion\" or \"High chair needed?\"), those render dynamically based on their type: text input, textarea, dropdown, or checkbox."
+    },
+    {
+      "type": "paragraph",
+      "text": "The newsletter opt-in checkbox defaults to checked, making it opt-out rather than opt-in. Terms acceptance, when the restaurant has configured booking policies, shows as a required checkbox with a link to the full terms page. Birthday collection, when enabled, asks for month and day only. No year. The helper text says: \"We'll send you something special to celebrate.\" This is a CRM feature, not a data grab."
+    },
+    {
+      "type": "paragraph",
+      "text": "Validation runs on submit, not on blur. Every error appears inline under its field. A form-level error block appears above the submit button for server-side issues like a slot that was booked by someone else while the guest was typing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-embed-script",
+      "text": "One script tag, any website"
+    },
+    {
+      "type": "paragraph",
+      "text": "The embeddable widget is a single JavaScript file that restaurants add to their site. No npm install. No build step. No framework required. One script tag with a data-slug attribute is the entire integration."
+    },
+    {
+      "type": "paragraph",
+      "text": "The script creates a floating \"Book a Table\" button positioned at the bottom corner of the screen. Clicking it opens a panel containing an iframe that loads the booking page. All configuration passes through HTML data attributes on the script tag: the restaurant slug, brand color, button text, and position (bottom-right, bottom-left, or bottom-center)."
+    },
+    {
+      "type": "paragraph",
+      "text": "The button morphs between two states. When the widget is closed, it shows the Remesa logomark and the button text as a pill shape. When open, it shrinks to a circle with an X close icon. The Remesa logo is inlined as an SVG string directly in the script, so there are zero external asset requests."
+    },
+    {
+      "type": "paragraph",
+      "text": "The panel slides up from below with a subtle scale animation: translateY from 12px to 0 and scale from 0.98 to 1, over 250 milliseconds. The animation uses a double requestAnimationFrame to ensure the browser has committed the starting state before the transition fires. On close, the panel fades out but is never destroyed. The iframe stays in the DOM so guests do not lose their booking progress if they close and reopen the widget mid-flow."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "responsive-without-a-framework",
+      "text": "Responsive without a framework"
+    },
+    {
+      "type": "paragraph",
+      "text": "The embed script handles its own responsive behavior through a window resize listener. On screens wider than 480 pixels, the panel is 400 pixels wide and anchored to the corner. Below 480 pixels, it stretches to fill the viewport width with 8-pixel margins on each side. Panel height is capped at the lesser of 680 pixels or the viewport height minus 104 pixels, ensuring the button remains visible below the panel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Inside the iframe, the widget card itself is capped at 480 pixels wide with 2rem border radius. On mobile, it fills the available width naturally. All touch targets in the booking flow are at least 40 pixels tall, and the party size buttons are 40 by 40 pixels each. The calendar grid cells and time slot buttons are sized for comfortable thumb tapping."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-standalone-page",
+      "text": "The standalone booking page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every restaurant has a website. Not every restaurant wants to embed a script. Remesa generates a standalone booking page at a clean URL for every restaurant: /book/your-restaurant-slug. This is the same widget component, but rendered full-screen on a neutral background instead of inside an iframe overlay."
+    },
+    {
+      "type": "paragraph",
+      "text": "The standalone page includes full SEO metadata, Open Graph tags, and JSON-LD structured data. A restaurant can share this URL on Instagram, print it as a QR code for their menu, or link to it from Google Maps. No website required. No developer required. The booking page exists the moment the onboarding wizard finishes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "five-languages",
+      "text": "Five languages, automatic detection"
+    },
+    {
+      "type": "paragraph",
+      "text": "The widget supports English, Dutch, Spanish, French, and German. Language resolution follows a priority chain: an explicit lang parameter in the embed URL, the browser's Accept-Language header, the restaurant's default language setting, and finally English as a fallback. A Dutch restaurant's widget defaults to Dutch automatically."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only the widget translation namespace is shipped to the client. The rest of the locale file, which includes admin strings, auth strings, and common app strings, stays server-side. Time formatting adapts to the locale: English uses 12-hour format (2:30 PM) while all other supported languages use 24-hour format (14:30). Dates use the browser's native Intl.DateTimeFormat for locale-correct month names and day ordering."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "spam-protection",
+      "text": "Quiet spam protection"
+    },
+    {
+      "type": "paragraph",
+      "text": "The booking form includes a hidden honeypot field named \"website\" that is invisible to human users but attractive to autofill bots. If the field contains any value when the form is submitted, the server returns a fake success response with a fake confirmation ID. The bot believes it completed a booking. The restaurant's database is untouched."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the server side, an in-memory rate limiter caps submissions to 10 per IP address per 60-second window. The availability engine re-verifies the selected time slot at submission time, preventing double-bookings caused by simultaneous requests. And full Zod schema validation runs server-side on every field, even after client-side validation has already passed."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "waitlist-not-dead-end",
+      "text": "Fully booked is not a dead end"
+    },
+    {
+      "type": "paragraph",
+      "text": "When every time slot on a date is taken, the widget does not show an empty screen with a \"sorry\" message. The time section transforms into a waitlist entry flow. The guest picks a preferred time of day (Morning, Afternoon, Evening, or Any Time) and submits their details. They receive a queue position number and an email confirming they are on the list."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is a fundamental product decision. A guest who reaches your booking page and finds it fully booked is still interested in your restaurant. Sending them away with nothing is a lost opportunity. The waitlist captures that demand and gives the restaurant a way to fill cancellations automatically. Unavailability becomes captured interest rather than a dead end."
+    },
+    {
+      "type": "paragraph",
+      "text": "The widget is the front door of every restaurant on Remesa. It has to load fast, work everywhere, look like the restaurant's brand, and handle every edge case gracefully. Most guests will never notice the availability engine running behind the time slots, the honeypot catching spam, or the 150-millisecond delays making transitions feel smooth. That invisibility is the point. When the technology disappears, all that is left is the hospitality."
+    }
+  ]
+}

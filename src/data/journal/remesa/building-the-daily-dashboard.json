@@ -1,0 +1,140 @@
+{
+  "slug": "building-the-daily-dashboard",
+  "title": "How we built the daily dashboard: the first screen a restaurant sees",
+  "excerpt": "A restaurant manager does not sit at a desk analyzing quarterly reports. We built a date-driven dashboard that shows exactly what matters today: covers, arrivals, and the timeline.",
+  "category": "Build Journal",
+  "readTime": 7,
+  "date": "2026-01-21",
+  "seoTitle": "How We Built Remesa's Real-Time Restaurant Dashboard | Vonzie Studio",
+  "seoDescription": "How we designed the Remesa admin dashboard. Four KPI cards, a covers-by-hour chart, real-time Supabase subscriptions, and an AI daily briefing for restaurant managers.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A restaurant manager does not sit at a desk staring at dashboards. They glance at a screen between seating a party and answering the phone. They have maybe 30 seconds. In that window, they need to know: how many covers today, how many are coming in the next hour, and is there anything that needs attention right now. Everything else is noise."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A date-driven dashboard with four KPI cards (total covers, lunch, dinner, pending), a covers-by-hour bar chart, an upcoming reservations list, and an AI-generated daily briefing. All data comes from a single query. Date changes cascade from the URL. Real-time Supabase subscriptions keep everything current without manual refresh."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "date-drives-everything",
+      "text": "The date drives everything"
+    },
+    {
+      "type": "paragraph",
+      "text": "We anchored the dashboard to a single date, stored in the URL as a query parameter using nuqs. When the page loads, it defaults to today. When someone picks a different date in the calendar sidebar, the URL updates, which triggers a React Query refetch, which updates every metric on the page. No button clicks. No \"apply\" step. The URL is the source of truth, which means the dashboard state is bookmarkable and shareable. A manager can send a colleague a link to last Friday's dashboard."
+    },
+    {
+      "type": "paragraph",
+      "text": "The calendar sidebar lives outside the dashboard in the admin shell layout. It is visible on most admin pages and always writes to the same URL parameter. This means switching from the reservations page to the dashboard preserves the selected date. The date cascades across every view in the admin without any cross-component state management."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "four-kpi-cards",
+      "text": "Four numbers at a glance"
+    },
+    {
+      "type": "paragraph",
+      "text": "The top of the dashboard shows four metric cards. Total covers is the sum of party sizes across all active reservations for the selected date. Lunch covers counts everything before 15:00. Dinner covers counts everything at 15:00 and after. Pending shows how many reservations are waiting for confirmation. That last card turns amber when the count is above zero, creating a subtle visual alert that something needs attention."
+    },
+    {
+      "type": "paragraph",
+      "text": "All four metrics are computed entirely client-side from the same reservations query. There is no separate analytics endpoint. The dashboard fetches every reservation for the date, filters by active statuses (pending, confirmed, seated, waitlist, in-option, and completed), and derives the numbers in a useMemo. One query, four metrics, zero additional network requests."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each card shows an icon in a small rounded square, the metric label in monospace uppercase, the number in a large display font with tabular numerals so digits do not shift width, and a detail line underneath. The detail line says things like \"24 reservations\" or \"need confirmation\" to give the number context without requiring the manager to think about what the number means."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "covers-by-hour",
+      "text": "The covers-by-hour chart"
+    },
+    {
+      "type": "paragraph",
+      "text": "Below the KPI cards, a Recharts bar chart shows covers distributed across the day from 10:00 to 22:00. Each bar represents one hour. Lunch hours are colored with the accent tone. Dinner hours use the primary color. The visual split at 15:00 mirrors the KPI cards above, reinforcing the lunch and dinner distinction without any labels or legends."
+    },
+    {
+      "type": "paragraph",
+      "text": "We load the chart via dynamic import with SSR disabled. Recharts uses browser APIs for measurement and rendering, so server-side rendering would produce hydration mismatches. The dynamic import means the chart component only loads on the client, and a clean loading state shows while it arrives. Data is computed in a useMemo that groups reservations by hour and sums party sizes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "upcoming-reservations",
+      "text": "Upcoming reservations"
+    },
+    {
+      "type": "paragraph",
+      "text": "The dashboard shows the next six upcoming reservations: active bookings whose time is at or after the current moment, sorted chronologically. Each row shows the time in monospace, the guest name, a party size badge, and the reservation status. Clicking any row opens the reservation detail panel directly from the dashboard. No page navigation required."
+    },
+    {
+      "type": "paragraph",
+      "text": "Two quick-action buttons sit in the header: \"Walk-in\" and \"New reservation.\" Both open the reservation panel in create mode with the selected date pre-filled. The walk-in button is hidden on mobile to keep the header compact. These buttons exist because the most common action from the dashboard is creating a new reservation, and the manager should not need to navigate to the reservations page to do it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "real-time-updates",
+      "text": "Real-time updates"
+    },
+    {
+      "type": "paragraph",
+      "text": "We wired the dashboard to Supabase Postgres changes on the reservations table, filtered to the current restaurant. When any reservation is inserted, updated, or deleted, the subscription fires and invalidates the React Query cache for reservations. The query automatically refetches, and every metric, chart bar, and upcoming reservation row updates in place. No polling. No manual refresh. A host who creates a walk-in on a tablet sees the dashboard update on the manager's screen within seconds."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-density-calendar",
+      "text": "The density calendar"
+    },
+    {
+      "type": "paragraph",
+      "text": "The calendar sidebar is not a plain date picker. Every day cell shows a background color intensity that represents how many reservations exist on that date. The intensity is computed as a ratio: the day's reservation count divided by the maximum count across all visible days. The color uses CSS color-mix to blend the accent color at a percentage that scales from 10% (nearly empty) to 60% (fully booked). A legend at the bottom shows the gradient from \"Less\" to \"More.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "This density visualization turns the calendar into a heatmap. A manager can see at a glance which days are busy and which have room. Clicking a high-density day loads that date's dashboard immediately. The heatmap data comes from a query that fetches all reservations across all dates, aggregated into a count-per-day map. This is a heavier query than the single-date fetch, but it only runs once per calendar month navigation."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "ai-daily-briefing",
+      "text": "The AI daily briefing"
+    },
+    {
+      "type": "paragraph",
+      "text": "For Pro tier restaurants, we built an AI-generated briefing card that sits at the top of the dashboard. The briefing is fetched from a dedicated API endpoint that takes the restaurant ID and the selected date. It returns a natural-language summary of the day: how many covers to expect, which time slots are busiest, any VIP guests arriving, guests with dietary restrictions to prepare for, and a comparison to the same day last week."
+    },
+    {
+      "type": "paragraph",
+      "text": "The briefing is cached per date with infinite stale time, meaning it only generates once per day and then serves from cache on subsequent visits. A \"Regenerate\" button lets the manager request a fresh briefing if circumstances have changed. On non-Pro tiers, the briefing card still appears at the bottom of the page as a passive upsell, showing what the feature looks like without the actual AI content."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "At-risk guests",
+      "text": "Pro restaurants also see an at-risk guest card on the dashboard. This uses the churn prediction model to count guests with high and medium risk scores. The card shows red and amber dot counts with a link to the full guest list. If no guests are at risk, the card hides entirely rather than showing a zero state. Clean dashboards show what matters, not what does not."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "birthday-prompt",
+      "text": "The birthday prompt"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a restaurant has birthday emails enabled in their loyalty settings but has not yet added birthdays to many guest profiles, a warm gold banner appears on the dashboard. It nudges the manager to start collecting birthday data from guests. The banner is dismissible and stays dismissed per restaurant via localStorage. Once the restaurant has sent enough birthday emails, the prompt disappears permanently. This is a soft onboarding nudge, not a nag. It appears when the feature is enabled but underutilized, and it goes away the moment it is no longer useful."
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed the dashboard to be the first screen a manager sees every morning. It needs to answer three questions in under 30 seconds: how does today look, what is coming up next, and is there anything that needs my attention. Four KPI cards, a visual timeline, an upcoming list, and an optional AI briefing. No tabs, no dropdowns, no configuration. Just the numbers that matter, updated in real time, driven by a single date in the URL."
+    }
+  ]
+}

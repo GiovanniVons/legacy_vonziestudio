@@ -1,0 +1,42 @@
+{
+  "slug": "why-we-will-never-charge-per-cover-fees",
+  "title": "Why we built Remesa without per-cover fees",
+  "excerpt": "Per-cover pricing penalizes restaurant success. When we designed Remesa's business model, flat monthly pricing was non-negotiable -- your growth should never cost you more.",
+  "category": "Industry Insights",
+  "readTime": 6,
+  "date": "2026-03-15",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "The restaurant reservation industry has a pricing problem. The dominant per-cover platforms charge restaurants a fee for every guest they seat. On the surface, this seems fair: you only pay when you get value. But dig deeper, and the model reveals itself as fundamentally misaligned with restaurant interests."
+    },
+    {
+      "type": "paragraph",
+      "text": "A busy 60-seat restaurant seating 150 covers per night, six nights a week, can easily rack up $20,000 to $50,000 in annual per-cover fees. That is money that could go toward better ingredients, higher wages, or a kitchen renovation. Instead, it goes to a technology company for connecting you with guests who, in many cases, already knew your name."
+    },
+    {
+      "type": "paragraph",
+      "text": "The cruelest irony of per-cover pricing is that it penalizes success. The more covers you seat, the more you pay. It is the opposite of economies of scale. A restaurant that doubles its reservations does not get a volume discount; it gets a doubled bill."
+    },
+    {
+      "type": "paragraph",
+      "text": "When we designed Remesa, flat monthly pricing was a non-negotiable principle from day one. Essential starts at 19 euros per month, Grow at 39, Pro at 79. Whether a restaurant seats 50 covers or 500, the bill stays the same. Their growth is their reward, not something we tax."
+    },
+    {
+      "type": "paragraph",
+      "text": "This was more than a pricing decision. It was a design philosophy. We believe restaurant technology should be infrastructure, not a toll booth. You do not pay your electricity company per meal you cook. You should not pay your reservation platform per guest you seat."
+    },
+    {
+      "type": "paragraph",
+      "text": "We also made a deliberate choice to never build a consumer marketplace. Marketplaces create a three-sided dynamic where the platform's interests inevitably diverge from the restaurant's. When a commission-based marketplace runs Google Ads on your restaurant's name and charges you for the resulting booking, they are monetizing your brand. When their loyalty program lets diners earn points at your restaurant and spend them at your competitor, they are building loyalty to the platform, not to you."
+    },
+    {
+      "type": "paragraph",
+      "text": "Remesa is the restaurant's system. Guests book through their widget, on their website, with their branding. The platform never markets to their guests, shares their data, or redirects them elsewhere. When a restaurant exports their data, they get everything. When they leave, their data goes with them."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built Remesa for the long term. If we make restaurant owners successful, we will be successful too. And we will never charge them more for achieving that success."
+    }
+  ]
+}

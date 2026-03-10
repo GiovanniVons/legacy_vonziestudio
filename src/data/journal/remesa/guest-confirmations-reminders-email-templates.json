@@ -1,0 +1,166 @@
+{
+  "slug": "guest-confirmations-reminders-email-templates",
+  "title": "Building Remesa's email engine: confirmations, reminders, and branded templates",
+  "excerpt": "Email is the invisible infrastructure of every reservation system. We built a template engine that sends branded confirmations, timed reminders, and cancellation notices -- all automatically.",
+  "category": "Build Journal",
+  "readTime": 8,
+  "date": "2026-01-25",
+  "seoTitle": "Building Remesa's Email Engine: Confirmations & Reminders | Vonzie Studio",
+  "seoDescription": "How we built the email system behind Remesa. 10 templates via Resend, HMAC-signed manage links, 24-hour reminders, post-visit thank-yous, and loyalty automation.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A restaurant can have the best booking widget in the world, but if the confirmation email looks like it was designed in 2005, the guest will not trust it. And if the reminder does not arrive the day before, no-shows go up. Email is the invisible infrastructure of every reservation system. It is the part nobody notices until it breaks."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "Ten email templates sent via Resend, covering the full reservation lifecycle from confirmation to post-visit thank-you. A stateless HMAC token system for modify and cancel links. A daily reminder cron. Post-visit emails with personalized greetings based on visit history. And a loyalty automation engine that sends birthday, anniversary, and re-engagement emails on schedule."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-template-system",
+      "text": "One service file, ten templates"
+    },
+    {
+      "type": "paragraph",
+      "text": "We centralized all email sending in a single service file. Every template is a function that takes a data object and returns an HTML string. No React components. No templating engine. Just functions that produce inline HTML with inline styles. This keeps the email rendering entirely server-side with zero client-side dependencies. Each template shares the same visual system: the Cinematic Organic off-white background, a white card with rounded corners, and a colored accent bar at the top that signals the email type."
+    },
+    {
+      "type": "paragraph",
+      "text": "The accent bar color carries meaning. Confirmation emails use terracotta. Admin notifications use forest green. Reminders use forest green. Cancellations use a muted gray. Waitlist emails use a gradient from terracotta to green. Post-visit thank-yous use a bright green. Birthday emails use warm gold. Every template is visually distinct at a glance, even before reading the subject line."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-ten-templates",
+      "text": "The ten templates"
+    },
+    {
+      "type": "list",
+      "style": "numbered",
+      "items": [
+        "Guest confirmation. Sent immediately after a booking is created (or after a deposit is authorized, when deposits are required). Shows the date, time, party size, confirmation code, any notes, and a \"Manage Your Reservation\" button.",
+        "Admin notification. Sent to the restaurant email when a new booking comes in. Same booking details, different layout. The accent bar is green to distinguish it from guest-facing emails in a crowded inbox.",
+        "Guest cancellation. Sent when a reservation is cancelled, either by the guest through the manage link or by staff. Includes a \"Make a New Reservation\" button that links back to the booking widget.",
+        "Admin cancellation. Alerts the restaurant that a booking was cancelled. Uses a terracotta accent bar to signal it needs attention.",
+        "Guest reminder. Sent 24 hours before the reservation. Subject line includes the time and restaurant name. Contains the same manage link for last-minute cancellations.",
+        "Waitlist confirmation. Sent when a guest joins the waitlist. Shows their queue position and preferred time of day.",
+        "Waitlist slot available. Sent when staff notify a waitlisted guest that a table has opened up. Contains a direct link to confirm the reservation.",
+        "Deposit charge receipt. Sent when a deposit is captured due to a no-show or late cancellation. Uses an amber accent bar and explains the reason for the charge.",
+        "Post-visit thank-you. Sent a few hours after the meal. Includes a personalized greeting based on visit history and a link to leave a review.",
+        "Loyalty emails (birthday, anniversary, re-engagement). Three template variants with configurable subject lines, message bodies, and offer types. Support replacement tokens like [first name], [offer], and [expiry date]."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-manage-link",
+      "text": "The modify and cancel link"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every confirmation and reminder email includes a \"Manage Your Reservation\" button. We designed a stateless HMAC token system for this. When a booking is created, we generate a token by signing the reservation ID with an HMAC-SHA256 hash. The resulting URL looks like /guest/uuid.signature. No database table. No expiry. No session."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a guest clicks the link, the server splits the token, recomputes the HMAC, and compares it using a timing-safe comparison to prevent timing attacks. If valid, the guest sees their reservation details and a cancel button. If the reservation is in the past or already cancelled, the page shows the appropriate state without an error."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why stateless tokens",
+      "text": "A database-backed token system would require a table, an expiry column, a cleanup job, and a lookup query on every click. The HMAC approach requires zero database storage, never expires, and verifies in microseconds. The tradeoff is that a token cannot be individually revoked. But since the cancel action itself checks the reservation status server-side, a stale token pointing to an already-cancelled reservation simply shows the cancelled state. No harm done."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-reminder-cron",
+      "text": "The reminder cron"
+    },
+    {
+      "type": "paragraph",
+      "text": "We set up a Netlify scheduled function that runs every morning at 10:00 UTC. It calculates tomorrow's date, queries all confirmed and pending reservations for that date that have not already received a reminder, and sends each one a reminder email. A reminder_sent_at timestamp column guarantees exactly-once delivery. If the cron runs twice, the second run finds no unsent reminders and exits cleanly."
+    },
+    {
+      "type": "paragraph",
+      "text": "The cron skips demo restaurants to avoid burning Resend quota on test data. It also skips Essential tier restaurants because reminders are a Grow and Pro feature. Each restaurant can disable reminders entirely in their notification settings. The cron respects all three of these conditions before sending a single email."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "post-visit-emails",
+      "text": "Post-visit thank-yous"
+    },
+    {
+      "type": "paragraph",
+      "text": "A separate cron runs hourly and checks for completed reservations that have not received a post-visit email. The delay between completion and sending is configurable: 2, 3, or 4 hours. The cron also enforces quiet hours between 22:00 and 07:00 in the restaurant's timezone, so guests never receive a thank-you email at midnight."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built the greeting line to personalize based on visit history. First-time guests get \"Thank you for dining with us.\" Guests with two or more visits get \"Great to see you again.\" Five or more visits: \"Welcome back! Thank you for your continued patronage.\" MVP guests get \"One of our most valued guests.\" The personalization is subtle. The guest does not know it is algorithmic. They just know the restaurant remembers them."
+    },
+    {
+      "type": "paragraph",
+      "text": "A 90-day deduplication window prevents the same guest from receiving multiple post-visit emails in a short period. If a regular dines three times in a month, they get one thank-you, not three. The system stamps the first and skips the rest silently."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "loyalty-automation",
+      "text": "Birthday, anniversary, and re-engagement"
+    },
+    {
+      "type": "paragraph",
+      "text": "A third cron runs daily at 6:30 UTC and handles three types of loyalty emails, all Pro tier only. Birthday emails go out a configurable number of days before the guest's birthday (default: 7 days). Anniversary emails celebrate the anniversary of a guest's first visit. Re-engagement emails target guests who have not visited in a configurable dormancy window (default: 90 days)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each type has its own deduplication. Birthday and anniversary emails are deduplicated by calendar year, so a guest receives at most one per year. Re-engagement emails have a cooldown period (default: 180 days) to prevent pestering. The daily send volume is capped per restaurant (default: 20 re-engagement emails per day) to avoid sudden inbox floods when a restaurant first enables the feature."
+    },
+    {
+      "type": "paragraph",
+      "text": "Message bodies support replacement tokens. A restaurant can write \"Happy birthday, [first name]! Enjoy [offer] on us\" and the system replaces [first name] with the guest's name and [offer] with the configured offer text (a free dessert, a percentage discount, or a custom offer). Every loyalty email includes an unsubscribe link in the footer, signed with its own HMAC token scoped to the guest and restaurant."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "deposits-defer-confirmation",
+      "text": "Deposits defer the confirmation"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a restaurant requires deposits, the confirmation email does not send at booking time. The booking is created, but the email is held until the deposit is authorized via Stripe. Only after the payment intent confirms does the system fire both the guest confirmation and the admin notification. This prevents a scenario where a guest receives a confirmation email but their deposit payment fails, leaving them confused about whether their booking is real."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "graceful-failure",
+      "text": "Graceful failure everywhere"
+    },
+    {
+      "type": "paragraph",
+      "text": "We wrapped every email send in a try-catch that logs the error and moves on. The booking API fires confirmation emails with a fire-and-forget pattern: the response returns to the guest immediately, and the email sends asynchronously. If Resend is down, the booking still succeeds. The guest gets their reservation. The email arrives later when the service recovers, or the restaurant confirms manually. Email failures never block the primary booking flow."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the Resend API key is not configured at all, the email service returns silently on every call. This means the entire application works in development without an email provider. No mock server. No test mode. The email layer simply becomes a no-op. When you deploy with a real API key, it activates. This is not a clever abstraction. It is a single null check at the top of every send function."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tier-gating",
+      "text": "Feature gating by tier"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential gets confirmations only. Grow adds reminders. Pro unlocks post-visit emails, loyalty automation, and white-label branding (removing the \"Powered by Remesa\" footer). The gating happens at the cron level, not the template level. The templates themselves are tier-unaware. They render whatever data they receive. The crons decide who receives what."
+    },
+    {
+      "type": "paragraph",
+      "text": "Emails are the thread that holds the reservation experience together. The guest sees a confirmation that looks like it came from the restaurant, not from software. They get a reminder that prevents a forgotten booking. They receive a thank-you that feels personal. And the restaurant never has to think about any of it. The crons run, the templates render, and the emails arrive. Automatically, reliably, and quietly."
+    }
+  ]
+}

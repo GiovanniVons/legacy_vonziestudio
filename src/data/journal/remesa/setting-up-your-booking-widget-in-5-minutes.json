@@ -1,0 +1,42 @@
+{
+  "slug": "setting-up-your-booking-widget-in-5-minutes",
+  "title": "How we made Remesa's booking widget deployable in 5 minutes",
+  "excerpt": "No npm install. No build step. No developer required. We engineered the embed flow so any restaurant owner can go from dashboard to live widget with a single script tag.",
+  "category": "Getting Started",
+  "readTime": 4,
+  "date": "2026-03-05",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "We designed Remesa's booking widget to go live on any website in under 5 minutes. No coding skills required. Here is how the setup flow works."
+    },
+    {
+      "type": "paragraph",
+      "text": "Step 1: Log in to the Remesa dashboard and navigate to Settings, then Booking Widget. The widget preview loads with the restaurant's branding already applied. Colors, logo, and language are pulled from the account settings automatically."
+    },
+    {
+      "type": "paragraph",
+      "text": "Step 2: Customize the widget. Choose between an embedded view (appears inline on the page) or a floating button (appears in the corner of the site). Select the default language and optionally add up to 3 custom questions, like 'Occasion' or 'Dietary requirements'."
+    },
+    {
+      "type": "paragraph",
+      "text": "Step 3: Copy the embed snippet. It is a single line of JavaScript: just one script tag. Click 'Copy Code' and the restaurant is ready to paste."
+    },
+    {
+      "type": "paragraph",
+      "text": "Step 4: Paste the snippet into the website. Whether the restaurant uses WordPress, Squarespace, Wix, or any CMS with a custom code block, the snippet goes into an HTML embed element. For direct HTML editing, it goes just before the closing body tag."
+    },
+    {
+      "type": "paragraph",
+      "text": "Step 5: Publish and test. Visit the website, click the booking button, and make a test reservation. It appears in the Remesa dashboard instantly."
+    },
+    {
+      "type": "paragraph",
+      "text": "That is it. Guests can now book directly from the restaurant's website, 24/7, without phone calls or third-party redirects. We engineered the widget to weigh under 50KB, load instantly, and work on every device."
+    },
+    {
+      "type": "paragraph",
+      "text": "For restaurants without a website, Remesa generates a standalone booking page automatically at a clean URL they can share anywhere: on social media, in emails, or as a QR code on the menu. No website required."
+    }
+  ]
+}

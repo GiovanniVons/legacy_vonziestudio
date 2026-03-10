@@ -1,0 +1,116 @@
+{
+  "slug": "multi-language-widget-five-european-languages",
+  "title": "Engineering Remesa's multi-language widget: five languages, automatic detection",
+  "excerpt": "A Dutch restaurant serves guests from five countries in a single evening. We built the booking widget with automatic language detection and locale-aware formatting across English, Dutch, Spanish, French, and German.",
+  "category": "Build Journal",
+  "readTime": 6,
+  "date": "2026-02-22",
+  "seoTitle": "Engineering Remesa's Multi-Language Booking Widget | Vonzie Studio Build Journal",
+  "seoDescription": "How we built i18n into Remesa's booking widget. Five European languages, automatic detection, widget-only namespace shipping, and locale-aware time and date formatting.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A restaurant in Amsterdam serves guests from the Netherlands, Germany, France, Spain, and the UK in a single evening. Their booking widget needs to speak all five languages without the restaurant lifting a finger. We built Remesa's widget with five fully translated locales and an automatic language resolution chain that picks the right one before the guest sees a single word."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "Full i18n support for English, Dutch, Spanish, French, and German using next-intl. A four-step language resolution chain: explicit URL parameter, browser Accept-Language header, restaurant default language, then English fallback. Only the widget translation namespace ships to the client. Time formatting adapts per locale: 12-hour for English, 24-hour for everyone else."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-resolution-chain",
+      "text": "The language resolution chain"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a guest opens the booking widget, the server resolves the language through a four-step priority chain. First, it checks for an explicit lang parameter in the URL or a data-lang attribute on the embed script tag. If a restaurant forces French by adding data-lang=\"fr\" to their script tag, every guest sees French regardless of their browser settings."
+    },
+    {
+      "type": "paragraph",
+      "text": "If no explicit language is set, the server reads the browser's Accept-Language header. A guest whose browser is configured for German will see the widget in German automatically. If the browser language does not match any of the five supported locales, the chain falls through to the restaurant's default language setting. A Dutch restaurant's widget defaults to Dutch for all unrecognized browsers. If none of these match, English is the final fallback."
+    },
+    {
+      "type": "paragraph",
+      "text": "This chain means a Dutch restaurant's widget works correctly for four different scenarios without any configuration: Dutch guests see Dutch (from the restaurant default), German tourists see German (from their browser), a restaurant that wants to force English can override with a URL parameter, and edge cases fall back to English. The restaurant sets their default language once during setup and the rest is automatic."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "widget-namespace-only",
+      "text": "Only the widget namespace ships to the client"
+    },
+    {
+      "type": "paragraph",
+      "text": "Each locale file contains translations for the entire application: admin interface, auth flows, landing pages, and the booking widget. But the widget is loaded in an iframe on the restaurant's website. Shipping the full locale file would include thousands of strings the guest will never see."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the server, the booking page loads the full locale file, extracts only the widget namespace, and passes that subset to the client provider. The client receives roughly 3KB of widget-specific translations instead of the full file. Admin strings, settings labels, and marketing copy stay server-side. The embed script itself is entirely language-agnostic. It creates a button and an iframe. All language handling happens inside the iframe on the server."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "time-formatting",
+      "text": "Locale-aware time and date formatting"
+    },
+    {
+      "type": "paragraph",
+      "text": "English-speaking guests expect 2:30 PM. Dutch, German, French, and Spanish guests expect 14:30. The time formatting function checks a locale-to-format map: English uses 12-hour time with AM/PM. All other supported languages use 24-hour time. The database stores times in 24-hour format. The conversion happens at the display layer only, so the underlying data is always consistent."
+    },
+    {
+      "type": "paragraph",
+      "text": "Date formatting uses the browser's native Intl.DateTimeFormat with locale-specific tags. English renders \"Sat, Mar 8\" with the month before the day. French renders \"sam. 8 mars\" with the day before the month. German follows the same European convention. The native Intl API handles the ordering, abbreviation, and capitalization rules for each locale without any custom formatting logic."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "widget-customization",
+      "text": "Widget customization beyond language"
+    },
+    {
+      "type": "paragraph",
+      "text": "The widget settings page gives restaurants control over appearance, form fields, and branding. Brand color is selectable from eight curated presets or a custom color picker. The floating button text defaults to \"Book a Table\" but can be changed to anything. The button position offers three options: bottom-right, bottom-left, or bottom-center."
+    },
+    {
+      "type": "paragraph",
+      "text": "Form field toggles control what the guest is asked during booking. Phone can be made optional or required. The special requests textarea can be hidden. Newsletter opt-in and birthday collection can be toggled independently. Each toggle affects the widget form in real time without requiring a code change or a rebuild."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "booking-policies",
+      "text": "Booking policies"
+    },
+    {
+      "type": "paragraph",
+      "text": "Grow and Pro restaurants can configure custom booking policies. A \"terms acceptance\" toggle adds a required checkbox to the booking form with customizable label text and a link to the restaurant's full terms page. When enabled, guests must check the box before they can submit their reservation. The terms text can be written in any language to match the widget's locale."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-embed-script",
+      "text": "The embed script stays simple"
+    },
+    {
+      "type": "paragraph",
+      "text": "The embed script is 259 lines of vanilla JavaScript. No framework. No translation files. No locale logic. It creates a floating button, opens an iframe panel, handles responsive sizing, and manages the open/close animation. All configuration passes through data attributes on the script tag: slug, color, language, button text, and position."
+    },
+    {
+      "type": "paragraph",
+      "text": "The iframe loads the booking page, which is a full Next.js server-rendered page. The server resolves the locale, loads the widget namespace, and renders the booking flow in the correct language. This architecture means the embed script never needs to be updated when we add a new language. The language handling lives entirely in the server-rendered page, not in the script the restaurant embeds on their site."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Tier limits on languages",
+      "text": "Essential tier supports 2 languages. Grow supports all 5. Pro supports up to 10, ready for future expansion. The limit applies to how many languages the restaurant can offer through their widget, not how many exist in the system. A restaurant on Essential can set their default language and one additional option. Upgrading to Grow unlocks the full European set."
+    },
+    {
+      "type": "paragraph",
+      "text": "Internationalization is one of those features that is invisible when it works. A French guest booking at a Dutch restaurant should never have to think about language. They see French because their browser told Remesa they speak French. The time shows 19:30 because that is how French people tell time. The date says \"sam. 8 mars\" because that is how French dates read. Every locale detail is handled before the guest notices there was a decision to make."
+    }
+  ]
+}

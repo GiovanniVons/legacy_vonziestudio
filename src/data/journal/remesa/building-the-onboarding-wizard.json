@@ -1,0 +1,166 @@
+{
+  "slug": "building-the-onboarding-wizard",
+  "title": "Engineering a 5-step onboarding wizard that gets restaurants live in 10 minutes",
+  "excerpt": "Most restaurant software starts with a 30-field form and a demo call. We built Remesa's onboarding to create a live booking page before you finish your coffee.",
+  "category": "Build Journal",
+  "readTime": 7,
+  "date": "2026-01-03",
+  "seoTitle": "Engineering a Restaurant Onboarding Wizard | Vonzie Studio Build Journal",
+  "seoDescription": "How we engineered Remesa's 5-step onboarding wizard for restaurant reservation software. From sign-up to live booking page in under 10 minutes.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Setting up restaurant reservation software should not feel like filing a tax return. Yet most platforms start the relationship with a 30-field form, a mandatory demo call, and a setup period measured in days. We knew from the start that we needed to get a restaurant from sign-up to a live, working booking page in a single sitting."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A 6-step guided wizard that collects your details, lets you pick your plan, configures your hours, previews your branded widget, and creates your entire restaurant setup in one server action. From first click to live booking page in under 10 minutes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "why-the-wizard-exists",
+      "text": "Why the wizard exists"
+    },
+    {
+      "type": "paragraph",
+      "text": "The typical restaurant software onboarding asks you to configure everything upfront: hours, sections, tables, staff accounts, email templates, widget settings. It is thorough, but it is also overwhelming. A restaurant owner who just wants to take online bookings should not need to understand section capacity rules before they can see their first reservation."
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed the wizard around a single principle: get to value fast, refine later. The wizard collects only what is strictly necessary to create a working booking page. Everything else, like table layouts, staff accounts, custom questions, and email templates, can be configured after the restaurant is already live and taking bookings."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-six-steps",
+      "text": "The six steps"
+    },
+    {
+      "type": "paragraph",
+      "text": "The wizard walks through six screens, each focused on one concern. No scrolling through long forms. No tabs. Just a clear sequence with a progress bar that fills as you go."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-1-account",
+      "text": "Step 1: Your name and your restaurant"
+    },
+    {
+      "type": "paragraph",
+      "text": "Two fields. Your name and your restaurant's name. If you signed up with Google or provided your name during registration, these arrive pre-filled. The signed-in email is shown in a read-only pill so you know exactly which account you are setting up. Placeholders are European-coded: \"Jean Dupont\" and \"Le Petit Bistro\", consistent with Remesa's Euro-first positioning."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-2-plan",
+      "text": "Step 2: Choose your plan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Three cards: Essential at EUR 19/month, Grow at EUR 39/month, Pro at EUR 79/month. Each card shows exactly three features so the comparison is instant. Grow is pre-selected and marked \"Most popular\" because it covers the sweet spot for independent restaurants: the website widget, floor plan, waitlist, and guest CRM features that most restaurants need. The copy below the cards reads: \"Start with a 14-day free trial. No credit card required.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "We surface the plan choice early, on step 2 rather than at checkout. This is deliberate. We wanted the user to understand what tier they are trying before they invest time configuring their restaurant. There is no surprise paywall at the end."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-3-details",
+      "text": "Step 3: Restaurant details"
+    },
+    {
+      "type": "paragraph",
+      "text": "Address, city, phone, number of seats, cuisine type, and an optional website URL. The seat count defaults to 30, which is the middle of Remesa's target range for small independents. The cuisine dropdown offers 19 options, from French and Mediterranean to Tapas and Wine Bar, covering the independent restaurant landscape without being exhaustive. The card title reads \"About Le Petit Bistro\" (or whatever you named your restaurant), reflecting your data back at you for the first time."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-4-hours",
+      "text": "Step 4: Opening hours"
+    },
+    {
+      "type": "paragraph",
+      "text": "This is the most complex step, but we worked hard to make it feel simple. Three one-click templates sit at the top: \"Tue-Sun, lunch & dinner\", \"Mon-Sat, dinner only\", and \"Every day, lunch & dinner\". Click one and the entire week fills in. The default template reflects the statistical norm for European independent restaurants: Monday closed, Tuesday through Thursday with lunch from 12:00-14:30 and dinner from 18:00-22:00, Friday and Saturday with later dinner service starting at 18:30 and closing at 23:00, and Sunday as lunch-only."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each day has a toggle switch. Turn on a day and it auto-populates with lunch and dinner slots. You can add up to 3 service periods per day or delete them down to one. Time inputs use the browser's native time picker. If no day is toggled on, the Continue button disables with a clear message: \"At least one day must be open.\""
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-5-widget",
+      "text": "Step 5: Brand your widget"
+    },
+    {
+      "type": "paragraph",
+      "text": "Eight curated color swatches in a grid: Moss, Clay, Navy, Burgundy, Forest, Slate, Plum, and Espresso. These are not random. Every color is a deep, rich, restaurant-appropriate tone. No pastels, no primaries, no corporate blues. Moss, Remesa's brand color, is the default. Below the grid, a custom color picker and hex input let you match your exact brand color."
+    },
+    {
+      "type": "paragraph",
+      "text": "As you tap colors, a live preview updates instantly. It shows a mock booking button reading \"Book a Table at Le Petit Bistro\" in your chosen color, along with a skeleton of the widget interface with your brand color woven through the progress bar and accents. You see what your guests will see before you commit."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-6-ready",
+      "text": "Step 6: You are live"
+    },
+    {
+      "type": "paragraph",
+      "text": "A celebration screen. No more forms. Three buttons: \"Go to Dashboard\", \"Preview Booking Widget\" (opens your public booking page in a new tab), and \"Create Your First Reservation\". This step only appears after the server has confirmed your restaurant was created successfully."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "smart-defaults",
+      "text": "Smart defaults that save time"
+    },
+    {
+      "type": "paragraph",
+      "text": "The wizard is fast because it does not start from zero. The plan is pre-selected to Grow. The seat count defaults to 30. The hours arrive pre-filled with a realistic European restaurant schedule. The brand color defaults to Moss. If your sign-up captured your name, even Step 1 arrives filled in. A restaurant owner who accepts every default can reach Step 6 with about 10 keystrokes: address, city, and phone."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why defaults matter",
+      "text": "Every field that arrives empty is a decision the user has to make. Every field that arrives with a sensible default is a decision they can skip. Good defaults are not laziness. They are a form of empathy for the user's time."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "one-action-four-records",
+      "text": "One action, four records"
+    },
+    {
+      "type": "paragraph",
+      "text": "When you click \"Complete setup\" on Step 5, a single server action fires. It creates four database records: the restaurant itself (with your tier, trial dates, and a unique booking slug), the owner's membership record (with full permissions), a default dining section called \"Main Dining\" (pre-configured with your seat count, 90-minute seating duration, and 15-minute buffer between reservations), and your widget configuration (enabled, branded, positioned at bottom-right)."
+    },
+    {
+      "type": "paragraph",
+      "text": "The booking slug is generated from your restaurant name and collision-proofed. If \"Le Petit Bistro\" is taken, you get \"le-petit-bistro-2\". Trial dates are set to exactly 14 days from creation. The entire process completes in under a second."
+    },
+    {
+      "type": "paragraph",
+      "text": "We fire the server action at Step 5, not Step 6. Step 6 is purely celebratory. If creation fails for any reason, the error appears on the same screen where the user clicked the button, right next to the retry option. No dead-end states."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "guard-rails",
+      "text": "Guard rails at every entry point"
+    },
+    {
+      "type": "paragraph",
+      "text": "The wizard is protected against accidental re-entry. The page itself is a server component that checks your authentication and restaurant membership before any HTML is sent. If you are not signed in, you are redirected to sign-in. If you already have a restaurant, you are redirected to your dashboard. If you somehow complete the wizard in two browser tabs simultaneously, the server action detects the duplicate and returns you to your existing restaurant rather than creating a second one."
+    },
+    {
+      "type": "paragraph",
+      "text": "Onboarding is the first thing a new user touches after signing up. It sets the tone for everything that follows. If it feels clumsy, slow, or confusing, the user assumes the rest of the product will be the same. We built the wizard to feel like a conversation: a few questions, sensible suggestions, and a result you can see immediately. Your restaurant is live before you finish your coffee."
+    }
+  ]
+}

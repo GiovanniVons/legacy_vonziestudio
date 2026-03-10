@@ -1,0 +1,42 @@
+{
+  "slug": "true-cost-of-restaurant-reservation-software-2026",
+  "title": "What we learned comparing 12 reservation platforms before building Remesa",
+  "excerpt": "Before writing a single line of code, we researched the total cost of ownership across 12 platforms. Here is what restaurant owners actually pay -- and the pricing gap we built Remesa to fill.",
+  "category": "Industry Insights",
+  "readTime": 10,
+  "date": "2026-03-10",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "If you have ever tried to compare reservation software pricing, you know the frustration. One platform quotes per-cover fees, another bundles email notifications as an add-on, a third requires a phone call just to learn the price. Transparent pricing is the exception, not the rule."
+    },
+    {
+      "type": "paragraph",
+      "text": "Before we built Remesa, we spent two months researching the actual total cost of ownership for 12 reservation platforms, factoring in monthly fees, per-cover charges, notification costs, add-ons, and hidden fees. Here is what we found."
+    },
+    {
+      "type": "paragraph",
+      "text": "At the budget end, you will find smaller regional platforms offering functional reservation management without per-cover fees, typically ranging from 34 to 177 euros per month. These are honest tools, but they usually lack POS integration, advanced CRM, and marketing automation."
+    },
+    {
+      "type": "paragraph",
+      "text": "The mid-market is where pricing gets confusing. The largest per-cover platforms start around $149 per month, then add $1 to $2 per network cover and additional fees per widget cover. A restaurant seating 3,000 covers per month through a mix of channels can easily pay $400 to $600 per month in total. Other mid-tier platforms start at $249 per month with no per-cover fees, which is a flat cost, but a steep one for a 30-seat cafe."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enterprise platforms in the $499 to $899+ per month range target multi-location operations with advanced CRM, marketing automation, and dedicated account management. These are powerful tools, but wildly out of reach for independent restaurants."
+    },
+    {
+      "type": "paragraph",
+      "text": "The pricing sweet spot for small-to-medium independents sits at $49 to $99 per month flat. Yet remarkably few platforms serve this range well. Most either overshoot it with enterprise features or underdeliver with stripped-down functionality."
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed Remesa for this exact gap. Essential at 19 euros per month, Grow at 39, Pro at 79. No per-cover fees, no notification surcharges, no hidden add-ons. Tiers scale by features, team size, and booking channels, starting at just 19 euros per month with no per-cover fees on any plan."
+    },
+    {
+      "type": "paragraph",
+      "text": "The true cost of reservation software is not just the monthly invoice. It is the per-cover taxes on your success, the hidden fees that nickel-and-dime your confirmations, the contract traps that lock you in when you want to leave, and the data exploitation that turns your guests into someone else's marketing list. This research shaped every pricing decision we made when building Remesa."
+    }
+  ]
+}

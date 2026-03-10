@@ -40,6 +40,15 @@ const Projects = () => {
 
     const projects = [
         {
+            id: 'remesa',
+            title: 'Remesa',
+            client: 'Vonzie Studio',
+            category: 'Restaurant Reservation Platform',
+            tier: 'Vonzie Manager',
+            description: 'A full-stack reservation platform built for independent restaurants. No per-cover fees, no data hoarding, no locked-in contracts. Just elegant flow and intelligent CRM.',
+            image: '/assets/projects/remesa-hero.jpg'
+        },
+        {
             id: 'nagi-kitchen',
             title: 'Nagi Kitchen',
             client: 'Nagi Kitchen (凪)',

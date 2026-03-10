@@ -1,0 +1,122 @@
+{
+  "slug": "smart-waitlists-turning-cancellations-into-filled-tables",
+  "title": "How we designed Remesa's waitlist to turn cancellations into filled tables",
+  "excerpt": "A fully booked restaurant should not mean a dead end for interested guests. We built a smart waitlist that captures demand and automatically fills cancellations.",
+  "category": "Build Journal",
+  "readTime": 6,
+  "date": "2026-02-14",
+  "seoTitle": "How We Designed Remesa's Smart Waitlist for Restaurants | Vonzie Studio Build Journal",
+  "seoDescription": "How we built the waitlist system in Remesa. When all slots are booked, the widget transforms into a waitlist flow. Staff can notify and confirm with one click. Conversion rates are tracked automatically.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A guest visits a booking page on a Friday evening and every slot is taken. Most reservation systems show an empty screen with a \"sorry\" message. The guest leaves. The restaurant never knew they were interested. If a cancellation comes in an hour later, that table sits empty because the demand was lost. When building Remesa, we wanted to capture it instead."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "When every time slot on a date is taken, the booking widget transforms into a waitlist flow. The guest picks a preferred time of day, enters their details, and receives a queue position. Staff see waitlist entries in their reservation list and can promote them with a single \"Notify and Confirm\" button that sends the guest an email and converts the entry to a confirmed reservation."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-widget-transform",
+      "text": "The widget transforms, not breaks"
+    },
+    {
+      "type": "paragraph",
+      "text": "When the availability engine returns zero slots for a selected date, the time section of the booking widget does not show an empty state. It replaces the time slot grid with a waitlist interface. A \"Fully booked\" label appears with a set of four time preference buttons: Morning, Afternoon, Evening, and Any Time. The guest taps their preference and continues to the details form."
+    },
+    {
+      "type": "paragraph",
+      "text": "The details form is identical to the regular booking form. Same fields: name, email, phone, special requests, dietary info. The only visual difference is an amber summary chip at the top showing \"Waitlist\" instead of a specific time, and the submit button reads \"Join waitlist\" instead of \"Confirm reservation.\" The guest fills out the same form they would for a regular booking. The flow feels continuous, not like a fallback."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "not-a-separate-table",
+      "text": "Waitlist entries are reservations"
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed waitlist entries as regular reservation records with a status of \"waitlist\" rather than storing them in a separate table. This is a deliberate architectural choice. It means waitlist entries appear in the reservation list alongside confirmed bookings. They are subject to the same status transition rules. They link to guest profiles in the same way. They show up in analytics in the same pipeline. No separate system to maintain."
+    },
+    {
+      "type": "paragraph",
+      "text": "The preferred time of day is stored in the reservation's notes field, prefixed with a tag like \"[Preferred: evening].\" The time field on the record gets a representative hour: morning maps to 12:00, afternoon to 15:00, evening to 19:00. This gives the entry a sortable timestamp while preserving the guest's actual preference as human-readable text."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "queue-position",
+      "text": "Queue position"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a guest joins the waitlist, the API calculates their position by counting how many existing waitlist entries for the same restaurant and date were created before theirs. Position 1 is the first person who joined. The position is shown prominently on the confirmation screen as a large amber badge and included in the confirmation email. It gives the guest a concrete sense of where they stand without making a promise about whether they will get a table."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-confirmation",
+      "text": "The confirmation experience"
+    },
+    {
+      "type": "paragraph",
+      "text": "After submitting, the widget shows a distinct confirmation screen with an amber icon instead of the usual green check. The heading reads \"You're on the waitlist.\" The queue position badge is centered and prominent. Below it: the date, preferred time, party size, and a reference code. The copy tells the guest: \"We'll notify you by email as soon as a table becomes available. You don't need to do anything.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "The confirmation email follows the same pattern. A queue position badge in the restaurant's brand color, booking details, and a \"Manage Waitlist Entry\" button using the same HMAC-signed token system that powers regular reservation manage links. The guest can cancel their waitlist entry through this link at any time."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "notify-and-confirm",
+      "text": "One-click notify and confirm"
+    },
+    {
+      "type": "paragraph",
+      "text": "In the admin, waitlist entries appear in the reservation list with an amber \"WL\" badge where the time would normally be. Opening the reservation detail panel shows the full entry with all guest details. The panel's footer includes a special \"Notify and Confirm\" button that only appears when the reservation status is \"waitlist.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "Clicking it does two things in one action. First, it promotes the reservation from \"waitlist\" to \"confirmed.\" Second, it sends the guest a \"A table is available!\" email with the date, time, and a link to manage their booking. The button shows a loading spinner during the API call and a success toast when done. One click, two outcomes: the entry is converted and the guest is notified."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why not auto-notify",
+      "text": "We considered automatically notifying the next person on the waitlist when a cancellation comes in. We decided against it. The restaurant might want to hold the slot for a VIP. They might want to offer it to a specific party size that matches the freed table. They might not want to fill it at all if it is too close to service time. Auto-notification removes the restaurant's judgment from the equation. The one-click button keeps the speed while preserving the choice."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "conversion-tracking",
+      "text": "Conversion tracking"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a waitlist entry is promoted to any active status (confirmed, seated, completed), the reservation record is stamped with waitlist_converted = true and a conversion timestamp. This powers the waitlist conversion metric in the analytics dashboard: how many waitlist entries were created in a period, how many converted to actual seatings, and the percentage rate."
+    },
+    {
+      "type": "paragraph",
+      "text": "The metric only appears in analytics when the restaurant has accumulated at least 10 waitlist entries. Below that threshold, the sample size is too small for a meaningful rate. The analytics page compares the current period's conversion rate to the previous period and shows the trend."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "spam-protection",
+      "text": "Spam protection on the waitlist"
+    },
+    {
+      "type": "paragraph",
+      "text": "The waitlist API uses the same protections as the regular booking API. A hidden honeypot field catches bots. If it is filled, the server returns a fake success with a random queue position between 1 and 5. The bot believes it joined a waitlist. The database is untouched. An IP-based rate limiter caps submissions to 10 per minute. And Zod validation runs server-side on every field, even after client-side validation has passed."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built Remesa's waitlist around the belief that a full restaurant is not a dead end but a conversation. The traditional approach is a wall: sorry, we are full, try again tomorrow. Our approach captures the demand: we are full right now, but leave your details and the restaurant will reach out if that changes. Every waitlist entry is captured demand. Every notification is a recovered opportunity. The table that would have sat empty after a cancellation now gets filled, and the guest who thought they missed out gets a pleasant surprise in their inbox."
+    }
+  ]
+}

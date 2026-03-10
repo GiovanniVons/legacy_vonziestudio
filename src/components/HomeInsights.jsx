@@ -3,36 +3,12 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import { allArticles } from '../data/articles';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Taking the first 3 articles from Insights feed
-const latestArticles = [
-    {
-        id: 'website-clarity',
-        title: 'The Restaurant Website Misunderstanding: Marketing vs. The Sales Engine',
-        category: 'Agency Economics',
-        date: 'February 2026',
-        description: 'Stop treating your website like a digital flyer. PR and Instagram are marketing. Your website is the sales engine responsible for converting human attention into booked revenue.',
-        readTime: '6 min read'
-    },
-    {
-        id: 'google-ads-venue-architecture',
-        title: 'Why Spending on Google Ads Without Tier 02 Architecture is Financial Arson',
-        category: 'Agency Economics',
-        date: 'February 2026',
-        description: 'Stop pouring thousands into Google Maps if your website takes 6 seconds to load. Why bespoke web architecture must precede digital advertising.',
-        readTime: '6 min read'
-    },
-    {
-        id: 'three-pillars-restaurant-architecture',
-        title: 'The 3 Non-Negotiable Pillars of Modern Restaurant Architecture',
-        category: 'Infrastructure Strategy',
-        date: 'February 2026',
-        description: 'The ultimate blueprint for hospitality websites. Why zero-friction reservations, native React menus, and aligned aesthetics are the only metrics that matter.',
-        readTime: '6 min read'
-    }
-];
+// Take the 3 most recent articles across all categories
+const latestArticles = allArticles.slice(0, 3);
 
 const HomeInsights = () => {
     const sectionRef = useRef(null);
@@ -106,13 +82,18 @@ const HomeInsights = () => {
                     {latestArticles.map((article) => (
                         <Link
                             key={article.id}
-                            to={`/insights/${article.id}`}
+                            to={article.linkTo}
                             className="home-insight-card group flex flex-col h-full p-8 md:p-10 rounded-[2.5rem] bg-primary/5 border border-primary/10 transition-[background-color,border-color,box-shadow] duration-300 hover:bg-white hover:border-accent/40 hover:shadow-xl"
                         >
                             <div className="flex flex-wrap items-center gap-2 mb-6">
                                 <span className="font-data text-[10px] px-3 py-1 bg-accent border border-accent text-background rounded-full uppercase font-bold tracking-widest shadow-sm">
                                     {article.category}
                                 </span>
+                                {article.type === 'build-journal' && (
+                                    <span className="font-data text-[10px] px-3 py-1 bg-primary/10 border border-primary/20 text-primary rounded-full uppercase font-bold tracking-widest">
+                                        Remesa
+                                    </span>
+                                )}
                             </div>
 
                             <h3 className="font-heading font-bold text-2xl text-primary mb-4 group-hover:text-accent transition-colors leading-[1.1]">
@@ -120,7 +101,7 @@ const HomeInsights = () => {
                             </h3>
 
                             <p className="text-textdark/70 text-sm mb-8 flex-grow line-clamp-3">
-                                {article.description}
+                                {article.excerpt}
                             </p>
 
                             <div className="flex items-center gap-2 font-data text-xs font-bold tracking-widest uppercase text-primary group-hover:text-accent transition-colors mt-auto">

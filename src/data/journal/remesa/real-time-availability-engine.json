@@ -1,0 +1,164 @@
+{
+  "slug": "real-time-availability-engine",
+  "title": "How we engineered Remesa's real-time availability engine",
+  "excerpt": "Every time slot a guest sees must be accurate. We built an availability engine that calculates open slots from overlapping reservations, section capacities, and service periods -- all in under 50 milliseconds.",
+  "category": "Build Journal",
+  "readTime": 9,
+  "date": "2026-01-06",
+  "seoTitle": "Engineering Remesa's Real-Time Availability Engine | Vonzie Studio Build Journal",
+  "seoDescription": "How we engineered the core availability algorithm behind Remesa's restaurant reservation system. Real-time slot calculation, double-booking prevention, and the tradeoffs we made.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "The hardest problem in restaurant reservation software is not the booking form. It is the question that runs silently behind every time slot a guest sees: is this slot actually available? The answer depends on opening hours, special closures, existing reservations, table sizes, section capacity, seating duration, buffer time between seatings, and whether it is a same-day booking. Get any of these wrong and you either double-book a table or hide a slot that was perfectly available."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A real-time availability engine that fires five database queries in parallel, generates candidate time slots from opening hours, checks each slot against every table's occupancy using interval overlap math, and returns results in under 200 milliseconds. No caching on slot data. Availability is always live."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-pipeline",
+      "text": "The pipeline"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a guest picks a date and party size in the booking widget, the widget calls the availability API. That API runs a single function, getAvailableSlots, which does all the work. The function takes three inputs: the restaurant, the date, and the party size. Everything else it figures out on its own."
+    },
+    {
+      "type": "paragraph",
+      "text": "The first thing the function does is fire five database queries simultaneously using Promise.all: the restaurant's settings and timezone, all active sections that accept online reservations, all active tables, any special hour overrides for the requested date, and every non-cancelled reservation on that date. Five queries, one network round-trip. This parallel fetch is the single most important performance decision in the engine. Running these sequentially would multiply latency by five."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "generating-time-slots",
+      "text": "Generating time slots"
+    },
+    {
+      "type": "paragraph",
+      "text": "With the data in hand, the engine determines which time ranges the restaurant is open. This is a three-way branch. If a special hour override exists for the date and marks it as closed, the engine returns an empty array immediately. If the override defines custom hours, those replace the regular schedule entirely. If there is no override, the engine looks up the day of the week in the restaurant's regular opening hours."
+    },
+    {
+      "type": "paragraph",
+      "text": "From those time ranges, the engine generates candidate slots at 30-minute intervals. A dinner window of 18:00 to 22:00 produces eight slots: 18:00, 18:30, 19:00, and so on through 21:30. The final slot is always before closing time, not at it. A restaurant that closes at 22:00 does not offer a 22:00 booking. Restaurants with multiple service windows, like lunch from 12:00 to 14:30 and dinner from 18:00 to 22:00, get slots from both windows independently."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "same-day-cutoff",
+      "text": "The same-day cutoff"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the requested date is today, the engine applies a 30-minute minimum lead time. A guest browsing at 19:45 sees 20:30 as the earliest available slot, not 20:00. This gives the restaurant a minimum buffer to prepare for a last-minute reservation. The cutoff is calculated in minutes from midnight for precise comparison against slot times."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-occupancy-check",
+      "text": "The occupancy check"
+    },
+    {
+      "type": "paragraph",
+      "text": "This is the core of the engine. For every candidate slot, it asks: does at least one table exist that fits this party size and is not already occupied at this time?"
+    },
+    {
+      "type": "paragraph",
+      "text": "The check iterates through every active table in every online-bookable section. For each table, it first verifies the party size fits: the party must be at or below the table's maximum capacity and at or above its minimum. A table that seats 6 will not be offered to a solo diner, and a table that seats 2 will not be offered to a party of 4."
+    },
+    {
+      "type": "paragraph",
+      "text": "Then comes the interval overlap test. Every existing reservation on that table defines an occupied window: from the reservation's start time to the start time plus the section's seating duration plus the buffer between reservations. A reservation at 19:00 in a section with 90-minute seatings and a 15-minute buffer occupies the table until 20:45. A new booking would occupy the table from its start time to its start time plus the seating duration. If these two windows overlap, the table is occupied for that slot."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why the buffer matters",
+      "text": "The buffer is applied to the outgoing reservation, not the incoming one. A 15-minute buffer means the table needs 15 minutes after the previous seating finishes before it can accept a new guest. This is clearing time: resetting the table, changing linens, briefing the next server. Without the buffer, back-to-back reservations would leave zero transition time."
+    },
+    {
+      "type": "paragraph",
+      "text": "The moment a single qualifying table is found for a slot, the engine marks that slot as available and moves to the next one. It does not count how many tables are free. The guest does not need to know that 3 out of 8 tables are open; they need to know that the time works. This early-exit optimization means the engine does the minimum work needed per slot."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "unassigned-reservations",
+      "text": "The fallback for unassigned reservations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every reservation has a table assigned when it is first created. A phone booking taken by a host might just say \"party of 4, 20:00, Friday\" with no table assignment. In a busy service, the host assigns tables on arrival. But the availability engine still needs to account for those covers."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the table-level check fails to find a match, the engine runs a second pass using aggregate capacity. It counts the total covers occupied by overlapping reservations in a section, both assigned and unassigned, and compares that sum against the section's total physical capacity. If the existing covers plus the requested party size fit within total capacity, the slot is marked available."
+    },
+    {
+      "type": "paragraph",
+      "text": "This means the system works correctly even when no tables have been assigned yet. The host can take twenty phone reservations, and the availability engine will correctly prevent overbooking based on raw cover counts alone. Table assignment can happen later without affecting availability accuracy."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-calendar-tradeoff",
+      "text": "The calendar tradeoff"
+    },
+    {
+      "type": "paragraph",
+      "text": "The booking widget has two levels of availability: the calendar (which dates are selectable?) and the time picker (which slots are open on a selected date?). Running the full per-table occupancy check for every day in a month would be extremely expensive: 30 dates times N slots times M tables times K reservations."
+    },
+    {
+      "type": "paragraph",
+      "text": "We made a deliberate tradeoff. The calendar uses a lightweight heuristic: it checks whether the restaurant is open on that day (regular hours or special hours) and whether the date is in the past. It does not check whether the restaurant is fully booked. A day can appear selectable in the calendar even if every slot is filled."
+    },
+    {
+      "type": "paragraph",
+      "text": "The real availability gate is the time picker. When a guest clicks a date, the full slot engine runs and returns either a list of available times or an empty result. If empty, the widget presents the waitlist flow instead of a dead end. This way the calendar loads instantly and the detailed check only runs for the single date the guest actually cares about."
+    },
+    {
+      "type": "paragraph",
+      "text": "The calendar endpoint is cached for 5 minutes at the CDN level. Whether a restaurant is open on Tuesdays does not change minute to minute. The slot endpoint is never cached. Slot availability must always reflect the latest booking state."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "preventing-double-bookings",
+      "text": "Preventing double-bookings at submission"
+    },
+    {
+      "type": "paragraph",
+      "text": "Between a guest selecting a time slot and clicking \"Confirm booking\", several minutes can pass. They fill in their name, email, phone number, and any custom questions. In that window, another guest could book the same last available slot."
+    },
+    {
+      "type": "paragraph",
+      "text": "We handle this with a server-side re-verification. When the booking form is submitted, the API runs getAvailableSlots one final time and checks whether the selected slot is still in the result. If it is not, the guest gets a clear message: \"This time slot is no longer available. Please select another.\" The response is a 409 Conflict, and the widget returns them to the time picker with fresh data."
+    },
+    {
+      "type": "paragraph",
+      "text": "This re-verification adds roughly 100 milliseconds to the booking submission. That is an acceptable price for eliminating double-bookings entirely. The alternative, optimistic locking or database-level reservation holds, would add significant complexity without meaningfully improving the guest experience."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "what-the-guest-sees",
+      "text": "What the guest sees"
+    },
+    {
+      "type": "paragraph",
+      "text": "None of this complexity is visible to the person making a reservation. They pick a party size, tap a date on a calendar where closed days are already greyed out, and see a list of available times grouped into Morning, Afternoon, and Evening. They tap a time, fill in their details, and confirm. The engine does its work in the background, in the time it takes a page to load."
+    },
+    {
+      "type": "paragraph",
+      "text": "If every slot is taken, the widget does not show an empty screen. It offers the waitlist: pick your preferred time of day, leave your details, and the restaurant will notify you if a spot opens up. Unavailability is not a dead end. It is captured demand."
+    },
+    {
+      "type": "paragraph",
+      "text": "The availability engine is the piece of Remesa that no one thinks about when it is working correctly. That is exactly how it should be. A restaurant should never have to manually manage which slots are open. The system should know, in real time, based on the rules the restaurant already defined. Our job was to make that invisible."
+    }
+  ]
+}

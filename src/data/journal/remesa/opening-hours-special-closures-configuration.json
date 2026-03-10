@@ -1,0 +1,126 @@
+{
+  "slug": "opening-hours-special-closures-configuration",
+  "title": "Engineering a three-layer scheduling system for restaurant hours",
+  "excerpt": "A restaurant's schedule is never simple. We built a three-layer configuration system: weekly hours, holiday overrides, and manual closures, resolving from most specific to most general.",
+  "category": "Build Journal",
+  "readTime": 6,
+  "date": "2026-01-29",
+  "seoTitle": "Engineering Remesa's Three-Layer Restaurant Scheduling System | Vonzie Studio",
+  "seoDescription": "How we designed the configuration system behind Remesa's availability engine. Regular opening hours, special closures, sections, tables, and how they connect at query time.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Before the availability engine can decide whether a time slot is open, it needs to know three things: is the restaurant open at all on this date, what are the service windows, and what are the capacity rules for each dining area. These sound like simple questions. They are not. A restaurant that is open Tuesday through Sunday with lunch and dinner has 12 service windows per week. Add a holiday closure, a private event that blocks the terrace, and a New Year's Eve with extended hours, and the configuration space gets complex fast."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A three-layer configuration system. Regular opening hours stored as a JSON object on the restaurant record. Special hours that override regular hours for specific dates. And sections with their own seating duration, buffer time, and capacity. The availability engine reads all three layers at query time and merges them into a single answer: which slots are open."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "regular-hours",
+      "text": "Regular opening hours"
+    },
+    {
+      "type": "paragraph",
+      "text": "We store opening hours as a JSON object inside the restaurant's settings column. Each day of the week maps to a schedule: a toggle for whether the day is open, and up to three time slots. A typical European restaurant might have Monday closed, Tuesday through Thursday with lunch from 12:00 to 14:30 and dinner from 18:00 to 22:00, and Friday and Saturday with a later dinner service running from 18:30 to 23:00."
+    },
+    {
+      "type": "paragraph",
+      "text": "The settings page shows each day as a row with a switch and time inputs. Toggle a day on and it auto-populates with default lunch and dinner slots. The plus button adds a third slot for restaurants with a tea service or late-night menu. Time inputs use the browser's native time picker, which gives mobile users a scrolling wheel and desktop users a formatted field."
+    },
+    {
+      "type": "paragraph",
+      "text": "We chose JSON over a separate table because the shape is fixed: seven days, each with up to three slots. There is no variable-length data. No need for joins. No need for a migration when we add a field. The entire opening hours configuration is a single JSON merge update on the restaurant record."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "special-hours",
+      "text": "Special hours and closures"
+    },
+    {
+      "type": "paragraph",
+      "text": "Regular hours cover the normal week. Special hours cover everything else: holiday closures, private events, extended hours for New Year's Eve, a brunch-only Sunday for Mother's Day. Each special hour record targets a single date and either marks it as fully closed (with a required reason) or provides custom time slots that replace the regular schedule entirely."
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed this with no merging between regular and special hours. If a special hour record exists for a date, it wins completely. The regular hours for that day of the week are ignored. This keeps the logic simple and predictable. A restaurant that wants to add a brunch slot on a Saturday that normally only has lunch and dinner creates a special hour entry with all three slots. They do not need to think about how their override interacts with the base schedule."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each special hour slot can optionally carry its own capacity number. A New Year's Eve dinner at reduced capacity (fewer tables, longer seatings) can set a lower cap per slot without changing the section's permanent configuration. When the capacity field is zero or omitted, the section's default capacity applies."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "The settings page keeps it together",
+      "text": "Opening hours and special hours live on the same settings page, as two cards in a single view. The top card is the weekly schedule. The bottom card lists all special hour entries with date, status (closed or custom hours), and an optional reason. A dialog handles creating and editing entries. Keeping both on one page means the restaurant owner sees the complete picture of their schedule in one place."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "sections",
+      "text": "Sections: the capacity layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "A section is a logical grouping of tables: the main dining room, the terrace, the private room, the bar area. Each section has its own capacity (total seats), seating duration (how long a party typically occupies a table), and buffer time (minutes between seatings for table clearing). These three numbers are what the availability engine uses when checking whether a table is free."
+    },
+    {
+      "type": "paragraph",
+      "text": "We set the default seating duration to 90 minutes and the default buffer to 0 minutes. These are sensible starting points for a typical restaurant. A fine dining restaurant might set 120-minute seatings with a 15-minute buffer. A casual lunch spot might use 60 minutes with no buffer. The numbers are per section, so the terrace can have different timing than the main dining room."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each section also has two boolean flags. \"Active\" controls whether the section appears in the admin at all. \"Accepts online reservations\" controls whether the section's tables show up in the booking widget. A private dining room might be active (staff can assign tables to it) but not accept online reservations (guests cannot book it through the widget). This gives the restaurant granular control over what is bookable online versus what is managed manually."
+    },
+    {
+      "type": "paragraph",
+      "text": "The sections settings page uses Framer Motion drag-and-drop for reordering. Each section row shows its name, capacity, duration, and whether it accepts online bookings. The order matters because it determines the display order in table assignment dropdowns and the floor plan viewer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tables",
+      "text": "Tables: the physical layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tables belong to sections and carry their own properties: a short name (up to 5 characters, like \"T1\" or \"A4\"), a maximum capacity, a minimum capacity (to prevent a table for 6 being offered to a solo diner), a shape (round, square, or rectangular), and a combinable flag for tables that can be merged with neighbors for larger parties."
+    },
+    {
+      "type": "paragraph",
+      "text": "The tables settings page groups tables by section with collapsible groups. Each table row shows its name in monospace, the shape icon, the capacity range, and an inline section selector for quickly moving tables between sections. A bulk operations toolbar appears when tables are selected: move to section, bulk delete, or clear selection."
+    },
+    {
+      "type": "paragraph",
+      "text": "The bulk create dialog is the fastest way to set up a new restaurant. Enter a prefix (\"T\"), a start number (1), an end number (10), pick a section and capacity, and create 10 tables in one action. The dialog shows a live preview of the names that will be created. An auto-name suggestion scans existing tables, finds the most common prefix pattern, and proposes the next number. If the highest table is T7, the suggestion for a new table is T8."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "how-it-connects",
+      "text": "How it all connects at query time"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a guest picks a date and party size in the booking widget, the availability engine fires five parallel queries: the restaurant settings (for opening hours), all active sections that accept online reservations, all active tables, any special hour override for the selected date, and every non-cancelled reservation on that date. Five queries, one round-trip."
+    },
+    {
+      "type": "paragraph",
+      "text": "The engine first checks if a special hour record exists. If it does and marks the date as closed, it returns an empty array immediately. If the special hour provides custom slots, those become the open ranges. If no special hour exists, the engine reads the regular opening hours for the day of the week. From those ranges, it generates candidate time slots at 30-minute intervals."
+    },
+    {
+      "type": "paragraph",
+      "text": "For each candidate slot, the engine checks every table in every online section. A table is available if the party fits within its capacity range and no existing reservation overlaps the slot's time window. The time window is the slot start plus the section's seating duration plus the buffer. If any single table qualifies, the slot is marked available and the engine moves on."
+    },
+    {
+      "type": "paragraph",
+      "text": "Three configuration layers. Three settings pages. One query-time merge that produces a simple list of available times. The restaurant owner sets their hours, defines their sections, creates their tables, and the availability engine handles the rest. We designed the configuration to be where the restaurant describes its physical reality. The engine is where that reality becomes a booking experience."
+    }
+  ]
+}

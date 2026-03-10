@@ -1,0 +1,2307 @@
+[
+  {
+    "slug": "building-the-onboarding-wizard",
+    "title": "Engineering a 5-step onboarding wizard that gets restaurants live in 10 minutes",
+    "excerpt": "Most restaurant software starts with a 30-field form and a demo call. We built Remesa's onboarding to create a live booking page before you finish your coffee.",
+    "category": "Build Journal",
+    "readTime": 7,
+    "date": "2026-01-03",
+    "seoTitle": "Engineering a Restaurant Onboarding Wizard | Vonzie Studio Build Journal",
+    "seoDescription": "How we engineered Remesa's 5-step onboarding wizard for restaurant reservation software. From sign-up to live booking page in under 10 minutes.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Setting up restaurant reservation software should not feel like filing a tax return. Yet most platforms start the relationship with a 30-field form, a mandatory demo call, and a setup period measured in days. We knew from the start that we needed to get a restaurant from sign-up to a live, working booking page in a single sitting."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A 6-step guided wizard that collects your details, lets you pick your plan, configures your hours, previews your branded widget, and creates your entire restaurant setup in one server action. From first click to live booking page in under 10 minutes."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "why-the-wizard-exists",
+        "text": "Why the wizard exists"
+      },
+      {
+        "type": "paragraph",
+        "text": "The typical restaurant software onboarding asks you to configure everything upfront: hours, sections, tables, staff accounts, email templates, widget settings. It is thorough, but it is also overwhelming. A restaurant owner who just wants to take online bookings should not need to understand section capacity rules before they can see their first reservation."
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed the wizard around a single principle: get to value fast, refine later. The wizard collects only what is strictly necessary to create a working booking page. Everything else, like table layouts, staff accounts, custom questions, and email templates, can be configured after the restaurant is already live and taking bookings."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-six-steps",
+        "text": "The six steps"
+      },
+      {
+        "type": "paragraph",
+        "text": "The wizard walks through six screens, each focused on one concern. No scrolling through long forms. No tabs. Just a clear sequence with a progress bar that fills as you go."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-1-account",
+        "text": "Step 1: Your name and your restaurant"
+      },
+      {
+        "type": "paragraph",
+        "text": "Two fields. Your name and your restaurant's name. If you signed up with Google or provided your name during registration, these arrive pre-filled. The signed-in email is shown in a read-only pill so you know exactly which account you are setting up. Placeholders are European-coded: \"Jean Dupont\" and \"Le Petit Bistro\", consistent with Remesa's Euro-first positioning."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-2-plan",
+        "text": "Step 2: Choose your plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Three cards: Essential at EUR 19/month, Grow at EUR 39/month, Pro at EUR 79/month. Each card shows exactly three features so the comparison is instant. Grow is pre-selected and marked \"Most popular\" because it covers the sweet spot for independent restaurants: the website widget, floor plan, waitlist, and guest CRM features that most restaurants need. The copy below the cards reads: \"Start with a 14-day free trial. No credit card required.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "We surface the plan choice early, on step 2 rather than at checkout. This is deliberate. We wanted the user to understand what tier they are trying before they invest time configuring their restaurant. There is no surprise paywall at the end."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-3-details",
+        "text": "Step 3: Restaurant details"
+      },
+      {
+        "type": "paragraph",
+        "text": "Address, city, phone, number of seats, cuisine type, and an optional website URL. The seat count defaults to 30, which is the middle of Remesa's target range for small independents. The cuisine dropdown offers 19 options, from French and Mediterranean to Tapas and Wine Bar, covering the independent restaurant landscape without being exhaustive. The card title reads \"About Le Petit Bistro\" (or whatever you named your restaurant), reflecting your data back at you for the first time."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-4-hours",
+        "text": "Step 4: Opening hours"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is the most complex step, but we worked hard to make it feel simple. Three one-click templates sit at the top: \"Tue-Sun, lunch & dinner\", \"Mon-Sat, dinner only\", and \"Every day, lunch & dinner\". Click one and the entire week fills in. The default template reflects the statistical norm for European independent restaurants: Monday closed, Tuesday through Thursday with lunch from 12:00-14:30 and dinner from 18:00-22:00, Friday and Saturday with later dinner service starting at 18:30 and closing at 23:00, and Sunday as lunch-only."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each day has a toggle switch. Turn on a day and it auto-populates with lunch and dinner slots. You can add up to 3 service periods per day or delete them down to one. Time inputs use the browser's native time picker. If no day is toggled on, the Continue button disables with a clear message: \"At least one day must be open.\""
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-5-widget",
+        "text": "Step 5: Brand your widget"
+      },
+      {
+        "type": "paragraph",
+        "text": "Eight curated color swatches in a grid: Moss, Clay, Navy, Burgundy, Forest, Slate, Plum, and Espresso. These are not random. Every color is a deep, rich, restaurant-appropriate tone. No pastels, no primaries, no corporate blues. Moss, Remesa's brand color, is the default. Below the grid, a custom color picker and hex input let you match your exact brand color."
+      },
+      {
+        "type": "paragraph",
+        "text": "As you tap colors, a live preview updates instantly. It shows a mock booking button reading \"Book a Table at Le Petit Bistro\" in your chosen color, along with a skeleton of the widget interface with your brand color woven through the progress bar and accents. You see what your guests will see before you commit."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "id": "step-6-ready",
+        "text": "Step 6: You are live"
+      },
+      {
+        "type": "paragraph",
+        "text": "A celebration screen. No more forms. Three buttons: \"Go to Dashboard\", \"Preview Booking Widget\" (opens your public booking page in a new tab), and \"Create Your First Reservation\". This step only appears after the server has confirmed your restaurant was created successfully."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "smart-defaults",
+        "text": "Smart defaults that save time"
+      },
+      {
+        "type": "paragraph",
+        "text": "The wizard is fast because it does not start from zero. The plan is pre-selected to Grow. The seat count defaults to 30. The hours arrive pre-filled with a realistic European restaurant schedule. The brand color defaults to Moss. If your sign-up captured your name, even Step 1 arrives filled in. A restaurant owner who accepts every default can reach Step 6 with about 10 keystrokes: address, city, and phone."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why defaults matter",
+        "text": "Every field that arrives empty is a decision the user has to make. Every field that arrives with a sensible default is a decision they can skip. Good defaults are not laziness. They are a form of empathy for the user's time."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "one-action-four-records",
+        "text": "One action, four records"
+      },
+      {
+        "type": "paragraph",
+        "text": "When you click \"Complete setup\" on Step 5, a single server action fires. It creates four database records: the restaurant itself (with your tier, trial dates, and a unique booking slug), the owner's membership record (with full permissions), a default dining section called \"Main Dining\" (pre-configured with your seat count, 90-minute seating duration, and 15-minute buffer between reservations), and your widget configuration (enabled, branded, positioned at bottom-right)."
+      },
+      {
+        "type": "paragraph",
+        "text": "The booking slug is generated from your restaurant name and collision-proofed. If \"Le Petit Bistro\" is taken, you get \"le-petit-bistro-2\". Trial dates are set to exactly 14 days from creation. The entire process completes in under a second."
+      },
+      {
+        "type": "paragraph",
+        "text": "We fire the server action at Step 5, not Step 6. Step 6 is purely celebratory. If creation fails for any reason, the error appears on the same screen where the user clicked the button, right next to the retry option. No dead-end states."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "guard-rails",
+        "text": "Guard rails at every entry point"
+      },
+      {
+        "type": "paragraph",
+        "text": "The wizard is protected against accidental re-entry. The page itself is a server component that checks your authentication and restaurant membership before any HTML is sent. If you are not signed in, you are redirected to sign-in. If you already have a restaurant, you are redirected to your dashboard. If you somehow complete the wizard in two browser tabs simultaneously, the server action detects the duplicate and returns you to your existing restaurant rather than creating a second one."
+      },
+      {
+        "type": "paragraph",
+        "text": "Onboarding is the first thing a new user touches after signing up. It sets the tone for everything that follows. If it feels clumsy, slow, or confusing, the user assumes the rest of the product will be the same. We built the wizard to feel like a conversation: a few questions, sensible suggestions, and a result you can see immediately. Your restaurant is live before you finish your coffee."
+      }
+    ]
+  },
+  {
+    "slug": "real-time-availability-engine",
+    "title": "How we engineered Remesa's real-time availability engine",
+    "excerpt": "Every time slot a guest sees must be accurate. We built an availability engine that calculates open slots from overlapping reservations, section capacities, and service periods -- all in under 50 milliseconds.",
+    "category": "Build Journal",
+    "readTime": 9,
+    "date": "2026-01-06",
+    "seoTitle": "Engineering Remesa's Real-Time Availability Engine | Vonzie Studio Build Journal",
+    "seoDescription": "How we engineered the core availability algorithm behind Remesa's restaurant reservation system. Real-time slot calculation, double-booking prevention, and the tradeoffs we made.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "The hardest problem in restaurant reservation software is not the booking form. It is the question that runs silently behind every time slot a guest sees: is this slot actually available? The answer depends on opening hours, special closures, existing reservations, table sizes, section capacity, seating duration, buffer time between seatings, and whether it is a same-day booking. Get any of these wrong and you either double-book a table or hide a slot that was perfectly available."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A real-time availability engine that fires five database queries in parallel, generates candidate time slots from opening hours, checks each slot against every table's occupancy using interval overlap math, and returns results in under 200 milliseconds. No caching on slot data. Availability is always live."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-pipeline",
+        "text": "The pipeline"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest picks a date and party size in the booking widget, the widget calls the availability API. That API runs a single function, getAvailableSlots, which does all the work. The function takes three inputs: the restaurant, the date, and the party size. Everything else it figures out on its own."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first thing the function does is fire five database queries simultaneously using Promise.all: the restaurant's settings and timezone, all active sections that accept online reservations, all active tables, any special hour overrides for the requested date, and every non-cancelled reservation on that date. Five queries, one network round-trip. This parallel fetch is the single most important performance decision in the engine. Running these sequentially would multiply latency by five."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "generating-time-slots",
+        "text": "Generating time slots"
+      },
+      {
+        "type": "paragraph",
+        "text": "With the data in hand, the engine determines which time ranges the restaurant is open. This is a three-way branch. If a special hour override exists for the date and marks it as closed, the engine returns an empty array immediately. If the override defines custom hours, those replace the regular schedule entirely. If there is no override, the engine looks up the day of the week in the restaurant's regular opening hours."
+      },
+      {
+        "type": "paragraph",
+        "text": "From those time ranges, the engine generates candidate slots at 30-minute intervals. A dinner window of 18:00 to 22:00 produces eight slots: 18:00, 18:30, 19:00, and so on through 21:30. The final slot is always before closing time, not at it. A restaurant that closes at 22:00 does not offer a 22:00 booking. Restaurants with multiple service windows, like lunch from 12:00 to 14:30 and dinner from 18:00 to 22:00, get slots from both windows independently."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "same-day-cutoff",
+        "text": "The same-day cutoff"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the requested date is today, the engine applies a 30-minute minimum lead time. A guest browsing at 19:45 sees 20:30 as the earliest available slot, not 20:00. This gives the restaurant a minimum buffer to prepare for a last-minute reservation. The cutoff is calculated in minutes from midnight for precise comparison against slot times."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-occupancy-check",
+        "text": "The occupancy check"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is the core of the engine. For every candidate slot, it asks: does at least one table exist that fits this party size and is not already occupied at this time?"
+      },
+      {
+        "type": "paragraph",
+        "text": "The check iterates through every active table in every online-bookable section. For each table, it first verifies the party size fits: the party must be at or below the table's maximum capacity and at or above its minimum. A table that seats 6 will not be offered to a solo diner, and a table that seats 2 will not be offered to a party of 4."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then comes the interval overlap test. Every existing reservation on that table defines an occupied window: from the reservation's start time to the start time plus the section's seating duration plus the buffer between reservations. A reservation at 19:00 in a section with 90-minute seatings and a 15-minute buffer occupies the table until 20:45. A new booking would occupy the table from its start time to its start time plus the seating duration. If these two windows overlap, the table is occupied for that slot."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why the buffer matters",
+        "text": "The buffer is applied to the outgoing reservation, not the incoming one. A 15-minute buffer means the table needs 15 minutes after the previous seating finishes before it can accept a new guest. This is clearing time: resetting the table, changing linens, briefing the next server. Without the buffer, back-to-back reservations would leave zero transition time."
+      },
+      {
+        "type": "paragraph",
+        "text": "The moment a single qualifying table is found for a slot, the engine marks that slot as available and moves to the next one. It does not count how many tables are free. The guest does not need to know that 3 out of 8 tables are open; they need to know that the time works. This early-exit optimization means the engine does the minimum work needed per slot."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "unassigned-reservations",
+        "text": "The fallback for unassigned reservations"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every reservation has a table assigned when it is first created. A phone booking taken by a host might just say \"party of 4, 20:00, Friday\" with no table assignment. In a busy service, the host assigns tables on arrival. But the availability engine still needs to account for those covers."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the table-level check fails to find a match, the engine runs a second pass using aggregate capacity. It counts the total covers occupied by overlapping reservations in a section, both assigned and unassigned, and compares that sum against the section's total physical capacity. If the existing covers plus the requested party size fit within total capacity, the slot is marked available."
+      },
+      {
+        "type": "paragraph",
+        "text": "This means the system works correctly even when no tables have been assigned yet. The host can take twenty phone reservations, and the availability engine will correctly prevent overbooking based on raw cover counts alone. Table assignment can happen later without affecting availability accuracy."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-calendar-tradeoff",
+        "text": "The calendar tradeoff"
+      },
+      {
+        "type": "paragraph",
+        "text": "The booking widget has two levels of availability: the calendar (which dates are selectable?) and the time picker (which slots are open on a selected date?). Running the full per-table occupancy check for every day in a month would be extremely expensive: 30 dates times N slots times M tables times K reservations."
+      },
+      {
+        "type": "paragraph",
+        "text": "We made a deliberate tradeoff. The calendar uses a lightweight heuristic: it checks whether the restaurant is open on that day (regular hours or special hours) and whether the date is in the past. It does not check whether the restaurant is fully booked. A day can appear selectable in the calendar even if every slot is filled."
+      },
+      {
+        "type": "paragraph",
+        "text": "The real availability gate is the time picker. When a guest clicks a date, the full slot engine runs and returns either a list of available times or an empty result. If empty, the widget presents the waitlist flow instead of a dead end. This way the calendar loads instantly and the detailed check only runs for the single date the guest actually cares about."
+      },
+      {
+        "type": "paragraph",
+        "text": "The calendar endpoint is cached for 5 minutes at the CDN level. Whether a restaurant is open on Tuesdays does not change minute to minute. The slot endpoint is never cached. Slot availability must always reflect the latest booking state."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "preventing-double-bookings",
+        "text": "Preventing double-bookings at submission"
+      },
+      {
+        "type": "paragraph",
+        "text": "Between a guest selecting a time slot and clicking \"Confirm booking\", several minutes can pass. They fill in their name, email, phone number, and any custom questions. In that window, another guest could book the same last available slot."
+      },
+      {
+        "type": "paragraph",
+        "text": "We handle this with a server-side re-verification. When the booking form is submitted, the API runs getAvailableSlots one final time and checks whether the selected slot is still in the result. If it is not, the guest gets a clear message: \"This time slot is no longer available. Please select another.\" The response is a 409 Conflict, and the widget returns them to the time picker with fresh data."
+      },
+      {
+        "type": "paragraph",
+        "text": "This re-verification adds roughly 100 milliseconds to the booking submission. That is an acceptable price for eliminating double-bookings entirely. The alternative, optimistic locking or database-level reservation holds, would add significant complexity without meaningfully improving the guest experience."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "what-the-guest-sees",
+        "text": "What the guest sees"
+      },
+      {
+        "type": "paragraph",
+        "text": "None of this complexity is visible to the person making a reservation. They pick a party size, tap a date on a calendar where closed days are already greyed out, and see a list of available times grouped into Morning, Afternoon, and Evening. They tap a time, fill in their details, and confirm. The engine does its work in the background, in the time it takes a page to load."
+      },
+      {
+        "type": "paragraph",
+        "text": "If every slot is taken, the widget does not show an empty screen. It offers the waitlist: pick your preferred time of day, leave your details, and the restaurant will notify you if a spot opens up. Unavailability is not a dead end. It is captured demand."
+      },
+      {
+        "type": "paragraph",
+        "text": "The availability engine is the piece of Remesa that no one thinks about when it is working correctly. That is exactly how it should be. A restaurant should never have to manually manage which slots are open. The system should know, in real time, based on the rules the restaurant already defined. Our job was to make that invisible."
+      }
+    ]
+  },
+  {
+    "slug": "building-the-booking-widget-flow",
+    "title": "Designing a booking flow guests actually complete: Remesa's 6-step widget",
+    "excerpt": "A booking form should feel like a conversation, not a tax return. We designed an accordion-based widget that fits on any website, works in five languages, and weighs under 50KB.",
+    "category": "Build Journal",
+    "readTime": 8,
+    "date": "2026-01-10",
+    "seoTitle": "Designing Remesa's Embeddable Booking Widget | Vonzie Studio Build Journal",
+    "seoDescription": "How we designed and built Remesa's embeddable booking widget. Accordion-based flow, five languages, anti-spam protection, and a 50KB bundle target.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Most online reservation forms present the guest with a wall of fields: date, time, party size, name, email, phone, special requests, terms and conditions. All visible at once. All demanding attention simultaneously. For the guest, it feels like filling out a government form to eat dinner. We wanted the booking experience to feel like a short conversation: one question at a time, with each answer leading naturally to the next."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "An accordion-based booking widget that guides guests through party size, date, and time selection in three auto-advancing panels, then collects their details and confirms the reservation. It embeds on any website with a single script tag, works in five languages, and includes built-in spam protection."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-accordion-flow",
+        "text": "The accordion flow"
+      },
+      {
+        "type": "paragraph",
+        "text": "The first step of the widget contains three collapsible sections: Guests, Date, and Time. They open in sequence. The Guests section is open when the widget loads. After the guest picks a party size (quick-select buttons for 1 through 8, or a stepper for groups up to 20), the Date section auto-opens after a 150-millisecond delay. That delay is deliberate. It gives the button's visual feedback time to complete before the next panel animates in. Without it, the transition feels rushed."
+      },
+      {
+        "type": "paragraph",
+        "text": "The date section shows a calendar grid computed entirely client-side. Days where the restaurant is closed are greyed out. Past dates are blocked. Today's date gets an underline as a visual anchor. Navigating between months fetches fresh availability data from the server, cached for five minutes at the CDN level. When the guest picks a date, the time section auto-opens with the same 150-millisecond courtesy delay."
+      },
+      {
+        "type": "paragraph",
+        "text": "The time section groups available slots into Morning, Afternoon, and Evening. Periods with no available slots are simply omitted. While the data loads, three skeleton rows pulse to indicate content is arriving. If every slot is taken, the section transforms into a waitlist flow instead of showing an empty state."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sections cannot be opened out of order. A guest cannot jump to Time without first selecting both a party size and a date. Completed sections collapse and show their selected values in the header, so the guest always sees a summary of what they have chosen."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "The CSS grid animation trick",
+        "text": "The accordion expand and collapse animation uses CSS grid-template-rows transitioning between 0fr and 1fr. This produces a smooth height animation without measuring the element's actual height in JavaScript. No max-height hacks, no layout thrashing. The transition runs at 300ms with a cubic-bezier easing curve."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-details-form",
+        "text": "The details form"
+      },
+      {
+        "type": "paragraph",
+        "text": "After selecting guests, date, and time, a summary chip appears at the top of the next screen showing the selections. The form collects name, email, phone (optionally required), special requests, and dietary needs or allergies. If the restaurant has configured custom questions (like \"Occasion\" or \"High chair needed?\"), those render dynamically based on their type: text input, textarea, dropdown, or checkbox."
+      },
+      {
+        "type": "paragraph",
+        "text": "The newsletter opt-in checkbox defaults to checked, making it opt-out rather than opt-in. Terms acceptance, when the restaurant has configured booking policies, shows as a required checkbox with a link to the full terms page. Birthday collection, when enabled, asks for month and day only. No year. The helper text says: \"We'll send you something special to celebrate.\" This is a CRM feature, not a data grab."
+      },
+      {
+        "type": "paragraph",
+        "text": "Validation runs on submit, not on blur. Every error appears inline under its field. A form-level error block appears above the submit button for server-side issues like a slot that was booked by someone else while the guest was typing."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-embed-script",
+        "text": "One script tag, any website"
+      },
+      {
+        "type": "paragraph",
+        "text": "The embeddable widget is a single JavaScript file that restaurants add to their site. No npm install. No build step. No framework required. One script tag with a data-slug attribute is the entire integration."
+      },
+      {
+        "type": "paragraph",
+        "text": "The script creates a floating \"Book a Table\" button positioned at the bottom corner of the screen. Clicking it opens a panel containing an iframe that loads the booking page. All configuration passes through HTML data attributes on the script tag: the restaurant slug, brand color, button text, and position (bottom-right, bottom-left, or bottom-center)."
+      },
+      {
+        "type": "paragraph",
+        "text": "The button morphs between two states. When the widget is closed, it shows the Remesa logomark and the button text as a pill shape. When open, it shrinks to a circle with an X close icon. The Remesa logo is inlined as an SVG string directly in the script, so there are zero external asset requests."
+      },
+      {
+        "type": "paragraph",
+        "text": "The panel slides up from below with a subtle scale animation: translateY from 12px to 0 and scale from 0.98 to 1, over 250 milliseconds. The animation uses a double requestAnimationFrame to ensure the browser has committed the starting state before the transition fires. On close, the panel fades out but is never destroyed. The iframe stays in the DOM so guests do not lose their booking progress if they close and reopen the widget mid-flow."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "responsive-without-a-framework",
+        "text": "Responsive without a framework"
+      },
+      {
+        "type": "paragraph",
+        "text": "The embed script handles its own responsive behavior through a window resize listener. On screens wider than 480 pixels, the panel is 400 pixels wide and anchored to the corner. Below 480 pixels, it stretches to fill the viewport width with 8-pixel margins on each side. Panel height is capped at the lesser of 680 pixels or the viewport height minus 104 pixels, ensuring the button remains visible below the panel."
+      },
+      {
+        "type": "paragraph",
+        "text": "Inside the iframe, the widget card itself is capped at 480 pixels wide with 2rem border radius. On mobile, it fills the available width naturally. All touch targets in the booking flow are at least 40 pixels tall, and the party size buttons are 40 by 40 pixels each. The calendar grid cells and time slot buttons are sized for comfortable thumb tapping."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-standalone-page",
+        "text": "The standalone booking page"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every restaurant has a website. Not every restaurant wants to embed a script. Remesa generates a standalone booking page at a clean URL for every restaurant: /book/your-restaurant-slug. This is the same widget component, but rendered full-screen on a neutral background instead of inside an iframe overlay."
+      },
+      {
+        "type": "paragraph",
+        "text": "The standalone page includes full SEO metadata, Open Graph tags, and JSON-LD structured data. A restaurant can share this URL on Instagram, print it as a QR code for their menu, or link to it from Google Maps. No website required. No developer required. The booking page exists the moment the onboarding wizard finishes."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "five-languages",
+        "text": "Five languages, automatic detection"
+      },
+      {
+        "type": "paragraph",
+        "text": "The widget supports English, Dutch, Spanish, French, and German. Language resolution follows a priority chain: an explicit lang parameter in the embed URL, the browser's Accept-Language header, the restaurant's default language setting, and finally English as a fallback. A Dutch restaurant's widget defaults to Dutch automatically."
+      },
+      {
+        "type": "paragraph",
+        "text": "Only the widget translation namespace is shipped to the client. The rest of the locale file, which includes admin strings, auth strings, and common app strings, stays server-side. Time formatting adapts to the locale: English uses 12-hour format (2:30 PM) while all other supported languages use 24-hour format (14:30). Dates use the browser's native Intl.DateTimeFormat for locale-correct month names and day ordering."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "spam-protection",
+        "text": "Quiet spam protection"
+      },
+      {
+        "type": "paragraph",
+        "text": "The booking form includes a hidden honeypot field named \"website\" that is invisible to human users but attractive to autofill bots. If the field contains any value when the form is submitted, the server returns a fake success response with a fake confirmation ID. The bot believes it completed a booking. The restaurant's database is untouched."
+      },
+      {
+        "type": "paragraph",
+        "text": "On the server side, an in-memory rate limiter caps submissions to 10 per IP address per 60-second window. The availability engine re-verifies the selected time slot at submission time, preventing double-bookings caused by simultaneous requests. And full Zod schema validation runs server-side on every field, even after client-side validation has already passed."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "waitlist-not-dead-end",
+        "text": "Fully booked is not a dead end"
+      },
+      {
+        "type": "paragraph",
+        "text": "When every time slot on a date is taken, the widget does not show an empty screen with a \"sorry\" message. The time section transforms into a waitlist entry flow. The guest picks a preferred time of day (Morning, Afternoon, Evening, or Any Time) and submits their details. They receive a queue position number and an email confirming they are on the list."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a fundamental product decision. A guest who reaches your booking page and finds it fully booked is still interested in your restaurant. Sending them away with nothing is a lost opportunity. The waitlist captures that demand and gives the restaurant a way to fill cancellations automatically. Unavailability becomes captured interest rather than a dead end."
+      },
+      {
+        "type": "paragraph",
+        "text": "The widget is the front door of every restaurant on Remesa. It has to load fast, work everywhere, look like the restaurant's brand, and handle every edge case gracefully. Most guests will never notice the availability engine running behind the time slots, the honeypot catching spam, or the 150-millisecond delays making transitions feel smooth. That invisibility is the point. When the technology disappears, all that is left is the hospitality."
+      }
+    ]
+  },
+  {
+    "slug": "reservation-status-lifecycle",
+    "title": "Designing the reservation lifecycle: why Remesa has nine statuses",
+    "excerpt": "Pending, confirmed, seated, completed, cancelled, no-show, waitlisted, late, and rejected. We studied how restaurants actually manage their books and built a state machine around their reality.",
+    "category": "Build Journal",
+    "readTime": 6,
+    "date": "2026-01-14",
+    "seoTitle": "Designing Remesa's Reservation Lifecycle | Vonzie Studio Build Journal",
+    "seoDescription": "How we designed the nine-status reservation lifecycle behind Remesa. Strict transition graph, automatic side effects, and an optimistic UI for restaurant hosts.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A reservation is not a static record. It is a living thing that moves through states: it starts as a booking, gets confirmed, turns into a seated guest, and either completes or does not. Some bookings get cancelled. Some guests never show up. Some reservations are tentative holds that might become real or might evaporate. Any system that treats reservations as simple yes-or-no records will fail the moment a real Friday night happens."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-nine-statuses",
+        "text": "The nine statuses"
+      },
+      {
+        "type": "paragraph",
+        "text": "We landed on nine statuses after studying how restaurants actually manage their books. Each status has a clear operational meaning and a distinct visual treatment in the admin interface."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Pending. A new online booking that the restaurant has not yet acknowledged. This is the default for every guest-initiated reservation.",
+          "Confirmed. The restaurant has acknowledged the booking. The guest can expect their table.",
+          "In Option. A tentative hold. Staff use this when they need to check something before confirming: a large party's logistics, a deposit requirement, or table availability for a specific request.",
+          "Waitlist. The date is fully booked. The guest is queued and will be notified if a spot opens.",
+          "Seated. The guest has arrived and is physically at a table. This triggers a visit counter increment on the guest profile.",
+          "Completed. The meal is finished. This is a terminal state. No further transitions.",
+          "Cancelled. The booking was cancelled by the guest or the restaurant. Can be reactivated back to pending if circumstances change.",
+          "No Show. The guest did not arrive. Triggers a no-show counter increment. Can be reversed to pending if the guest contacts the restaurant with an explanation.",
+          "Spam. A fraudulent or fake booking. Terminal state. No transitions out."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-transition-graph",
+        "text": "The transition graph"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every status can transition to every other status. A seated guest cannot go back to pending. A completed reservation cannot become a no-show. We encoded these rules in a strict transition graph: pending can move to confirmed, cancelled, spam, or in-option. Confirmed can move to seated, cancelled, no-show, or in-option. Seated can only move to completed. Completed and spam are terminal states with no outbound transitions."
+      },
+      {
+        "type": "paragraph",
+        "text": "The graph is enforced both in the UI and on the server. The status badge in the reservation list is interactive: clicking it opens a dropdown showing only the valid transitions for the current status. If a status has no valid transitions, the badge renders as non-interactive. On the server, attempting an invalid transition returns an error. The UI never presents an illegal option, but the server validates independently as a safety net."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why cancelled and no-show are not terminal",
+        "text": "Both cancelled and no-show can transition back to pending. A guest who cancelled might call back to reinstate their booking. A no-show might contact the restaurant the next day with an explanation. Making these reversible gives staff the flexibility to handle real-world situations without creating a new reservation from scratch."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "automatic-side-effects",
+        "text": "Automatic side effects"
+      },
+      {
+        "type": "paragraph",
+        "text": "Certain status changes trigger actions beyond updating the reservation record. When a reservation moves to \"seated,\" the linked guest's visit counter increments via a database function. If the guest has now been seated three or more times, they are automatically promoted to MVP status on their guest profile. When a reservation moves to \"no-show,\" the guest's no-show counter increments. When a reservation is cancelled, the cancellation timestamp is recorded. When a waitlisted reservation is converted to any active status, the waitlist conversion is timestamped."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every status change also fires an outbound webhook event for restaurants that have webhook endpoints configured. Cancellations and no-shows emit a dedicated \"reservation.cancelled\" event type. All other transitions emit \"reservation.updated.\" This means external systems like POS integrations or Slack notifications can react to status changes in real time."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-list-view",
+        "text": "The reservation list"
+      },
+      {
+        "type": "paragraph",
+        "text": "The reservations page shows every booking for the selected date, sorted by time. The header displays the full date, the total count, and how many are visible after filtering. Four filter controls sit below: a text search that matches against guest name, email, and phone; a multi-select status filter; a source filter (online, phone, walk-in, Google); and a section filter when the restaurant has multiple dining areas."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each reservation row shows the booking time in monospace, the guest name with a party size badge, the assigned table and section (when set), any color-coded labels, star and flag toggles, and the interactive status badge. Clicking anywhere on the row opens the detail panel. Clicking the star, flag, or status badge does not open the panel. Those are direct inline actions with their own click handlers that stop event propagation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Status updates from the list are optimistic. When staff click a status badge and select a new status, the UI updates immediately without waiting for the server response. If the server rejects the transition, the UI silently reverts to the previous state. On a busy night, the difference between a 200-millisecond wait and an instant update is the difference between a smooth workflow and a frustrating one."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "manual-entry",
+        "text": "Walk-ins and phone bookings"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every booking comes from the internet. A host answering the phone or greeting a walk-in needs to create a reservation from the admin without a guest going through the widget. The \"Walk-in\" button in the list header opens the reservation panel in create mode with smart defaults: the date is today, the time is rounded to the nearest 15 minutes, party size is 2, source is set to \"walk-in,\" and the status is automatically set to \"confirmed\" rather than \"pending\" since staff-created bookings do not need manual confirmation."
+      },
+      {
+        "type": "paragraph",
+        "text": "The guest field includes autocomplete. As soon as the host types two characters, a dropdown appears with matching guest profiles from the CRM. Selecting an existing guest auto-fills their name, email, and phone. If the guest has allergies or dietary restrictions on file, an amber warning banner appears immediately below the guest section so the host can brief the kitchen. If no match is found, a new guest profile is created automatically when the reservation is saved."
+      },
+      {
+        "type": "paragraph",
+        "text": "The floor plan manager has its own walk-in shortcut. Tapping an empty table opens a minimal two-field dialog: guest name (pre-filled with \"Walk-in\") and party size. Confirming creates the reservation with status set directly to \"seated\" since the guest is already physically at the table. This is the fastest path from an arriving guest to a tracked reservation: two taps and a number."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-detail-panel",
+        "text": "The detail panel"
+      },
+      {
+        "type": "paragraph",
+        "text": "Clicking any reservation row opens a slide-over panel from the right side. The panel shows everything about the reservation in a single scrollable view: the linked guest with their profile data, allergy warnings, date and time pickers, party size, table assignment (with a toggle between a list view and a floor plan viewer), source and status selectors, star and flag toggles, deposit status when applicable, and a notes section with quick-tag buttons and color-coded labels."
+      },
+      {
+        "type": "paragraph",
+        "text": "Table assignment offers two modes. The list view is a pair of dropdown selects: pick a section, then pick a table within that section. The floor plan view loads the restaurant's visual floor plan in a compact 250-pixel-tall viewer. Tapping a table on the floor plan sets both the table and section in one action. Both modes update the same underlying fields."
+      },
+      {
+        "type": "paragraph",
+        "text": "The panel handles both editing existing reservations and creating new ones. The mode is determined by a single Zustand store value: if a reservation ID is set, it is edit mode; if not, it is create mode. This means the panel can be opened from anywhere in the admin: the reservation list, the floor plan manager, or the dashboard's quick-action buttons. One component, one store call, consistent behavior everywhere."
+      },
+      {
+        "type": "paragraph",
+        "text": "Nine statuses might seem like a lot for a reservation system. But every one of them exists because a restaurant asked for it, or because a real scenario demanded it. \"In Option\" exists because a party of 12 called and the manager needs to check if two tables can be combined before committing. \"Spam\" exists because bots will find any public booking form. The status system does not just track where a reservation is. It gives the restaurant a shared language for describing what is happening on their floor, in their books, and with their guests."
+      }
+    ]
+  },
+  {
+    "slug": "reservation-detail-panel",
+    "title": "Building Remesa's reservation panel: one component, two modes, zero page loads",
+    "excerpt": "Every piece of information a host needs about a booking lives in a single slide-over panel. We built it to handle both viewing and editing without a single page navigation.",
+    "category": "Build Journal",
+    "readTime": 5,
+    "date": "2026-01-17",
+    "seoTitle": "Building Remesa's Reservation Detail Panel | Vonzie Studio Build Journal",
+    "seoDescription": "How we built a slide-over detail panel for Remesa's restaurant reservations. Guest search, allergy warnings, floor plan integration, and progressive disclosure in a single component.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A reservation row in a list can show the essentials: time, guest name, party size, status. But the moment a host needs to check a dietary restriction, reassign a table, add a note, or capture a deposit, they need the full picture. The question is where to put it. A separate page means losing context. A modal blocks the view. We chose a slide-over panel: it opens from the right, covers a third of the screen, and the reservation list stays visible underneath."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A 1200-line slide-over panel built on Radix Sheet that handles both creating new reservations and editing existing ones. It includes guest search with autocomplete, allergy warnings, date and time pickers filtered by restaurant hours, table assignment with an embedded floor plan viewer, deposit tracking, notes with quick tags and colored labels, and a footer that adapts its buttons based on the reservation state."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "one-component-two-modes",
+        "text": "One component, two modes"
+      },
+      {
+        "type": "paragraph",
+        "text": "The panel operates in two modes determined by a single value in a Zustand store. If a reservation ID is set, the panel opens in edit mode and fetches the existing data. If no ID is set, it opens in create mode with smart defaults: today's date, the nearest 15-minute time slot, party size of 2, and the source set to whichever entry point triggered the open. This means the same component can be opened from the reservation list, the floor plan manager, the dashboard quick-action buttons, or the walk-in shortcut. One store call, consistent behavior everywhere."
+      },
+      {
+        "type": "paragraph",
+        "text": "The entire form is managed by React Hook Form with a Zod schema that validates every field. The schema is the same in both modes. In edit mode, the form is pre-filled with the existing reservation data. In create mode, it starts with the defaults. The submit handler checks the mode and calls either the create or update mutation accordingly."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-guest-section",
+        "text": "The guest section"
+      },
+      {
+        "type": "paragraph",
+        "text": "The top of the panel is dedicated to the guest. In create mode, it shows a search input. As the host types, a debounced query fires after 300 milliseconds and returns matching guest profiles from the CRM. The dropdown shows the guest's name, email, and phone so the host can pick the right person quickly. Selecting a match auto-fills the guest fields and links the reservation to that profile. If no match exists, a new guest profile is created automatically when the reservation is saved."
+      },
+      {
+        "type": "paragraph",
+        "text": "In edit mode, the guest section transforms into a compact card showing the linked guest's name, tags, and visit count. If the guest has been seated three or more times, they carry an MVP badge. A small \"Change\" button lets the host swap the linked guest if needed, which flips the section back to search mode."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "The allergy warning",
+        "text": "If the linked guest has allergies or dietary restrictions on file, an amber warning banner appears immediately below the guest card. It lists the specific restrictions so the host sees them the moment they open the reservation. This is not buried in a tab or hidden behind a click. It is the first thing after the guest's name, because on a busy service, a missed allergy is the one mistake you cannot take back."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "date-time-party",
+        "text": "Date, time, and party size"
+      },
+      {
+        "type": "paragraph",
+        "text": "The details section uses three custom form fields. The date picker opens a calendar that respects the restaurant's timezone. The time picker shows only slots that fall within the restaurant's opening hours for the selected date, so staff cannot accidentally book a reservation at 3 AM. Party size uses a grid of buttons for 1 through 12 and switches to a manual numeric input for groups of 13 or more. The grid is fast for the common case. The manual input handles the uncommon one without cluttering the grid."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "table-assignment",
+        "text": "Table assignment with two modes"
+      },
+      {
+        "type": "paragraph",
+        "text": "Table assignment offers two ways to pick a table. The list view shows two dropdown selects: pick a section, then pick a table within that section. Quick and keyboard-friendly. The floor plan view loads the restaurant's visual floor plan in a compact 250-pixel-tall viewer using Konva canvas, dynamically imported so the canvas library only loads when the host actually toggles to the floor plan tab. Tapping a table on the floor plan sets both the table and section in one action."
+      },
+      {
+        "type": "paragraph",
+        "text": "A toggle sits above the two modes so the host can switch freely. Both modes write to the same form fields. The floor plan viewer is read-only in the sense that it does not allow moving or editing tables. It only allows selection. The full editor lives in the settings page. Here, inside the reservation panel, the floor plan is just a visual way to pick a table."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "progressive-disclosure",
+        "text": "Progressive disclosure"
+      },
+      {
+        "type": "paragraph",
+        "text": "Not every reservation needs every field. A walk-in for two does not need deposit tracking. A phone booking does not need allergy warnings unless the guest has them on file. The panel uses progressive disclosure to keep the interface clean: the allergy banner only appears when the guest has restrictions. The deposit status card only appears when the reservation has a deposit associated with it. The \"Notify & Confirm\" button only appears when the reservation came from the waitlist. Fields that are not relevant simply do not render."
+      },
+      {
+        "type": "paragraph",
+        "text": "This means the panel adapts its height and complexity to the reservation it is showing. A simple confirmed booking might show six fields and a footer. A waitlisted reservation with a linked VIP guest who has celiac disease and an authorized deposit shows the full suite: allergy warning, deposit card with capture button, waitlist notification button, tags, labels, and notes. The component is the same. The content scales to the context."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "notes-tags-labels",
+        "text": "Notes, tags, and labels"
+      },
+      {
+        "type": "paragraph",
+        "text": "The bottom of the panel holds three annotation tools. Notes is a plain textarea for free-form text: \"Birthday dinner, surprise cake at 21:00\" or \"Allergic to shellfish, confirmed by phone.\" Note tags are quick-action pills that append common phrases to the notes field with one tap: \"Birthday,\" \"Anniversary,\" \"Business dinner,\" \"Window seat requested.\" Labels are colored dot pills that appear on the reservation row in the list view. They provide visual categorization at a glance without opening the panel."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-footer",
+        "text": "The footer"
+      },
+      {
+        "type": "paragraph",
+        "text": "The panel footer adapts its buttons based on context. In create mode, the primary button reads \"Create Reservation.\" In edit mode, it reads \"Update Reservation.\" A cancel button always appears. A delete button appears only in edit mode, styled as a ghost button on the far left to prevent accidental taps. Clicking delete opens a separate confirmation dialog, not an inline confirmation, because deleting a reservation is destructive and irreversible."
+      },
+      {
+        "type": "paragraph",
+        "text": "When the reservation is a waitlisted booking, a \"Notify & Confirm\" button appears between cancel and the primary action. This lets the host convert a waitlist entry to a confirmed reservation and trigger the notification email to the guest in a single action. The button only renders when the status is \"waitlist.\" In every other state, it is absent."
+      },
+      {
+        "type": "paragraph",
+        "text": "The reservation panel is the most complex single component in the admin interface. It touches guest profiles, availability data, floor plans, deposit tracking, and notification triggers. But from the host's perspective, it is just a side panel. Open it, see the reservation, make a change, close it. The complexity lives in the code. The simplicity lives in the experience."
+      }
+    ]
+  },
+  {
+    "slug": "building-the-daily-dashboard",
+    "title": "How we built the daily dashboard: the first screen a restaurant sees",
+    "excerpt": "A restaurant manager does not sit at a desk analyzing quarterly reports. We built a date-driven dashboard that shows exactly what matters today: covers, arrivals, and the timeline.",
+    "category": "Build Journal",
+    "readTime": 7,
+    "date": "2026-01-21",
+    "seoTitle": "How We Built Remesa's Real-Time Restaurant Dashboard | Vonzie Studio",
+    "seoDescription": "How we designed the Remesa admin dashboard. Four KPI cards, a covers-by-hour chart, real-time Supabase subscriptions, and an AI daily briefing for restaurant managers.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A restaurant manager does not sit at a desk staring at dashboards. They glance at a screen between seating a party and answering the phone. They have maybe 30 seconds. In that window, they need to know: how many covers today, how many are coming in the next hour, and is there anything that needs attention right now. Everything else is noise."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A date-driven dashboard with four KPI cards (total covers, lunch, dinner, pending), a covers-by-hour bar chart, an upcoming reservations list, and an AI-generated daily briefing. All data comes from a single query. Date changes cascade from the URL. Real-time Supabase subscriptions keep everything current without manual refresh."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "date-drives-everything",
+        "text": "The date drives everything"
+      },
+      {
+        "type": "paragraph",
+        "text": "We anchored the dashboard to a single date, stored in the URL as a query parameter using nuqs. When the page loads, it defaults to today. When someone picks a different date in the calendar sidebar, the URL updates, which triggers a React Query refetch, which updates every metric on the page. No button clicks. No \"apply\" step. The URL is the source of truth, which means the dashboard state is bookmarkable and shareable. A manager can send a colleague a link to last Friday's dashboard."
+      },
+      {
+        "type": "paragraph",
+        "text": "The calendar sidebar lives outside the dashboard in the admin shell layout. It is visible on most admin pages and always writes to the same URL parameter. This means switching from the reservations page to the dashboard preserves the selected date. The date cascades across every view in the admin without any cross-component state management."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "four-kpi-cards",
+        "text": "Four numbers at a glance"
+      },
+      {
+        "type": "paragraph",
+        "text": "The top of the dashboard shows four metric cards. Total covers is the sum of party sizes across all active reservations for the selected date. Lunch covers counts everything before 15:00. Dinner covers counts everything at 15:00 and after. Pending shows how many reservations are waiting for confirmation. That last card turns amber when the count is above zero, creating a subtle visual alert that something needs attention."
+      },
+      {
+        "type": "paragraph",
+        "text": "All four metrics are computed entirely client-side from the same reservations query. There is no separate analytics endpoint. The dashboard fetches every reservation for the date, filters by active statuses (pending, confirmed, seated, waitlist, in-option, and completed), and derives the numbers in a useMemo. One query, four metrics, zero additional network requests."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each card shows an icon in a small rounded square, the metric label in monospace uppercase, the number in a large display font with tabular numerals so digits do not shift width, and a detail line underneath. The detail line says things like \"24 reservations\" or \"need confirmation\" to give the number context without requiring the manager to think about what the number means."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "covers-by-hour",
+        "text": "The covers-by-hour chart"
+      },
+      {
+        "type": "paragraph",
+        "text": "Below the KPI cards, a Recharts bar chart shows covers distributed across the day from 10:00 to 22:00. Each bar represents one hour. Lunch hours are colored with the accent tone. Dinner hours use the primary color. The visual split at 15:00 mirrors the KPI cards above, reinforcing the lunch and dinner distinction without any labels or legends."
+      },
+      {
+        "type": "paragraph",
+        "text": "We load the chart via dynamic import with SSR disabled. Recharts uses browser APIs for measurement and rendering, so server-side rendering would produce hydration mismatches. The dynamic import means the chart component only loads on the client, and a clean loading state shows while it arrives. Data is computed in a useMemo that groups reservations by hour and sums party sizes."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "upcoming-reservations",
+        "text": "Upcoming reservations"
+      },
+      {
+        "type": "paragraph",
+        "text": "The dashboard shows the next six upcoming reservations: active bookings whose time is at or after the current moment, sorted chronologically. Each row shows the time in monospace, the guest name, a party size badge, and the reservation status. Clicking any row opens the reservation detail panel directly from the dashboard. No page navigation required."
+      },
+      {
+        "type": "paragraph",
+        "text": "Two quick-action buttons sit in the header: \"Walk-in\" and \"New reservation.\" Both open the reservation panel in create mode with the selected date pre-filled. The walk-in button is hidden on mobile to keep the header compact. These buttons exist because the most common action from the dashboard is creating a new reservation, and the manager should not need to navigate to the reservations page to do it."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "real-time-updates",
+        "text": "Real-time updates"
+      },
+      {
+        "type": "paragraph",
+        "text": "We wired the dashboard to Supabase Postgres changes on the reservations table, filtered to the current restaurant. When any reservation is inserted, updated, or deleted, the subscription fires and invalidates the React Query cache for reservations. The query automatically refetches, and every metric, chart bar, and upcoming reservation row updates in place. No polling. No manual refresh. A host who creates a walk-in on a tablet sees the dashboard update on the manager's screen within seconds."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-density-calendar",
+        "text": "The density calendar"
+      },
+      {
+        "type": "paragraph",
+        "text": "The calendar sidebar is not a plain date picker. Every day cell shows a background color intensity that represents how many reservations exist on that date. The intensity is computed as a ratio: the day's reservation count divided by the maximum count across all visible days. The color uses CSS color-mix to blend the accent color at a percentage that scales from 10% (nearly empty) to 60% (fully booked). A legend at the bottom shows the gradient from \"Less\" to \"More.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "This density visualization turns the calendar into a heatmap. A manager can see at a glance which days are busy and which have room. Clicking a high-density day loads that date's dashboard immediately. The heatmap data comes from a query that fetches all reservations across all dates, aggregated into a count-per-day map. This is a heavier query than the single-date fetch, but it only runs once per calendar month navigation."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "ai-daily-briefing",
+        "text": "The AI daily briefing"
+      },
+      {
+        "type": "paragraph",
+        "text": "For Pro tier restaurants, we built an AI-generated briefing card that sits at the top of the dashboard. The briefing is fetched from a dedicated API endpoint that takes the restaurant ID and the selected date. It returns a natural-language summary of the day: how many covers to expect, which time slots are busiest, any VIP guests arriving, guests with dietary restrictions to prepare for, and a comparison to the same day last week."
+      },
+      {
+        "type": "paragraph",
+        "text": "The briefing is cached per date with infinite stale time, meaning it only generates once per day and then serves from cache on subsequent visits. A \"Regenerate\" button lets the manager request a fresh briefing if circumstances have changed. On non-Pro tiers, the briefing card still appears at the bottom of the page as a passive upsell, showing what the feature looks like without the actual AI content."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "At-risk guests",
+        "text": "Pro restaurants also see an at-risk guest card on the dashboard. This uses the churn prediction model to count guests with high and medium risk scores. The card shows red and amber dot counts with a link to the full guest list. If no guests are at risk, the card hides entirely rather than showing a zero state. Clean dashboards show what matters, not what does not."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "birthday-prompt",
+        "text": "The birthday prompt"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a restaurant has birthday emails enabled in their loyalty settings but has not yet added birthdays to many guest profiles, a warm gold banner appears on the dashboard. It nudges the manager to start collecting birthday data from guests. The banner is dismissible and stays dismissed per restaurant via localStorage. Once the restaurant has sent enough birthday emails, the prompt disappears permanently. This is a soft onboarding nudge, not a nag. It appears when the feature is enabled but underutilized, and it goes away the moment it is no longer useful."
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed the dashboard to be the first screen a manager sees every morning. It needs to answer three questions in under 30 seconds: how does today look, what is coming up next, and is there anything that needs my attention. Four KPI cards, a visual timeline, an upcoming list, and an optional AI briefing. No tabs, no dropdowns, no configuration. Just the numbers that matter, updated in real time, driven by a single date in the URL."
+      }
+    ]
+  },
+  {
+    "slug": "guest-confirmations-reminders-email-templates",
+    "title": "Building Remesa's email engine: confirmations, reminders, and branded templates",
+    "excerpt": "Email is the invisible infrastructure of every reservation system. We built a template engine that sends branded confirmations, timed reminders, and cancellation notices -- all automatically.",
+    "category": "Build Journal",
+    "readTime": 8,
+    "date": "2026-01-25",
+    "seoTitle": "Building Remesa's Email Engine: Confirmations & Reminders | Vonzie Studio",
+    "seoDescription": "How we built the email system behind Remesa. 10 templates via Resend, HMAC-signed manage links, 24-hour reminders, post-visit thank-yous, and loyalty automation.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A restaurant can have the best booking widget in the world, but if the confirmation email looks like it was designed in 2005, the guest will not trust it. And if the reminder does not arrive the day before, no-shows go up. Email is the invisible infrastructure of every reservation system. It is the part nobody notices until it breaks."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Ten email templates sent via Resend, covering the full reservation lifecycle from confirmation to post-visit thank-you. A stateless HMAC token system for modify and cancel links. A daily reminder cron. Post-visit emails with personalized greetings based on visit history. And a loyalty automation engine that sends birthday, anniversary, and re-engagement emails on schedule."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-template-system",
+        "text": "One service file, ten templates"
+      },
+      {
+        "type": "paragraph",
+        "text": "We centralized all email sending in a single service file. Every template is a function that takes a data object and returns an HTML string. No React components. No templating engine. Just functions that produce inline HTML with inline styles. This keeps the email rendering entirely server-side with zero client-side dependencies. Each template shares the same visual system: the Cinematic Organic off-white background, a white card with rounded corners, and a colored accent bar at the top that signals the email type."
+      },
+      {
+        "type": "paragraph",
+        "text": "The accent bar color carries meaning. Confirmation emails use terracotta. Admin notifications use forest green. Reminders use forest green. Cancellations use a muted gray. Waitlist emails use a gradient from terracotta to green. Post-visit thank-yous use a bright green. Birthday emails use warm gold. Every template is visually distinct at a glance, even before reading the subject line."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-ten-templates",
+        "text": "The ten templates"
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Guest confirmation. Sent immediately after a booking is created (or after a deposit is authorized, when deposits are required). Shows the date, time, party size, confirmation code, any notes, and a \"Manage Your Reservation\" button.",
+          "Admin notification. Sent to the restaurant email when a new booking comes in. Same booking details, different layout. The accent bar is green to distinguish it from guest-facing emails in a crowded inbox.",
+          "Guest cancellation. Sent when a reservation is cancelled, either by the guest through the manage link or by staff. Includes a \"Make a New Reservation\" button that links back to the booking widget.",
+          "Admin cancellation. Alerts the restaurant that a booking was cancelled. Uses a terracotta accent bar to signal it needs attention.",
+          "Guest reminder. Sent 24 hours before the reservation. Subject line includes the time and restaurant name. Contains the same manage link for last-minute cancellations.",
+          "Waitlist confirmation. Sent when a guest joins the waitlist. Shows their queue position and preferred time of day.",
+          "Waitlist slot available. Sent when staff notify a waitlisted guest that a table has opened up. Contains a direct link to confirm the reservation.",
+          "Deposit charge receipt. Sent when a deposit is captured due to a no-show or late cancellation. Uses an amber accent bar and explains the reason for the charge.",
+          "Post-visit thank-you. Sent a few hours after the meal. Includes a personalized greeting based on visit history and a link to leave a review.",
+          "Loyalty emails (birthday, anniversary, re-engagement). Three template variants with configurable subject lines, message bodies, and offer types. Support replacement tokens like [first name], [offer], and [expiry date]."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-manage-link",
+        "text": "The modify and cancel link"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every confirmation and reminder email includes a \"Manage Your Reservation\" button. We designed a stateless HMAC token system for this. When a booking is created, we generate a token by signing the reservation ID with an HMAC-SHA256 hash. The resulting URL looks like /guest/uuid.signature. No database table. No expiry. No session."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest clicks the link, the server splits the token, recomputes the HMAC, and compares it using a timing-safe comparison to prevent timing attacks. If valid, the guest sees their reservation details and a cancel button. If the reservation is in the past or already cancelled, the page shows the appropriate state without an error."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why stateless tokens",
+        "text": "A database-backed token system would require a table, an expiry column, a cleanup job, and a lookup query on every click. The HMAC approach requires zero database storage, never expires, and verifies in microseconds. The tradeoff is that a token cannot be individually revoked. But since the cancel action itself checks the reservation status server-side, a stale token pointing to an already-cancelled reservation simply shows the cancelled state. No harm done."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-reminder-cron",
+        "text": "The reminder cron"
+      },
+      {
+        "type": "paragraph",
+        "text": "We set up a Netlify scheduled function that runs every morning at 10:00 UTC. It calculates tomorrow's date, queries all confirmed and pending reservations for that date that have not already received a reminder, and sends each one a reminder email. A reminder_sent_at timestamp column guarantees exactly-once delivery. If the cron runs twice, the second run finds no unsent reminders and exits cleanly."
+      },
+      {
+        "type": "paragraph",
+        "text": "The cron skips demo restaurants to avoid burning Resend quota on test data. It also skips Essential tier restaurants because reminders are a Grow and Pro feature. Each restaurant can disable reminders entirely in their notification settings. The cron respects all three of these conditions before sending a single email."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "post-visit-emails",
+        "text": "Post-visit thank-yous"
+      },
+      {
+        "type": "paragraph",
+        "text": "A separate cron runs hourly and checks for completed reservations that have not received a post-visit email. The delay between completion and sending is configurable: 2, 3, or 4 hours. The cron also enforces quiet hours between 22:00 and 07:00 in the restaurant's timezone, so guests never receive a thank-you email at midnight."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built the greeting line to personalize based on visit history. First-time guests get \"Thank you for dining with us.\" Guests with two or more visits get \"Great to see you again.\" Five or more visits: \"Welcome back! Thank you for your continued patronage.\" MVP guests get \"One of our most valued guests.\" The personalization is subtle. The guest does not know it is algorithmic. They just know the restaurant remembers them."
+      },
+      {
+        "type": "paragraph",
+        "text": "A 90-day deduplication window prevents the same guest from receiving multiple post-visit emails in a short period. If a regular dines three times in a month, they get one thank-you, not three. The system stamps the first and skips the rest silently."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "loyalty-automation",
+        "text": "Birthday, anniversary, and re-engagement"
+      },
+      {
+        "type": "paragraph",
+        "text": "A third cron runs daily at 6:30 UTC and handles three types of loyalty emails, all Pro tier only. Birthday emails go out a configurable number of days before the guest's birthday (default: 7 days). Anniversary emails celebrate the anniversary of a guest's first visit. Re-engagement emails target guests who have not visited in a configurable dormancy window (default: 90 days)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each type has its own deduplication. Birthday and anniversary emails are deduplicated by calendar year, so a guest receives at most one per year. Re-engagement emails have a cooldown period (default: 180 days) to prevent pestering. The daily send volume is capped per restaurant (default: 20 re-engagement emails per day) to avoid sudden inbox floods when a restaurant first enables the feature."
+      },
+      {
+        "type": "paragraph",
+        "text": "Message bodies support replacement tokens. A restaurant can write \"Happy birthday, [first name]! Enjoy [offer] on us\" and the system replaces [first name] with the guest's name and [offer] with the configured offer text (a free dessert, a percentage discount, or a custom offer). Every loyalty email includes an unsubscribe link in the footer, signed with its own HMAC token scoped to the guest and restaurant."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "deposits-defer-confirmation",
+        "text": "Deposits defer the confirmation"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a restaurant requires deposits, the confirmation email does not send at booking time. The booking is created, but the email is held until the deposit is authorized via Stripe. Only after the payment intent confirms does the system fire both the guest confirmation and the admin notification. This prevents a scenario where a guest receives a confirmation email but their deposit payment fails, leaving them confused about whether their booking is real."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "graceful-failure",
+        "text": "Graceful failure everywhere"
+      },
+      {
+        "type": "paragraph",
+        "text": "We wrapped every email send in a try-catch that logs the error and moves on. The booking API fires confirmation emails with a fire-and-forget pattern: the response returns to the guest immediately, and the email sends asynchronously. If Resend is down, the booking still succeeds. The guest gets their reservation. The email arrives later when the service recovers, or the restaurant confirms manually. Email failures never block the primary booking flow."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the Resend API key is not configured at all, the email service returns silently on every call. This means the entire application works in development without an email provider. No mock server. No test mode. The email layer simply becomes a no-op. When you deploy with a real API key, it activates. This is not a clever abstraction. It is a single null check at the top of every send function."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "tier-gating",
+        "text": "Feature gating by tier"
+      },
+      {
+        "type": "paragraph",
+        "text": "Essential gets confirmations only. Grow adds reminders. Pro unlocks post-visit emails, loyalty automation, and white-label branding (removing the \"Powered by Remesa\" footer). The gating happens at the cron level, not the template level. The templates themselves are tier-unaware. They render whatever data they receive. The crons decide who receives what."
+      },
+      {
+        "type": "paragraph",
+        "text": "Emails are the thread that holds the reservation experience together. The guest sees a confirmation that looks like it came from the restaurant, not from software. They get a reminder that prevents a forgotten booking. They receive a thank-you that feels personal. And the restaurant never has to think about any of it. The crons run, the templates render, and the emails arrive. Automatically, reliably, and quietly."
+      }
+    ]
+  },
+  {
+    "slug": "opening-hours-special-closures-configuration",
+    "title": "Engineering a three-layer scheduling system for restaurant hours",
+    "excerpt": "A restaurant's schedule is never simple. We built a three-layer configuration system: weekly hours, holiday overrides, and manual closures, resolving from most specific to most general.",
+    "category": "Build Journal",
+    "readTime": 6,
+    "date": "2026-01-29",
+    "seoTitle": "Engineering Remesa's Three-Layer Restaurant Scheduling System | Vonzie Studio",
+    "seoDescription": "How we designed the configuration system behind Remesa's availability engine. Regular opening hours, special closures, sections, tables, and how they connect at query time.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Before the availability engine can decide whether a time slot is open, it needs to know three things: is the restaurant open at all on this date, what are the service windows, and what are the capacity rules for each dining area. These sound like simple questions. They are not. A restaurant that is open Tuesday through Sunday with lunch and dinner has 12 service windows per week. Add a holiday closure, a private event that blocks the terrace, and a New Year's Eve with extended hours, and the configuration space gets complex fast."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A three-layer configuration system. Regular opening hours stored as a JSON object on the restaurant record. Special hours that override regular hours for specific dates. And sections with their own seating duration, buffer time, and capacity. The availability engine reads all three layers at query time and merges them into a single answer: which slots are open."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "regular-hours",
+        "text": "Regular opening hours"
+      },
+      {
+        "type": "paragraph",
+        "text": "We store opening hours as a JSON object inside the restaurant's settings column. Each day of the week maps to a schedule: a toggle for whether the day is open, and up to three time slots. A typical European restaurant might have Monday closed, Tuesday through Thursday with lunch from 12:00 to 14:30 and dinner from 18:00 to 22:00, and Friday and Saturday with a later dinner service running from 18:30 to 23:00."
+      },
+      {
+        "type": "paragraph",
+        "text": "The settings page shows each day as a row with a switch and time inputs. Toggle a day on and it auto-populates with default lunch and dinner slots. The plus button adds a third slot for restaurants with a tea service or late-night menu. Time inputs use the browser's native time picker, which gives mobile users a scrolling wheel and desktop users a formatted field."
+      },
+      {
+        "type": "paragraph",
+        "text": "We chose JSON over a separate table because the shape is fixed: seven days, each with up to three slots. There is no variable-length data. No need for joins. No need for a migration when we add a field. The entire opening hours configuration is a single JSON merge update on the restaurant record."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "special-hours",
+        "text": "Special hours and closures"
+      },
+      {
+        "type": "paragraph",
+        "text": "Regular hours cover the normal week. Special hours cover everything else: holiday closures, private events, extended hours for New Year's Eve, a brunch-only Sunday for Mother's Day. Each special hour record targets a single date and either marks it as fully closed (with a required reason) or provides custom time slots that replace the regular schedule entirely."
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed this with no merging between regular and special hours. If a special hour record exists for a date, it wins completely. The regular hours for that day of the week are ignored. This keeps the logic simple and predictable. A restaurant that wants to add a brunch slot on a Saturday that normally only has lunch and dinner creates a special hour entry with all three slots. They do not need to think about how their override interacts with the base schedule."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each special hour slot can optionally carry its own capacity number. A New Year's Eve dinner at reduced capacity (fewer tables, longer seatings) can set a lower cap per slot without changing the section's permanent configuration. When the capacity field is zero or omitted, the section's default capacity applies."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "The settings page keeps it together",
+        "text": "Opening hours and special hours live on the same settings page, as two cards in a single view. The top card is the weekly schedule. The bottom card lists all special hour entries with date, status (closed or custom hours), and an optional reason. A dialog handles creating and editing entries. Keeping both on one page means the restaurant owner sees the complete picture of their schedule in one place."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "sections",
+        "text": "Sections: the capacity layer"
+      },
+      {
+        "type": "paragraph",
+        "text": "A section is a logical grouping of tables: the main dining room, the terrace, the private room, the bar area. Each section has its own capacity (total seats), seating duration (how long a party typically occupies a table), and buffer time (minutes between seatings for table clearing). These three numbers are what the availability engine uses when checking whether a table is free."
+      },
+      {
+        "type": "paragraph",
+        "text": "We set the default seating duration to 90 minutes and the default buffer to 0 minutes. These are sensible starting points for a typical restaurant. A fine dining restaurant might set 120-minute seatings with a 15-minute buffer. A casual lunch spot might use 60 minutes with no buffer. The numbers are per section, so the terrace can have different timing than the main dining room."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each section also has two boolean flags. \"Active\" controls whether the section appears in the admin at all. \"Accepts online reservations\" controls whether the section's tables show up in the booking widget. A private dining room might be active (staff can assign tables to it) but not accept online reservations (guests cannot book it through the widget). This gives the restaurant granular control over what is bookable online versus what is managed manually."
+      },
+      {
+        "type": "paragraph",
+        "text": "The sections settings page uses Framer Motion drag-and-drop for reordering. Each section row shows its name, capacity, duration, and whether it accepts online bookings. The order matters because it determines the display order in table assignment dropdowns and the floor plan viewer."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "tables",
+        "text": "Tables: the physical layer"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tables belong to sections and carry their own properties: a short name (up to 5 characters, like \"T1\" or \"A4\"), a maximum capacity, a minimum capacity (to prevent a table for 6 being offered to a solo diner), a shape (round, square, or rectangular), and a combinable flag for tables that can be merged with neighbors for larger parties."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tables settings page groups tables by section with collapsible groups. Each table row shows its name in monospace, the shape icon, the capacity range, and an inline section selector for quickly moving tables between sections. A bulk operations toolbar appears when tables are selected: move to section, bulk delete, or clear selection."
+      },
+      {
+        "type": "paragraph",
+        "text": "The bulk create dialog is the fastest way to set up a new restaurant. Enter a prefix (\"T\"), a start number (1), an end number (10), pick a section and capacity, and create 10 tables in one action. The dialog shows a live preview of the names that will be created. An auto-name suggestion scans existing tables, finds the most common prefix pattern, and proposes the next number. If the highest table is T7, the suggestion for a new table is T8."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "how-it-connects",
+        "text": "How it all connects at query time"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest picks a date and party size in the booking widget, the availability engine fires five parallel queries: the restaurant settings (for opening hours), all active sections that accept online reservations, all active tables, any special hour override for the selected date, and every non-cancelled reservation on that date. Five queries, one round-trip."
+      },
+      {
+        "type": "paragraph",
+        "text": "The engine first checks if a special hour record exists. If it does and marks the date as closed, it returns an empty array immediately. If the special hour provides custom slots, those become the open ranges. If no special hour exists, the engine reads the regular opening hours for the day of the week. From those ranges, it generates candidate time slots at 30-minute intervals."
+      },
+      {
+        "type": "paragraph",
+        "text": "For each candidate slot, the engine checks every table in every online section. A table is available if the party fits within its capacity range and no existing reservation overlaps the slot's time window. The time window is the slot start plus the section's seating duration plus the buffer. If any single table qualifies, the slot is marked available and the engine moves on."
+      },
+      {
+        "type": "paragraph",
+        "text": "Three configuration layers. Three settings pages. One query-time merge that produces a simple list of available times. The restaurant owner sets their hours, defines their sections, creates their tables, and the availability engine handles the rest. We designed the configuration to be where the restaurant describes its physical reality. The engine is where that reality becomes a booking experience."
+      }
+    ]
+  },
+  {
+    "slug": "auto-guest-profiles-every-booking-becomes-relationship",
+    "title": "Why we built Remesa to turn every booking into a guest relationship",
+    "excerpt": "Most reservation systems treat guests as one-time transactions. We designed Remesa to automatically build guest profiles from every booking -- visit counts, preferences, allergies, and VIP status.",
+    "category": "Build Journal",
+    "readTime": 7,
+    "date": "2026-02-03",
+    "seoTitle": "Why We Built Remesa to Turn Every Booking Into a Guest Relationship | Vonzie Studio",
+    "seoDescription": "How we built a guest CRM that populates itself from every booking. Auto-creation, visit tracking, MVP promotion, allergy flags, tags, import/export, and staff access control.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Most restaurant reservation systems treat guests as throwaway data. A name, an email, a phone number attached to a booking. After the meal, the data sits in a table row that nobody looks at. When building Remesa, we wanted every reservation to build a relationship. Every booking should add to what the restaurant knows about a guest, not exist in isolation."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "A guest CRM that populates itself from bookings. Every reservation automatically creates or links to a guest profile. Visit counts and no-show counts increment via database functions. Guests are auto-promoted to MVP status after three visits. The CRM includes allergy tracking, dietary flags, custom tags, internal notes, and a full reservation history per guest."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "auto-creation",
+        "text": "Every booking creates a profile"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a reservation is created without an explicit guest link, the system runs a find-or-create function. It first searches for an existing guest by email. If no email match is found, it searches by phone. If neither matches, it creates a new guest profile with the source set to \"reservation\" and newsletter subscription enabled by default. The reservation is then linked to this guest ID."
+      },
+      {
+        "type": "paragraph",
+        "text": "This means a guest who books through the widget for the first time gets a profile automatically. The second time they book with the same email, the system recognizes them and links the new reservation to their existing profile. Their visit history grows with each booking. No manual data entry. No CRM import. The database builds itself from the flow of reservations."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "visit-tracking",
+        "text": "Visit counting and MVP promotion"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a reservation status transitions to \"seated,\" a database function increments the guest's total_visits counter and updates their last_visit_date. When a reservation is marked \"no-show,\" a separate function increments total_no_shows. These are database-level functions, not application code, because they need to be atomic and consistent regardless of which API endpoint triggers the status change."
+      },
+      {
+        "type": "paragraph",
+        "text": "After the visit counter increments, the system checks whether the guest has reached three or more visits. If they have and they are not already flagged, they are automatically promoted to MVP status. The MVP flag appears as a star icon next to their name everywhere it shows up: the guest list, the reservation panel, the guest detail panel. No staff action required. The system recognizes regulars on its own."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-guest-list",
+        "text": "The guest list"
+      },
+      {
+        "type": "paragraph",
+        "text": "The guest list page is a filterable, paginated view of every guest profile. Each row shows the guest's name, contact details, visit count, no-show count, last visit date, source badge, and any tags or dietary warnings. The list supports text search across name, email, phone, and company fields."
+      },
+      {
+        "type": "paragraph",
+        "text": "Filter chips above the list narrow the view: MVP guests only, newsletter subscribers, incomplete profiles (missing email or phone), and at-risk guests (Pro tier, powered by the churn prediction model). A source dropdown filters by how the guest was created: manually by staff, automatically from a reservation, or via CSV import. A tag dropdown filters by any custom tags the restaurant has configured."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-detail-panel",
+        "text": "The guest detail panel"
+      },
+      {
+        "type": "paragraph",
+        "text": "Clicking a guest row opens a slide-over panel that shows everything the restaurant knows about that person. The top section displays visit stats: total visits, no-show count, last visit date, and a churn risk banner for Pro restaurants. If the guest has allergies or dietary restrictions, an amber warning banner appears prominently below the stats."
+      },
+      {
+        "type": "paragraph",
+        "text": "The form section covers the core fields: name, email, phone, MVP toggle, and newsletter subscription. Below that, the tags section (Pro tier) shows colored pill chips that can be added or removed with a dropdown picker. The allergies and dietary section (Grow tier) offers common presets as quick-add chips along with a freeform input for uncommon restrictions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Internal notes give staff a private text field that is never shown to the guest. A collapsible \"More details\" section hides the less common fields: company, title, birthday, language, and full address. At the bottom, the reservation history shows every past booking with date, time, party size, and status. Clicking any reservation opens it directly in the reservation detail panel."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Allergy presets",
+        "text": "The allergy section offers eight common allergens as one-tap chips: Nuts, Shellfish, Dairy, Eggs, Soy, Wheat, Fish, and Sesame. Dietary presets include Vegetarian, Vegan, Gluten-free, Halal, Kosher, and Lactose-free. These cover the vast majority of real-world cases. For anything unusual, the freeform input handles it. The presets exist to make the common case fast, not to limit what can be recorded."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "import-and-export",
+        "text": "Import and export"
+      },
+      {
+        "type": "paragraph",
+        "text": "A restaurant switching from another system or from a spreadsheet can import their guest list via CSV. The import dialog walks through three steps: upload the file, map columns to guest fields, and confirm the import. The mapper auto-detects column names from the CSV headers, so a file with a \"Name\" and \"Email\" column maps itself without manual intervention."
+      },
+      {
+        "type": "paragraph",
+        "text": "During import, the system deduplicates by email first, then by phone. Existing guests are skipped rather than overwritten, preventing data loss if a restaurant imports the same file twice. Imported guests are tagged with source \"import\" and newsletter subscribed by default. Export to CSV is a Pro-tier feature that generates a downloadable file from the current filtered view."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "employees-vs-users",
+        "text": "Employees and users: two separate concepts"
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed the admin with two distinct systems for people who work at the restaurant. Employees are operational identities: a name, a role label (Host, Server, Manager), and a color. They appear on the floor plan and in reservation assignments. They do not have login credentials. They are a visual roster, not an access control system."
+      },
+      {
+        "type": "paragraph",
+        "text": "Users are login accounts linked to real authentication credentials. Each user has four granular permission flags: manage reservations, manage day notes, access settings, and access billing. A host might have reservation permissions only. A manager might have everything. An accountant might only see billing. Users can be soft-disabled without deletion, and each user has a configurable inactivity timeout for shared tablet setups."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tier structure limits user seats. Essential allows 2 staff users. Grow allows 5. Pro is unlimited. When the limit is reached, the user management page shows a lock message rather than a disabled button, making it clear that upgrading the plan is the path forward."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "tags-system",
+        "text": "Custom guest tags"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pro restaurants can create custom tags with names and colors. Tags like \"Press,\" \"Influencer,\" \"Wine Club,\" or \"Private Events\" let the restaurant segment their guest base in ways that matter to their specific operation. Tags are stored directly on the guest record as an array of tag IDs. No junction table. Adding or removing a tag is a single array update."
+      },
+      {
+        "type": "paragraph",
+        "text": "A settings page for guest tags lets the restaurant create, edit, reorder, and delete tags. Each tag gets a color from a curated palette of 10 options. System tags (created by the platform) cannot be edited or deleted. Custom tags are gated to Pro, but all tiers can see system tags. Tags appear as colored pill chips throughout the interface: in the guest list, the guest detail panel, and the reservation panel when a guest is linked."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built Remesa around the belief that a guest database that builds itself is not a CRM feature -- it is a design decision about what a reservation means. A reservation is not just a time slot. It is a data point in a relationship. Every booking adds to the profile. Every visit increments the counter. Every allergy flag prevents a mistake. The CRM is not a separate module the restaurant has to maintain. It is the natural consequence of taking reservations."
+      }
+    ]
+  },
+  {
+    "slug": "stripe-subscriptions-trials-tier-gating",
+    "title": "How we built Remesa's subscription system: Stripe, trials, and tier gating",
+    "excerpt": "Pricing is a product decision, not just a business one. We engineered three tiers with 14-day trials, Stripe-managed billing, and runtime feature gating that unlocks capabilities per plan.",
+    "category": "Build Journal",
+    "readTime": 10,
+    "date": "2026-02-09",
+    "seoTitle": "How We Built Remesa's Subscription System with Stripe & Tier Gating | Vonzie Studio",
+    "seoDescription": "How we built Remesa's subscription billing with Stripe Checkout, 14-day trials, webhook-driven status updates, and a single can() function for feature gating across three tiers.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Pricing is a product decision, not just a business one. Every tier boundary is a moment where a restaurant either gets what they need or hits a wall. We designed Remesa's three tiers around restaurant size: Essential for small cafes, Grow for independent restaurants, and Pro for larger operations. No per-cover fees. No surprise charges. A flat monthly price that does not punish success."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Stripe Checkout for subscriptions with 6 price IDs (3 tiers, monthly and annual). A 14-day trial provisioned at onboarding with no credit card required. A webhook handler that maps Stripe events to internal subscription states. And a single useTier() hook with a can() function that gates every feature in the product, with server-side enforcement as a safety net."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-three-tiers",
+        "text": "The three tiers"
+      },
+      {
+        "type": "paragraph",
+        "text": "Essential at 19 euros per month is for a small cafe with 20 to 40 seats. It covers online booking, email confirmations, a basic dashboard, and a guest database. Grow at 39 euros per month is the sweet spot for independent restaurants. It adds the embeddable widget, email reminders, waitlist, floor plan, guest notes and allergies, and operational analytics. Pro at 79 euros per month unlocks deposits, white-label branding, VIP tags, loyalty automation, AI briefing, webhooks, and unlimited staff seats."
+      },
+      {
+        "type": "paragraph",
+        "text": "Annual billing saves roughly 20 percent: 190, 390, and 790 euros per year. The pricing page shows annual prices as per-month equivalents so the comparison is instant. We built a cost calculator with an interactive slider that lets restaurant owners compare Remesa's flat pricing against per-cover platforms and see the savings at their volume."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-trial",
+        "text": "The 14-day trial"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every restaurant starts with a 14-day free trial on whichever plan they choose during onboarding. No credit card required. The trial is not a separate tier. It is a time-limited window where the restaurant gets full access to their chosen plan's features. A restaurant trialing Pro gets floor plans, deposits, AI briefings, and everything else Pro includes."
+      },
+      {
+        "type": "paragraph",
+        "text": "We track the trial with two timestamp columns on the restaurant record: trial_started_at and trial_ends_at. The subscription_status is set to \"trialing\" and the subscription_tier is set to whichever plan was chosen. A helper function checks whether the trial is still active by comparing trial_ends_at against the current time. Another function calculates remaining days for the banner in the admin shell."
+      },
+      {
+        "type": "paragraph",
+        "text": "When the trial expires, nothing is deleted. No data is purged. No account is locked out of viewing. The system simply stops accepting new bookings through the widget and the can() function starts returning false for every feature. The admin shell shows a red banner: \"Trial ended. New bookings are paused.\" The billing page shows a clear message: \"Subscribe below to resume accepting reservations. All your data is safe.\" The moment they subscribe, everything resumes instantly."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "The soft-lock design",
+        "text": "We deliberately chose a soft lock over a hard lock. A hard lock would block the admin entirely, preventing the restaurant from even seeing their data. A soft lock lets them browse their reservations, view their guest profiles, and review their settings. They just cannot accept new bookings. This respects the restaurant's data while creating a clear incentive to subscribe. The carrot is their existing setup. The stick is paused bookings."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "stripe-checkout",
+        "text": "Stripe Checkout and the customer portal"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a restaurant clicks \"Subscribe\" on the billing page, we create a Stripe Checkout Session in subscription mode with the selected price ID. The session includes the restaurant ID in both the session metadata and the subscription metadata so our webhook can identify which restaurant to update. Promotion codes are enabled. The success URL returns to the billing page with a query parameter that triggers a success toast."
+      },
+      {
+        "type": "paragraph",
+        "text": "After the initial subscription, all billing management happens through Stripe's hosted Customer Portal: upgrade, downgrade, cancel, update payment method, view invoices. We create a portal session and redirect. This means we do not build or maintain any billing UI beyond the initial checkout flow. Stripe handles the complexity of proration, plan changes, and payment retries. We just react to the webhooks."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-webhooks",
+        "text": "Four webhook events"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our Stripe webhook handler processes four events. checkout.session.completed fires when a new subscription is created. It stores the Stripe customer ID and subscription ID on the restaurant record and sets the status to \"active.\" customer.subscription.updated fires on any plan change, status change, or renewal. It maps Stripe's subscription status to our internal status enum and resolves the new tier from the price ID."
+      },
+      {
+        "type": "paragraph",
+        "text": "invoice.payment_failed fires when a payment attempt fails. We set the subscription status to \"past_due,\" which shows a warning badge on the billing page. Stripe handles the retry schedule automatically. customer.subscription.deleted fires when a subscription is fully cancelled. This is where the cleverness lives."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a subscription is deleted, we set the tier to \"essential,\" the status to \"trialing,\" and trial_ends_at to the current timestamp. This looks counterintuitive. Why set it to \"trialing\" with an already-expired trial? Because our entire access control system branches on two conditions: is the status \"trialing\" and is trial_ends_at in the past. By reusing this existing check, a cancelled subscription is immediately soft-locked without needing a separate \"cancelled\" status branch throughout the codebase. No fresh trial. No free access. Instant lock."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-can-function",
+        "text": "The can() function"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every feature gate in the product flows through a single hook: useTier(). It returns the current tier, trial status, and a can() function. The can() function takes a feature name string and returns a boolean. If the trial has expired and there is no active subscription, can() returns false for everything, regardless of which tier is stored on the record. Otherwise, it checks whether the feature exists in that tier's feature list."
+      },
+      {
+        "type": "paragraph",
+        "text": "The feature matrix is a plain object mapping each tier to an array of feature strings and numeric limits. Essential has 6 features and allows 2 staff users. Grow inherits all of Essential's features and adds 8 more, with 5 staff users. Pro inherits all of Grow's and adds 16 more, with unlimited staff. The limit() function handles numeric gates like staff seats and language count."
+      },
+      {
+        "type": "paragraph",
+        "text": "Using can() consistently means no part of the codebase ever checks tier names directly. Nobody writes \"if tier === pro.\" They write \"if can('deposits').\" This decouples the feature from the tier. If we move deposits from Pro to Grow next quarter, it is a one-line change in the feature matrix, not a codebase-wide search and replace."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "server-side-enforcement",
+        "text": "Server-side enforcement"
+      },
+      {
+        "type": "paragraph",
+        "text": "Client-side gating via can() controls what the user sees. Server-side gating via hasFeature() controls what actually executes. Every API route that performs a tier-gated action checks the restaurant's subscription tier independently. The deposit capture endpoint returns a 403 if the restaurant is not on Pro. The webhook configuration endpoint checks for the \"webhooks\" feature. The email crons skip restaurants below the required tier."
+      },
+      {
+        "type": "paragraph",
+        "text": "This dual-layer approach means the UI never presents an option the user cannot use, and the server never executes an action the tier does not allow. The client gate is the polite boundary. The server gate is the security boundary."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "downgrade-behavior",
+        "text": "What happens on downgrade"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a restaurant downgrades via the Stripe Portal, the webhook fires with the new price ID, we resolve the tier, and the database updates. On the next page load, useTier() fetches the new tier and can() starts returning false for features above the new tier. Higher-tier features become inaccessible, but no data is deleted. The floor plan layout stays in the database. Guest tags remain on profiles. Widget settings are preserved."
+      },
+      {
+        "type": "paragraph",
+        "text": "Staff seats work the same way. If a Pro restaurant with 8 users downgrades to Grow (limit of 5), the 8 existing users remain. They can all still log in. But the user management page shows a lock banner and prevents adding new users until the count drops below the limit. We chose not to force-remove users. That would be destructive and hostile. The restaurant can decide which accounts to deactivate on their own terms."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "upgrade-prompts",
+        "text": "Upgrade prompts, not paywalls"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a feature is gated, the UI does not show an empty page or a generic \"upgrade required\" error. We built each gated feature with its own UpgradePrompt component that explains what the feature does, which tier unlocks it, and includes a direct link to the billing page. The floor plan page on Essential shows a visual preview of the floor plan builder with a prompt explaining that it is available on Grow. The analytics page shows a sample chart behind a semi-transparent overlay."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is deliberate. A paywall says \"you cannot have this.\" An upgrade prompt says \"here is what you are missing and here is how to get it.\" The difference is whether the restaurant feels locked out or invited forward. Every gate is a sales opportunity, not a dead end."
+      },
+      {
+        "type": "paragraph",
+        "text": "The billing system is the least glamorous part of a SaaS product. But it touches every interaction. Every page the restaurant loads checks their tier. Every feature they try is gated by a single function. Every email they receive is filtered by their plan. We built it with a clean trial, clear tier boundaries, and graceful degradation on downgrade so that the restaurant always understands what they are paying for and what they are getting. No surprises. No hidden fees. No per-cover taxes on a busy Saturday night."
+      }
+    ]
+  },
+  {
+    "slug": "smart-waitlists-turning-cancellations-into-filled-tables",
+    "title": "How we designed Remesa's waitlist to turn cancellations into filled tables",
+    "excerpt": "A fully booked restaurant should not mean a dead end for interested guests. We built a smart waitlist that captures demand and automatically fills cancellations.",
+    "category": "Build Journal",
+    "readTime": 6,
+    "date": "2026-02-14",
+    "seoTitle": "How We Designed Remesa's Smart Waitlist for Restaurants | Vonzie Studio Build Journal",
+    "seoDescription": "How we built the waitlist system in Remesa. When all slots are booked, the widget transforms into a waitlist flow. Staff can notify and confirm with one click. Conversion rates are tracked automatically.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A guest visits a booking page on a Friday evening and every slot is taken. Most reservation systems show an empty screen with a \"sorry\" message. The guest leaves. The restaurant never knew they were interested. If a cancellation comes in an hour later, that table sits empty because the demand was lost. When building Remesa, we wanted to capture it instead."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "When every time slot on a date is taken, the booking widget transforms into a waitlist flow. The guest picks a preferred time of day, enters their details, and receives a queue position. Staff see waitlist entries in their reservation list and can promote them with a single \"Notify and Confirm\" button that sends the guest an email and converts the entry to a confirmed reservation."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-widget-transform",
+        "text": "The widget transforms, not breaks"
+      },
+      {
+        "type": "paragraph",
+        "text": "When the availability engine returns zero slots for a selected date, the time section of the booking widget does not show an empty state. It replaces the time slot grid with a waitlist interface. A \"Fully booked\" label appears with a set of four time preference buttons: Morning, Afternoon, Evening, and Any Time. The guest taps their preference and continues to the details form."
+      },
+      {
+        "type": "paragraph",
+        "text": "The details form is identical to the regular booking form. Same fields: name, email, phone, special requests, dietary info. The only visual difference is an amber summary chip at the top showing \"Waitlist\" instead of a specific time, and the submit button reads \"Join waitlist\" instead of \"Confirm reservation.\" The guest fills out the same form they would for a regular booking. The flow feels continuous, not like a fallback."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "not-a-separate-table",
+        "text": "Waitlist entries are reservations"
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed waitlist entries as regular reservation records with a status of \"waitlist\" rather than storing them in a separate table. This is a deliberate architectural choice. It means waitlist entries appear in the reservation list alongside confirmed bookings. They are subject to the same status transition rules. They link to guest profiles in the same way. They show up in analytics in the same pipeline. No separate system to maintain."
+      },
+      {
+        "type": "paragraph",
+        "text": "The preferred time of day is stored in the reservation's notes field, prefixed with a tag like \"[Preferred: evening].\" The time field on the record gets a representative hour: morning maps to 12:00, afternoon to 15:00, evening to 19:00. This gives the entry a sortable timestamp while preserving the guest's actual preference as human-readable text."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "queue-position",
+        "text": "Queue position"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest joins the waitlist, the API calculates their position by counting how many existing waitlist entries for the same restaurant and date were created before theirs. Position 1 is the first person who joined. The position is shown prominently on the confirmation screen as a large amber badge and included in the confirmation email. It gives the guest a concrete sense of where they stand without making a promise about whether they will get a table."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-confirmation",
+        "text": "The confirmation experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "After submitting, the widget shows a distinct confirmation screen with an amber icon instead of the usual green check. The heading reads \"You're on the waitlist.\" The queue position badge is centered and prominent. Below it: the date, preferred time, party size, and a reference code. The copy tells the guest: \"We'll notify you by email as soon as a table becomes available. You don't need to do anything.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "The confirmation email follows the same pattern. A queue position badge in the restaurant's brand color, booking details, and a \"Manage Waitlist Entry\" button using the same HMAC-signed token system that powers regular reservation manage links. The guest can cancel their waitlist entry through this link at any time."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "notify-and-confirm",
+        "text": "One-click notify and confirm"
+      },
+      {
+        "type": "paragraph",
+        "text": "In the admin, waitlist entries appear in the reservation list with an amber \"WL\" badge where the time would normally be. Opening the reservation detail panel shows the full entry with all guest details. The panel's footer includes a special \"Notify and Confirm\" button that only appears when the reservation status is \"waitlist.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "Clicking it does two things in one action. First, it promotes the reservation from \"waitlist\" to \"confirmed.\" Second, it sends the guest a \"A table is available!\" email with the date, time, and a link to manage their booking. The button shows a loading spinner during the API call and a success toast when done. One click, two outcomes: the entry is converted and the guest is notified."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why not auto-notify",
+        "text": "We considered automatically notifying the next person on the waitlist when a cancellation comes in. We decided against it. The restaurant might want to hold the slot for a VIP. They might want to offer it to a specific party size that matches the freed table. They might not want to fill it at all if it is too close to service time. Auto-notification removes the restaurant's judgment from the equation. The one-click button keeps the speed while preserving the choice."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "conversion-tracking",
+        "text": "Conversion tracking"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a waitlist entry is promoted to any active status (confirmed, seated, completed), the reservation record is stamped with waitlist_converted = true and a conversion timestamp. This powers the waitlist conversion metric in the analytics dashboard: how many waitlist entries were created in a period, how many converted to actual seatings, and the percentage rate."
+      },
+      {
+        "type": "paragraph",
+        "text": "The metric only appears in analytics when the restaurant has accumulated at least 10 waitlist entries. Below that threshold, the sample size is too small for a meaningful rate. The analytics page compares the current period's conversion rate to the previous period and shows the trend."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "spam-protection",
+        "text": "Spam protection on the waitlist"
+      },
+      {
+        "type": "paragraph",
+        "text": "The waitlist API uses the same protections as the regular booking API. A hidden honeypot field catches bots. If it is filled, the server returns a fake success with a random queue position between 1 and 5. The bot believes it joined a waitlist. The database is untouched. An IP-based rate limiter caps submissions to 10 per minute. And Zod validation runs server-side on every field, even after client-side validation has passed."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built Remesa's waitlist around the belief that a full restaurant is not a dead end but a conversation. The traditional approach is a wall: sorry, we are full, try again tomorrow. Our approach captures the demand: we are full right now, but leave your details and the restaurant will reach out if that changes. Every waitlist entry is captured demand. Every notification is a recovered opportunity. The table that would have sat empty after a cancellation now gets filled, and the guest who thought they missed out gets a pleasant surprise in their inbox."
+      }
+    ]
+  },
+  {
+    "slug": "visual-floor-plan-editor-canvas",
+    "title": "Building a canvas-based floor plan editor for restaurants",
+    "excerpt": "A restaurant is not a spreadsheet. We built a full Konva canvas editor for placing tables and drawing walls, a live operations view for real-time seating, and a compact viewer for table assignment.",
+    "category": "Build Journal",
+    "readTime": 11,
+    "date": "2026-02-18",
+    "seoTitle": "Building a Canvas-Based Restaurant Floor Plan Editor | Vonzie Studio Build Journal",
+    "seoDescription": "How we built three floor plan experiences for Remesa on a single Konva canvas engine. A full-screen editor for setup, a real-time manager for operations, and a compact viewer for table assignment.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A restaurant is not a spreadsheet. It is a physical space with tables, walls, sections, and sight lines. When a host needs to seat a party of four, they do not think in database rows. They think in floor geography: that corner table is free, but the one by the window is too small. We needed to bring the physical layout into the software."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Three floor plan experiences built on a shared Konva canvas engine. The Builder is a full-screen editor where restaurants place tables, draw walls, and define section zones. The Manager is a live operations view where staff see real-time table status and seat guests with a tap. The Viewer is a compact read-only canvas embedded in the reservation panel for visual table assignment."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-builder",
+        "text": "The builder: a full-screen canvas editor"
+      },
+      {
+        "type": "paragraph",
+        "text": "The builder opens as a full-screen overlay when a restaurant navigates to their floor plan settings. It takes over the entire viewport with a three-panel layout: a table list on the left, the canvas in the center, and a properties panel on the right. A toolbar sits across the top with drawing tools, zoom controls, undo and redo, grid toggle, and a save button."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tables are placed by clicking them in the left panel. They appear on the canvas at a random position and can be dragged to their correct spot. Three shapes are supported: round (Konva Circle), square (Konva Rect with rounded corners), and rectangular (Konva Rect with a 5:8 aspect ratio). Default dimensions scale with capacity. A 4-seat round table is 74 pixels in diameter. A 6-seat rectangular table is 102 by 64 pixels. Each table shows its name in monospace and its capacity as a secondary label."
+      },
+      {
+        "type": "paragraph",
+        "text": "The properties panel on the right shows controls for the selected element. For tables: rotation (a 0 to 360 degree slider with preset buttons at 0, 45, 90, 135, and 180), width, and height. For walls: stroke width and color. For zones: the assigned section name and fill opacity. Changes are tracked locally in a Zustand store and only written to the database when the user clicks Save."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "walls-and-zones",
+        "text": "Drawing walls and zones"
+      },
+      {
+        "type": "paragraph",
+        "text": "The toolbar includes five drawing tools: Select (pointer), Pan (hand), Wall (line), Rectangle Zone, and Polygon Zone. An Erase tool deletes elements on click. Walls are drawn by clicking to place points on the canvas. Each click adds a vertex. Double-clicking or pressing Enter commits the wall as a multi-point polyline. Escape cancels the current drawing."
+      },
+      {
+        "type": "paragraph",
+        "text": "Walls render as three stacked Konva Line nodes: a shadow layer for depth, the main line in charcoal, and an inner highlight at 15% white opacity that creates a subtle 3D effect. Barriers use the same structure but with dashed lines and rounded caps instead of sharp miters. The visual distinction is immediate: solid walls are structural, dashed barriers are dividers or ropes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Section zones are filled polygons that show which part of the floor belongs to which dining section. The polygon tool works like the wall tool: click to place vertices, double-click to close. The rectangle tool is faster: drag to draw a box. On completion, a dialog asks which section to assign the zone to. The zone fills with a semi-transparent color from a curated palette of eight restaurant-appropriate tones: terracotta, charcoal, gold, teal, purple, rose, blue, and amber."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-grid-and-snap",
+        "text": "The grid and snap system"
+      },
+      {
+        "type": "paragraph",
+        "text": "A dot grid renders behind everything on the canvas. The dots are drawn with raw Canvas 2D API calls for performance rather than individual Konva shapes. Grid density adapts to zoom level: at less than 50% zoom, dots appear every 80 pixels; at less than 80% zoom, every 40 pixels; at full zoom, every 20 pixels. Dot radius scales inversely with zoom so dots stay visually consistent regardless of scale."
+      },
+      {
+        "type": "paragraph",
+        "text": "Snap-to-grid is toggleable and rounds every position to the nearest 20-pixel intersection. When enabled, tables and drawing points align to a consistent grid. When disabled, elements can be placed with pixel precision. Both the grid visibility and snap behavior are independent toggles in the toolbar."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "undo-redo",
+        "text": "Full undo and redo"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every change on the canvas is tracked in an undo stack. Moving a table, rotating it, drawing a wall, deleting an element, and updating a zone all push a snapshot onto the stack. Undo pops the last snapshot and pushes the current state onto the redo stack. Redo inverts this. The stack holds up to 50 snapshots. Keyboard shortcuts follow the standard: Cmd+Z for undo, Cmd+Shift+Z for redo."
+      },
+      {
+        "type": "paragraph",
+        "text": "All changes are local until Save is pressed. The Zustand store tracks pending table position updates, pending zone updates, pending new elements, and pending deletions as separate collections. A dirty flag enables the Save button and triggers a browser beforeunload warning if the user tries to navigate away. Save fires all pending mutations in parallel and clears the pending state on success."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-manager",
+        "text": "The manager: live operations during service"
+      },
+      {
+        "type": "paragraph",
+        "text": "The floor plan manager is a completely separate page designed for service time. It shares the same Konva components (TableShape, SectionZone, WallElement) but uses them in a read-only context. Tables cannot be dragged. Zones and walls are non-interactive. The only interactive elements are the tables themselves."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each table is color-coded by occupancy status. Seven statuses map to seven colors: available in green, reserved in amber, seated in blue, dessert-check in purple, cleaning in yellow, blocked in gray, and inactive in light gray. The colors are applied as 10% tint fills with 40% tint strokes, keeping tables semi-transparent so the floor layout stays visible underneath."
+      },
+      {
+        "type": "paragraph",
+        "text": "Double-tapping a table cycles its status. Reserved becomes seated (written to the database). Seated becomes dessert-check (client-only, a Zustand override). Dessert-check becomes cleaning. Cleaning becomes available (written as completed). The 350-millisecond double-tap detection uses a ref-based timer. Two of these states, dessert-check and cleaning, exist only in the Zustand store and are never persisted. They are operational signals between staff, not database records."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why client-only states",
+        "text": "Dessert-check and cleaning are transient. A table might be in dessert-check for 10 minutes and cleaning for 5. Writing these to the database would create noise in the reservation history and analytics. They exist to help the host see the floor in real time. When the table returns to available, the actual database transition fires: the reservation status moves to completed, the visit counter increments, and the guest profile updates. The ephemeral states stay ephemeral."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "real-time-sync",
+        "text": "Real-time sync"
+      },
+      {
+        "type": "paragraph",
+        "text": "The manager subscribes to Supabase Realtime on the reservations table. When any reservation is created, updated, or deleted, the subscription invalidates the React Query cache for that date's reservations. A data bridge hook cross-references placed tables with active reservations to build a table-to-status map. If a host seats a walk-in on one device, the table turns blue on every other device within seconds."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "walk-in-from-floor",
+        "text": "Walk-in from the floor plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tapping an available table in the manager opens a minimal walk-in dialog. Two fields: guest name (pre-filled with \"Walk-in\") and party size (a stepper from 1 to 20). Confirming creates a reservation directly in \"seated\" status with the source set to \"walk_in\" and the table pre-assigned. This is the fastest path from an arriving guest to a tracked reservation: two taps and a number. No navigation to the reservation page. No form to fill. The guest is seated and recorded."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "tap-to-assign",
+        "text": "Tap-to-assign"
+      },
+      {
+        "type": "paragraph",
+        "text": "An upcoming reservations sidebar lists confirmed bookings arriving in the next 60 minutes, grouped by time. Tapping a reservation enters assign mode: a banner appears saying \"Tap a table to seat [guest name],\" and available tables highlight. Tapping an available table assigns it to the reservation and transitions the status to seated in one action. The host goes from \"who is arriving next\" to \"they are at that table\" in two taps."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-viewer",
+        "text": "The viewer: compact and read-only"
+      },
+      {
+        "type": "paragraph",
+        "text": "The third floor plan experience is a compact viewer embedded in the reservation detail panel. When a host needs to assign a table to a reservation, they can toggle from the dropdown list view to the floor plan view. The viewer loads the same canvas data in a 250-pixel-tall frame. Tables are clickable for selection but not draggable. Zones are non-interactive. The selected table highlights with a blue ring. Tapping a different table changes the assignment."
+      },
+      {
+        "type": "paragraph",
+        "text": "The viewer auto-fits all placed tables on load, calculating a bounding box and computing a scale that shows the entire floor with padding. It supports zoom via scroll wheel and pan via drag, so a host can explore a large floor plan within the small frame. The coordinate system matches the editor exactly, so tables appear in the same positions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Three experiences, one canvas engine. The builder is for setup: creative, full-screen, every tool available. The manager is for service: real-time, tap-driven, focused on what is happening now. The viewer is for assignment: compact, embedded, one purpose. They share the same table shapes, the same zone polygons, the same wall lines. But each one strips away everything that is not relevant to its context. The floor plan is a map. The three experiences are three different reasons to look at that map."
+      }
+    ]
+  },
+  {
+    "slug": "why-your-guest-data-should-belong-to-you",
+    "title": "Why we built Remesa with full data ownership for restaurants",
+    "excerpt": "Every major reservation platform is now owned by a corporation with interests beyond restaurants. We built Remesa around a principle: guest data belongs to the restaurant. Full stop.",
+    "category": "Industry Insights",
+    "readTime": 8,
+    "date": "2026-02-20",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Something remarkable happened in the restaurant technology industry between 2019 and 2025: every major reservation platform was acquired by a corporation whose primary business is not restaurants."
+      },
+      {
+        "type": "paragraph",
+        "text": "The largest per-cover platform is now owned by a hotel and travel conglomerate. Two prominent reservation apps belong to a financial services giant. A leading CRM-focused platform was acquired by a food delivery company. A major European booking network is owned by a travel review site. In each case, the acquirer has a strategic interest in the guest data that flows through these platforms."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a financial services company owns a reservation platform, your diner data feeds their card member marketing programs. When a delivery company owns a guest management tool, your in-house guest profiles exist alongside delivery order data in the same corporate ecosystem. When a travel conglomerate owns a booking network, your restaurant's booking patterns inform hotel package recommendations."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is not speculation. It is the strategic logic that justified billion-dollar acquisitions. These corporations did not pay billions for restaurant software because they love hospitality. They paid for the data."
+      },
+      {
+        "type": "paragraph",
+        "text": "For restaurant owners, this creates an uncomfortable reality: the platform you trust with your most valuable asset, your guest relationships, has a corporate parent with incentives that may not align with yours."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built Remesa around a foundational principle: guest data is the restaurant's property. Full stop. The platform never sells, shares, or analyzes guest data for its own benefit. It never markets to guests. It never uses restaurant data to build consumer-facing products that redirect diners to competitors."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a restaurant exports their data from Remesa, they get everything: every guest profile, every note, every visit history, every allergy tag. When they cancel their subscription, the data is available for export for 90 days, then permanently deleted. No hostage-taking, no data lock-in."
+      },
+      {
+        "type": "paragraph",
+        "text": "Data ownership is not a feature. It is a principle. And in an industry where every major platform is now a subsidiary of a corporation with competing interests, it is a principle that matters more than ever. We designed Remesa to be the alternative."
+      }
+    ]
+  },
+  {
+    "slug": "multi-language-widget-five-european-languages",
+    "title": "Engineering Remesa's multi-language widget: five languages, automatic detection",
+    "excerpt": "A Dutch restaurant serves guests from five countries in a single evening. We built the booking widget with automatic language detection and locale-aware formatting across English, Dutch, Spanish, French, and German.",
+    "category": "Build Journal",
+    "readTime": 6,
+    "date": "2026-02-22",
+    "seoTitle": "Engineering Remesa's Multi-Language Booking Widget | Vonzie Studio Build Journal",
+    "seoDescription": "How we built i18n into Remesa's booking widget. Five European languages, automatic detection, widget-only namespace shipping, and locale-aware time and date formatting.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A restaurant in Amsterdam serves guests from the Netherlands, Germany, France, Spain, and the UK in a single evening. Their booking widget needs to speak all five languages without the restaurant lifting a finger. We built Remesa's widget with five fully translated locales and an automatic language resolution chain that picks the right one before the guest sees a single word."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Full i18n support for English, Dutch, Spanish, French, and German using next-intl. A four-step language resolution chain: explicit URL parameter, browser Accept-Language header, restaurant default language, then English fallback. Only the widget translation namespace ships to the client. Time formatting adapts per locale: 12-hour for English, 24-hour for everyone else."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-resolution-chain",
+        "text": "The language resolution chain"
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest opens the booking widget, the server resolves the language through a four-step priority chain. First, it checks for an explicit lang parameter in the URL or a data-lang attribute on the embed script tag. If a restaurant forces French by adding data-lang=\"fr\" to their script tag, every guest sees French regardless of their browser settings."
+      },
+      {
+        "type": "paragraph",
+        "text": "If no explicit language is set, the server reads the browser's Accept-Language header. A guest whose browser is configured for German will see the widget in German automatically. If the browser language does not match any of the five supported locales, the chain falls through to the restaurant's default language setting. A Dutch restaurant's widget defaults to Dutch for all unrecognized browsers. If none of these match, English is the final fallback."
+      },
+      {
+        "type": "paragraph",
+        "text": "This chain means a Dutch restaurant's widget works correctly for four different scenarios without any configuration: Dutch guests see Dutch (from the restaurant default), German tourists see German (from their browser), a restaurant that wants to force English can override with a URL parameter, and edge cases fall back to English. The restaurant sets their default language once during setup and the rest is automatic."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "widget-namespace-only",
+        "text": "Only the widget namespace ships to the client"
+      },
+      {
+        "type": "paragraph",
+        "text": "Each locale file contains translations for the entire application: admin interface, auth flows, landing pages, and the booking widget. But the widget is loaded in an iframe on the restaurant's website. Shipping the full locale file would include thousands of strings the guest will never see."
+      },
+      {
+        "type": "paragraph",
+        "text": "On the server, the booking page loads the full locale file, extracts only the widget namespace, and passes that subset to the client provider. The client receives roughly 3KB of widget-specific translations instead of the full file. Admin strings, settings labels, and marketing copy stay server-side. The embed script itself is entirely language-agnostic. It creates a button and an iframe. All language handling happens inside the iframe on the server."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "time-formatting",
+        "text": "Locale-aware time and date formatting"
+      },
+      {
+        "type": "paragraph",
+        "text": "English-speaking guests expect 2:30 PM. Dutch, German, French, and Spanish guests expect 14:30. The time formatting function checks a locale-to-format map: English uses 12-hour time with AM/PM. All other supported languages use 24-hour time. The database stores times in 24-hour format. The conversion happens at the display layer only, so the underlying data is always consistent."
+      },
+      {
+        "type": "paragraph",
+        "text": "Date formatting uses the browser's native Intl.DateTimeFormat with locale-specific tags. English renders \"Sat, Mar 8\" with the month before the day. French renders \"sam. 8 mars\" with the day before the month. German follows the same European convention. The native Intl API handles the ordering, abbreviation, and capitalization rules for each locale without any custom formatting logic."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "widget-customization",
+        "text": "Widget customization beyond language"
+      },
+      {
+        "type": "paragraph",
+        "text": "The widget settings page gives restaurants control over appearance, form fields, and branding. Brand color is selectable from eight curated presets or a custom color picker. The floating button text defaults to \"Book a Table\" but can be changed to anything. The button position offers three options: bottom-right, bottom-left, or bottom-center."
+      },
+      {
+        "type": "paragraph",
+        "text": "Form field toggles control what the guest is asked during booking. Phone can be made optional or required. The special requests textarea can be hidden. Newsletter opt-in and birthday collection can be toggled independently. Each toggle affects the widget form in real time without requiring a code change or a rebuild."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "booking-policies",
+        "text": "Booking policies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Grow and Pro restaurants can configure custom booking policies. A \"terms acceptance\" toggle adds a required checkbox to the booking form with customizable label text and a link to the restaurant's full terms page. When enabled, guests must check the box before they can submit their reservation. The terms text can be written in any language to match the widget's locale."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-embed-script",
+        "text": "The embed script stays simple"
+      },
+      {
+        "type": "paragraph",
+        "text": "The embed script is 259 lines of vanilla JavaScript. No framework. No translation files. No locale logic. It creates a floating button, opens an iframe panel, handles responsive sizing, and manages the open/close animation. All configuration passes through data attributes on the script tag: slug, color, language, button text, and position."
+      },
+      {
+        "type": "paragraph",
+        "text": "The iframe loads the booking page, which is a full Next.js server-rendered page. The server resolves the locale, loads the widget namespace, and renders the booking flow in the correct language. This architecture means the embed script never needs to be updated when we add a new language. The language handling lives entirely in the server-rendered page, not in the script the restaurant embeds on their site."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Tier limits on languages",
+        "text": "Essential tier supports 2 languages. Grow supports all 5. Pro supports up to 10, ready for future expansion. The limit applies to how many languages the restaurant can offer through their widget, not how many exist in the system. A restaurant on Essential can set their default language and one additional option. Upgrading to Grow unlocks the full European set."
+      },
+      {
+        "type": "paragraph",
+        "text": "Internationalization is one of those features that is invisible when it works. A French guest booking at a Dutch restaurant should never have to think about language. They see French because their browser told Remesa they speak French. The time shows 19:30 because that is how French people tell time. The date says \"sam. 8 mars\" because that is how French dates read. Every locale detail is handled before the guest notices there was a decision to make."
+      }
+    ]
+  },
+  {
+    "slug": "white-label-vip-tags-pro-guest-experience",
+    "title": "Building Pro-tier guest tools: white-label branding, VIP tags, and data export",
+    "excerpt": "Pro restaurants want their software to disappear. We built white-label branding that removes every trace of Remesa from guest-facing touchpoints, custom VIP tags, and full CSV data export.",
+    "category": "Build Journal",
+    "readTime": 8,
+    "date": "2026-02-26",
+    "seoTitle": "Building Pro-Tier White-Label Branding & VIP Tags for Remesa | Vonzie Studio Build Journal",
+    "seoDescription": "How we built the Pro-tier guest experience tools in Remesa. White-label branding, custom VIP tags with colors, CSV export, and the design philosophy behind making software disappear.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "When a guest receives a confirmation email from a restaurant, it should feel like it came from the restaurant. Not from a software platform they have never heard of. For Essential and Grow restaurants, a small \"Powered by Remesa\" line in the footer is a fair trade for affordable software. But for Pro restaurants paying 79 euros a month, the software should be invisible. We designed Remesa's Pro tier to deliver exactly that: their brand, their voice, their experience."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Three Pro-tier features that elevate the guest experience. White-label branding removes the Remesa name from all guest-facing emails and the booking widget. Custom VIP tags let restaurants categorize guests with colored labels. CSV export gives restaurants full data portability for their guest database and reservation history."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "white-label",
+        "text": "White-label: removing every trace"
+      },
+      {
+        "type": "paragraph",
+        "text": "White-label is a single toggle in the widget settings. When enabled, the \"Powered by Remesa\" footer is removed from every guest-facing email: confirmations, reminders, cancellations, waitlist notifications, and post-visit thank-yous. The booking widget drops its Remesa attribution. The guest never sees the platform name."
+      },
+      {
+        "type": "paragraph",
+        "text": "The implementation is a server-side check. Before every email is rendered, the system resolves whether the restaurant is on Pro and whether they have disabled the branding in their widget configuration. The function reads the branding settings from the widget_configurations table and returns a boolean. If the \"Powered by Remesa\" line should be shown, the email template includes a small centered text in the footer. If not, the footer renders empty."
+      },
+      {
+        "type": "paragraph",
+        "text": "Loyalty emails (birthday, anniversary, re-engagement) never show the Remesa footer regardless of tier. These are personal messages from the restaurant to their guest. Branding a birthday email with a platform name would undermine the intimacy of the message. Admin notification emails always show \"Remesa\" in the footer because those are internal, not guest-facing."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "vip-tags",
+        "text": "Custom VIP tags"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every restaurant segments their guests differently. A wine bar might tag regulars as \"Wine Club\" and \"Tasting Event.\" A business-lunch restaurant might use \"Corporate\" and \"Press.\" A neighborhood bistro might tag \"Locals\" and \"Birthday regulars.\" Tags are how a restaurant describes the relationships that matter to their specific operation."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built the tag system using a dedicated guest_tags table with a name, a color from a curated palette of 10 options, and a position for drag-reorder. Tags are stored on the guest record as an array of tag IDs rather than a junction table. Adding or removing a tag is a single array update, not a row insert or delete. This makes tag operations fast and atomic."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tags appear as colored pill chips throughout the interface: in the guest list next to the guest's name, in the guest detail panel as an editable picker, and in the reservation panel when a guest is linked. The tag picker component is a dropdown with colored dots that supports multiple selection. Tags can be created, edited, and reordered in a dedicated settings page. System tags (created by the platform) are visible but not editable."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Tags in the AI briefing",
+        "text": "When the AI generates a daily briefing for Pro restaurants, it includes guest tags in its analysis. A reservation from a guest tagged \"Press\" or \"VIP\" gets highlighted in the notable guests section. The briefing does not just list names. It gives context: who is coming, what do they expect, and what should the team prepare for. Tags feed that context."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "csv-export",
+        "text": "CSV export: your data, your way out"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pro restaurants can export their entire guest database and their reservation history as CSV files. The guest export includes 17 columns: name, email, phone, company, title, birthday, language, full address, visit count, no-show count, MVP status, newsletter subscription, and source. The reservation export includes 13 columns: date, time, guest details, party size, status, source, table, notes, and flags."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built export as a deliberate data portability feature. A restaurant that decides to leave Remesa should be able to take their guest relationships with them. No lock-in. No data hostage situations. The export button generates the file in the browser from the current filtered view, so a restaurant can export all guests, just MVPs, or just guests from a specific source."
+      },
+      {
+        "type": "paragraph",
+        "text": "CSV import is available on all tiers, not just Pro. A restaurant switching to Remesa from another system or from a spreadsheet can bring their guest list with them on day one. The import dialog auto-detects column mappings from header names, deduplicates by email and phone, and creates guest profiles in bulk. Export is Pro because it is a portability feature. Import is universal because it is an onboarding feature."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "design-philosophy",
+        "text": "The design philosophy behind Pro"
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed Remesa's Pro features around a single principle: control. White-label gives the restaurant control over their brand presentation. Tags give them control over how they categorize relationships. Export gives them control over their data. Each feature answers the same question: does the restaurant own the experience, or does the software?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Essential and Grow restaurants get a complete reservation system. They can take bookings, manage guests, and run their floor. Pro restaurants get that plus the tools to make the system feel like theirs. The emails look like they came from the restaurant. The guest profiles carry the restaurant's own vocabulary. The data can leave whenever the restaurant decides to. The software does its job and stays out of the way."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-reduce-no-shows-without-punishing-guests",
+    "title": "How we designed Remesa to reduce no-shows without punishing guests",
+    "excerpt": "The knee-jerk reaction to no-shows is punishment. We built a three-layer system instead: automated reminders, smart deposits, and waitlist recovery -- protecting revenue while keeping the guest experience warm.",
+    "category": "Restaurant Operations",
+    "readTime": 7,
+    "date": "2026-02-28",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "No-shows are one of the most frustrating aspects of running a restaurant. Industry data shows that 10 to 20 percent of reservations result in no-shows on any given night. For a 50-seat restaurant, that is 5 to 10 empty seats that could have generated revenue."
+      },
+      {
+        "type": "paragraph",
+        "text": "The knee-jerk reaction is to punish: charge hefty cancellation fees, require credit cards upfront, or blacklist repeat offenders. But punitive measures often backfire. They create friction for good-faith guests and can damage your reputation with harsh online reviews."
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed Remesa around a three-layer approach that reduces no-shows while keeping the guest experience warm and welcoming."
+      },
+      {
+        "type": "paragraph",
+        "text": "Layer 1: Automated Reminders. The simplest and most effective intervention. We built Remesa to send automatic email reminders 24 hours and 2 hours before the reservation. Each reminder includes a one-tap cancel or modify link, making it effortless for guests to free up their table if plans change. This single feature typically reduces no-shows by 20 to 30 percent."
+      },
+      {
+        "type": "paragraph",
+        "text": "Layer 2: Smart Deposits. For peak times (Friday and Saturday dinner, holidays, large parties), even a small deposit of 5 to 10 euros per person dramatically reduces no-shows. We integrated Stripe to hold deposits with manual capture, meaning the charge only processes if the guest does not show. The psychology is powerful: people who commit money commit attendance."
+      },
+      {
+        "type": "paragraph",
+        "text": "Layer 3: Waitlist Recovery. Even with reminders and deposits, some no-shows are inevitable. We built a smart waitlist that automatically notifies the next party in line when a cancellation occurs, turning a potential revenue loss into a filled table. The guest who cancels gets a smooth exit; the waitlisted guest gets a delightful surprise."
+      },
+      {
+        "type": "paragraph",
+        "text": "Together, these three layers create a system that respects guests while protecting restaurant revenue. No blacklists, no aggressive fees, no adversarial dynamics. Just smart, automatic, human-centered hospitality technology."
+      }
+    ]
+  },
+  {
+    "slug": "ai-daily-briefing-churn-prediction-webhooks",
+    "title": "How we added AI to Remesa: daily briefings, churn prediction, and webhooks",
+    "excerpt": "Every morning, the AI reads today's reservations and writes a briefing for the manager. We built three intelligence layers: Claude-powered briefings, deterministic churn scoring, and signed outbound webhooks.",
+    "category": "Build Journal",
+    "readTime": 9,
+    "date": "2026-03-04",
+    "seoTitle": "How We Added AI to Remesa: Briefings, Churn Prediction & Webhooks | Vonzie Studio Build Journal",
+    "seoDescription": "How we built the AI-powered features in Remesa. A daily briefing generated by Claude, deterministic churn scoring, AI insight narratives, and an outbound webhook system with signed payloads and automatic retries.",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A restaurant manager starts their day by checking the books. How many covers, who is coming in, any VIPs, any dietary alerts, anything unusual about tonight's service. This mental walkthrough happens every morning, and it takes time. We wanted to hand that walkthrough to the AI and have it ready before the manager opens the app."
+      },
+      {
+        "type": "callout",
+        "variant": "key-takeaway",
+        "title": "What we built",
+        "text": "Three AI-powered features for Remesa's Pro tier. A daily briefing generated by Claude that summarizes the day's reservations with actionable highlights. A deterministic churn scoring algorithm that flags at-risk guests. And an outbound webhook system that delivers signed event payloads to external systems with automatic retries."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "the-daily-briefing",
+        "text": "The daily briefing"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every morning at 6:00 UTC, a cron job generates daily briefings for Pro restaurants. The system fetches all reservations for the day, enriches them with guest metadata (MVP status, visit count, no-show history, allergies, dietary restrictions, and tags), and sends the data to Claude Haiku with a structured prompt."
+      },
+      {
+        "type": "paragraph",
+        "text": "The prompt asks for five sections: an overview of the day's covers and reservation count, peak periods showing when service will be busiest, notable guests highlighting VIPs and first-time visitors, a watch list flagging guests with two or more previous no-shows, and dietary alerts listing every allergy and restriction that the kitchen needs to prepare for."
+      },
+      {
+        "type": "paragraph",
+        "text": "The output is plain text with bullet points. No markdown headers. No formatting that would need parsing. The briefing card in the dashboard renders it directly, splitting on line breaks and bolding text wrapped in double asterisks. The result reads like a concise morning memo: factual, actionable, and specific to today."
+      },
+      {
+        "type": "paragraph",
+        "text": "Briefings are cached in the database by restaurant and date. Once generated, they serve from cache on every subsequent load. A \"Regenerate\" button lets the manager request a fresh briefing if circumstances have changed, like a late cancellation or a new VIP booking. The stale time is set to infinity, so React Query never refetches automatically. The briefing is generated once and served until explicitly regenerated."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "title": "Why Claude Haiku",
+        "text": "The daily briefing uses Claude Haiku rather than a larger model. The task is structured data summarization, not creative writing. The input is a well-defined prompt with concrete reservation data. Haiku processes it in under a second at a fraction of the cost. The max token limit is 1024, which is plenty for a five-section summary. Speed and cost matter when you are generating briefings for every Pro restaurant every morning."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "churn-prediction",
+        "text": "Guest churn prediction"
+      },
+      {
+        "type": "paragraph",
+        "text": "A weekly cron job runs every Sunday at 3:00 UTC and scores every guest with three or more visits at Pro restaurants. The algorithm is deterministic, not machine learning. It calculates the number of days since the guest's last visit and compares it against fixed thresholds: more than 90 days is high risk, 60 to 90 days is medium risk, under 60 days is low risk."
+      },
+      {
+        "type": "paragraph",
+        "text": "The churn score is a continuous number derived from the gap divided by 90, capped at 3.0. This gives finer granularity within risk categories. A guest at 95 days scores differently from a guest at 150 days, even though both are high risk. The algorithm also calculates the average visit interval: account age divided by the number of visits minus one. This gives the restaurant a baseline for how often the guest typically visits."
+      },
+      {
+        "type": "paragraph",
+        "text": "Results are stored in a guest_insights table and surfaced throughout the admin. The guest list gains an \"At risk\" filter that shows only medium and high risk guests. The guest detail panel shows a churn banner with the specific gap in days and the average visit interval. The dashboard shows a summary card with red and amber dot counts. All of these elements render only on Pro and only when there are at-risk guests to show."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "insight-narratives",
+        "text": "AI insight narratives"
+      },
+      {
+        "type": "paragraph",
+        "text": "The analytics page includes AI-generated narrative blocks at the top of each tab. The Trends tab gets a four-sentence summary comparing the current period's covers, no-show rate, and source breakdown to the previous period. The Guests tab gets a similar summary for return rate, visit frequency, and at-risk regulars."
+      },
+      {
+        "type": "paragraph",
+        "text": "These narratives are generated daily at 7:00 UTC by a separate cron that gathers the analytics data, sends it to Claude Haiku with a prompt asking for exactly four sentences that reference specific numbers, and stores the result. The prompt explicitly bans corporate jargon: \"never use significant, leverage, or actionable.\" The result reads like a colleague giving a quick verbal update, not a business intelligence report."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "outbound-webhooks",
+        "text": "Outbound webhooks"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pro restaurants can configure up to five webhook endpoints that receive real-time event notifications. Six event types are supported: reservation.created, reservation.updated, reservation.cancelled, reservation.no_show, guest.created, and guest.updated. Each endpoint subscribes to specific events, so a POS integration can listen for seated events while a Slack notification can listen for all reservation changes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every webhook delivery is signed with HMAC-SHA256 using a per-endpoint secret. The signature is sent in the X-Remesa-Signature header alongside X-Remesa-Event for the event type. The receiving system can verify the signature to confirm the payload came from Remesa and was not tampered with in transit."
+      },
+      {
+        "type": "paragraph",
+        "text": "The delivery envelope includes a unique event ID, the event type, a timestamp, the restaurant ID, and the event-specific data. For reservation events, the data contains the full reservation record. For guest events, it contains the guest profile. The envelope is self-contained. The receiving system does not need to call back to Remesa to get the details."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "retry-and-resilience",
+        "text": "Retry and resilience"
+      },
+      {
+        "type": "paragraph",
+        "text": "Webhook delivery uses exponential backoff with three retry attempts: 1 second, 4 seconds, then 16 seconds. Each attempt has a 10-second timeout. If all three attempts fail, the delivery is marked as failed and the endpoint's failure counter increments. After 10 consecutive failures, the endpoint is automatically disabled to prevent wasting resources on a dead URL."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every delivery attempt is logged in a webhook_deliveries table with the full payload, status code, response body, attempt number, and timestamp. The webhook settings page shows delivery history per endpoint, so the restaurant can diagnose integration issues without contacting support. A test ping button sends a test event synchronously and shows the response directly in the UI."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "id": "how-events-fire",
+        "text": "How events fire"
+      },
+      {
+        "type": "paragraph",
+        "text": "Webhook events are triggered from the application layer, not the database layer. When a reservation is created, updated, or has its status changed, the mutation handler calls a fire-and-forget dispatch function. The function looks up all active endpoints for the restaurant that subscribe to the relevant event type, and sends the payload to each one asynchronously."
+      },
+      {
+        "type": "paragraph",
+        "text": "Status changes map to specific event types. Moving a reservation to cancelled fires reservation.cancelled. Moving to no-show fires reservation.no_show. All other status transitions fire reservation.updated. This means external systems can filter for the events they care about without parsing the payload to determine what changed."
+      },
+      {
+        "type": "paragraph",
+        "text": "These three features share a common thread: they give the restaurant intelligence and connectivity that a standalone system cannot provide. The AI reads the data the restaurant already has and turns it into actionable insight. The churn scoring turns visit history into a retention signal. The webhooks turn reservation events into triggers for external workflows. We built each layer to add intelligence on top of Remesa's operational core, available to restaurants that need it, invisible to those who do not."
+      }
+    ]
+  },
+  {
+    "slug": "setting-up-your-booking-widget-in-5-minutes",
+    "title": "How we made Remesa's booking widget deployable in 5 minutes",
+    "excerpt": "No npm install. No build step. No developer required. We engineered the embed flow so any restaurant owner can go from dashboard to live widget with a single script tag.",
+    "category": "Getting Started",
+    "readTime": 4,
+    "date": "2026-03-05",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "We designed Remesa's booking widget to go live on any website in under 5 minutes. No coding skills required. Here is how the setup flow works."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 1: Log in to the Remesa dashboard and navigate to Settings, then Booking Widget. The widget preview loads with the restaurant's branding already applied. Colors, logo, and language are pulled from the account settings automatically."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 2: Customize the widget. Choose between an embedded view (appears inline on the page) or a floating button (appears in the corner of the site). Select the default language and optionally add up to 3 custom questions, like 'Occasion' or 'Dietary requirements'."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 3: Copy the embed snippet. It is a single line of JavaScript: just one script tag. Click 'Copy Code' and the restaurant is ready to paste."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 4: Paste the snippet into the website. Whether the restaurant uses WordPress, Squarespace, Wix, or any CMS with a custom code block, the snippet goes into an HTML embed element. For direct HTML editing, it goes just before the closing body tag."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 5: Publish and test. Visit the website, click the booking button, and make a test reservation. It appears in the Remesa dashboard instantly."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is it. Guests can now book directly from the restaurant's website, 24/7, without phone calls or third-party redirects. We engineered the widget to weigh under 50KB, load instantly, and work on every device."
+      },
+      {
+        "type": "paragraph",
+        "text": "For restaurants without a website, Remesa generates a standalone booking page automatically at a clean URL they can share anywhere: on social media, in emails, or as a QR code on the menu. No website required."
+      }
+    ]
+  },
+  {
+    "slug": "true-cost-of-restaurant-reservation-software-2026",
+    "title": "What we learned comparing 12 reservation platforms before building Remesa",
+    "excerpt": "Before writing a single line of code, we researched the total cost of ownership across 12 platforms. Here is what restaurant owners actually pay -- and the pricing gap we built Remesa to fill.",
+    "category": "Industry Insights",
+    "readTime": 10,
+    "date": "2026-03-10",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you have ever tried to compare reservation software pricing, you know the frustration. One platform quotes per-cover fees, another bundles email notifications as an add-on, a third requires a phone call just to learn the price. Transparent pricing is the exception, not the rule."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before we built Remesa, we spent two months researching the actual total cost of ownership for 12 reservation platforms, factoring in monthly fees, per-cover charges, notification costs, add-ons, and hidden fees. Here is what we found."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the budget end, you will find smaller regional platforms offering functional reservation management without per-cover fees, typically ranging from 34 to 177 euros per month. These are honest tools, but they usually lack POS integration, advanced CRM, and marketing automation."
+      },
+      {
+        "type": "paragraph",
+        "text": "The mid-market is where pricing gets confusing. The largest per-cover platforms start around $149 per month, then add $1 to $2 per network cover and additional fees per widget cover. A restaurant seating 3,000 covers per month through a mix of channels can easily pay $400 to $600 per month in total. Other mid-tier platforms start at $249 per month with no per-cover fees, which is a flat cost, but a steep one for a 30-seat cafe."
+      },
+      {
+        "type": "paragraph",
+        "text": "Enterprise platforms in the $499 to $899+ per month range target multi-location operations with advanced CRM, marketing automation, and dedicated account management. These are powerful tools, but wildly out of reach for independent restaurants."
+      },
+      {
+        "type": "paragraph",
+        "text": "The pricing sweet spot for small-to-medium independents sits at $49 to $99 per month flat. Yet remarkably few platforms serve this range well. Most either overshoot it with enterprise features or underdeliver with stripped-down functionality."
+      },
+      {
+        "type": "paragraph",
+        "text": "We designed Remesa for this exact gap. Essential at 19 euros per month, Grow at 39, Pro at 79. No per-cover fees, no notification surcharges, no hidden add-ons. Tiers scale by features, team size, and booking channels, starting at just 19 euros per month with no per-cover fees on any plan."
+      },
+      {
+        "type": "paragraph",
+        "text": "The true cost of reservation software is not just the monthly invoice. It is the per-cover taxes on your success, the hidden fees that nickel-and-dime your confirmations, the contract traps that lock you in when you want to leave, and the data exploitation that turns your guests into someone else's marketing list. This research shaped every pricing decision we made when building Remesa."
+      }
+    ]
+  },
+  {
+    "slug": "why-we-will-never-charge-per-cover-fees",
+    "title": "Why we built Remesa without per-cover fees",
+    "excerpt": "Per-cover pricing penalizes restaurant success. When we designed Remesa's business model, flat monthly pricing was non-negotiable -- your growth should never cost you more.",
+    "category": "Industry Insights",
+    "readTime": 6,
+    "date": "2026-03-15",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "The restaurant reservation industry has a pricing problem. The dominant per-cover platforms charge restaurants a fee for every guest they seat. On the surface, this seems fair: you only pay when you get value. But dig deeper, and the model reveals itself as fundamentally misaligned with restaurant interests."
+      },
+      {
+        "type": "paragraph",
+        "text": "A busy 60-seat restaurant seating 150 covers per night, six nights a week, can easily rack up $20,000 to $50,000 in annual per-cover fees. That is money that could go toward better ingredients, higher wages, or a kitchen renovation. Instead, it goes to a technology company for connecting you with guests who, in many cases, already knew your name."
+      },
+      {
+        "type": "paragraph",
+        "text": "The cruelest irony of per-cover pricing is that it penalizes success. The more covers you seat, the more you pay. It is the opposite of economies of scale. A restaurant that doubles its reservations does not get a volume discount; it gets a doubled bill."
+      },
+      {
+        "type": "paragraph",
+        "text": "When we designed Remesa, flat monthly pricing was a non-negotiable principle from day one. Essential starts at 19 euros per month, Grow at 39, Pro at 79. Whether a restaurant seats 50 covers or 500, the bill stays the same. Their growth is their reward, not something we tax."
+      },
+      {
+        "type": "paragraph",
+        "text": "This was more than a pricing decision. It was a design philosophy. We believe restaurant technology should be infrastructure, not a toll booth. You do not pay your electricity company per meal you cook. You should not pay your reservation platform per guest you seat."
+      },
+      {
+        "type": "paragraph",
+        "text": "We also made a deliberate choice to never build a consumer marketplace. Marketplaces create a three-sided dynamic where the platform's interests inevitably diverge from the restaurant's. When a commission-based marketplace runs Google Ads on your restaurant's name and charges you for the resulting booking, they are monetizing your brand. When their loyalty program lets diners earn points at your restaurant and spend them at your competitor, they are building loyalty to the platform, not to you."
+      },
+      {
+        "type": "paragraph",
+        "text": "Remesa is the restaurant's system. Guests book through their widget, on their website, with their branding. The platform never markets to their guests, shares their data, or redirects them elsewhere. When a restaurant exports their data, they get everything. When they leave, their data goes with them."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built Remesa for the long term. If we make restaurant owners successful, we will be successful too. And we will never charge them more for achieving that success."
+      }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "slug": "auto-guest-profiles-every-booking-becomes-relationship",
+  "title": "Why we built Remesa to turn every booking into a guest relationship",
+  "excerpt": "Most reservation systems treat guests as one-time transactions. We designed Remesa to automatically build guest profiles from every booking -- visit counts, preferences, allergies, and VIP status.",
+  "category": "Build Journal",
+  "readTime": 7,
+  "date": "2026-02-03",
+  "seoTitle": "Why We Built Remesa to Turn Every Booking Into a Guest Relationship | Vonzie Studio",
+  "seoDescription": "How we built a guest CRM that populates itself from every booking. Auto-creation, visit tracking, MVP promotion, allergy flags, tags, import/export, and staff access control.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Most restaurant reservation systems treat guests as throwaway data. A name, an email, a phone number attached to a booking. After the meal, the data sits in a table row that nobody looks at. When building Remesa, we wanted every reservation to build a relationship. Every booking should add to what the restaurant knows about a guest, not exist in isolation."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "A guest CRM that populates itself from bookings. Every reservation automatically creates or links to a guest profile. Visit counts and no-show counts increment via database functions. Guests are auto-promoted to MVP status after three visits. The CRM includes allergy tracking, dietary flags, custom tags, internal notes, and a full reservation history per guest."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "auto-creation",
+      "text": "Every booking creates a profile"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a reservation is created without an explicit guest link, the system runs a find-or-create function. It first searches for an existing guest by email. If no email match is found, it searches by phone. If neither matches, it creates a new guest profile with the source set to \"reservation\" and newsletter subscription enabled by default. The reservation is then linked to this guest ID."
+    },
+    {
+      "type": "paragraph",
+      "text": "This means a guest who books through the widget for the first time gets a profile automatically. The second time they book with the same email, the system recognizes them and links the new reservation to their existing profile. Their visit history grows with each booking. No manual data entry. No CRM import. The database builds itself from the flow of reservations."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "visit-tracking",
+      "text": "Visit counting and MVP promotion"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a reservation status transitions to \"seated,\" a database function increments the guest's total_visits counter and updates their last_visit_date. When a reservation is marked \"no-show,\" a separate function increments total_no_shows. These are database-level functions, not application code, because they need to be atomic and consistent regardless of which API endpoint triggers the status change."
+    },
+    {
+      "type": "paragraph",
+      "text": "After the visit counter increments, the system checks whether the guest has reached three or more visits. If they have and they are not already flagged, they are automatically promoted to MVP status. The MVP flag appears as a star icon next to their name everywhere it shows up: the guest list, the reservation panel, the guest detail panel. No staff action required. The system recognizes regulars on its own."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-guest-list",
+      "text": "The guest list"
+    },
+    {
+      "type": "paragraph",
+      "text": "The guest list page is a filterable, paginated view of every guest profile. Each row shows the guest's name, contact details, visit count, no-show count, last visit date, source badge, and any tags or dietary warnings. The list supports text search across name, email, phone, and company fields."
+    },
+    {
+      "type": "paragraph",
+      "text": "Filter chips above the list narrow the view: MVP guests only, newsletter subscribers, incomplete profiles (missing email or phone), and at-risk guests (Pro tier, powered by the churn prediction model). A source dropdown filters by how the guest was created: manually by staff, automatically from a reservation, or via CSV import. A tag dropdown filters by any custom tags the restaurant has configured."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-detail-panel",
+      "text": "The guest detail panel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Clicking a guest row opens a slide-over panel that shows everything the restaurant knows about that person. The top section displays visit stats: total visits, no-show count, last visit date, and a churn risk banner for Pro restaurants. If the guest has allergies or dietary restrictions, an amber warning banner appears prominently below the stats."
+    },
+    {
+      "type": "paragraph",
+      "text": "The form section covers the core fields: name, email, phone, MVP toggle, and newsletter subscription. Below that, the tags section (Pro tier) shows colored pill chips that can be added or removed with a dropdown picker. The allergies and dietary section (Grow tier) offers common presets as quick-add chips along with a freeform input for uncommon restrictions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Internal notes give staff a private text field that is never shown to the guest. A collapsible \"More details\" section hides the less common fields: company, title, birthday, language, and full address. At the bottom, the reservation history shows every past booking with date, time, party size, and status. Clicking any reservation opens it directly in the reservation detail panel."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Allergy presets",
+      "text": "The allergy section offers eight common allergens as one-tap chips: Nuts, Shellfish, Dairy, Eggs, Soy, Wheat, Fish, and Sesame. Dietary presets include Vegetarian, Vegan, Gluten-free, Halal, Kosher, and Lactose-free. These cover the vast majority of real-world cases. For anything unusual, the freeform input handles it. The presets exist to make the common case fast, not to limit what can be recorded."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "import-and-export",
+      "text": "Import and export"
+    },
+    {
+      "type": "paragraph",
+      "text": "A restaurant switching from another system or from a spreadsheet can import their guest list via CSV. The import dialog walks through three steps: upload the file, map columns to guest fields, and confirm the import. The mapper auto-detects column names from the CSV headers, so a file with a \"Name\" and \"Email\" column maps itself without manual intervention."
+    },
+    {
+      "type": "paragraph",
+      "text": "During import, the system deduplicates by email first, then by phone. Existing guests are skipped rather than overwritten, preventing data loss if a restaurant imports the same file twice. Imported guests are tagged with source \"import\" and newsletter subscribed by default. Export to CSV is a Pro-tier feature that generates a downloadable file from the current filtered view."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "employees-vs-users",
+      "text": "Employees and users: two separate concepts"
+    },
+    {
+      "type": "paragraph",
+      "text": "We designed the admin with two distinct systems for people who work at the restaurant. Employees are operational identities: a name, a role label (Host, Server, Manager), and a color. They appear on the floor plan and in reservation assignments. They do not have login credentials. They are a visual roster, not an access control system."
+    },
+    {
+      "type": "paragraph",
+      "text": "Users are login accounts linked to real authentication credentials. Each user has four granular permission flags: manage reservations, manage day notes, access settings, and access billing. A host might have reservation permissions only. A manager might have everything. An accountant might only see billing. Users can be soft-disabled without deletion, and each user has a configurable inactivity timeout for shared tablet setups."
+    },
+    {
+      "type": "paragraph",
+      "text": "The tier structure limits user seats. Essential allows 2 staff users. Grow allows 5. Pro is unlimited. When the limit is reached, the user management page shows a lock message rather than a disabled button, making it clear that upgrading the plan is the path forward."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tags-system",
+      "text": "Custom guest tags"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pro restaurants can create custom tags with names and colors. Tags like \"Press,\" \"Influencer,\" \"Wine Club,\" or \"Private Events\" let the restaurant segment their guest base in ways that matter to their specific operation. Tags are stored directly on the guest record as an array of tag IDs. No junction table. Adding or removing a tag is a single array update."
+    },
+    {
+      "type": "paragraph",
+      "text": "A settings page for guest tags lets the restaurant create, edit, reorder, and delete tags. Each tag gets a color from a curated palette of 10 options. System tags (created by the platform) cannot be edited or deleted. Custom tags are gated to Pro, but all tiers can see system tags. Tags appear as colored pill chips throughout the interface: in the guest list, the guest detail panel, and the reservation panel when a guest is linked."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built Remesa around the belief that a guest database that builds itself is not a CRM feature -- it is a design decision about what a reservation means. A reservation is not just a time slot. It is a data point in a relationship. Every booking adds to the profile. Every visit increments the counter. Every allergy flag prevents a mistake. The CRM is not a separate module the restaurant has to maintain. It is the natural consequence of taking reservations."
+    }
+  ]
+}

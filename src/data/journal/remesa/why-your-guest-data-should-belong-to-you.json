@@ -1,0 +1,42 @@
+{
+  "slug": "why-your-guest-data-should-belong-to-you",
+  "title": "Why we built Remesa with full data ownership for restaurants",
+  "excerpt": "Every major reservation platform is now owned by a corporation with interests beyond restaurants. We built Remesa around a principle: guest data belongs to the restaurant. Full stop.",
+  "category": "Industry Insights",
+  "readTime": 8,
+  "date": "2026-02-20",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Something remarkable happened in the restaurant technology industry between 2019 and 2025: every major reservation platform was acquired by a corporation whose primary business is not restaurants."
+    },
+    {
+      "type": "paragraph",
+      "text": "The largest per-cover platform is now owned by a hotel and travel conglomerate. Two prominent reservation apps belong to a financial services giant. A leading CRM-focused platform was acquired by a food delivery company. A major European booking network is owned by a travel review site. In each case, the acquirer has a strategic interest in the guest data that flows through these platforms."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a financial services company owns a reservation platform, your diner data feeds their card member marketing programs. When a delivery company owns a guest management tool, your in-house guest profiles exist alongside delivery order data in the same corporate ecosystem. When a travel conglomerate owns a booking network, your restaurant's booking patterns inform hotel package recommendations."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is not speculation. It is the strategic logic that justified billion-dollar acquisitions. These corporations did not pay billions for restaurant software because they love hospitality. They paid for the data."
+    },
+    {
+      "type": "paragraph",
+      "text": "For restaurant owners, this creates an uncomfortable reality: the platform you trust with your most valuable asset, your guest relationships, has a corporate parent with incentives that may not align with yours."
+    },
+    {
+      "type": "paragraph",
+      "text": "We built Remesa around a foundational principle: guest data is the restaurant's property. Full stop. The platform never sells, shares, or analyzes guest data for its own benefit. It never markets to guests. It never uses restaurant data to build consumer-facing products that redirect diners to competitors."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a restaurant exports their data from Remesa, they get everything: every guest profile, every note, every visit history, every allergy tag. When they cancel their subscription, the data is available for export for 90 days, then permanently deleted. No hostage-taking, no data lock-in."
+    },
+    {
+      "type": "paragraph",
+      "text": "Data ownership is not a feature. It is a principle. And in an industry where every major platform is now a subsidiary of a corporation with competing interests, it is a principle that matters more than ever. We designed Remesa to be the alternative."
+    }
+  ]
+}

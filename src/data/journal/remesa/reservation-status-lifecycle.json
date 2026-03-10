@@ -1,0 +1,133 @@
+{
+  "slug": "reservation-status-lifecycle",
+  "title": "Designing the reservation lifecycle: why Remesa has nine statuses",
+  "excerpt": "Pending, confirmed, seated, completed, cancelled, no-show, waitlisted, late, and rejected. We studied how restaurants actually manage their books and built a state machine around their reality.",
+  "category": "Build Journal",
+  "readTime": 6,
+  "date": "2026-01-14",
+  "seoTitle": "Designing Remesa's Reservation Lifecycle | Vonzie Studio Build Journal",
+  "seoDescription": "How we designed the nine-status reservation lifecycle behind Remesa. Strict transition graph, automatic side effects, and an optimistic UI for restaurant hosts.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A reservation is not a static record. It is a living thing that moves through states: it starts as a booking, gets confirmed, turns into a seated guest, and either completes or does not. Some bookings get cancelled. Some guests never show up. Some reservations are tentative holds that might become real or might evaporate. Any system that treats reservations as simple yes-or-no records will fail the moment a real Friday night happens."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-nine-statuses",
+      "text": "The nine statuses"
+    },
+    {
+      "type": "paragraph",
+      "text": "We landed on nine statuses after studying how restaurants actually manage their books. Each status has a clear operational meaning and a distinct visual treatment in the admin interface."
+    },
+    {
+      "type": "list",
+      "style": "numbered",
+      "items": [
+        "Pending. A new online booking that the restaurant has not yet acknowledged. This is the default for every guest-initiated reservation.",
+        "Confirmed. The restaurant has acknowledged the booking. The guest can expect their table.",
+        "In Option. A tentative hold. Staff use this when they need to check something before confirming: a large party's logistics, a deposit requirement, or table availability for a specific request.",
+        "Waitlist. The date is fully booked. The guest is queued and will be notified if a spot opens.",
+        "Seated. The guest has arrived and is physically at a table. This triggers a visit counter increment on the guest profile.",
+        "Completed. The meal is finished. This is a terminal state. No further transitions.",
+        "Cancelled. The booking was cancelled by the guest or the restaurant. Can be reactivated back to pending if circumstances change.",
+        "No Show. The guest did not arrive. Triggers a no-show counter increment. Can be reversed to pending if the guest contacts the restaurant with an explanation.",
+        "Spam. A fraudulent or fake booking. Terminal state. No transitions out."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-transition-graph",
+      "text": "The transition graph"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every status can transition to every other status. A seated guest cannot go back to pending. A completed reservation cannot become a no-show. We encoded these rules in a strict transition graph: pending can move to confirmed, cancelled, spam, or in-option. Confirmed can move to seated, cancelled, no-show, or in-option. Seated can only move to completed. Completed and spam are terminal states with no outbound transitions."
+    },
+    {
+      "type": "paragraph",
+      "text": "The graph is enforced both in the UI and on the server. The status badge in the reservation list is interactive: clicking it opens a dropdown showing only the valid transitions for the current status. If a status has no valid transitions, the badge renders as non-interactive. On the server, attempting an invalid transition returns an error. The UI never presents an illegal option, but the server validates independently as a safety net."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why cancelled and no-show are not terminal",
+      "text": "Both cancelled and no-show can transition back to pending. A guest who cancelled might call back to reinstate their booking. A no-show might contact the restaurant the next day with an explanation. Making these reversible gives staff the flexibility to handle real-world situations without creating a new reservation from scratch."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "automatic-side-effects",
+      "text": "Automatic side effects"
+    },
+    {
+      "type": "paragraph",
+      "text": "Certain status changes trigger actions beyond updating the reservation record. When a reservation moves to \"seated,\" the linked guest's visit counter increments via a database function. If the guest has now been seated three or more times, they are automatically promoted to MVP status on their guest profile. When a reservation moves to \"no-show,\" the guest's no-show counter increments. When a reservation is cancelled, the cancellation timestamp is recorded. When a waitlisted reservation is converted to any active status, the waitlist conversion is timestamped."
+    },
+    {
+      "type": "paragraph",
+      "text": "Every status change also fires an outbound webhook event for restaurants that have webhook endpoints configured. Cancellations and no-shows emit a dedicated \"reservation.cancelled\" event type. All other transitions emit \"reservation.updated.\" This means external systems like POS integrations or Slack notifications can react to status changes in real time."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-list-view",
+      "text": "The reservation list"
+    },
+    {
+      "type": "paragraph",
+      "text": "The reservations page shows every booking for the selected date, sorted by time. The header displays the full date, the total count, and how many are visible after filtering. Four filter controls sit below: a text search that matches against guest name, email, and phone; a multi-select status filter; a source filter (online, phone, walk-in, Google); and a section filter when the restaurant has multiple dining areas."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each reservation row shows the booking time in monospace, the guest name with a party size badge, the assigned table and section (when set), any color-coded labels, star and flag toggles, and the interactive status badge. Clicking anywhere on the row opens the detail panel. Clicking the star, flag, or status badge does not open the panel. Those are direct inline actions with their own click handlers that stop event propagation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Status updates from the list are optimistic. When staff click a status badge and select a new status, the UI updates immediately without waiting for the server response. If the server rejects the transition, the UI silently reverts to the previous state. On a busy night, the difference between a 200-millisecond wait and an instant update is the difference between a smooth workflow and a frustrating one."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "manual-entry",
+      "text": "Walk-ins and phone bookings"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not every booking comes from the internet. A host answering the phone or greeting a walk-in needs to create a reservation from the admin without a guest going through the widget. The \"Walk-in\" button in the list header opens the reservation panel in create mode with smart defaults: the date is today, the time is rounded to the nearest 15 minutes, party size is 2, source is set to \"walk-in,\" and the status is automatically set to \"confirmed\" rather than \"pending\" since staff-created bookings do not need manual confirmation."
+    },
+    {
+      "type": "paragraph",
+      "text": "The guest field includes autocomplete. As soon as the host types two characters, a dropdown appears with matching guest profiles from the CRM. Selecting an existing guest auto-fills their name, email, and phone. If the guest has allergies or dietary restrictions on file, an amber warning banner appears immediately below the guest section so the host can brief the kitchen. If no match is found, a new guest profile is created automatically when the reservation is saved."
+    },
+    {
+      "type": "paragraph",
+      "text": "The floor plan manager has its own walk-in shortcut. Tapping an empty table opens a minimal two-field dialog: guest name (pre-filled with \"Walk-in\") and party size. Confirming creates the reservation with status set directly to \"seated\" since the guest is already physically at the table. This is the fastest path from an arriving guest to a tracked reservation: two taps and a number."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-detail-panel",
+      "text": "The detail panel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Clicking any reservation row opens a slide-over panel from the right side. The panel shows everything about the reservation in a single scrollable view: the linked guest with their profile data, allergy warnings, date and time pickers, party size, table assignment (with a toggle between a list view and a floor plan viewer), source and status selectors, star and flag toggles, deposit status when applicable, and a notes section with quick-tag buttons and color-coded labels."
+    },
+    {
+      "type": "paragraph",
+      "text": "Table assignment offers two modes. The list view is a pair of dropdown selects: pick a section, then pick a table within that section. The floor plan view loads the restaurant's visual floor plan in a compact 250-pixel-tall viewer. Tapping a table on the floor plan sets both the table and section in one action. Both modes update the same underlying fields."
+    },
+    {
+      "type": "paragraph",
+      "text": "The panel handles both editing existing reservations and creating new ones. The mode is determined by a single Zustand store value: if a reservation ID is set, it is edit mode; if not, it is create mode. This means the panel can be opened from anywhere in the admin: the reservation list, the floor plan manager, or the dashboard's quick-action buttons. One component, one store call, consistent behavior everywhere."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nine statuses might seem like a lot for a reservation system. But every one of them exists because a restaurant asked for it, or because a real scenario demanded it. \"In Option\" exists because a party of 12 called and the manager needs to check if two tables can be combined before committing. \"Spam\" exists because bots will find any public booking form. The status system does not just track where a reservation is. It gives the restaurant a shared language for describing what is happening on their floor, in their books, and with their guests."
+    }
+  ]
+}

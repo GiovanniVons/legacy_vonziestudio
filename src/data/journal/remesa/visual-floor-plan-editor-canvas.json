@@ -1,0 +1,158 @@
+{
+  "slug": "visual-floor-plan-editor-canvas",
+  "title": "Building a canvas-based floor plan editor for restaurants",
+  "excerpt": "A restaurant is not a spreadsheet. We built a full Konva canvas editor for placing tables and drawing walls, a live operations view for real-time seating, and a compact viewer for table assignment.",
+  "category": "Build Journal",
+  "readTime": 11,
+  "date": "2026-02-18",
+  "seoTitle": "Building a Canvas-Based Restaurant Floor Plan Editor | Vonzie Studio Build Journal",
+  "seoDescription": "How we built three floor plan experiences for Remesa on a single Konva canvas engine. A full-screen editor for setup, a real-time manager for operations, and a compact viewer for table assignment.",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A restaurant is not a spreadsheet. It is a physical space with tables, walls, sections, and sight lines. When a host needs to seat a party of four, they do not think in database rows. They think in floor geography: that corner table is free, but the one by the window is too small. We needed to bring the physical layout into the software."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "What we built",
+      "text": "Three floor plan experiences built on a shared Konva canvas engine. The Builder is a full-screen editor where restaurants place tables, draw walls, and define section zones. The Manager is a live operations view where staff see real-time table status and seat guests with a tap. The Viewer is a compact read-only canvas embedded in the reservation panel for visual table assignment."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-builder",
+      "text": "The builder: a full-screen canvas editor"
+    },
+    {
+      "type": "paragraph",
+      "text": "The builder opens as a full-screen overlay when a restaurant navigates to their floor plan settings. It takes over the entire viewport with a three-panel layout: a table list on the left, the canvas in the center, and a properties panel on the right. A toolbar sits across the top with drawing tools, zoom controls, undo and redo, grid toggle, and a save button."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tables are placed by clicking them in the left panel. They appear on the canvas at a random position and can be dragged to their correct spot. Three shapes are supported: round (Konva Circle), square (Konva Rect with rounded corners), and rectangular (Konva Rect with a 5:8 aspect ratio). Default dimensions scale with capacity. A 4-seat round table is 74 pixels in diameter. A 6-seat rectangular table is 102 by 64 pixels. Each table shows its name in monospace and its capacity as a secondary label."
+    },
+    {
+      "type": "paragraph",
+      "text": "The properties panel on the right shows controls for the selected element. For tables: rotation (a 0 to 360 degree slider with preset buttons at 0, 45, 90, 135, and 180), width, and height. For walls: stroke width and color. For zones: the assigned section name and fill opacity. Changes are tracked locally in a Zustand store and only written to the database when the user clicks Save."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "walls-and-zones",
+      "text": "Drawing walls and zones"
+    },
+    {
+      "type": "paragraph",
+      "text": "The toolbar includes five drawing tools: Select (pointer), Pan (hand), Wall (line), Rectangle Zone, and Polygon Zone. An Erase tool deletes elements on click. Walls are drawn by clicking to place points on the canvas. Each click adds a vertex. Double-clicking or pressing Enter commits the wall as a multi-point polyline. Escape cancels the current drawing."
+    },
+    {
+      "type": "paragraph",
+      "text": "Walls render as three stacked Konva Line nodes: a shadow layer for depth, the main line in charcoal, and an inner highlight at 15% white opacity that creates a subtle 3D effect. Barriers use the same structure but with dashed lines and rounded caps instead of sharp miters. The visual distinction is immediate: solid walls are structural, dashed barriers are dividers or ropes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Section zones are filled polygons that show which part of the floor belongs to which dining section. The polygon tool works like the wall tool: click to place vertices, double-click to close. The rectangle tool is faster: drag to draw a box. On completion, a dialog asks which section to assign the zone to. The zone fills with a semi-transparent color from a curated palette of eight restaurant-appropriate tones: terracotta, charcoal, gold, teal, purple, rose, blue, and amber."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-grid-and-snap",
+      "text": "The grid and snap system"
+    },
+    {
+      "type": "paragraph",
+      "text": "A dot grid renders behind everything on the canvas. The dots are drawn with raw Canvas 2D API calls for performance rather than individual Konva shapes. Grid density adapts to zoom level: at less than 50% zoom, dots appear every 80 pixels; at less than 80% zoom, every 40 pixels; at full zoom, every 20 pixels. Dot radius scales inversely with zoom so dots stay visually consistent regardless of scale."
+    },
+    {
+      "type": "paragraph",
+      "text": "Snap-to-grid is toggleable and rounds every position to the nearest 20-pixel intersection. When enabled, tables and drawing points align to a consistent grid. When disabled, elements can be placed with pixel precision. Both the grid visibility and snap behavior are independent toggles in the toolbar."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "undo-redo",
+      "text": "Full undo and redo"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every change on the canvas is tracked in an undo stack. Moving a table, rotating it, drawing a wall, deleting an element, and updating a zone all push a snapshot onto the stack. Undo pops the last snapshot and pushes the current state onto the redo stack. Redo inverts this. The stack holds up to 50 snapshots. Keyboard shortcuts follow the standard: Cmd+Z for undo, Cmd+Shift+Z for redo."
+    },
+    {
+      "type": "paragraph",
+      "text": "All changes are local until Save is pressed. The Zustand store tracks pending table position updates, pending zone updates, pending new elements, and pending deletions as separate collections. A dirty flag enables the Save button and triggers a browser beforeunload warning if the user tries to navigate away. Save fires all pending mutations in parallel and clears the pending state on success."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-manager",
+      "text": "The manager: live operations during service"
+    },
+    {
+      "type": "paragraph",
+      "text": "The floor plan manager is a completely separate page designed for service time. It shares the same Konva components (TableShape, SectionZone, WallElement) but uses them in a read-only context. Tables cannot be dragged. Zones and walls are non-interactive. The only interactive elements are the tables themselves."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each table is color-coded by occupancy status. Seven statuses map to seven colors: available in green, reserved in amber, seated in blue, dessert-check in purple, cleaning in yellow, blocked in gray, and inactive in light gray. The colors are applied as 10% tint fills with 40% tint strokes, keeping tables semi-transparent so the floor layout stays visible underneath."
+    },
+    {
+      "type": "paragraph",
+      "text": "Double-tapping a table cycles its status. Reserved becomes seated (written to the database). Seated becomes dessert-check (client-only, a Zustand override). Dessert-check becomes cleaning. Cleaning becomes available (written as completed). The 350-millisecond double-tap detection uses a ref-based timer. Two of these states, dessert-check and cleaning, exist only in the Zustand store and are never persisted. They are operational signals between staff, not database records."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Why client-only states",
+      "text": "Dessert-check and cleaning are transient. A table might be in dessert-check for 10 minutes and cleaning for 5. Writing these to the database would create noise in the reservation history and analytics. They exist to help the host see the floor in real time. When the table returns to available, the actual database transition fires: the reservation status moves to completed, the visit counter increments, and the guest profile updates. The ephemeral states stay ephemeral."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "real-time-sync",
+      "text": "Real-time sync"
+    },
+    {
+      "type": "paragraph",
+      "text": "The manager subscribes to Supabase Realtime on the reservations table. When any reservation is created, updated, or deleted, the subscription invalidates the React Query cache for that date's reservations. A data bridge hook cross-references placed tables with active reservations to build a table-to-status map. If a host seats a walk-in on one device, the table turns blue on every other device within seconds."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "walk-in-from-floor",
+      "text": "Walk-in from the floor plan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tapping an available table in the manager opens a minimal walk-in dialog. Two fields: guest name (pre-filled with \"Walk-in\") and party size (a stepper from 1 to 20). Confirming creates a reservation directly in \"seated\" status with the source set to \"walk_in\" and the table pre-assigned. This is the fastest path from an arriving guest to a tracked reservation: two taps and a number. No navigation to the reservation page. No form to fill. The guest is seated and recorded."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tap-to-assign",
+      "text": "Tap-to-assign"
+    },
+    {
+      "type": "paragraph",
+      "text": "An upcoming reservations sidebar lists confirmed bookings arriving in the next 60 minutes, grouped by time. Tapping a reservation enters assign mode: a banner appears saying \"Tap a table to seat [guest name],\" and available tables highlight. Tapping an available table assigns it to the reservation and transitions the status to seated in one action. The host goes from \"who is arriving next\" to \"they are at that table\" in two taps."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-viewer",
+      "text": "The viewer: compact and read-only"
+    },
+    {
+      "type": "paragraph",
+      "text": "The third floor plan experience is a compact viewer embedded in the reservation detail panel. When a host needs to assign a table to a reservation, they can toggle from the dropdown list view to the floor plan view. The viewer loads the same canvas data in a 250-pixel-tall frame. Tables are clickable for selection but not draggable. Zones are non-interactive. The selected table highlights with a blue ring. Tapping a different table changes the assignment."
+    },
+    {
+      "type": "paragraph",
+      "text": "The viewer auto-fits all placed tables on load, calculating a bounding box and computing a scale that shows the entire floor with padding. It supports zoom via scroll wheel and pan via drag, so a host can explore a large floor plan within the small frame. The coordinate system matches the editor exactly, so tables appear in the same positions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Three experiences, one canvas engine. The builder is for setup: creative, full-screen, every tool available. The manager is for service: real-time, tap-driven, focused on what is happening now. The viewer is for assignment: compact, embedded, one purpose. They share the same table shapes, the same zone polygons, the same wall lines. But each one strips away everything that is not relevant to its context. The floor plan is a map. The three experiences are three different reasons to look at that map."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ const dynamicRoutes = [
     '/projects/the-big-meat-bali',
     '/projects/plaza-de-vogel',
     '/projects/nagi-kitchen',
+    '/projects/remesa',
     '/contact',
     '/audit',
     '/builder',
@@ -31,7 +32,29 @@ const dynamicRoutes = [
     '/insights/performance-tier-value',
     '/insights/systematic-speed',
     '/insights/website-clarity',
-    '/machinery-blueprint'
+    '/insights/webflow-performance-architecture',
+    '/machinery-blueprint',
+    // Remesa Build Journal
+    '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
+    '/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026',
+    '/insights/build-journal/remesa/setting-up-your-booking-widget-in-5-minutes',
+    '/insights/build-journal/remesa/ai-daily-briefing-churn-prediction-webhooks',
+    '/insights/build-journal/remesa/how-to-reduce-no-shows-without-punishing-guests',
+    '/insights/build-journal/remesa/white-label-vip-tags-pro-guest-experience',
+    '/insights/build-journal/remesa/multi-language-widget-five-european-languages',
+    '/insights/build-journal/remesa/why-your-guest-data-should-belong-to-you',
+    '/insights/build-journal/remesa/visual-floor-plan-editor-canvas',
+    '/insights/build-journal/remesa/smart-waitlists-turning-cancellations-into-filled-tables',
+    '/insights/build-journal/remesa/stripe-subscriptions-trials-tier-gating',
+    '/insights/build-journal/remesa/auto-guest-profiles-every-booking-becomes-relationship',
+    '/insights/build-journal/remesa/opening-hours-special-closures-configuration',
+    '/insights/build-journal/remesa/guest-confirmations-reminders-email-templates',
+    '/insights/build-journal/remesa/building-the-daily-dashboard',
+    '/insights/build-journal/remesa/reservation-detail-panel',
+    '/insights/build-journal/remesa/reservation-status-lifecycle',
+    '/insights/build-journal/remesa/building-the-booking-widget-flow',
+    '/insights/build-journal/remesa/real-time-availability-engine',
+    '/insights/build-journal/remesa/building-the-onboarding-wizard'
 ];
 
 // https://vitejs.dev/config/
