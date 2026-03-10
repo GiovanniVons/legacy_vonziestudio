@@ -15,6 +15,8 @@ const ProjectBigMeat = lazy(() => import('./pages/ProjectBigMeat'));
 const ProjectPlaza = lazy(() => import('./pages/ProjectPlaza'));
 const ProjectNagiKitchen = lazy(() => import('./pages/ProjectNagiKitchen'));
 const ProjectRemesa = lazy(() => import('./pages/ProjectRemesa'));
+const ProjectOlympiana = lazy(() => import('./pages/ProjectOlympiana'));
+const ProjectChinaStarGroup = lazy(() => import('./pages/ProjectChinaStarGroup'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
@@ -64,6 +66,8 @@ function App() {
                         <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
                         <Route path="/projects/nagi-kitchen" element={<ProjectNagiKitchen />} />
                         <Route path="/projects/remesa" element={<ProjectRemesa />} />
+                        <Route path="/projects/olympiana-creamery" element={<ProjectOlympiana />} />
+                        <Route path="/projects/china-star-group" element={<ProjectChinaStarGroup />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
