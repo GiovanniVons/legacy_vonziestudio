@@ -8,18 +8,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
     {
-        id: 'nagi-kitchen',
-        title: 'Nagi Kitchen',
-        category: 'Japanese Fusion',
-        description: 'Minimalist digital architecture for a high-converting reservation system.',
-        image: '/assets/projects/Nagi Kitchen.jpg'
+        id: 'china-star-group',
+        title: 'China Star Group',
+        category: 'Food & Hospitality',
+        description: 'A luxury brand platform unifying four dining concepts under one commanding corporate identity.',
+        image: '/assets/projects/chinese.jpg'
     },
     {
-        id: 'plaza-de-vogel',
-        title: 'Plaza de Vogel',
-        category: 'Family Restaurant',
-        description: 'Dual-purpose platform balancing ordering velocity with dining reservations.',
-        image: '/assets/plaza de vogel.avif'
+        id: 'olympiana-creamery',
+        title: 'Olympiana Creamery',
+        category: 'Artisan Dairy',
+        description: 'Cinematic storytelling for the only farmstead Greek cheese brand in the United States.',
+        image: '/assets/projects/olympiana.jpg'
     },
     {
         id: 'the-dog-house-bali',

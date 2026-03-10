@@ -40,6 +40,24 @@ const Projects = () => {
 
     const projects = [
         {
+            id: 'china-star-group',
+            title: 'China Star Group',
+            client: 'China Star Group',
+            category: 'Food & Hospitality / Multi-Brand',
+            tier: 'Tier_02',
+            description: 'A luxury brand platform for a 60+ location restaurant group, unifying four dining concepts under one commanding corporate identity with Yuan Dining.',
+            image: '/assets/projects/chinese.jpg'
+        },
+        {
+            id: 'olympiana-creamery',
+            title: 'Olympiana Creamery',
+            client: 'Olympiana Creamery',
+            category: 'Artisan Dairy / Food & Beverage',
+            tier: 'Tier_02',
+            description: 'A cinematic storytelling website for the only farmstead Greek cheese brand in the United States. Born in Boston, made on a solar-powered sheep farm in Greece.',
+            image: '/assets/projects/olympiana.jpg'
+        },
+        {
             id: 'remesa',
             title: 'Remesa',
             client: 'Vonzie Studio',
@@ -92,24 +110,6 @@ const Projects = () => {
             tier: 'Tier_01',
             description: 'A "Conscious Cafe" in Canggu requiring a digital platform to bridge premium free-range dining with a philanthropic mission.',
             image: '/assets/projects/doghousebali.png'
-        },
-        {
-            id: 'olympiana-creamery',
-            title: 'Olympiana Creamery',
-            client: 'Olympiana Creamery',
-            category: 'Artisan Dairy / Food & Beverage',
-            tier: 'Tier_02',
-            description: 'A cinematic storytelling website for the only farmstead Greek cheese brand in the United States. Born in Boston, made on a solar-powered sheep farm in Greece.',
-            image: '/assets/projects/olympiana.jpg'
-        },
-        {
-            id: 'china-star-group',
-            title: 'China Star Group',
-            client: 'China Star Group',
-            category: 'Food & Hospitality / Multi-Brand',
-            tier: 'Tier_02',
-            description: 'A luxury brand platform for a 60+ location restaurant group, unifying four dining concepts under one commanding corporate identity with Yuan Dining.',
-            image: '/assets/projects/chinese.jpg'
         }
     ];
 
