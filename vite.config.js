@@ -34,6 +34,7 @@ const dynamicRoutes = [
     '/insights/website-clarity',
     '/insights/webflow-performance-architecture',
     '/machinery-blueprint',
+    '/marketing/restaurant-website',
     // Remesa Build Journal
     '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
     '/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026',

@@ -40,6 +40,9 @@ const JournalRemesaArticle = lazy(() => import('./pages/journal/JournalRemesaArt
 // Blueprint Pages (standalone, no main layout)
 const MachineryBlueprint = lazy(() => import('./pages/blueprints/MachineryBlueprint'));
 
+// Marketing Landing Pages (standalone, no main layout)
+const Tier1LandingNL = lazy(() => import('./pages/marketing/Tier1LandingNL'));
+
 function App() {
     return (
         <BrowserRouter>
@@ -51,6 +54,9 @@ function App() {
                 <Routes>
                     {/* Blueprint Pages - standalone dark theme, no main nav/footer */}
                     <Route path="/machinery-blueprint" element={<MachineryBlueprint />} />
+
+                    {/* Marketing Landing Pages - standalone, no main nav/footer */}
+                    <Route path="/marketing/restaurant-website" element={<Tier1LandingNL />} />
 
                     <Route element={<Layout />}>
                         <Route path="/" element={<Home />} />
