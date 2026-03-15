@@ -79,7 +79,7 @@ const OffersVariant = () => {
     return (
         <section ref={sectionRef} className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-textdark">
             <img
-                src="/assets/membership-background.webp"
+                src="/assets/membership-background.jpg"
                 alt=""
                 loading="lazy"
                 decoding="async"

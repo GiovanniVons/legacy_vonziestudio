@@ -45,7 +45,7 @@ const Hero = () => {
             {/* Background Image - Dark Forest / Laboratory vibe */}
             <img
                 ref={bgRef}
-                src="/assets/vonzie-home-hero.webp"
+                src="/assets/vonzie-home-hero.jpg"
                 alt="Premium restaurant interior"
                 fetchpriority="high"
                 decoding="sync"

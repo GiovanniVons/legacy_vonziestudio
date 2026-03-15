@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#fbf7ec" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" type="image/jpeg" href="/assets/vonzie-home-hero.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
 
   <meta name="description"
     content="Vonzie Studio is a specialized web design agency that builds high-conversion digital architecture exclusively for restaurants, cafes, and hospitality groups." />
@@ -60,19 +62,30 @@
     }
   </script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WN50GFWLK"></script>
+  <!-- Google tag (gtag.js) - deferred to reduce TBT -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-6WN50GFWLK');
+    (window.requestIdleCallback || function(cb) { setTimeout(cb, 3000); })(function() {
+      var s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6WN50GFWLK';
+      document.head.appendChild(s);
+    });
   </script>
 
-  <!-- Vonzie Nexus Cookie Consent -->
-  <script src="https://atshvftlpuvtnredbjgc.supabase.co/functions/v1/widget?p=20ef2bf3-0f47-45e7-bd8a-41a2cdef9ed1"
-    async></script>
+  <!-- Vonzie Nexus Cookie Consent (excluded on /ads/* landing pages) -->
+  <script>
+    (function() {
+      if (!window.location.pathname.startsWith('/ads/')) {
+        var s = document.createElement('script');
+        s.src = 'https://atshvftlpuvtnredbjgc.supabase.co/functions/v1/widget?p=20ef2bf3-0f47-45e7-bd8a-41a2cdef9ed1';
+        s.async = true;
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
   <!-- End Vonzie Nexus -->
 </head>
 
