@@ -17,7 +17,7 @@ const ProjectDogHouse = () => (
             industry: 'Food & Bev / Social Impact',
         }}
         heroImage={{
-            src: '/assets/projects/doghousebali.png',
+            src: '/assets/projects/doghousebali.webp',
             alt: 'Hero section web design for The Dog House Cafe, featuring cinematic typography and conscious messaging',
         }}
         overview={[
@@ -44,7 +44,7 @@ const ProjectDogHouse = () => (
             { title: 'SEO & Speed Optimization', desc: "As a custom build by Vonzie Studio, the site is optimized for fast loading on Bali's mobile networks and localized SEO to capture \"Cafe in Canggu\" search traffic." },
         ]}
         secondaryImage={{
-            src: '/assets/projects/doghousebali-noseedoils.jpg',
+            src: '/assets/projects/doghousebali-noseedoils.webp',
             alt: 'High conversion landing page design highlighting the 100% Healthy 0% Seed Oils mission statement',
         }}
         resultsIntro="The partnership resulted in a professional, scalable platform that has helped The Dog House Bali:"

@@ -17,7 +17,7 @@ const ProjectOlympiana = () => (
             industry: 'Food & Bev / Artisan Dairy',
         }}
         heroImage={{
-            src: '/assets/projects/olympiana.jpg',
+            src: '/assets/projects/olympiana.webp',
             alt: "Grass-fed sheep grazing on Olympiana Creamery's farmstead in the Greek countryside",
         }}
         overview={[

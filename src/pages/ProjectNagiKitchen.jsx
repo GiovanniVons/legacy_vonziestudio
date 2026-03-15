@@ -8,7 +8,7 @@ const ProjectNagiKitchen = () => (
             seoTitle: 'Case Study: Nagi Kitchen | Vonzie Studio Projects',
             seoDescription: "Explore how Vonzie Studio designed a 'Digital Zen' aesthetic and high-converting architecture for Nagi Kitchen in Ubud, Bali.",
             seoUrl: 'https://vonzie.studio/projects/nagi-kitchen',
-            seoImage: 'https://vonzie.studio/assets/projects/Nagi%20Kitchen.jpg',
+            seoImage: 'https://vonzie.studio/assets/projects/nagi-kitchen.jpg',
             seoKeywords: 'Nagi Kitchen Ubud, Ubud restaurant web design, Bali cafe website, hospitality digital architecture',
             client: 'Nagi Kitchen (凪)',
             tier: 'Tier_01',
@@ -17,7 +17,7 @@ const ProjectNagiKitchen = () => (
             industry: 'Hospitality / Japanese Fusion',
         }}
         heroImage={{
-            src: '/assets/projects/Nagi Kitchen.jpg',
+            src: '/assets/projects/nagi-kitchen.webp',
             alt: 'Minimalist, Zen-inspired digital architecture for Nagi Kitchen in Ubud',
         }}
         overview={[

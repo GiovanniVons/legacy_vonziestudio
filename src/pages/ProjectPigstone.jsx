@@ -17,7 +17,7 @@ const ProjectPigstone = () => (
             industry: 'Hospitality / Craft Brewery',
         }}
         heroImage={{
-            src: '/assets/projects/pigstone.jpg',
+            src: '/assets/projects/pigstone.webp',
             alt: "Atmospheric hospitality web design for Pigstone Taphouse combining craft brewery UI with Bali's coastal skate culture",
         }}
         overview={[

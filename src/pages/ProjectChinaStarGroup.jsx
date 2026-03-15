@@ -18,7 +18,7 @@ const ProjectChinaStarGroup = () => (
             industry: 'Food & Hospitality / Multi-Brand',
         }}
         heroImage={{
-            src: '/assets/projects/chinese.jpg',
+            src: '/assets/projects/chinese.webp',
             alt: "China Star Group luxury brand platform showcasing Yuan Dining's elevated restaurant portfolio",
         }}
         overview={[

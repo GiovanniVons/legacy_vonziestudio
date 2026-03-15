@@ -44,7 +44,7 @@ const Projects = () => {
             category: 'Food & Hospitality / Multi-Brand',
             tier: 'Tier_02',
             description: 'A luxury brand platform for a 60+ location restaurant group, unifying four dining concepts under one commanding corporate identity with Yuan Dining.',
-            image: '/assets/projects/chinese.jpg'
+            image: '/assets/projects/chinese.webp'
         },
         {
             id: 'olympiana-creamery',
@@ -53,7 +53,7 @@ const Projects = () => {
             category: 'Artisan Dairy / Food & Beverage',
             tier: 'Tier_02',
             description: 'A cinematic storytelling website for the only farmstead Greek cheese brand in the United States. Born in Boston, made on a solar-powered sheep farm in Greece.',
-            image: '/assets/projects/olympiana.jpg'
+            image: '/assets/projects/olympiana.webp'
         },
         {
             id: 'remesa',
@@ -62,7 +62,7 @@ const Projects = () => {
             category: 'Restaurant Reservation Platform',
             tier: 'Vonzie Manager',
             description: 'A full-stack reservation platform built for independent restaurants. No per-cover fees, no data hoarding, no locked-in contracts. Just elegant flow and intelligent CRM.',
-            image: '/assets/projects/remesa-hero.jpg'
+            image: '/assets/projects/remesa-hero.webp'
         },
         {
             id: 'nagi-kitchen',
@@ -71,7 +71,7 @@ const Projects = () => {
             category: 'Hospitality / Japanese Fusion',
             tier: 'Tier_01',
             description: 'Minimalist "Digital Zen" architecture that elegantly organizes a diverse cafe footprint into a frictionless, high-converting mobile reservation system.',
-            image: '/assets/projects/Nagi Kitchen.jpg'
+            image: '/assets/projects/Nagi Kitchen.webp'
         },
         {
             id: 'plaza-de-vogel',
@@ -89,7 +89,7 @@ const Projects = () => {
             category: 'Premium Butchery & Steakhouse',
             tier: 'Tier_01',
             description: 'A "0% Vegan" fast-loading digital storefront managing high-traffic reservations and butchery operations for a highly specialized small-concept venue.',
-            image: '/assets/projects/bigmeat.jpg'
+            image: '/assets/projects/bigmeat.webp'
         },
         {
             id: 'pigstone-taphouse',
@@ -98,7 +98,7 @@ const Projects = () => {
             category: 'Hospitality / Craft Brewery',
             tier: 'Tier_01',
             description: 'A multi-concept venue in Kedungu featuring craft beers, authentic Italian cuisine, and a unique lifestyle hub combining a skate bowl and live music.',
-            image: '/assets/projects/pigstone.jpg'
+            image: '/assets/projects/pigstone.webp'
         },
         {
             id: 'the-dog-house-bali',
@@ -107,7 +107,7 @@ const Projects = () => {
             category: 'Food & Beverage',
             tier: 'Tier_01',
             description: 'A "Conscious Cafe" in Canggu requiring a digital platform to bridge premium free-range dining with a philanthropic mission.',
-            image: '/assets/projects/doghousebali.png'
+            image: '/assets/projects/doghousebali.webp'
         }
     ];
 
@@ -142,6 +142,8 @@ const Projects = () => {
                                 <img
                                     src={project.image}
                                     alt={project.title}
+                                    width="1600"
+                                    height="900"
                                     loading={index === 0 ? "eager" : "lazy"}
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-10"

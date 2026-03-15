@@ -17,7 +17,7 @@ const ProjectBigMeat = () => (
             industry: 'Premium Butchery & Steakhouse',
         }}
         heroImage={{
-            src: '/assets/projects/bigmeat.jpg',
+            src: '/assets/projects/bigmeat.webp',
             alt: 'Bold, conversion-focused landing page design for The Big Meat Bali steakhouse and butchery',
         }}
         overview={[

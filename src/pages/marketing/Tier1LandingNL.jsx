@@ -53,12 +53,12 @@ const Tier1LandingNL = () => {
                     <Link to="/" className="font-data text-background/80 text-sm tracking-[0.2em] hover:text-background transition-colors">
                         VONZIE STUDIO.
                     </Link>
-                    <a
-                        href="#start-bouw"
+                    <Link
+                        to="/assessment"
                         className="magnetic-button bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-accent/90 transition-colors"
                     >
                         <span className="relative z-10">Start Bouw</span>
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Hero content */}
@@ -75,14 +75,14 @@ const Tier1LandingNL = () => {
                         Welkom in 2026. En de meest efficiënte website agency in Nederland.
                     </p>
                     <div className="fade-up">
-                        <a
-                            href="#start-bouw"
+                        <Link
+                            to="/assessment"
                             className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 Start jouw project <ArrowRight size={18} />
                             </span>
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -295,12 +295,12 @@ const Tier1LandingNL = () => {
                                 <p className="font-heading text-2xl font-bold text-primary mb-1">+ €50/maand</p>
                                 <p className="font-data text-xs text-textdark/50">min. 12 maanden retainer</p>
                             </div>
-                            <a
-                                href="#start-bouw"
+                            <Link
+                                to="/assessment"
                                 className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
                             >
                                 <span className="relative z-10 flex items-center gap-2">Start Bouw <ArrowRight size={16} /></span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -535,7 +535,7 @@ const Tier1LandingNL = () => {
                     </p>
                     <div className="scroll-reveal">
                         <Link
-                            to="/contact?tier=essential"
+                            to="/assessment"
                             className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg hover:bg-accent/90 transition-colors shadow-lg"
                         >
                             <span className="relative z-10 flex items-center gap-2">

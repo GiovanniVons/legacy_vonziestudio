@@ -9,21 +9,21 @@ const projects = [
         title: 'China Star Group',
         category: 'Food & Hospitality',
         description: 'A luxury brand platform unifying four dining concepts under one commanding corporate identity.',
-        image: '/assets/projects/chinese.jpg'
+        image: '/assets/projects/chinese.webp'
     },
     {
         id: 'olympiana-creamery',
         title: 'Olympiana Creamery',
         category: 'Artisan Dairy',
         description: 'Cinematic storytelling for the only farmstead Greek cheese brand in the United States.',
-        image: '/assets/projects/olympiana.jpg'
+        image: '/assets/projects/olympiana.webp'
     },
     {
         id: 'the-dog-house-bali',
         title: 'The Dog House Bali',
         category: 'Conscious Cafe',
         description: 'Bridging premium free-range dining with a philanthropic mission.',
-        image: '/assets/projects/doghousebali.jpg'
+        image: '/assets/projects/doghousebali.webp'
     }
 ];
 
@@ -102,6 +102,8 @@ const HomeCaseStudies = () => {
                                 <img
                                     src={project.image}
                                     alt={project.title}
+                                    width="1600"
+                                    height="900"
                                     loading="lazy"
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

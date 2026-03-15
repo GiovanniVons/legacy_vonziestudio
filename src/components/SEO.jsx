@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const SEO = ({ title, description, keywords, image, url, schema }) => {
+const SEO = ({ title, description, keywords, image, url, schema, noindex }) => {
     const defaultTitle = "Vonzie Studio | Web Design for Restaurants";
     const defaultDescription = "Vonzie Studio crafts bespoke digital experiences for high-end restaurants, craft breweries, and hospitality groups. We build modern, high-performance websites for ambitious brands.";
     const defaultKeywords = "web design, restaurant marketing, hospitality digital agency, react websites, bali web design, hospitality group marketing";
@@ -11,6 +11,7 @@ const SEO = ({ title, description, keywords, image, url, schema }) => {
     return (
         <Helmet>
             <title>{title || defaultTitle}</title>
+            {noindex && <meta name="robots" content="noindex, nofollow" />}
             <meta name="description" content={description || defaultDescription} />
             {keywords && <meta name="keywords" content={keywords || defaultKeywords} />}
             <link rel="canonical" href={url || defaultUrl} />

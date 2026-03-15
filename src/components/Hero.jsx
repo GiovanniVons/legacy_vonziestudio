@@ -43,12 +43,15 @@ const Hero = () => {
     return (
         <section ref={containerRef} className="relative w-full h-[100dvh] overflow-hidden flex items-end">
             {/* Background Image - Dark Forest / Laboratory vibe */}
-            <div
+            <img
                 ref={bgRef}
-                className="absolute inset-0 z-0 h-full w-full bg-cover bg-center bg-no-repeat scale-105"
-                style={{
-                    backgroundImage: 'url("/assets/vonzie-home-hero.jpg")' // User uploaded premium restaurant interior
-                }}
+                src="/assets/vonzie-home-hero.webp"
+                alt="Premium restaurant interior"
+                fetchpriority="high"
+                decoding="sync"
+                width="1920"
+                height="1072"
+                className="absolute inset-0 z-0 h-full w-full object-cover object-center scale-105"
             />
 
             {/* Heavy primary-to-black gradient overlay */}

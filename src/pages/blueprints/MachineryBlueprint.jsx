@@ -1,17 +1,8 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
-import { motion } from 'framer-motion';
+import gsap from 'gsap';
 import { ArrowRight, Info, Smartphone, Layers, Zap, CheckCircle } from 'lucide-react';
-
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: (i = 0) => ({
-        opacity: 1,
-        y: 0,
-        transition: { delay: i * 0.1, duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
-    })
-};
 
 const pillars = [
     {
@@ -43,6 +34,12 @@ const pillars = [
 ];
 
 const MachineryBlueprint = () => {
+    const mainRef = useRef(null);
+    const headerRef = useRef(null);
+    const contextRef = useRef(null);
+    const pillarsRef = useRef([]);
+    const ctaRef = useRef(null);
+
     const seoSchema = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -55,8 +52,37 @@ const MachineryBlueprint = () => {
         }
     });
 
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            if (headerRef.current) {
+                gsap.from(headerRef.current, {
+                    y: 24, opacity: 0, duration: 0.6, ease: 'power2.out'
+                });
+            }
+            if (contextRef.current) {
+                gsap.from(contextRef.current, {
+                    y: 24, opacity: 0, duration: 0.6, delay: 0.1, ease: 'power2.out',
+                    scrollTrigger: { trigger: contextRef.current, start: 'top 85%' }
+                });
+            }
+            pillarsRef.current.filter(Boolean).forEach((el, i) => {
+                gsap.from(el, {
+                    y: 24, opacity: 0, duration: 0.6, delay: i * 0.1, ease: 'power2.out',
+                    scrollTrigger: { trigger: el, start: 'top 85%' }
+                });
+            });
+            if (ctaRef.current) {
+                gsap.from(ctaRef.current, {
+                    y: 24, opacity: 0, duration: 0.6, delay: 0.1, ease: 'power2.out',
+                    scrollTrigger: { trigger: ctaRef.current, start: 'top 90%' }
+                });
+            }
+        }, mainRef);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <div className="min-h-screen relative overflow-x-hidden selection:bg-accent selection:text-white"
+        <div ref={mainRef} className="min-h-screen relative overflow-x-hidden selection:bg-accent selection:text-white"
             style={{ backgroundColor: '#0a0a0a', color: '#f5f5f5' }}>
 
             <SEO
@@ -90,11 +116,9 @@ const MachineryBlueprint = () => {
             <main className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-12">
 
                 {/* Header */}
-                <motion.header
+                <header
+                    ref={headerRef}
                     className="mb-16"
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeUp}
                 >
                     <div className="inline-block px-3 py-1 mb-6 rounded-full border text-xs font-data font-semibold tracking-widest uppercase"
                         style={{ borderColor: 'rgba(204,88,51,0.3)', backgroundColor: 'rgba(204,88,51,0.1)', color: '#cc5833' }}>
@@ -111,17 +135,13 @@ const MachineryBlueprint = () => {
                     <p className="text-xl text-gray-400 leading-relaxed max-w-2xl font-sans">
                         An analysis of Machinery's current digital footprint, identifying the "invisible gaps" costing you local foot traffic, and a straightforward roadmap to fix them.
                     </p>
-                </motion.header>
+                </header>
 
                 {/* The Context */}
-                <motion.div
+                <div
+                    ref={contextRef}
                     className="mb-16 p-8 rounded-2xl border"
                     style={{ backgroundColor: '#171717', borderColor: '#262626' }}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: '-50px' }}
-                    variants={fadeUp}
-                    custom={1}
                 >
                     <h2 className="text-xl font-heading font-bold mb-4 flex items-center gap-3">
                         <Info className="w-5 h-5 text-accent" />
@@ -133,24 +153,19 @@ const MachineryBlueprint = () => {
                     <p className="text-gray-300 leading-relaxed font-sans">
                         By not owning a dedicated <code className="text-accent">.com</code> with structured data, you are essentially renting your audience from Meta and Google, and missing out entirely on the next generation of AI-driven search. Here is exactly what is being left on the table.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* The 3 Core Pillars */}
                 <div className="space-y-6 mb-16">
                     {pillars.map((pillar, idx) => (
-                        <motion.div
+                        <div
                             key={pillar.num}
-                            className="p-8 rounded-2xl border relative overflow-hidden group transition-colors"
+                            ref={el => pillarsRef.current[idx] = el}
+                            className="p-8 rounded-2xl border relative overflow-hidden group transition-colors hover:border-[rgba(204,88,51,0.5)]"
                             style={{
                                 backgroundColor: '#0a0a0a',
                                 borderColor: '#262626'
                             }}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: '-50px' }}
-                            variants={fadeUp}
-                            custom={idx}
-                            whileHover={{ borderColor: 'rgba(204,88,51,0.5)' }}
                         >
                             <div className="absolute top-0 right-0 p-4 opacity-10 font-data text-6xl font-black text-white group-hover:text-accent transition-colors">
                                 {pillar.num}
@@ -185,19 +200,15 @@ const MachineryBlueprint = () => {
                                     ))}
                                 </ul>
                             )}
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
 
                 {/* Call to Action */}
-                <motion.div
+                <div
+                    ref={ctaRef}
                     className="border-t pt-12"
                     style={{ borderColor: '#262626' }}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    custom={1}
                 >
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
@@ -218,7 +229,7 @@ const MachineryBlueprint = () => {
                             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                     </div>
-                </motion.div>
+                </div>
 
             </main>
 

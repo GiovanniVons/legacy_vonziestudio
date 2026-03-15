@@ -20,7 +20,7 @@ const ProjectRemesa = () => (
             industry: 'Restaurant Technology',
         }}
         heroImage={{
-            src: '/assets/projects/remesa-hero.jpg',
+            src: '/assets/projects/remesa-hero.webp',
             alt: 'Remesa reservation platform landing page showing the dashboard with daily covers, lunch, dinner, and pending reservation metrics',
         }}
         overview={[

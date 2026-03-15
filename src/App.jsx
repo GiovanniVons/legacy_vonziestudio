@@ -20,6 +20,7 @@ const ProjectChinaStarGroup = lazy(() => import('./pages/ProjectChinaStarGroup')
 const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
+const RestaurantAssessment = lazy(() => import('./pages/RestaurantAssessment'));
 const Audit = lazy(() => import('./pages/Audit'));
 const Insights = lazy(() => import('./pages/Insights'));
 const ArticleRestaurantArchitecture = lazy(() => import('./pages/insights/ArticleRestaurantArchitecture'));
@@ -43,6 +44,12 @@ const MachineryBlueprint = lazy(() => import('./pages/blueprints/MachineryBluepr
 // Marketing Landing Pages (standalone, no main layout)
 const Tier1LandingNL = lazy(() => import('./pages/marketing/Tier1LandingNL'));
 
+// Google Ads Landing Pages (standalone, no main nav/footer)
+const Tier1AdsEN = lazy(() => import('./pages/ads/Tier1AdsEN'));
+const RestaurantAssessmentAds = lazy(() => import('./pages/RestaurantAssessment'));
+const ContactAds = lazy(() => import('./pages/Contact'));
+const SuccessAds = lazy(() => import('./pages/Success'));
+
 function App() {
     return (
         <BrowserRouter>
@@ -57,6 +64,12 @@ function App() {
 
                     {/* Marketing Landing Pages - standalone, no main nav/footer */}
                     <Route path="/marketing/restaurant-website" element={<Tier1LandingNL />} />
+
+                    {/* Google Ads Landing Pages - standalone, no main nav/footer */}
+                    <Route path="/ads/restaurant-website" element={<Tier1AdsEN />} />
+                    <Route path="/ads/assessment" element={<RestaurantAssessmentAds standalone />} />
+                    <Route path="/ads/contact" element={<ContactAds standalone />} />
+                    <Route path="/ads/success" element={<SuccessAds standalone />} />
 
                     <Route element={<Layout />}>
                         <Route path="/" element={<Home />} />
@@ -77,6 +90,7 @@ function App() {
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
+                        <Route path="/assessment" element={<RestaurantAssessment />} />
                         <Route path="/terms" element={<Terms />} />
                         <Route path="/success" element={<Success />} />
 
