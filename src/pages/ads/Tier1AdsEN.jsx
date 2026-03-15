@@ -191,9 +191,7 @@ const Tier1AdsEN = () => {
 
                 {/* Minimal header */}
                 <div className="fade-up px-6 md:px-12 pt-6 md:pt-8">
-                    <span className="font-data text-background/80 text-sm tracking-[0.2em]">
-                        VONZIE STUDIO.
-                    </span>
+                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio" className="h-5 w-auto opacity-80" />
                 </div>
 
                 {/* Hero content */}
