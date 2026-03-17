@@ -17,9 +17,9 @@ const ArticleTierTwoValue = () => (
             date: 'Feb 2026',
             readTime: '7 Min Read',
             title: 'Min/Maxing Conversions: The Engineering ROI of Tier 02 Architecture',
-            subtitle: 'The era of the "launch and leave" website is dead. A modern hospitality booking platform is a living instrument that requires continuous telemetry tuning.',
+            subtitle: 'The era of the "launch and leave" website is dead. A modern hospitality booking platform is a living instrument that requires continuous performance optimization.',
         }}
-        summary="For high-volume restaurants, a 1% drop in website conversion rate can equal tens of thousands of dollars in lost booking revenue. The &quot;launch and leave&quot; web design model is obsolete. Tier 02 Performance Architecture treats your website as a living booking engine, utilizing continuous telemetry, custom widget integrations, and quarterly optimization rounds to aggressively min/max your digital ROI."
+        summary="For high-volume restaurants, a 1% drop in website conversion rate can equal tens of thousands of dollars in lost booking revenue. The &quot;launch and leave&quot; web design model is obsolete. Tier 02 Performance Architecture treats your website as a living booking engine, utilizing continuous performance tracking, custom widget integrations, and quarterly optimization rounds to aggressively min/max your digital ROI."
         cta={{
             heading: 'Optimize Your Lead Flow',
             description: "Ditch the static vanity site. Request a technical audit to see how much revenue poor UX is costing you, or initialize a Tier 02 build today.",
@@ -40,12 +40,12 @@ const ArticleTierTwoValue = () => (
 
         <div className="bg-primary/5 border-l-4 border-accent p-8 md:p-12 my-16 font-heading text-2xl text-primary leading-tight italic not-prose relative">
             <Quote size={48} className="absolute -top-6 -left-4 text-accent/20 rotate-180" />
-            "A website is not a painting you hang on the wall and ignore. It is a high-performance engine that requires constant telemetry and quarterly tuning to squeeze out maximum unit economics."
+            "A website is not a painting you hang on the wall and ignore. It is a high-performance engine that requires constant monitoring and quarterly tuning to squeeze out maximum unit economics."
         </div>
 
         <h2>Tier 02: Performance Infrastructure</h2>
         <p>
-            This exact problem is why we engineered the <strong>Tier 02: Performance</strong> package. Far beyond the entry-level baseline, this tier is structured for aggressive growth and margin optimization, built around a bespoke €2,500 architecture setup and unified via a comprehensive €175 quarterly optimization retainer.
+            This exact problem is why we engineered the <strong>Tier 02: Performance</strong> package. Far beyond the entry-level baseline, this tier is structured for aggressive growth and margin optimization, built around a bespoke €2,500 architecture setup and unified via a comprehensive €175/month retainer.
         </p>
         <p>
             Here is the technical reality of what that investment buys:
@@ -54,9 +54,9 @@ const ArticleTierTwoValue = () => (
         <ul className="not-prose space-y-8 my-12">
             <li className="flex flex-col gap-2">
                 <strong className="font-sans text-xl text-primary flex items-center gap-3">
-                    <span className="w-8 h-[1px] bg-accent" /> Continuous Telemetry & Heat-Mapping
+                    <span className="w-8 h-[1px] bg-accent" /> Continuous Performance Data & Heat-Mapping
                 </strong>
-                <span className="text-textdark/70 text-lg">We inject advanced telemetry to measure exact user friction. If users are rage-clicking a non-interactive menu element, or abandoning the reservation flow at a specific step, we know instantly. We conduct <strong>Quarterly Optimization Rounds</strong> to iteratively refactor the UI based on this empirical data, constantly pushing the conversion rate higher.</span>
+                <span className="text-textdark/70 text-lg">We install advanced tracking to measure exact user friction. If users are rage-clicking a non-interactive menu element, or abandoning the reservation flow at a specific step, we know instantly. We conduct <strong>Quarterly Optimization Rounds</strong> to iteratively refactor the UI based on this empirical data, constantly pushing the conversion rate higher.</span>
             </li>
             <li className="flex flex-col gap-2">
                 <strong className="font-sans text-xl text-primary flex items-center gap-3">

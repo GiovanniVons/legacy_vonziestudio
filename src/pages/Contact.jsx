@@ -5,6 +5,7 @@ import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
 const addonDefinitions = [
+    { id: 'express', title: 'Express 24-Hour Delivery', desc: 'Tier 1 only. Site delivered in 24 hours.', price: '€500' },
     { id: 'creative', title: 'Web Experience Upgrade', desc: 'ALL-OUT interactive website experience.', price: '€5,000' },
     { id: 'copywriting', title: 'Professional Copywriting', desc: 'Done by a professional copywriter.', price: '€200 / page' },
     { id: 'branding', title: 'Full Branding Package', desc: 'Visual identity system for consistency including logo.', price: '€1,000' },
@@ -12,7 +13,7 @@ const addonDefinitions = [
 ];
 
 const gapDefinitions = {
-    'online-menu': { label: 'Dynamic Online Menu', solution: 'Dynamic Menu Engine' },
+    'online-menu': { label: 'Dynamic Online Menu', solution: 'Digital Menus' },
     'cookie-consent': { label: 'Cookie Consent & Privacy', solution: 'Vonzie Nexus' },
     'reservations': { label: 'Online Reservations', solution: 'Vonzie ReMesa' },
     'mobile-optimized': { label: 'Mobile-Optimized Design', solution: 'Mobile-first architecture' },
@@ -28,9 +29,9 @@ const venueLabels = {
 };
 
 const tierLabels = {
-    'essential': { label: 'Tier 1: Essential', subtext: '€500 setup + €50/mo' },
+    'essential': { label: 'Tier 1: Essential', subtext: '€1,000 setup + €65/mo' },
     'performance': { label: 'Tier 2: Performance', subtext: '€2,500 setup + €175/mo' },
-    'enterprise': { label: 'Tier 3: Enterprise', subtext: 'Custom from €30k+' }
+    'enterprise': { label: 'Tier 3: Enterprise', subtext: 'Custom Pricing' }
 };
 
 const Contact = ({ standalone }) => {
@@ -125,15 +126,16 @@ const Contact = ({ standalone }) => {
         let pageMultiplier = 1;
 
         if (selectedTier === 'essential') {
-            oneTimeFee += 500; monthlyFee += 50; pageCount = '4-5 avg pages'; pageMultiplier = 5;
+            oneTimeFee += 1000; monthlyFee += 65; pageCount = '4-5 avg pages'; pageMultiplier = 5;
         } else if (selectedTier === 'performance') {
             oneTimeFee += 2500; monthlyFee += 175; pageCount = '~10 avg pages'; pageMultiplier = 10;
         } else if (selectedTier === 'enterprise') {
-            oneTimeFee += 30000; pageCount = '50+ custom pages'; pageMultiplier = 50;
+            pageCount = '50+ custom pages'; pageMultiplier = 50;
         }
 
         includedAddons.forEach(addon => {
-            if (addon.id === 'creative' && selectedTier !== 'essential') oneTimeFee += 5000;
+            if (addon.id === 'express') oneTimeFee += 500;
+            else if (addon.id === 'creative' && selectedTier !== 'essential') oneTimeFee += 5000;
             else if (addon.id === 'copywriting') oneTimeFee += (200 * pageMultiplier);
             else if (addon.id === 'branding') oneTimeFee += 1000;
             else if (addon.id === 'translation') { oneTimeFee += 500; monthlyFee += 45; }
@@ -154,9 +156,9 @@ const Contact = ({ standalone }) => {
     }, []);
 
     const tiers = [
-        { value: 'essential', label: 'Tier 1: Essential', subtext: '€500 setup + €50/mo' },
+        { value: 'essential', label: 'Tier 1: Essential', subtext: '€1,000 setup + €65/mo' },
         { value: 'performance', label: 'Tier 2: Performance', subtext: '€2,500 setup + €175/mo' },
-        { value: 'enterprise', label: 'Tier 3: Enterprise', subtext: 'Custom from €30k+' }
+        { value: 'enterprise', label: 'Tier 3: Enterprise', subtext: 'Custom Pricing' }
     ];
 
     // --- STANDALONE LAYOUT (ads funnel) ---

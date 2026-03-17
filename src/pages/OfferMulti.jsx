@@ -22,30 +22,30 @@ const OfferMulti = () => {
     }, []);
 
     const features = [
-        "Everything in Tier_01 & Tier_02",
-        "Enterprise-Grade Custom CMS",
+        "Everything in Tier 1 and Tier 2",
+        "Custom CMS",
         "Vonzie ReMesa Multi-Location",
-        "Maximum Security Protocols",
-        "Advanced Multi-Localization & GEO-Routing",
-        "Built-In Navigation Portals"
+        "Maximum Security",
+        "Multi-Location Presence",
+        "Smart Navigation"
     ];
 
     return (
         <div ref={containerRef} className="pt-32 pb-40 px-6 font-sans min-h-screen">
             <SEO
                 title="Enterprise Web Infrastructure for Multi-Location Chains | Vonzie Studio"
-                description="Enterprise-grade website architecture engineered for multi-location hospitality portfolios requiring bulletproof reliability and extreme custom scaling."
+                description="For restaurant groups and chains. A centralized system that scales across all your locations without breaking. Custom pricing tailored to your portfolio."
             />
             <div className="max-w-4xl mx-auto">
                 <Link to="/offers" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-12 transition-colors">
-                    ← Back to Architecture Tiers
+                    ← Back to Offers
                 </Link>
 
                 <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
                     Multi-Location & Chains
                 </h1>
                 <p className="fade-up text-xl text-textdark/70 mb-12 max-w-2xl">
-                    Enterprise-grade systems engineered for multi-location hospitality portfolios requiring bulletproof reliability, central architecture, and extreme custom interoperability.
+                    For restaurant groups and chains. A centralized system that scales across all your locations without breaking.
                 </p>
 
                 <div className="fade-up bg-white/50 border border-primary/20 rounded-[3rem] p-8 md:p-12 shadow-sm relative overflow-hidden mb-16">
@@ -66,7 +66,7 @@ const OfferMulti = () => {
                         <div className="w-full md:w-1/3 bg-textdark text-background rounded-3xl p-8 shrink-0">
                             <p className="font-data text-xs text-background/50 tracking-widest font-bold mb-2 uppercase">Initial Investment</p>
                             <p className="font-heading text-4xl font-bold text-background mb-1">Custom</p>
-                            <p className="font-sans text-sm text-background/60 mb-6 pb-6 border-b border-background/10">starting from ~€30k+</p>
+                            <p className="font-sans text-sm text-background/60 mb-6 pb-6 border-b border-background/10">Tailored to your portfolio</p>
 
                             <p className="font-heading text-xl font-bold text-background mb-1">Bespoke Timeline</p>
                             <p className="font-sans text-sm text-background/60 mb-8">scoped post-discovery</p>
@@ -81,7 +81,7 @@ const OfferMulti = () => {
                 <div className="fade-up max-w-2xl">
                     <h3 className="font-heading text-2xl font-bold text-primary mb-4">Scalability without the bloat.</h3>
                     <p className="text-textdark/70 leading-relaxed">
-                        When you expand from 5 to 50 locations, your infrastructure shouldn't break. The Enterprise tier brings bespoke Headless architecture, allowing your marketing team to control global brand messaging from a single CMS, while maintaining hyper-local SEO ranking for every individual venue address. Say goodbye to fragmented legacy platforms.
+                        When you expand from 5 to 50 locations, your infrastructure shouldn't break. The Enterprise tier brings a centralized system, allowing your marketing team to control global brand messaging from a single CMS, while maintaining local search visibility for every individual venue address. Say goodbye to the patchwork of disconnected tools you've been using.
                     </p>
                 </div>
 
@@ -90,14 +90,14 @@ const OfferMulti = () => {
                         <div className="flex-shrink-0 text-center">
                             <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled value per location</p>
                             <p className="font-heading text-3xl font-bold text-primary">€100+/mo</p>
-                            <p className="text-xs text-textdark/50">if sourced independently</p>
+                            <p className="text-xs text-textdark/50">if purchased separately</p>
                         </div>
                         <div className="md:border-l md:border-primary/10 md:pl-6 flex-grow">
                             <p className="text-textdark/70 text-sm leading-relaxed">
                                 Your enterprise retainer includes centralized
                                 <strong className="text-primary"> Vonzie ReMesa</strong> licenses for all locations,
                                 <strong className="text-primary"> Vonzie Nexus</strong> compliance across every venue,
-                                dedicated hosting infrastructure, and continuous optimization. Tools that would cost hundreds per month per location if sourced independently.
+                                dedicated hosting infrastructure, and continuous optimization. Tools that would cost hundreds per month per location if purchased separately.
                             </p>
                         </div>
                     </div>
@@ -108,7 +108,7 @@ const OfferMulti = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Vonzie ReMesa Multi-Location</p>
-                            <p className="text-sm text-textdark/70">Unified reservation management across all locations with location-specific dashboards and aggregate analytics.</p>
+                            <p className="text-sm text-textdark/70">Reservations across all locations, with per-venue dashboards and network-wide analytics.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Vonzie Nexus (All Venues)</p>
@@ -116,19 +116,19 @@ const OfferMulti = () => {
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Scalable Hosting</p>
-                            <p className="text-sm text-textdark/70">Enterprise-grade infrastructure that scales with your portfolio.</p>
+                            <p className="text-sm text-textdark/70">Hosting that grows with your portfolio.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Ongoing Maintenance</p>
-                            <p className="text-sm text-textdark/70">Security patches, content updates, and localized SEO indexing per venue.</p>
+                            <p className="text-sm text-textdark/70">Security updates, content changes, and local search optimization for every venue.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Performance Analytics</p>
-                            <p className="text-sm text-textdark/70">Aggregate network telemetry and per-venue conversion tracking.</p>
+                            <p className="text-sm text-textdark/70">Performance tracking for each location and your network as a whole.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-primary mb-1">Quarterly Optimization Rounds</p>
-                            <p className="text-sm text-textdark/70">Data-driven review cycles across all locations to maximize network-wide ROI.</p>
+                            <p className="text-sm text-textdark/70">Quarterly optimization across all locations.</p>
                         </div>
                     </div>
                 </div>

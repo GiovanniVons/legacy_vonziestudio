@@ -2,7 +2,7 @@ import { EmailTemplateBase } from './EmailTemplateBase.js';
 
 export const TierPerformanceEmail = ({ name, restaurant, addons }) => {
 
-    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">No variables injected</p>`;
+    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">None selected</p>`;
 
     if (addons && addons.length > 0) {
         addonsHtml = `
@@ -14,33 +14,33 @@ export const TierPerformanceEmail = ({ name, restaurant, addons }) => {
 
     const content = `
         <p>Hello ${name},</p>
-        <p>The studio has successfully interpreted the parameters for <strong>${restaurant}</strong>.</p>
-        
-        <p>By engaging the Performance Protocol (Tier 02), you are unlocking the intersection of speed and custom architectural execution. We will construct a high-converting digital presence specifically optimized for your unique aesthetic and operational requirements.</p>
+        <p>Thanks for getting started! We've received your project details for <strong>${restaurant}</strong>.</p>
 
-        <p>Our lead architects are reviewing your submission. Expect the next phase of your conversion-optimized blueprint to be dispatched to your inbox shortly.</p>
+        <p>You've chosen the Performance package — a deeply customized website with ongoing optimization to maximize your online revenue.</p>
+
+        <p>Our team is reviewing your submission. We'll be in touch shortly to schedule your onboarding call.</p>
 
         <div class="receipt-block">
-            <div class="receipt-header">Retained Parameters</div>
-            
+            <div class="receipt-header">Your Details</div>
+
             <div class="receipt-item">
-                <p class="receipt-label">Architecture Scale</p>
-                <p class="receipt-value" style="color: #cc5833">PERFORMANCE (TIER 02)</p>
+                <p class="receipt-label">Package</p>
+                <p class="receipt-value" style="color: #cc5833">Performance</p>
             </div>
-            
+
             <div class="receipt-item">
-                <p class="receipt-label">Injected Variables</p>
+                <p class="receipt-label">Selected Add-ons</p>
                 ${addonsHtml}
             </div>
         </div>
 
-        <p class="italic-closing" style="color: rgba(26,26,26,0.8);">Awaiting secondary verification.</p>
+        <p class="italic-closing" style="color: rgba(26,26,26,0.8);">We'll be in touch soon.</p>
     `;
 
     return EmailTemplateBase({
-        previewText: `The studio has processed your initial project parameters. The next phase will be dispatched shortly.`,
-        title: "Transmission Received.",
-        tierTag: "HYBRID PROTOCOL",
+        previewText: `Thanks for getting started — we've received your project details.`,
+        title: "We've Got Your Details.",
+        tierTag: "CONFIRMATION",
         content: content
     });
 };

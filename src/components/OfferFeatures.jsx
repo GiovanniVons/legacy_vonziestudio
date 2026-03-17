@@ -8,16 +8,16 @@ const tiers = [
         title: 'Tier_01: Essential Architecture',
         description: 'The uncompromising baseline for every Vonzie Studio build.',
         features: [
-            { title: 'Bespoke Restaurant Architecture', desc: 'A digital presence built truly and uniquely for your venue.' },
-            { title: 'High-Velocity Hosting', desc: 'Fast, stable, and secure infrastructure included.' },
+            { title: 'A Website Built for Your Restaurant', desc: 'A digital presence built uniquely for your venue. No templates, no shortcuts.' },
+            { title: 'Fast, Reliable Hosting', desc: 'Fast, stable, and secure hosting included with your own domain.' },
             { title: 'Custom Domain Provision', desc: 'Includes a premium domain (e.g., .com) setup.' },
-            { title: 'Vonzie ReMesa Essential', desc: 'Guest reservation management included. No per-cover fees, no transaction charges.' },
-            { title: 'Vonzie Nexus', desc: 'Full GDPR compliance, cookie consent, and privacy policy generation included. Normally €5–€15/mo at competitors.' },
-            { title: 'Dynamic Menu Engines', desc: 'Seamless digital menus built for UX. No more static PDFs.' },
-            { title: 'Comprehensive Page Routing', desc: 'Builds feature: Homepage, About/Mission, Menu, Contact, and optional Team/Blog portals.' },
-            { title: 'Managed Site & Menu Edits', desc: 'Built-in concierge service for effortless site alterations. Hand off the struggle to us.' },
-            { title: 'Conversion-Driven Copywriting', desc: 'Sales-directed copy engineered directly from your raw brand assets.' },
-            { title: 'Quarterly Visibility Optimization', desc: 'Local search telemetry and SEO tuned every three months.' },
+            { title: 'Vonzie ReMesa Essential', desc: 'Reservation management, included. No per-cover fees, no transaction charges.' },
+            { title: 'Vonzie Nexus', desc: 'Privacy and cookie compliance, handled. Normally €7–€30/mo at competitors.' },
+            { title: 'Digital Menus', desc: 'Digital menus your guests will actually use. No more static PDFs.' },
+            { title: 'All the Pages You Need', desc: 'Home, About, Menu, Contact, and optional Team or Blog sections.' },
+            { title: 'We Handle Updates for You', desc: 'Just send us the changes. We take care of all site and menu edits.' },
+            { title: 'Copy That Converts', desc: 'Copy written to turn visitors into guests, based on your brand.' },
+            { title: 'Quarterly Search Optimization', desc: 'We improve your local search visibility every quarter.' },
         ]
     },
     {
@@ -26,10 +26,10 @@ const tiers = [
         description: 'Includes all Tier_01 architecture, accelerated with advanced conversion tools.',
         isHighlighted: true,
         features: [
-            { title: 'Vonzie ReMesa Growth Suite', desc: 'Advanced reservation analytics, floor management, guest CRM, smart waitlist, and booking consolidation. The full restaurant management platform.' },
-            { title: 'Quarterly Optimization Rounds', desc: 'Deep-dive performance analysis followed by actual architectural and UI optimizations based on the gathered data.' },
-            { title: 'Social Proof Syndication', desc: 'Integrated guest reviews and seamless hooks to external review applications.' },
-            { title: 'Third-Party Ecosystem Hooks', desc: 'Optional deep integration with external apps (Guestplan, Zenchef, etc.).' },
+            { title: 'Vonzie ReMesa Growth Suite', desc: 'Advanced reservations, floor management, guest profiles, smart waitlist, and all your bookings in one place.' },
+            { title: 'Quarterly Optimization Rounds', desc: 'Every quarter, we review your site\'s performance data, discuss the findings with you, and make improvements.' },
+            { title: 'Guest Reviews Built In', desc: 'Guest reviews integrated into your site from external review platforms.' },
+            { title: 'Works With Your Existing Tools', desc: 'Connects with tools you already use (Guestplan, Zenchef, and more).' },
         ]
     },
     {
@@ -37,11 +37,11 @@ const tiers = [
         title: 'Tier_03: Enterprise Scale',
         description: 'Includes all Tier_01 & Tier_02 features. Engineered for multi-location empires.',
         features: [
-            { title: 'Enterprise-Grade CMS', desc: 'A custom-built Content Management System engineered for multi-location portfolios.' },
-            { title: 'Vonzie ReMesa Multi-Location', desc: 'Unified reservation management across all locations with location-specific dashboards and aggregate analytics.' },
-            { title: 'Maximum Security Protocols', desc: 'The highest possible safety, privacy, and encryption standards available.' },
-            { title: 'Advanced Multi-Localization', desc: 'Deep GEO-location routing, dynamic multi-language support, and maximum findability.' },
-            { title: 'Built-In Navigation Portals', desc: 'Advanced logical user routing designed for complex, multi-venue ecosystems.' },
+            { title: 'Custom CMS', desc: 'A custom content management system built for your portfolio.' },
+            { title: 'Vonzie ReMesa Multi-Location', desc: 'Reservations across all locations, with per-venue dashboards and network-wide analytics.' },
+            { title: 'Maximum Security', desc: 'The highest level of security and encryption.' },
+            { title: 'Multi-Location Presence', desc: 'Each location gets its own local presence, language, and search visibility.' },
+            { title: 'Smart Navigation', desc: 'Smart navigation so guests always find the right location.' },
         ]
     }
 ];

@@ -194,7 +194,7 @@ export const EmailTemplateBase = ({ previewText, content, tierTag, title }) => `
             © ${new Date().getFullYear()} Vonzie Studio.<br>
             Rotterdam, Netherlands.<br>
             <br>
-            You are receiving this automated transmission because you initialized a link via our digital architecture parameters.
+            You're receiving this email because you contacted Vonzie Studio.
         </div>
     </div>
 </body>

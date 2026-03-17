@@ -62,13 +62,13 @@ const Builder = () => {
                                 <div onClick={nextStep} className="p-6 rounded-xl border border-border bg-background hover:bg-white/5 hover:border-primary transition-colors cursor-pointer group">
                                     <div className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Essential</div>
                                     <p className="text-sm text-foreground/60 mb-4">Perfect for single locations needing a massive upgrade.</p>
-                                    <p className="font-mono text-xs">€500 + €49/mo</p>
+                                    <p className="font-mono text-xs">€1,000 + €65/mo</p>
                                 </div>
                                 <div onClick={nextStep} className="p-6 rounded-xl border border-primary/50 bg-background hover:bg-white/5 hover:border-primary transition-colors cursor-pointer group relative overflow-hidden">
                                     <div className="absolute top-0 right-0 bg-primary/10 text-primary text-[10px] font-mono px-2 py-1 uppercase tracking-widest border-b border-l border-primary/20">Recommended</div>
                                     <div className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Performance</div>
                                     <p className="text-sm text-foreground/60 mb-4">Native reservations, SEO heavy lifting, full analytics.</p>
-                                    <p className="font-mono text-xs">€2,500 + €149/mo</p>
+                                    <p className="font-mono text-xs">€2,500 + €175/mo</p>
                                 </div>
                             </div>
                         </div>

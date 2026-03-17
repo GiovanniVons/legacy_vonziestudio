@@ -52,12 +52,12 @@ const ArticleTierOneValue = () => (
                 Inside Tier 01 Performance
             </h3>
             <p className="text-xl text-textdark/80 mb-8 leading-relaxed">
-                Priced at just a €500 setup and a €50 monthly retainer, here is the engineering value deployed to your domain:
+                Priced at just a €1,000 setup and a €65 monthly retainer, here is the engineering value deployed to your domain:
             </p>
             <ul className="mb-0 space-y-6 text-lg md:text-xl text-textdark/80">
                 <li className="flex items-start gap-3"><span className="text-accent mt-1">•</span> <span><strong className="tracking-wide text-primary">Decoupled React.js Foundation:</strong> No PHP, no databases to hack, no plugin updates. Just static, pre-rendered React code that loads instantly and acts as an impenetrable fortress against security threats.</span></li>
                 <li className="flex items-start gap-3"><span className="text-accent mt-1">•</span> <span><strong className="tracking-wide text-primary">Zero Layout Shift (CLS):</strong> The booking widget and digital menus are engineered to load synchronously. The page never "jumps" when a customer is trying to tap "Reserve Table."</span></li>
-                <li className="flex items-start gap-3"><span className="text-accent mt-1">•</span> <span><strong className="tracking-wide text-primary">Managed Dev-Ops:</strong> The €50 retainer covers enterprise-grade CDN hosting (Vercel/Cloudflare), continuous uptime monitoring, and routine content updates handled directly by our engineering team.</span></li>
+                <li className="flex items-start gap-3"><span className="text-accent mt-1">•</span> <span><strong className="tracking-wide text-primary">Managed Dev-Ops:</strong> The €65 retainer covers fast, secure hosting (Vercel/Cloudflare), continuous uptime monitoring, and routine content updates handled directly by our engineering team.</span></li>
             </ul>
         </div>
 

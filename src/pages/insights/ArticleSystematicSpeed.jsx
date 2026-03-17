@@ -6,7 +6,7 @@ const ArticleSystematicSpeed = () => (
     <ArticleLayout
         meta={{
             seoTitle: 'Systematic Deployment Speed | Vonzie Architecture Notes',
-            seoDescription: "How we compress 7 years of hospitality web design experience into a 24-hour Tier 01 deployment. The truth about proprietary restaurant architecture.",
+            seoDescription: "How we compress 7 years of hospitality web design experience into a 1-week Tier 01 deployment. The truth about proprietary restaurant architecture.",
             seoUrl: 'https://vonzie.studio/insights/systematic-speed',
             seoKeywords: 'restaurant web design speed, hospitality custom website, decoupled restaurant architecture, fastest restaurant websites',
             schemaHeadline: "The 'Built in a Day' Myth: How 7 Years of Engineering Compressed Restaurant Web Design",
@@ -17,12 +17,12 @@ const ArticleSystematicSpeed = () => (
             date: 'Feb 2026',
             readTime: '5 Min Read',
             title: 'The "Built in a Day" Myth: How 7 Years of Engineering Compressed Restaurant Web Design',
-            subtitle: 'When we say our Tier 01 package can be deployed in 24 hours, restaurant owners understandably assume we are using a generic $50 template. Here is the technical reality of true systematic architecture.',
+            subtitle: 'When we say our Tier 01 package can be deployed in 1 week, restaurant owners understandably assume we are using a generic $50 template. Here is the technical reality of true systematic architecture.',
         }}
-        summary='A "fast and cheap" 24-hour website build usually means a poor-quality, generic template. However, Vonzie Studio deploys bespoke, Tier 01 Restaurant Architecture in exactly 24 hours by utilizing a proprietary React infrastructure we spent seven years engineering, combining algorithmic data ingestion with battle-tested UX to deliver instant performance.'
+        summary='A "fast and cheap" 1-week website build usually means a poor-quality, generic template. However, Vonzie Studio deploys bespoke, Tier 01 Restaurant Architecture in exactly 1 week by utilizing a proprietary React infrastructure we spent seven years engineering, combining algorithmic data ingestion with battle-tested UX to deliver instant performance.'
         cta={{
-            heading: 'Deploy In 24 Hours',
-            description: "Leverage our 7 years of engineering to launch a blazing-fast, high-converting digital footprint for your restaurant tomorrow.",
+            heading: 'Deploy In 1 Week',
+            description: "Leverage our 7 years of engineering to launch a blazing-fast, high-converting digital footprint for your restaurant within a week.",
             buttonText: 'Initialize Link (Tier 01)',
             buttonTo: '/contact?tier=essential',
         }}
@@ -40,7 +40,7 @@ const ArticleSystematicSpeed = () => (
 
         <div className="bg-primary/5 border-l-4 border-accent p-8 md:p-12 my-16 font-heading text-2xl text-primary leading-tight italic not-prose relative">
             <Quote size={48} className="absolute -top-6 -left-4 text-accent/20 rotate-180" />
-            "We aren't building a custom website from scratch in 24 hours. We are deploying a proprietary, battle-tested ecosystem that took us seven years to perfect."
+            "We aren't building a custom website from scratch in 1 week. We are deploying a proprietary, battle-tested ecosystem that took us seven years to perfect."
         </div>
 
         <h2>Compressing Time Through Architecture</h2>
@@ -69,7 +69,7 @@ const ArticleSystematicSpeed = () => (
                 The Tier 01 Deployment Lifecycle
             </h3>
             <p className="text-xl text-textdark/80 mb-8 leading-relaxed">
-                How we achieve a 24-hour turnaround on the €500 entry-level architecture package:
+                How we achieve a 1-week turnaround on the &euro;1,000 entry-level architecture package:
             </p>
             <ul className="mb-0 space-y-6 text-lg md:text-xl text-textdark/80">
                 <li className="flex items-start gap-3"><span className="text-accent mt-1">1.</span> <span><strong className="tracking-wide text-primary">Asset Procurement:</strong> You hand us your domain, your finalized PDF menu, and your branding assets.</span></li>

@@ -41,7 +41,7 @@ const Tier1LandingNL = () => {
         <div ref={containerRef} className="font-sans bg-background">
             <SEO
                 title="Restaurant Website Architectuur | Vonzie Studio"
-                description="Jouw website is het instrument voor meer gasten. Maatwerk website architectuur voor restaurants en cafés, gebouwd in 24 uur. Vanaf €500."
+                description="Jouw website is het instrument voor meer gasten. Maatwerk website voor restaurants en cafés, opgeleverd in één week. Vanaf €1.000."
                 url="https://vonzie.studio/marketing/restaurant-website"
                 keywords="restaurant website, cafe website, horeca website, website laten maken restaurant, vonzie studio"
             />
@@ -135,10 +135,10 @@ const Tier1LandingNL = () => {
                         De oplossing
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-6 max-w-4xl">
-                        Een op maat gemaakt digitaal instrument voor jouw restaurant.
+                        Een op maat gemaakte website voor jouw restaurant.
                     </h2>
                     <p className="scroll-reveal text-textdark/70 text-lg max-w-3xl mb-12">
-                        7 jaar aan custom webdesign-ervaring gecomprimeerd tot een AI-gestuurde workflow. Wij bouwen de basis van jouw website in één dag, en optimaliseren vervolgens op basis van echte gasten data.
+                        7 jaar aan custom webdesign-ervaring verfijnd tot een proces dat in dagen oplevert, niet maanden. Wij bouwen de basis van jouw website in één week, en optimaliseren vervolgens op basis van echte gasten data.
                     </p>
 
                     {/* Value props */}
@@ -169,7 +169,7 @@ const Tier1LandingNL = () => {
                     {/* Stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {[
-                            { value: "24u", label: "Bouwtijd" },
+                            { value: "1 week", label: "Bouwtijd" },
                             { value: "0", label: "Externe Afhankelijkheden" },
                             { value: "100%", label: "Maatwerk Architectuur" }
                         ].map((stat, i) => (
@@ -197,7 +197,7 @@ const Tier1LandingNL = () => {
                     </p>
                     <div className="scroll-reveal bg-background/5 border border-background/10 rounded-[2rem] p-6 md:p-8 max-w-2xl">
                         <p className="text-background/80 leading-relaxed font-data text-sm">
-                            [ Je bespaart <span className="text-accent font-bold">87.5%</span>, met <span className="text-accent font-bold">41 dagen</span> minder hoofdpijn en onze tijd is <span className="text-accent font-bold">3.75x</span> zoveel waard. Wij noemen dat een win-win ]
+                            [ Je bespaart <span className="text-accent font-bold">75%</span>, met <span className="text-accent font-bold">35 dagen</span> minder hoofdpijn en onze tijd is <span className="text-accent font-bold">6x</span> zoveel waard. Wij noemen dat een win-win ]
                         </p>
                     </div>
                 </div>
@@ -289,10 +289,10 @@ const Tier1LandingNL = () => {
                             <p className="font-data text-xs text-accent tracking-[0.3em] uppercase font-bold mb-4">
                                 Jouw Investering
                             </p>
-                            <p className="font-heading text-6xl md:text-7xl font-bold text-primary mb-1">€500</p>
+                            <p className="font-heading text-6xl md:text-7xl font-bold text-primary mb-1">€1.000</p>
                             <p className="font-data text-sm text-textdark/50 mb-6">eenmalige setup</p>
                             <div className="border-t border-primary/10 pt-6 mb-6">
-                                <p className="font-heading text-2xl font-bold text-primary mb-1">+ €50/maand</p>
+                                <p className="font-heading text-2xl font-bold text-primary mb-1">+ €65/maand</p>
                                 <p className="font-data text-xs text-textdark/50">min. 12 maanden retainer</p>
                             </div>
                             <Link
@@ -321,22 +321,22 @@ const Tier1LandingNL = () => {
                             {
                                 icon: <Server className="text-background/80" size={24} />,
                                 title: "Veilige Hosting",
-                                desc: "Enterprise-grade infrastructuur met continue uptime-monitoring inbegrepen."
+                                desc: "Snelle, veilige hosting met continue uptime-monitoring inbegrepen."
                             },
                             {
                                 icon: <Lock className="text-background/80" size={24} />,
                                 title: "Ecosysteem Toegang",
-                                desc: "Basis licenties voor Vonzie ReMesa, Nexus en alle eigen integraties."
+                                desc: "Toegang tot Vonzie ReMesa (reserveringen) en Nexus (privacy)."
                             },
                             {
                                 icon: <Wrench className="text-background/80" size={24} />,
                                 title: "Doorlopend Onderhoud",
-                                desc: "Routinematige prestatie-updates, beveiligingspatches en lokale SEO-indexering."
+                                desc: "Beveiligingsupdates, contentwijzigingen en lokale zoekoptimalisatie."
                             },
                             {
                                 icon: <Gauge className="text-background/80" size={24} />,
                                 title: "Prestatie-analyse",
-                                desc: "Continue user-flow telemetrie voor maximale conversieratio's. Conversie gerichte optimalisatie rondes in Tier_02."
+                                desc: "We volgen hoe gasten je site gebruiken en verbeteren op basis van echte data. Uitgebreide optimalisatierondes beschikbaar in Tier 2."
                             }
                         ].map((item, i) => (
                             <div key={i} className="scroll-reveal bg-primary rounded-[2rem] p-8">
@@ -357,17 +357,17 @@ const Tier1LandingNL = () => {
                     {/* Left — accent background */}
                     <div className="w-full md:w-1/2 bg-accent px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <p className="scroll-reveal font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-6">
-                            Gebouwd in
+                            Live in
                         </p>
                         <p className="scroll-reveal font-heading font-bold text-7xl md:text-8xl lg:text-[10rem] text-background leading-none tracking-tight mb-8">
-                            1<span className="text-primary">_</span>DAG
+                            1<span className="text-primary">_</span>WEEK
                         </p>
                         <p className="scroll-reveal text-background/80 text-lg max-w-sm mb-6">
-                            Geen weken. Geen maanden.<br />
-                            Eén enkele dag.
+                            Geen maanden. Geen eindeloze revisies.<br />
+                            Eén gerichte week.
                         </p>
                         <p className="scroll-reveal font-data text-background/50 text-sm">
-                            Wist je dat onze automatisering jou al minstens €1000,- bespaart?
+                            Sneller nodig? Express 24-uurs oplevering beschikbaar voor +€500.
                         </p>
                     </div>
 
@@ -377,7 +377,7 @@ const Tier1LandingNL = () => {
                             Snelheid is een feature
                         </h3>
                         <p className="scroll-reveal text-textdark/70 mb-12 max-w-md">
-                            Succes komt van het zo snel mogelijk verzamelen van echte data. Elke dag dat jouw website in een agency-pipeline zit, is een dag dat je potentiële gasten verliest.
+                            Succes komt van het zo snel mogelijk verzamelen van echte data. Elke week dat jouw website in een agency-pipeline zit, is een week dat je potentiële gasten verliest.
                         </p>
 
                         <div className="space-y-8">
@@ -389,17 +389,17 @@ const Tier1LandingNL = () => {
                                 },
                                 {
                                     num: "2",
-                                    title: "We sturen je automatisch een voorstel",
-                                    desc: "Het is 2026. Meer automatisering, meer tijd voor resultaten."
+                                    title: "Wij sturen je een voorstel",
+                                    desc: "Helder en overzichtelijk. Geen verrassingen."
                                 },
                                 {
                                     num: "3",
-                                    title: "Begin onboarding",
-                                    desc: "Ook automatisch. [Lees stap 4]"
+                                    title: "Persoonlijke onboarding",
+                                    desc: "We plannen een kort gesprek (~30 min) en gaan aan de slag."
                                 },
                                 {
                                     num: "4",
-                                    title: "Binnen 24 uur binnen",
+                                    title: "Live binnen één week",
                                     desc: "Niet automatisch. Hier investeren wij al onze kracht om resultaten te behalen voor jou."
                                 }
                             ].map((step, i) => (
@@ -436,7 +436,7 @@ const Tier1LandingNL = () => {
                         <div className="scroll-reveal bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_01</span>
                             <h3 className="font-heading font-bold text-3xl mb-2">Essentieel</h3>
-                            <p className="text-accent font-data text-sm font-bold mb-6">€500 + €50/mo</p>
+                            <p className="text-accent font-data text-sm font-bold mb-6">€1.000 + €65/mo</p>
                             <div className="border-t border-background/10 pt-6">
                                 <ul className="space-y-3 text-sm text-background/70">
                                     <li className="flex items-start gap-3">
@@ -445,11 +445,11 @@ const Tier1LandingNL = () => {
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
-                                        High-Velocity Hosting
+                                        Snelle, Betrouwbare Hosting
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
-                                        Dynamische Menu Engine
+                                        Digitale Menu's
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
@@ -528,7 +528,7 @@ const Tier1LandingNL = () => {
                         <span className="text-accent">in minuten.</span>
                     </h2>
                     <p className="scroll-reveal text-background/60 text-lg mb-4 max-w-2xl">
-                        Doorloop onze geautomatiseerde onboarding-diagnose, lever je merkidentiteit en menu aan, en wij deployen jouw volledig operationeel digitaal instrument binnen 24 uur.
+                        Wij beginnen met een persoonlijk onboardinggesprek, jij levert je merkidentiteit en menu aan, en wij leveren jouw website op binnen één week.
                     </p>
                     <p className="scroll-reveal font-drama italic text-background/40 mb-10">
                         Of reageer simpelweg op deze e-mail en we plannen een onboarding-gesprek in.

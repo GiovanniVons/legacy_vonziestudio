@@ -14,7 +14,7 @@ const Footer = () => {
                         Vonzie Studio.
                     </Link>
                     <p className="font-drama italic text-2xl text-background/80 mb-12 max-w-sm">
-                        Digital instruments exclusively for restaurants.
+                        Websites built exclusively for restaurants.
                     </p>
 
                     <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-max mb-8">

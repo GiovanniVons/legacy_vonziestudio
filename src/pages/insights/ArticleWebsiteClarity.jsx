@@ -67,7 +67,7 @@ const ArticleWebsiteClarity = () => (
             <ul className="mb-0 space-y-6 text-lg md:text-xl text-textdark/80">
                 <li className="flex items-start gap-3"><span className="text-accent mt-1">1.</span> <span><strong className="tracking-wide text-primary">Zero-Latency Booking Paths:</strong> We decouple your booking widget (Resy, SevenRooms) so it commands the view-port instantly, without waiting for massive hero images to render first.</span></li>
                 <li className="flex items-start gap-3"><span className="text-accent mt-1">2.</span> <span><strong className="tracking-wide text-primary">Native React Menus:</strong> We translate your flat menus into interactive React components. This satisfies Google's Semantic AI search while providing a flawless, 120fps scrolling experience for the diner.</span></li>
-                <li className="flex items-start gap-3"><span className="text-accent mt-1">3.</span> <span><strong className="tracking-wide text-primary">Performance Telemetry:</strong> We don't just launch and leave. Our Tier 02 builds include continuous tracking to identify exactly where users drop off, allowing us to actively mitigate revenue leak.</span></li>
+                <li className="flex items-start gap-3"><span className="text-accent mt-1">3.</span> <span><strong className="tracking-wide text-primary">Performance Analytics:</strong> We don't just launch and leave. Our Tier 02 builds include continuous tracking to identify exactly where users drop off, allowing us to actively mitigate revenue leak.</span></li>
             </ul>
         </div>
 

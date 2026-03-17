@@ -21,11 +21,11 @@ const locationOptions = [
 ];
 
 const essentials = [
-    { id: 'online-menu', label: 'A dynamic online menu (not a PDF)', solution: 'Dynamic Menu Engine', solutionDesc: 'Structured, searchable, instant updates.' },
+    { id: 'online-menu', label: 'A dynamic online menu (not a PDF)', solution: 'Digital Menus', solutionDesc: 'Structured, searchable, instant updates.' },
     { id: 'cookie-consent', label: 'Cookie consent & privacy compliance', solution: 'Vonzie Nexus', solutionDesc: 'Automated GDPR compliance from day one.' },
     { id: 'reservations', label: 'Online reservation system', solution: 'Vonzie ReMesa', solutionDesc: 'Zero per-cover fees. Built for restaurants.' },
-    { id: 'mobile-optimized', label: 'Mobile-optimized design', solution: 'Mobile-first architecture', solutionDesc: 'Responsive React build, zero layout shift.' },
-    { id: 'fast-loading', label: 'Fast loading speed (under 3 seconds)', solution: 'Enterprise CDN & optimized build', solutionDesc: 'Sub-second load times on enterprise infrastructure.' }
+    { id: 'mobile-optimized', label: 'Mobile-optimized design', solution: 'Mobile-first design', solutionDesc: 'Looks great on every screen.' },
+    { id: 'fast-loading', label: 'Fast loading speed (under 3 seconds)', solution: 'Fast hosting', solutionDesc: 'Your site loads in under a second.' }
 ];
 
 const goalOptions = [
@@ -35,12 +35,13 @@ const goalOptions = [
 ];
 
 const timelineOptions = [
-    { label: "As soon as possible (Within days)", weight: { small: 3, performance: 0, enterprise: 0 } },
+    { label: "As soon as possible", weight: { small: 3, performance: 0, enterprise: 0 } },
     { label: "I have time for a custom build (~4 weeks)", weight: { small: 0, performance: 3, enterprise: 1 } },
     { label: "This is a long-term enterprise project.", weight: { small: 0, performance: 0, enterprise: 3 } }
 ];
 
 const addonOptions = [
+    { id: 'express', title: 'Express 24-Hour Delivery', desc: 'Your Tier 1 website delivered within 24 hours. The 24-hour clock starts once we receive your assets and payment. Final delivery, no revision round.', price: '€500', tierRestriction: 'essential' },
     { id: 'creative', title: 'Web Experience Upgrade', desc: 'ALL-OUT interactive website experience.', price: '€5,000' },
     { id: 'copywriting', title: 'Professional Copywriting', desc: 'Done by a professional copywriter.', price: '€200 / page' },
     { id: 'branding', title: 'Full Branding Package', desc: 'Visual identity system for consistency including logo.', price: '€1,000' },
@@ -174,9 +175,9 @@ const RestaurantAssessment = ({ standalone }) => {
     };
 
     const getSubResult = () => {
-        if (scores.enterprise >= 5) return "Custom platform architecture starting from ~€30k+";
+        if (scores.enterprise >= 5) return "Custom platform architecture";
         if (scores.performance >= 4) return "€2,500 setup + €175/mo. Delivered in 4 weeks.";
-        return "€500 setup + €50/mo. Delivered in 1 day.";
+        return "€1,000 setup + €65/mo. Delivered in 1 week.";
     };
 
     const resetBuilder = () => {
@@ -392,7 +393,13 @@ const RestaurantAssessment = ({ standalone }) => {
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                        {addonOptions.map((addon) => {
+                        {addonOptions
+                            .filter((addon) => {
+                                // Express only shows when Tier 1 (essential) is recommended
+                                if (addon.tierRestriction === 'essential' && currentTier !== 'essential') return false;
+                                return true;
+                            })
+                            .map((addon) => {
                             const isSelected = selectedAddons.includes(addon.id);
                             const isDisabled = addon.id === 'creative' && currentTier === 'essential';
 
@@ -458,7 +465,7 @@ const RestaurantAssessment = ({ standalone }) => {
                 {/* ROI microcopy for Tier 1 */}
                 {currentTier === 'essential' && (
                     <p className="font-sans text-sm text-background/50 mb-4 italic">
-                        If your website brings in just 2 extra guests per week at €30 average, that's €3,120/year — a 624% return on your €500 investment.
+                        If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year — a 468% return on your €1,000 investment.
                     </p>
                 )}
 

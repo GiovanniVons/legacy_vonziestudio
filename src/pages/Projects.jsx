@@ -60,7 +60,7 @@ const Projects = () => {
             title: 'Remesa',
             client: 'Vonzie Studio',
             category: 'Restaurant Reservation Platform',
-            tier: 'Vonzie Manager',
+            tier: 'In-House',
             description: 'A full-stack reservation platform built for independent restaurants. No per-cover fees, no data hoarding, no locked-in contracts. Just elegant flow and intelligent CRM.',
             image: '/assets/projects/remesa-hero.webp'
         },
@@ -126,7 +126,7 @@ const Projects = () => {
                         Featured Projects
                     </h1>
                     <p className="fade-up text-xl text-textdark/70 max-w-2xl">
-                        A selection of digital instruments built exclusively for ambitious hospitality brands.
+                        A selection of websites built exclusively for ambitious hospitality brands.
                     </p>
                 </div>
 

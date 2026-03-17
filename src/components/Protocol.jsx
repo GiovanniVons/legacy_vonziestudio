@@ -51,8 +51,8 @@ const Protocol = () => {
         {
             step: "02",
             title: "The Architecture Build",
-            desc: "One day assembly using a precisely crafted system to build your restaurant website architecture.",
-            timeline: "[~24 hours]",
+            desc: "One week build using a precisely crafted system to build your restaurant website architecture.",
+            timeline: "[~1 week]",
             graphic: (
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
                     <div className="grid grid-cols-5 gap-2 opacity-50">

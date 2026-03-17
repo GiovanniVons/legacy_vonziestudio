@@ -126,12 +126,7 @@ const About = () => {
                     </div>
                     <div className="value-card bg-background border border-primary/20 rounded-[2rem] p-8 shadow-sm">
                         <h3 className="font-heading font-bold text-2xl text-primary mb-4">Efficiency</h3>
-                        <p className="font-sans text-textdark/70">Fast delivery, as quick as 24 hours for small spots. We optimize the build process so you can get back to service.</p>
-                    </div>
-                    <div className="value-card bg-background border border-primary/20 rounded-[2rem] p-8 shadow-sm relative">
-                        <span className="absolute top-6 right-6 font-data text-[10px] font-bold tracking-widest uppercase text-accent bg-accent/10 px-3 py-1 rounded-full">Coming Soon</span>
-                        <h3 className="font-heading font-bold text-2xl text-primary mb-4">Vonzie Manager</h3>
-                        <p className="font-sans text-textdark/70">Centralized hub for client communication, task requests, and milestone tracking. Your direct line to the studio.</p>
+                        <p className="font-sans text-textdark/70">Fast delivery, as quick as 1 week for small spots. We optimize the build process so you can get back to service.</p>
                     </div>
                     <div className="value-card bg-background border border-primary/20 rounded-[2rem] p-8 shadow-sm">
                         <h3 className="font-heading font-bold text-2xl text-primary mb-4">AI-Ready</h3>

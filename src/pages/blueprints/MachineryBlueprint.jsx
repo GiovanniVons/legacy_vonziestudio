@@ -28,7 +28,7 @@ const pillars = [
         checklist: [
             'Built by an ex-chef who understands the hospitality industry inside out.',
             'Built on React / modern edge infrastructure.',
-            'Launched in one day.'
+            'Launched in one week.'
         ]
     }
 ];
@@ -194,7 +194,7 @@ const MachineryBlueprint = () => {
                                         <li key={i} className="flex items-center gap-2">
                                             <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />
                                             <span dangerouslySetInnerHTML={{
-                                                __html: item.replace(/one day/, '<strong class="text-white">one day</strong>')
+                                                __html: item.replace(/one week/, '<strong class="text-white">one week</strong>')
                                             }} />
                                         </li>
                                     ))}

@@ -8,13 +8,13 @@ const offersFeatures = [
         icon: <RemesaIcon size={24} className="text-background" />,
         title: "ReMesa Included",
         description: "Every tier includes Vonzie ReMesa: reservation management that competitors charge €50–€80/month plus per-cover fees for. Zero transaction fees, ever.",
-        value: "Save €600–€960/year"
+        value: "Save €600–€960+/year"
     },
     {
         icon: <NexusIcon size={24} className="text-background" />,
         title: "Nexus Included",
         description: "Full GDPR cookie consent, privacy policy generation, and consent analytics included natively. No third-party compliance tools needed.",
-        value: "Save €60–€180/year"
+        value: "Save €84–€360/year"
     },
     {
         icon: <Zap size={24} className="text-background" />,
@@ -79,7 +79,7 @@ const OffersVariant = () => {
     return (
         <section ref={sectionRef} className="w-full my-24 md:my-32 py-24 md:py-32 relative z-20 overflow-hidden bg-textdark">
             <img
-                src="/assets/membership-background.jpg"
+                src="/assets/membership-background.webp"
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -148,7 +148,7 @@ const OffersVariant = () => {
                         Total bundled value in every retainer
                     </p>
                     <p className="font-heading text-3xl md:text-4xl font-bold text-background tracking-tight mb-2">
-                        €660 – €1,140+<span className="text-lg font-normal text-background/50"> /year</span>
+                        €680 – €1,320+<span className="text-lg font-normal text-background/50"> /year</span>
                     </p>
                     <p className="text-background/60 text-sm max-w-lg mx-auto">
                         in tools and licenses included at no additional cost, on top of hosting, maintenance, and continuous optimization.

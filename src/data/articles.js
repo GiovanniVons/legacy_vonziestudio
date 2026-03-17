@@ -47,7 +47,7 @@ const architectureNotes = [
         title: 'The \'Built in a Day\' Myth: How 7 Years of Engineering Compressed Restaurant Web Design',
         category: 'Engineering & Operations',
         date: '2026-02-23',
-        excerpt: 'How Vonzie Studio deploys custom Tier 01 Restaurant Architecture in 24 hours without using templates. A look inside our 7-year proprietary engineering system.',
+        excerpt: 'How Vonzie Studio deploys custom Tier 01 Restaurant Architecture in 1 week without using templates. A look inside our 7-year proprietary engineering system.',
         readTime: 5
     },
     {
@@ -55,7 +55,7 @@ const architectureNotes = [
         title: 'Min/Maxing Restaurant Conversions: The Engineering ROI of Tier 02 Architecture',
         category: 'Data Optimization',
         date: '2026-02-22',
-        excerpt: 'Why launch-and-leave web development is dead. How our Tier 02 Performance package uses continuous telemetry and custom React infrastructure to aggressively scale restaurant revenue.',
+        excerpt: 'Why launch-and-leave web development is dead. How our Tier 02 Performance package uses continuous performance tracking and custom React infrastructure to aggressively scale restaurant revenue.',
         readTime: 7
     },
     {

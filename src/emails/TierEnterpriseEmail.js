@@ -2,7 +2,7 @@ import { EmailTemplateBase } from './EmailTemplateBase.js';
 
 export const TierEnterpriseEmail = ({ name, restaurant, addons }) => {
 
-    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">No variables injected</p>`;
+    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">None selected</p>`;
 
     if (addons && addons.length > 0) {
         addonsHtml = `
@@ -14,32 +14,32 @@ export const TierEnterpriseEmail = ({ name, restaurant, addons }) => {
 
     const content = `
         <p>Hello ${name},</p>
-        <p>Your transmission regarding <strong>${restaurant}</strong> is secured.</p>
-        <p>Given the custom and bespoke scale of your inquiry (Tier 03 Enterprise), our automated ingestion ends here. You require a meticulous, hand-crafted digital architecture that pushes boundaries and demands precision.</p>
+        <p>Thanks for reaching out about <strong>${restaurant}</strong>.</p>
+        <p>Enterprise projects need a personal approach. Your requirements go beyond a standard package, so we'll scope everything together.</p>
 
-        <p>The studio founder will establish direct contact with you to schedule an initial reconnaissance call shortly.</p>
+        <p>Our founder will reach out directly to schedule a discovery call.</p>
 
         <div class="receipt-block">
-            <div class="receipt-header">Retained Parameters</div>
-            
+            <div class="receipt-header">Your Details</div>
+
             <div class="receipt-item">
-                <p class="receipt-label">Architecture Scale</p>
-                <p class="receipt-value" style="color: #1a1a1a">ENTERPRISE (TIER 03)</p>
+                <p class="receipt-label">Package</p>
+                <p class="receipt-value" style="color: #1a1a1a">Enterprise</p>
             </div>
-            
+
             <div class="receipt-item">
-                <p class="receipt-label">Injected Variables</p>
+                <p class="receipt-label">Selected Add-ons</p>
                 ${addonsHtml}
             </div>
         </div>
 
-        <p class="italic-closing" style="color: #1a1a1a;">We belong to your project now.</p>
+        <p class="italic-closing" style="color: #1a1a1a;">Looking forward to learning more about your project.</p>
     `;
 
     return EmailTemplateBase({
-        previewText: `Transmission successfully secured. A human architect will establish direct contact as soon as possible.`,
-        title: "Automation Halts Here.",
-        tierTag: "HUMAN PROTOCOL",
+        previewText: `Thanks for reaching out — our founder will be in touch to schedule a call.`,
+        title: "Let's Talk.",
+        tierTag: "ENTERPRISE",
         content: content
     });
 };

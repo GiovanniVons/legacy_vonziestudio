@@ -19,14 +19,14 @@ const questions = [
         options: [
             { label: "A beautiful, fast menu and basic booking setup.", weight: { small: 3, performance: 0, enterprise: 0 } },
             { label: "Advanced booking flows, data tracking, and high conversions.", weight: { small: 0, performance: 3, enterprise: 1 } },
-            { label: "Scalable architecture across regions and complex API integrations.", weight: { small: 0, performance: 1, enterprise: 3 } }
+            { label: "A scalable system across multiple locations.", weight: { small: 0, performance: 1, enterprise: 3 } }
         ]
     },
     {
         id: 3,
         title: "How quickly do you need to go live?",
         options: [
-            { label: "As soon as possible (Within days)", weight: { small: 3, performance: 0, enterprise: 0 } },
+            { label: "As soon as possible", weight: { small: 3, performance: 0, enterprise: 0 } },
             { label: "I have time for a custom build (~4 weeks)", weight: { small: 0, performance: 3, enterprise: 1 } },
             { label: "This is a long-term enterprise project.", weight: { small: 0, performance: 0, enterprise: 3 } }
         ]
@@ -34,6 +34,7 @@ const questions = [
 ];
 
 const addonOptions = [
+    { id: 'express', title: 'Express 24-Hour Delivery', desc: 'Your Tier 1 website delivered within 24 hours. The 24-hour clock starts once we receive your assets and payment. Final delivery, no revision round.', price: '€500', tierRestriction: 'essential' },
     { id: 'creative', title: 'Web Experience Upgrade', desc: 'ALL-OUT interactive website experience.', price: '€5,000' },
     { id: 'copywriting', title: 'Professional Copywriting', desc: 'Done by a professional copywriter.', price: '€200 / page' },
     { id: 'branding', title: 'Full Branding Package', desc: 'Visual identity system for consistency including logo.', price: '€1,000' },
@@ -86,9 +87,9 @@ const ProjectBuilder = () => {
     };
 
     const getSubResult = () => {
-        if (scores.enterprise >= 5) return "Custom platform architecture starting from ~€30k+";
+        if (scores.enterprise >= 5) return "Custom platform architecture";
         if (scores.performance >= 4) return "€2,500 setup + €175/mo. Delivered in 4 weeks.";
-        return "€500 setup + €50/mo. Delivered in 1 day.";
+        return "€1,000 setup + €65/mo. Delivered in 1 week.";
     };
 
     const resetBuilder = () => {
@@ -160,7 +161,13 @@ const ProjectBuilder = () => {
                                 </p>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                                    {addonOptions.map((addon) => {
+                                    {addonOptions
+                                        .filter((addon) => {
+                                            const currentTier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
+                                            if (addon.tierRestriction === 'essential' && currentTier !== 'essential') return false;
+                                            return true;
+                                        })
+                                        .map((addon) => {
                                         const isSelected = selectedAddons.includes(addon.id);
                                         const currentTier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
                                         const isDisabled = addon.id === 'creative' && currentTier === 'essential';

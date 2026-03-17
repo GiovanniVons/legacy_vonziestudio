@@ -75,9 +75,9 @@ function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/offers" element={<Offers />} />
-                        <Route path="/our-offers/small-restaurant-and-cafe" element={<OfferSmall />} />
-                        <Route path="/our-offers/performance-restaurants" element={<OfferPerformance />} />
-                        <Route path="/our-offers/multi-location-restaurants" element={<OfferMulti />} />
+                        <Route path="/offers/essential" element={<OfferSmall />} />
+                        <Route path="/offers/performance" element={<OfferPerformance />} />
+                        <Route path="/offers/multi-location" element={<OfferMulti />} />
                         <Route path="/projects" element={<Projects />} />
                         <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
                         <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />

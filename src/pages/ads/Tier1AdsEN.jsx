@@ -8,15 +8,15 @@ import SEO from '../../components/SEO';
 gsap.registerPlugin(ScrollTrigger);
 
 const features = [
-    "Bespoke Restaurant Architecture",
-    "High-Velocity Hosting & Custom Domain",
+    "A Website Built for Your Restaurant",
+    "Fast, Reliable Hosting & Custom Domain",
     "Vonzie ReMesa Essential (Reservations, No Per-Cover Fees)",
-    "GDPR & Privacy Protocols (Vonzie Nexus)",
-    "Dynamic Menu Engine (No PDFs)",
-    "Comprehensive Page Routing",
-    "Managed Site & Menu Edits",
-    "Conversion-Driven Copywriting",
-    "Quarterly Local SEO Indexing"
+    "GDPR & Privacy Compliance (Vonzie Nexus)",
+    "Digital Menus (No PDFs)",
+    "All the Pages You Need",
+    "We Handle Updates for You",
+    "Copy That Converts",
+    "Quarterly Search Optimization"
 ];
 
 const problems = [
@@ -56,8 +56,8 @@ const steps = [
     },
     {
         num: "4",
-        title: "Launch in 24 Hours",
-        desc: "Your fully operational website goes live. Not automated — this is where we invest all our effort."
+        title: "Live in 1 Week",
+        desc: "Your fully built website goes live. Custom-made, not automated — this is where we invest all our effort."
     }
 ];
 
@@ -65,29 +65,29 @@ const retainerFeatures = [
     {
         icon: <Server className="text-background/80" size={24} />,
         title: "Secure Hosting",
-        desc: "Enterprise-grade CDN infrastructure with continuous uptime monitoring."
+        desc: "Fast, secure hosting with continuous uptime monitoring."
     },
     {
         icon: <Lock className="text-background/80" size={24} />,
         title: "Ecosystem Access",
-        desc: "Full licenses for Vonzie ReMesa, Nexus, and all proprietary integrations."
+        desc: "Full access to Vonzie ReMesa (reservations) and Nexus (privacy compliance)."
     },
     {
         icon: <Wrench className="text-background/80" size={24} />,
         title: "Ongoing Maintenance",
-        desc: "Security patches, content updates, and localized SEO indexing."
+        desc: "Security updates, content changes, and local search optimization."
     },
     {
         icon: <Gauge className="text-background/80" size={24} />,
         title: "Performance Analytics",
-        desc: "User-flow telemetry and conversion tracking to maximize your ROI."
+        desc: "We track how guests use your site so we can improve it over time."
     }
 ];
 
 const faqs = [
     {
         q: "\"It's too expensive for my restaurant.\"",
-        a: "If your website brings in just 2 extra guests per week at €30 average spend, that's €3,120/year — a 624% return on your €500 investment. That's €1.37/day. Less than a cup of coffee."
+        a: "If your website brings in just 3 extra guests per week at €30 average spend, that's €4,680/year — a 468% return on your €1,000 investment. That's about €2/day. Less than a cup of coffee."
     },
     {
         q: "\"I already have social media, why do I need a website?\"",
@@ -95,11 +95,11 @@ const faqs = [
     },
     {
         q: "\"I don't have time for this.\"",
-        a: "We only need 30 minutes of your time. You answer a few questions about your restaurant and send us your menu and brand assets. We handle everything else. Your website is ready within 24 hours."
+        a: "We only need 30 minutes of your time. You answer a few questions about your restaurant and send us your menu and brand assets. We handle everything else. Your website is ready within one week."
     },
     {
         q: "\"Can't I just use Wix or Squarespace?\"",
-        a: "Wix/Squarespace with restaurant features cost €30–€50/month — that's €1,080–€1,800 over 3 years, plus 10–40 hours of your own time. Vonzie: €500 setup + €600/year, fully done-for-you, with reservation management and GDPR compliance included."
+        a: "Wix/Squarespace with restaurant features cost €30–€50/month — that's €1,080–€1,800 over 3 years, plus 10–40 hours of your own time. Vonzie: €1,000 setup + €780/year, fully done-for-you, with reservation management and GDPR compliance included."
     }
 ];
 
@@ -119,10 +119,10 @@ const seoSchema = JSON.stringify({
         "name": "Vonzie Studio",
         "url": "https://vonzie.studio"
     },
-    "description": "Custom-built restaurant website delivered in 24 hours with hosting, GDPR compliance, dynamic menus, and reservation management included.",
+    "description": "Custom-built restaurant website delivered in one week with hosting, GDPR compliance, digital menus, and reservation management included.",
     "offers": {
         "@type": "Offer",
-        "price": "500",
+        "price": "1000",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/InStock"
     },
@@ -176,8 +176,8 @@ const Tier1AdsEN = () => {
     return (
         <div ref={containerRef} className="font-sans bg-background">
             <SEO
-                title="Restaurant Website Design | Built in 24 Hours | From €500 | Vonzie Studio"
-                description="Custom restaurant website architecture delivered in 24 hours. From €500 setup + €50/month. GDPR compliant. No templates. No bloated timelines."
+                title="Restaurant Website Design | Built in 1 Week | From €1,000 | Vonzie Studio"
+                description="Custom restaurant website delivered in one week. From €1,000 setup + €65/month. GDPR compliant. No templates. No bloated timelines."
                 url="https://vonzie.studio/ads/restaurant-website"
                 keywords="restaurant website design, cafe website, restaurant web design, affordable restaurant website, restaurant website builder"
                 schema={seoSchema}
@@ -202,10 +202,10 @@ const Tier1AdsEN = () => {
                     <h1 className="fade-up font-heading font-bold text-4xl md:text-6xl lg:text-8xl text-background tracking-tight leading-[1.05] mb-6">
                         Restaurant Websites<br />
                         That <span className="text-accent">_Fill Tables</span><br />
-                        From €500
+                        From €1,000
                     </h1>
                     <p className="fade-up text-background/60 text-lg md:text-xl max-w-xl mb-10">
-                        Get a stunning, mobile-friendly website built exclusively for your restaurant. Ready in 24 hours.
+                        Get a stunning, mobile-friendly website built exclusively for your restaurant. Ready in one week.
                     </p>
                     <div className="fade-up flex flex-col sm:flex-row items-start gap-4">
                         <Link
@@ -223,7 +223,7 @@ const Tier1AdsEN = () => {
 
                     {/* Trust badges */}
                     <div className="fade-up flex flex-wrap gap-4 mt-12">
-                        {["Built in 24h", "No Templates", "GDPR Compliant"].map((badge) => (
+                        {["Built in 1 Week", "No Templates", "GDPR Compliant"].map((badge) => (
                             <span key={badge} className="font-data text-xs text-background/50 tracking-widest uppercase border border-background/10 rounded-full px-4 py-2">
                                 {badge}
                             </span>
@@ -263,10 +263,10 @@ const Tier1AdsEN = () => {
                         The solution
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-6 max-w-4xl">
-                        A custom-built digital instrument for your restaurant.
+                        A custom-built website for your restaurant.
                     </h2>
                     <p className="scroll-reveal text-textdark/70 text-lg max-w-3xl mb-12">
-                        7 years of custom web design experience compressed into an AI-powered workflow. We build the foundation of your website in one day, and optimize based on real guest data.
+                        7 years of custom web design experience refined into a process that delivers in days, not months. We build the foundation of your website in one week, and optimize based on real guest data.
                     </p>
 
                     {/* Value props */}
@@ -297,7 +297,7 @@ const Tier1AdsEN = () => {
                     {/* Stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {[
-                            { value: "24h", label: "Build Time" },
+                            { value: "1 week", label: "Build Time" },
                             { value: "0", label: "External Dependencies" },
                             { value: "100%", label: "Custom Architecture" }
                         ].map((stat, i) => (
@@ -384,17 +384,17 @@ const Tier1AdsEN = () => {
                             <p className="font-data text-xs text-accent tracking-[0.3em] uppercase font-bold mb-4">
                                 Your Investment
                             </p>
-                            <p className="font-heading text-6xl md:text-7xl font-bold text-primary mb-1">€500</p>
+                            <p className="font-heading text-6xl md:text-7xl font-bold text-primary mb-1">€1,000</p>
                             <p className="font-data text-sm text-textdark/50 mb-6">one-time setup</p>
                             <div className="border-t border-primary/10 pt-6 mb-6">
-                                <p className="font-heading text-2xl font-bold text-primary mb-1">+ €50/month</p>
+                                <p className="font-heading text-2xl font-bold text-primary mb-1">+ €65/month</p>
                                 <p className="font-data text-xs text-textdark/50">min. 12 months retainer</p>
                             </div>
 
                             {/* ROI calculation */}
                             <div className="bg-accent/5 border border-accent/20 rounded-xl p-4 mb-6 text-left">
                                 <p className="text-xs text-textdark/70 leading-relaxed">
-                                    <span className="text-accent font-bold">624% ROI:</span> If your website brings in just 2 extra guests per week at €30 average, that's €3,120/year on a €500 investment.
+                                    <span className="text-accent font-bold">468% ROI:</span> If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year on a €1,000 investment.
                                 </p>
                             </div>
 
@@ -416,18 +416,18 @@ const Tier1AdsEN = () => {
                         <div className="flex flex-col md:flex-row items-center gap-6">
                             <div className="flex-shrink-0 text-center">
                                 <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled monthly value</p>
-                                <p className="font-heading text-3xl font-bold text-primary">€55–€95</p>
+                                <p className="font-heading text-3xl font-bold text-primary">€55–€140</p>
                                 <p className="text-xs text-textdark/50">if purchased separately</p>
                             </div>
                             <div className="md:border-l md:border-primary/10 md:pl-6 flex-grow">
                                 <p className="text-textdark/70 text-sm leading-relaxed">
-                                    Your €50/month retainer includes tools that would cost €55–€95/month separately:
+                                    Your €65/month retainer includes tools that would cost €55–€140/month separately:
                                     <strong className="text-primary"> Vonzie ReMesa</strong> (reservation management, normally €50/mo + per-cover fees) +
-                                    <strong className="text-primary"> Vonzie Nexus</strong> (GDPR compliance, normally €5–€15/mo) +
-                                    enterprise hosting + ongoing maintenance.
+                                    <strong className="text-primary"> Vonzie Nexus</strong> (GDPR compliance, normally €7–€30/mo) +
+                                    fast hosting + ongoing maintenance.
                                 </p>
                                 <p className="text-accent font-data text-xs font-bold tracking-widest uppercase mt-4">
-                                    That's €1.37/day — less than a cup of coffee.
+                                    That's about €2/day — less than a cup of coffee.
                                 </p>
                             </div>
                         </div>
@@ -454,17 +454,17 @@ const Tier1AdsEN = () => {
                     {/* Left — accent background */}
                     <div className="w-full md:w-1/2 bg-accent px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <p className="scroll-reveal font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-6">
-                            Built in
+                            Live in
                         </p>
                         <p className="scroll-reveal font-heading font-bold text-7xl md:text-8xl lg:text-[10rem] text-background leading-none tracking-tight mb-8">
-                            1<span className="text-primary">_</span>DAY
+                            1<span className="text-primary">_</span>WEEK
                         </p>
                         <p className="scroll-reveal text-background/80 text-lg max-w-sm mb-6">
-                            No weeks. No months.<br />
-                            One single day.
+                            No months. No endless revisions.<br />
+                            One focused week.
                         </p>
                         <p className="scroll-reveal font-data text-background/50 text-sm">
-                            Our automation saves you at least €1,000 compared to traditional agencies.
+                            Need it faster? Express 24-hour delivery available for +€500.
                         </p>
                     </div>
 
@@ -474,7 +474,7 @@ const Tier1AdsEN = () => {
                             Speed is a feature.
                         </h3>
                         <p className="scroll-reveal text-textdark/70 mb-8 max-w-md">
-                            Every day your website sits in an agency pipeline is a day you lose potential guests. Success comes from getting real data as fast as possible.
+                            Every week your website sits in an agency pipeline is a week you lose potential guests. We get you live fast so you can start gathering real guest data.
                         </p>
                         <div className="scroll-reveal">
                             <Link
@@ -588,10 +588,10 @@ const Tier1AdsEN = () => {
                         <div className="scroll-reveal bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_01</span>
                             <h3 className="font-heading font-bold text-3xl mb-2">Essential</h3>
-                            <p className="text-accent font-data text-sm font-bold mb-6">€500 + €50/mo</p>
+                            <p className="text-accent font-data text-sm font-bold mb-6">€1,000 + €65/mo</p>
                             <div className="border-t border-background/10 pt-6">
                                 <ul className="space-y-3 text-sm text-background/70">
-                                    {["Custom Architecture", "High-Velocity Hosting", "Dynamic Menu Engine", "GDPR Compliance"].map((item, i) => (
+                                    {["Custom Architecture", "Fast, Reliable Hosting", "Digital Menus", "GDPR Compliance"].map((item, i) => (
                                         <li key={i} className="flex items-start gap-3">
                                             <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
                                             {item}
@@ -694,8 +694,8 @@ const Tier1AdsEN = () => {
             >
                 <div className="bg-primary/95 backdrop-blur-md border-t border-background/10 px-4 py-3 flex items-center justify-between">
                     <div>
-                        <p className="font-heading font-bold text-background text-sm">From €500</p>
-                        <p className="font-data text-background/40 text-[10px] tracking-wider">Built in 24 hours</p>
+                        <p className="font-heading font-bold text-background text-sm">From €1,000</p>
+                        <p className="font-data text-background/40 text-[10px] tracking-wider">Live in 1 week</p>
                     </div>
                     <Link
                         to="/ads/assessment"

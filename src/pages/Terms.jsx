@@ -54,7 +54,7 @@ const Terms = () => {
                     {/* Intro */}
                     <div className="space-y-6">
                         <p>
-                            These Terms and Conditions ("Terms") govern your access to and use of website design, development, hosting, maintenance, and related services ("Website Services"), as well as access to Vonzie ReMesa, Vonzie Nexus, Vonzie Manager, and any future applications ("SaaS Applications") provided by Vonzie Studio. By submitting a project request, signing a proposal, paying any fee, or using our services, you ("Client") accept these Terms in full. If you do not agree, do not use our services.
+                            These Terms and Conditions ("Terms") govern your access to and use of website design, development, hosting, maintenance, and related services ("Website Services"), as well as access to Vonzie ReMesa, Vonzie Nexus, and any future applications ("SaaS Applications") provided by Vonzie Studio. By submitting a project request, signing a proposal, paying any fee, or using our services, you ("Client") accept these Terms in full. If you do not agree, do not use our services.
                         </p>
                         <p>
                             These Terms form a binding contract between Vonzie Media ("we", "us", "our") and the Client. We may update them with notice (e.g., via email or website); continued use constitutes acceptance. These Terms provide a general framework; specific proposals, contracts, or agreements may vary or supplement these Terms based on the offer provided and the Client's needs.
@@ -71,7 +71,7 @@ const Terms = () => {
                         <div className="space-y-4">
                             <h3 className="font-sans font-bold text-xl text-primary/90">Packages <span className="text-textdark/60 text-base font-normal">(prices excl. VAT, subject to change):</span></h3>
                             <ul className="list-disc pl-5 space-y-4 marker:text-accent">
-                                <li><strong>Small Restaurant &amp; Cafe:</strong> &euro;500 one-time setup + &euro;50/month. Includes: complete 5-page website (Home, About, Team, Menu, Contact), custom domain support, hosting, SSL, unlimited basic edits (text, images, menus) limited to 1 hour of work per month, reservation integration, GDPR/Nexus module, delivery in ~1 week, SEO optimization. Minimum initial term: 12 months.</li>
+                                <li><strong>Small Restaurant &amp; Cafe:</strong> &euro;1,000 one-time setup + &euro;65/month. Includes: complete 5-page website (Home, About, Team, Menu, Contact), custom domain support, hosting, SSL, unlimited basic edits (text, images, menus) limited to 1 hour of work per month, reservation integration, GDPR/Nexus module, delivery in ~1 week, SEO optimization. Minimum initial term: 12 months.</li>
                                 <li><strong>Performance Restaurants:</strong> &euro;2,500 one-time + &euro;175/month. Includes everything in Small + fully custom design (often Webflow-based), advanced analytics/heatmaps, quarterly optimization rounds, full ReMesa + Nexus integration, strategic support, project dashboard. Basic edits limited to 1 hour of work per month. Minimum initial term: 12 months (4 cycles).</li>
                                 <li><strong>Multi-location:</strong> Custom pricing/quote. Includes everything in Performance + scalable multi-site architecture, centralized CMS, location-specific pages/SEO, brand controls, custom APIs/integrations, dedicated management, phased rollout. Edits and other terms based on custom discussion and contract. For custom/multi-location projects, the monthly retainer is evaluated every 3 months; if adjustments are needed, we will discuss with the Client.</li>
                             </ul>
@@ -79,11 +79,10 @@ const Terms = () => {
 
                         <div className="space-y-4">
                             <h3 className="font-sans font-bold text-xl text-primary/90">Included SaaS Applications</h3>
-                            <p>Bundled in monthly retainer for Performance+; may be licensed separately via nexus.vonzie.app, remesa.vonzie.app, manager.vonzie.studio &ndash; separate terms may apply for standalone use.</p>
+                            <p>Bundled in monthly retainer for Performance+; may be licensed separately via nexus.vonzie.app, remesa.vonzie.app &ndash; separate terms may apply for standalone use.</p>
                             <ul className="list-disc pl-5 space-y-4 marker:text-accent">
                                 <li><strong>Vonzie ReMesa:</strong> (currently in beta; expected full launch by mid-2026): Reservation management via website widget, reservation page, and links to Google for table bookings. Features include real-time table availability, automated confirmations, guest preference tracking, and no-show reduction tools. No payment processing is handled; focus is on booking software. During beta, we provide no coverage or liability for issues &ndash; Clients must report problems directly. Terms will be revisited upon full launch.</li>
                                 <li><strong>Vonzie Nexus:</strong> GDPR/privacy compliance &ndash; AI cookie scanning, consent banners, auto-generated privacy policies, data request handling, consent analytics, multi-language support.</li>
-                                <li><strong>Vonzie Manager:</strong> (and future apps): Project/dashboard tools, analytics, etc.</li>
                             </ul>
                         </div>
 
@@ -95,6 +94,11 @@ const Terms = () => {
                         <div className="space-y-4">
                             <h3 className="font-sans font-bold text-xl text-primary/90">Optional Add-ons</h3>
                             <p>Examples: Branding package (&euro;1,000), professional copywriting (&euro;200/page), extra translations, advanced web experiences (&euro;5,000+).</p>
+                        </div>
+
+                        <div className="space-y-4">
+                            <h3 className="font-sans font-bold text-xl text-primary/90">Express 24-Hour Delivery</h3>
+                            <p>Express 24-Hour Delivery is available for Tier 1 at an additional &euro;500. The 24-hour clock starts upon receipt of assets and payment. Express delivery is final with no revision round.</p>
                         </div>
 
                         <div className="space-y-4">

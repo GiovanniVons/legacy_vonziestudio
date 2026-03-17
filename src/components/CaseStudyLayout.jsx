@@ -299,7 +299,7 @@ const CaseStudyLayout = ({
 
                     <div className="max-w-4xl mx-auto relative z-10 fade-up">
                         <span className="font-data text-accent font-bold text-sm tracking-widest uppercase mb-4 block">
-                            Tier_02 Performance Telemetry
+                            Tier_02 Performance Analytics
                         </span>
                         <h2 className="font-heading font-bold text-4xl text-background mb-4">
                             4. Expected Results & Optimization

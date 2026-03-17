@@ -51,11 +51,11 @@ const Pricing = () => {
                         </ul>
                         <div className="mb-8 mt-auto">
                             <p className="font-heading text-4xl font-bold text-primary flex items-baseline gap-1">
-                                €500 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
+                                €1,000 <span className="text-lg font-normal text-textdark/50 font-sans tracking-tight">setup</span>
                             </p>
-                            <p className="font-data text-xs text-textdark/50 mt-1">+ €50/month retainer (min. 12-month)</p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">+ €65/month retainer (min. 12-month)</p>
                         </div>
-                        <Link to="/our-offers/small-restaurant-and-cafe" className="magnetic-button w-full border border-primary/20 bg-primary/5 flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/10 transition-colors text-primary">
+                        <Link to="/offers/essential" className="magnetic-button w-full border border-primary/20 bg-primary/5 flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/10 transition-colors text-primary">
                             <span className="relative z-10">View Offer Details</span>
                         </Link>
                     </div>
@@ -83,7 +83,7 @@ const Pricing = () => {
                             </p>
                             <p className="font-data text-xs text-background/50 mt-1">+ €175/month (min. 12-month commit)</p>
                         </div>
-                        <Link to="/our-offers/performance-restaurants" className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90">
+                        <Link to="/offers/performance" className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90">
                             <span className="relative z-10 flex items-center justify-center gap-2">View Offer Details</span>
                             <span className="hover-bg bg-white/10"></span>
                         </Link>
@@ -94,7 +94,7 @@ const Pricing = () => {
                         <span className="font-data text-textdark/40 font-bold text-sm tracking-widest mb-4">TIER_03</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">Multi-Location & Chains</h3>
                         <p className="font-sans text-textdark/60 text-sm mb-4">
-                            Enterprise-grade systems for multi-location brands needing central architecture.
+                            Enterprise-grade systems for multi-location restaurants requiring centralized architecture.
                         </p>
                         <ul className="font-sans text-xs text-textdark/50 space-y-1.5 mb-6">
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Multi-location architecture</li>
@@ -107,9 +107,9 @@ const Pricing = () => {
                             <p className="font-heading text-4xl font-bold flex items-baseline gap-1">
                                 Custom
                             </p>
-                            <p className="font-data text-xs text-textdark/50 mt-1">Starting from ~€30k+</p>
+                            <p className="font-data text-xs text-textdark/50 mt-1">Tailored to your portfolio</p>
                         </div>
-                        <Link to="/our-offers/multi-location-restaurants" className="magnetic-button w-full border border-primary/20 bg-primary/5 flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
+                        <Link to="/offers/multi-location" className="magnetic-button w-full border border-primary/20 bg-primary/5 flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium text-primary hover:bg-primary/10 transition-colors">
                             <span className="relative z-10">View Offer Details</span>
                         </Link>
                     </div>

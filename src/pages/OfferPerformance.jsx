@@ -22,29 +22,29 @@ const OfferPerformance = () => {
     }, []);
 
     const features = [
-        "Everything in Tier_01 Architecture",
+        "Everything in Tier 1",
         "Vonzie ReMesa Growth Suite",
         "Quarterly Optimization Rounds",
-        "Social Proof Syndication",
-        "Third-Party Ecosystem Hooks"
+        "Guest Reviews Built In",
+        "Works With Your Existing Tools"
     ];
 
     return (
         <div ref={containerRef} className="pt-32 pb-40 px-6 font-sans min-h-screen bg-primary text-background">
             <SEO
                 title="Performance Web Architecture for Restaurants | Vonzie Studio"
-                description="Engineered for growth-focused hospitality brands demanding custom aesthetic design, data analytics, and aggressive conversion optimization."
+                description="For restaurants ready to grow. Deeply customized design, real performance data, and continuous optimization to maximize your online revenue. 3-4 week build."
             />
             <div className="max-w-4xl mx-auto">
                 <Link to="/offers" className="fade-up inline-block text-sm text-background/50 hover:text-accent font-data tracking-widest uppercase mb-12 transition-colors">
-                    ← Back to Architecture Tiers
+                    ← Back to Offers
                 </Link>
 
                 <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-background tracking-tight mb-6">
                     Performance Tier
                 </h1>
                 <p className="fade-up text-xl text-background/70 mb-12 max-w-2xl">
-                    Engineered for growth-focused restaurants demanding highly customized aesthetic design, intense data analytics, and aggressive conversion optimization.
+                    For restaurants ready to grow. Deeply customized design, real performance data, and continuous optimization to maximize your online revenue.
                 </p>
 
                 <div className="fade-up bg-background/5 border border-white/10 rounded-[3rem] p-8 md:p-12 shadow-2xl relative overflow-hidden mb-16">
@@ -65,7 +65,7 @@ const OfferPerformance = () => {
                         <div className="w-full md:w-1/3 bg-background rounded-3xl p-8 border border-white/10 shrink-0 text-primary">
                             <p className="font-data text-xs text-textdark/50 tracking-widest font-bold mb-2 uppercase">Initial Investment</p>
                             <p className="font-heading text-4xl font-bold text-primary mb-1">€2,500</p>
-                            <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">custom setup build</p>
+                            <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">custom setup build (3-4 week delivery)</p>
 
                             <p className="font-heading text-2xl font-bold text-primary mb-1">+ €175</p>
                             <p className="font-sans text-sm text-textdark/60 mb-8">monthly (12-mo commit)</p>
@@ -77,11 +77,40 @@ const OfferPerformance = () => {
                     </div>
                 </div>
 
-                <div className="fade-up max-w-2xl">
-                    <h3 className="font-heading text-2xl font-bold text-background mb-4">Constant Telemetry.</h3>
-                    <p className="text-background/70 leading-relaxed">
-                        The web is not static. A successful operational instrument requires continuous tuning over time. We install heatmaps and analytics specifically looking for user friction points, optimizing the booking path and menu layout every quarter to squeeze maximum ROI from your digital presence.
-                    </p>
+                <div className="fade-up max-w-3xl">
+                    <h3 className="font-heading text-2xl font-bold text-background mb-8">How We Build Your Website</h3>
+
+                    <div className="relative border-l border-background/20 ml-4 space-y-10 py-2">
+                        <div className="relative pl-10">
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-accent flex items-center justify-center font-data text-xs text-accent font-bold">1</div>
+                            <h4 className="font-heading font-bold text-lg text-background mb-1">Onboarding & Discovery</h4>
+                            <p className="text-background/70 text-sm">A deep dive into your restaurant, your guest data, and your business goals. We analyze your competitors and map out the opportunity.</p>
+                        </div>
+
+                        <div className="relative pl-10">
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-background/30 flex items-center justify-center font-data text-xs text-background font-bold">2</div>
+                            <h4 className="font-heading font-bold text-lg text-background mb-1">Strategy & Architecture</h4>
+                            <p className="text-background/70 text-sm">We define your booking flow, menu layout, and SEO strategy based on real data. Every decision is intentional.</p>
+                        </div>
+
+                        <div className="relative pl-10">
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-background/30 flex items-center justify-center font-data text-xs text-background font-bold">3</div>
+                            <h4 className="font-heading font-bold text-lg text-background mb-1">Design & Build</h4>
+                            <p className="text-background/70 text-sm">Full custom design and development with performance optimization built in from the start.</p>
+                        </div>
+
+                        <div className="relative pl-10">
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-background/30 flex items-center justify-center font-data text-xs text-background font-bold">4</div>
+                            <h4 className="font-heading font-bold text-lg text-background mb-1">Review & Revise</h4>
+                            <p className="text-background/70 text-sm">Multiple revision rounds until every detail is right. No compromises.</p>
+                        </div>
+
+                        <div className="relative pl-10">
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-accent flex items-center justify-center font-data text-xs text-background font-bold shadow-[0_0_12px_rgba(204,88,51,0.4)]">5</div>
+                            <h4 className="font-heading font-bold text-lg text-background mb-1">Launch & Optimize</h4>
+                            <p className="text-background/70 text-sm">Your site goes live in 3-4 weeks. Then the real work starts — quarterly optimization based on real guest behavior data. More reservations, less friction.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="fade-up mt-16 bg-accent/10 border border-accent/20 rounded-[2rem] p-6 md:p-8">
@@ -107,7 +136,7 @@ const OfferPerformance = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Vonzie ReMesa Growth Suite</p>
-                            <p className="text-sm text-background/70">Floor management, guest CRM, smart waitlist, booking consolidation, and advanced analytics.</p>
+                            <p className="text-sm text-background/70">Floor management, guest CRM, smart waitlist, all your bookings in one place, and advanced analytics.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Vonzie Nexus</p>
@@ -115,19 +144,19 @@ const OfferPerformance = () => {
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Secure Hosting</p>
-                            <p className="text-sm text-background/70">Enterprise-grade CDN infrastructure with continuous uptime monitoring.</p>
+                            <p className="text-sm text-background/70">Fast, secure hosting with uptime monitoring.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Quarterly Optimization Rounds</p>
-                            <p className="text-sm text-background/70">Data-driven review cycles to maximize conversion rates and optimize user flow.</p>
+                            <p className="text-sm text-background/70">Quarterly reviews to improve how guests find and book your restaurant.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Performance Analytics</p>
-                            <p className="text-sm text-background/70">Heatmaps, user-flow telemetry, and conversion tracking across all touchpoints.</p>
+                            <p className="text-sm text-background/70">We track how guests use your site and where you're losing bookings.</p>
                         </div>
                         <div>
                             <p className="font-sans font-bold text-background mb-1">Ongoing Maintenance</p>
-                            <p className="text-sm text-background/70">Security patches, content updates, and localized SEO indexing.</p>
+                            <p className="text-sm text-background/70">Security updates, content changes, and local search optimization.</p>
                         </div>
                     </div>
                 </div>

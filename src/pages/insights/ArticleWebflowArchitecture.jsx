@@ -32,7 +32,7 @@ const ArticleWebflowArchitecture = () => (
             Historically, restaurant websites operated on a fractured timeline. The engineering team built the site, and when the marketing team needed to 86 a menu item, announce a weekly special, or publish a community blog post, they either broke the frontend by wrestling with a clunky WordPress backend, or they were forced to submit a ticket to developers and wait days for a basic content swap.
         </p>
         <p>
-            At Vonzie Studio, we don't view development as a barrier to marketing; we view it as the foundation. Utilizing Webflow, we architect bespoke, modular systems. Developers establish the core structural integrity (the component behavior, the global telemetry, the complex interactions) but we hand the keys to the content engine directly to the marketing team. The result is a seamless, highly collaborative workflow where original content is generated quickly, without ever compromising the site's performance metrics.
+            At Vonzie Studio, we don't view development as a barrier to marketing; we view it as the foundation. Utilizing Webflow, we architect bespoke, modular systems. Developers establish the core structural integrity (the component behavior, the global performance tracking, the complex interactions) but we hand the keys to the content engine directly to the marketing team. The result is a seamless, highly collaborative workflow where original content is generated quickly, without ever compromising the site's performance metrics.
         </p>
 
         <h2>The Power of Dynamic Menus</h2>
@@ -55,7 +55,7 @@ const ArticleWebflowArchitecture = () => (
             </ul>
         </div>
 
-        <h2>Continuous Telemetry via Webflow Analyze</h2>
+        <h2>Continuous Performance Data via Webflow Analyze</h2>
         <p>
             Building the site is only step one. For our Performance tier clients, the true value of web development lies in the post-launch lifecycle. You cannot optimize an engine if you cannot measure its RPM.
         </p>
@@ -63,7 +63,7 @@ const ArticleWebflowArchitecture = () => (
             This is where <strong>Webflow Analyze</strong> becomes arguably the most critical component of the stack. Webflow Analyze grants us granular, high-fidelity tracking of true user behavior. We track complete user journeys: where they hesitate, how far they scroll on the digital menu, and exactly which interactions lead to a confirmed reservation.
         </p>
         <p>
-            With this data, our engineering team and the client's marketing team can sit down for quarterly optimization rounds. We don't guess what the guests want; we analyze the telemetric data and mathematically improve the conversion rates of the website every single quarter.
+            With this data, our engineering team and the client's marketing team can sit down for quarterly optimization rounds. We don't guess what the guests want; we analyze the performance data and mathematically improve the conversion rates of the website every single quarter.
         </p>
 
         <h2>The Verdict</h2>

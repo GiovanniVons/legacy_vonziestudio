@@ -2,7 +2,7 @@ import { EmailTemplateBase } from './EmailTemplateBase.js';
 
 export const TierEssentialEmail = ({ name, restaurant, addons }) => {
 
-    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">No variables injected</p>`;
+    let addonsHtml = `<p class="receipt-value" style="color: rgba(26,26,26,0.5)">None selected</p>`;
 
     if (addons && addons.length > 0) {
         addonsHtml = `
@@ -14,32 +14,32 @@ export const TierEssentialEmail = ({ name, restaurant, addons }) => {
 
     const content = `
         <p>Hello ${name},</p>
-        <p>Your onboarding sequence for <strong>${restaurant}</strong> has formally initiated.</p>
-        <p>As per the Tier 01 Essential parameters, you have engaged our automated deployment protocol. This architecture tier is designed for speed, converting digital footfall into revenue without friction.</p>
-        
-        <p>We are currently provisioning your project space. Within the next 24 working hours, you will receive your secure onboarding link to upload your menu infrastructure and branding assets.</p>
+        <p>Thanks for getting started! We're setting everything up for <strong>${restaurant}</strong>.</p>
+        <p>You've chosen the Essential package — a custom-built website designed to bring more guests through your door.</p>
+
+        <p>We're getting your project ready. Within the next 24 working hours, you'll receive a link to upload your menu and brand assets.</p>
 
         <div class="receipt-block">
-            <div class="receipt-header">Retained Parameters</div>
-            
+            <div class="receipt-header">Your Details</div>
+
             <div class="receipt-item">
-                <p class="receipt-label">Architecture Scale</p>
-                <p class="receipt-value">ESSENTIAL (TIER 01)</p>
+                <p class="receipt-label">Package</p>
+                <p class="receipt-value">Essential</p>
             </div>
-            
+
             <div class="receipt-item">
-                <p class="receipt-label">Injected Variables</p>
+                <p class="receipt-label">Selected Add-ons</p>
                 ${addonsHtml}
             </div>
         </div>
 
-        <p class="italic-closing" style="color: #cc5833;">Welcome to the future of independent dining architecture.</p>
+        <p class="italic-closing" style="color: #cc5833;">We'll be in touch soon.</p>
     `;
 
     return EmailTemplateBase({
-        previewText: `Your onboarding sequence has formally initiated. Please verify your secure inbox for the deployment steps.`,
-        title: "Transmission Incoming...",
-        tierTag: "AUTOMATED PROTOCOL",
+        previewText: `Thanks for getting started — we're setting up your project now.`,
+        title: "We're On It.",
+        tierTag: "CONFIRMATION",
         content: content
     });
 };

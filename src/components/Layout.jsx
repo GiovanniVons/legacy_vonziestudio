@@ -40,7 +40,7 @@ const Navbar = () => {
                     <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio Logo" className="h-5 w-auto" />
                 </Link>
                 <div className="flex items-center gap-6">
-                    <Link to="/our-offers/offer" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">Offers</Link>
+                    <Link to="/offers" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">Offers</Link>
                     <Link to="/about" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">About</Link>
                     <Link to="/contact" className="group relative overflow-hidden bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold transition-magnetic hover:scale-105 active:scale-95 leading-none flex items-center gap-2">
                         <span className="relative z-10 flex items-center gap-1">
@@ -79,9 +79,9 @@ const Footer = () => {
                 <div>
                     <h4 className="font-sans font-bold text-foreground mb-6 uppercase text-sm tracking-wider">Services</h4>
                     <ul className="space-y-4 text-foreground/60 text-sm">
-                        <li><Link to="/our-offers/small-restaurant-and-cafe" className="hover:text-primary transition-colors">Cafe & Small Restaurants</Link></li>
-                        <li><Link to="/our-offers/performance-restaurants" className="hover:text-primary transition-colors">Performance Venues</Link></li>
-                        <li><Link to="/our-offers/multi-location-restaurants" className="hover:text-primary transition-colors">Multi-Location</Link></li>
+                        <li><Link to="/offers/essential" className="hover:text-primary transition-colors">Cafe & Small Restaurants</Link></li>
+                        <li><Link to="/offers/performance" className="hover:text-primary transition-colors">Performance Venues</Link></li>
+                        <li><Link to="/offers/multi-location" className="hover:text-primary transition-colors">Multi-Location</Link></li>
                         <li><Link to="/builder" className="hover:text-primary transition-colors text-primary italic font-serif text-lg ml-[-2px]">Start Your Build &rarr;</Link></li>
                     </ul>
                 </div>
