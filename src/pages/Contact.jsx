@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Mail, MapPin, ArrowRight, Check, Plus } from 'lucide-react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { trackFormSubmission } from '../utils/gtm';
 import SEO from '../components/SEO';
 
 const addonDefinitions = [
@@ -74,6 +75,14 @@ const Contact = ({ standalone }) => {
             });
             const data = await response.json();
             if (response.ok && data.success) {
+                trackFormSubmission('contact_form', {
+                    tier: selectedTier || 'none',
+                    venue_type: venueType || 'none',
+                    addons_count: includedAddons.length,
+                    gaps_count: identifiedGaps.length,
+                    funnel_type: standalone ? 'ads' : 'organic',
+                });
+
                 const params = new URLSearchParams();
                 if (selectedTier) params.append('tier', selectedTier);
                 const addonTitles = includedAddons.map(a => a.title).join(',');

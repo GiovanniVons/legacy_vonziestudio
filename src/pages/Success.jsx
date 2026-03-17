@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { CheckCircle2, ArrowRight, Home, LayoutList } from 'lucide-react';
+import { pushEvent } from '../utils/gtm';
 import SEO from '../components/SEO';
 
 const Success = ({ standalone }) => {
@@ -56,6 +57,12 @@ const Success = ({ standalone }) => {
 
 
     useEffect(() => {
+        pushEvent('conversion_success', {
+            tier: tier || 'none',
+            addons: addons,
+            funnel_type: standalone ? 'ads' : 'organic',
+        });
+
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ delay: 0.2 });
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ChevronRight, ArrowLeft, Check, Plus, ArrowRight, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackAssessmentStep, trackAssessmentComplete } from '../utils/gtm';
 import SEO from '../components/SEO';
 
 // --- DATA ---
@@ -82,6 +83,7 @@ const RestaurantAssessment = ({ standalone }) => {
         }));
         setSelections(prev => [...prev, { step: 0, weight: option.weight, venueValue: option.value }]);
         setCurrentStep(1);
+        trackAssessmentStep(1, totalSteps, 'venue_type', !!standalone);
     };
 
     const handleLocationSelect = (weight) => {
@@ -92,6 +94,7 @@ const RestaurantAssessment = ({ standalone }) => {
         }));
         setSelections(prev => [...prev, { step: 1, weight }]);
         setCurrentStep(2);
+        trackAssessmentStep(2, totalSteps, 'location_count', !!standalone);
     };
 
     const toggleEssential = (id) => {
@@ -103,6 +106,7 @@ const RestaurantAssessment = ({ standalone }) => {
     const handleEssentialsContinue = () => {
         setSelections(prev => [...prev, { step: 2 }]);
         setCurrentStep(3);
+        trackAssessmentStep(3, totalSteps, 'essentials_checklist', !!standalone);
     };
 
     const handleGoalSelect = (weight) => {
@@ -113,6 +117,7 @@ const RestaurantAssessment = ({ standalone }) => {
         }));
         setSelections(prev => [...prev, { step: 3, weight }]);
         setCurrentStep(4);
+        trackAssessmentStep(4, totalSteps, 'primary_goal', !!standalone);
     };
 
     const handleTimelineSelect = (weight) => {
@@ -122,7 +127,15 @@ const RestaurantAssessment = ({ standalone }) => {
             enterprise: prev.enterprise + weight.enterprise,
         }));
         setSelections(prev => [...prev, { step: 4, weight }]);
+        trackAssessmentStep(5, totalSteps, 'timeline', !!standalone);
         if (standalone) {
+            const updatedScores = {
+                small: scores.small + weight.small,
+                performance: scores.performance + weight.performance,
+                enterprise: scores.enterprise + weight.enterprise,
+            };
+            const tier = updatedScores.enterprise >= 5 ? 'enterprise' : updatedScores.performance >= 4 ? 'performance' : 'essential';
+            trackAssessmentComplete(tier, checkedEssentials.length, 0, true);
             setIsFinished(true);
         } else {
             setCurrentStep(5);
@@ -136,6 +149,9 @@ const RestaurantAssessment = ({ standalone }) => {
     };
 
     const handleFinishAddons = () => {
+        trackAssessmentStep(6, totalSteps, 'addons', false);
+        const tier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
+        trackAssessmentComplete(tier, checkedEssentials.length, selectedAddons.length, false);
         setIsFinished(true);
     };
 

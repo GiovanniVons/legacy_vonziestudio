@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { trackPageView } from './utils/gtm';
 import Layout from './layout/Layout';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -50,9 +51,21 @@ const RestaurantAssessmentAds = lazy(() => import('./pages/RestaurantAssessment'
 const ContactAds = lazy(() => import('./pages/Contact'));
 const SuccessAds = lazy(() => import('./pages/Success'));
 
+const RouteTracker = () => {
+    const location = useLocation();
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            trackPageView(location.pathname, document.title);
+        }, 100);
+        return () => clearTimeout(timeout);
+    }, [location.pathname]);
+    return null;
+};
+
 function App() {
     return (
         <BrowserRouter>
+            <RouteTracker />
             <Suspense fallback={
                 <div className="w-full h-screen bg-background flex flex-col items-center justify-center">
                     <div className="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin opacity-50 mb-4"></div>

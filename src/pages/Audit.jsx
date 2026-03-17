@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { trackFormSubmission } from '../utils/gtm';
 import SEO from '../components/SEO';
 
 const Audit = () => {
@@ -38,6 +39,10 @@ const Audit = () => {
             });
             const data = await response.json();
             if (data.success) {
+                trackFormSubmission('audit_request', {
+                    platform: formData.get('Current Platform'),
+                    booking_system: formData.get('Booking System'),
+                });
                 setFormStatus('success');
                 e.target.reset();
             } else {
