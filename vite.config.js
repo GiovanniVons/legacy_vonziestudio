@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import Sitemap from 'vite-plugin-sitemap'
+import compression from 'vite-plugin-compression'
 
 const dynamicRoutes = [
     '/',
@@ -66,8 +67,20 @@ export default defineConfig({
             hostname: 'https://vonzie.studio',
             dynamicRoutes,
             generateRobotsTxt: false // We already have a mature robots.txt in public/
-        })
+        }),
+        compression({ algorithm: 'gzip' }),
+        compression({ algorithm: 'brotliCompress', ext: '.br' }),
     ],
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    'react-vendor': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
+                    'gsap-vendor': ['gsap'],
+                },
+            },
+        },
+    },
     server: {
         watch: {
             ignored: ['!**/tailwind.config.js']

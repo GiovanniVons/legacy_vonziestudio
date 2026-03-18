@@ -157,6 +157,20 @@ const Tier1AdsEN = () => {
                     }
                 });
             });
+
+            gsap.utils.toArray(".stagger-reveal").forEach((container) => {
+                gsap.from(container.querySelectorAll(".stagger-item"), {
+                    y: 40,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: container,
+                        start: "top 85%",
+                    }
+                });
+            });
         }, containerRef);
         return () => ctx.revert();
     }, []);
@@ -184,24 +198,29 @@ const Tier1AdsEN = () => {
                 noindex={true}
             />
 
+            {/* Global Noise Overlay */}
+            <div className="pointer-events-none fixed inset-0 z-[9999]">
+                <svg className="absolute inset-0 w-full h-full opacity-[0.08] mix-blend-overlay" xmlns="http://www.w3.org/2000/svg">
+                    <filter id="adsNoiseFilter">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+                    </filter>
+                    <rect width="100%" height="100%" filter="url(#adsNoiseFilter)" />
+                </svg>
+            </div>
+
             {/* ========== 1. HERO ========== */}
             <section className="bg-primary min-h-screen flex flex-col relative overflow-hidden">
                 {/* Accent top bar */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
 
-                {/* Minimal header */}
-                <div className="fade-up px-6 md:px-12 pt-6 md:pt-8">
-                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio" className="h-5 w-auto opacity-80" />
-                </div>
-
                 {/* Hero content */}
                 <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24 pb-16 md:pb-24 max-w-6xl">
+                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio" className="fade-up h-5 w-auto opacity-80 mb-8" />
                     <p className="fade-up font-data text-accent text-xs tracking-[0.3em] uppercase mb-8">
                         Tier_01 Architecture
                     </p>
                     <h1 className="fade-up font-heading font-bold text-4xl md:text-6xl lg:text-8xl text-background tracking-tight leading-[1.05] mb-6">
                         Restaurant Websites<br />
-                        That <span className="text-accent">_Fill Tables</span><br />
                         From €1,000
                     </h1>
                     <p className="fade-up text-background/60 text-lg md:text-xl max-w-xl mb-10">
@@ -210,8 +229,9 @@ const Tier1AdsEN = () => {
                     <div className="fade-up flex flex-col sm:flex-row items-start gap-4">
                         <Link
                             to="/ads/assessment"
-                            className="magnetic-button w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent text-background px-8 py-5 rounded-[2rem] font-sans font-medium text-lg hover:bg-accent/90 transition-colors"
+                            className="magnetic-button group overflow-hidden relative w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent text-background px-8 py-5 rounded-[2rem] font-sans font-medium text-lg transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03]"
                         >
+                            <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"></div>
                             <span className="relative z-10 flex items-center justify-center gap-2 text-center">
                                 Get Your Free Website Recommendation <ArrowRight size={20} />
                             </span>
@@ -220,6 +240,14 @@ const Tier1AdsEN = () => {
                     <p className="fade-up font-data text-background/40 text-xs tracking-wider mt-4">
                         6 questions · Takes 60 seconds · 100% free
                     </p>
+                    <a
+                        href="https://wa.me/message/BLL3OKVECQCOD1"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="fade-up inline-block text-background/50 hover:text-background text-sm font-sans mt-3 underline underline-offset-4 decoration-background/20 hover:decoration-background/50 transition-colors"
+                    >
+                        Skip the quiz, start your project →
+                    </a>
 
                     {/* Trust badges */}
                     <div className="fade-up flex flex-wrap gap-4 mt-12">
@@ -245,9 +273,9 @@ const Tier1AdsEN = () => {
                         77% of diners check a restaurant's website before visiting. Nearly 70% said poor website design discouraged them from going. If your digital presence isn't working, you're losing guests every single day.
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-reveal">
                         {problems.map((item, i) => (
-                            <div key={i} className="scroll-reveal bg-white/60 border-l-4 border-accent rounded-2xl p-6 md:p-8">
+                            <div key={i} className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-6 md:p-8">
                                 <h3 className="font-heading font-bold text-xl text-primary mb-3">{item.title}</h3>
                                 <p className="text-textdark/70 leading-relaxed">{item.desc}</p>
                             </div>
@@ -270,7 +298,7 @@ const Tier1AdsEN = () => {
                     </p>
 
                     {/* Value props */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 stagger-reveal">
                         {[
                             {
                                 icon: <Rocket className="text-accent" size={24} />,
@@ -285,7 +313,7 @@ const Tier1AdsEN = () => {
                                 text: "Minimal external dependencies. You own everything."
                             }
                         ].map((item, i) => (
-                            <div key={i} className="scroll-reveal flex items-start gap-4">
+                            <div key={i} className="stagger-item flex items-start gap-4">
                                 <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
                                     {item.icon}
                                 </div>
@@ -295,18 +323,59 @@ const Tier1AdsEN = () => {
                     </div>
 
                     {/* Stats */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 stagger-reveal">
                         {[
                             { value: "1 week", label: "Build Time" },
                             { value: "0", label: "External Dependencies" },
                             { value: "100%", label: "Custom Architecture" }
                         ].map((stat, i) => (
-                            <div key={i} className="scroll-reveal bg-primary rounded-2xl p-8 text-center">
+                            <div key={i} className="stagger-item bg-primary rounded-[2rem] p-8 text-center">
                                 <p className="font-heading font-bold text-4xl md:text-5xl text-accent mb-2">{stat.value}</p>
                                 <p className="font-data text-xs text-background/60 tracking-widest uppercase">{stat.label}</p>
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* ========== PORTFOLIO PROOF ========== */}
+            <section className="bg-background pb-20 md:pb-32 px-6">
+                <div className="max-w-5xl mx-auto">
+                    <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
+                        Our work
+                    </p>
+                    <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-16">
+                        Built for Restaurants Like Yours
+                    </h2>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 stagger-reveal">
+                        {portfolio.map((project, i) => (
+                            <div key={i} className="stagger-item group rounded-[2rem] overflow-hidden bg-white/60 border border-primary/10">
+                                <div className="aspect-[16/10] overflow-hidden relative">
+                                    <img
+                                        src={project.image}
+                                        alt={`${project.name} website by Vonzie Studio`}
+                                        loading="lazy"
+                                        decoding="async"
+                                        width="800"
+                                        height="500"
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    />
+                                    <span className="absolute top-3 left-3 font-data text-[10px] font-bold tracking-widest text-background bg-primary/80 backdrop-blur-sm px-3 py-1 rounded-full">
+                                        {project.tier}
+                                    </span>
+                                </div>
+                                <div className="p-5">
+                                    <p className="font-heading font-bold text-primary mb-1">{project.name}</p>
+                                    <p className="text-textdark/50 text-sm">{project.desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <p className="scroll-reveal font-data text-center text-xs text-textdark/40 tracking-widest uppercase mt-12">
+                        Restaurants launched across Europe & Asia
+                    </p>
                 </div>
             </section>
 
@@ -321,9 +390,9 @@ const Tier1AdsEN = () => {
                         From Quiz to Live Website in 4 Steps
                     </h2>
 
-                    <div className="space-y-8 max-w-2xl">
+                    <div className="space-y-8 max-w-2xl stagger-reveal">
                         {steps.map((step, i) => (
-                            <div key={i} className="scroll-reveal flex items-start gap-4">
+                            <div key={i} className="stagger-item flex items-start gap-4">
                                 <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-background font-data text-sm font-bold flex-shrink-0">
                                     {step.num}
                                 </div>
@@ -338,8 +407,9 @@ const Tier1AdsEN = () => {
                     <div className="scroll-reveal mt-12">
                         <Link
                             to="/ads/assessment"
-                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
+                            className="magnetic-button group overflow-hidden relative inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03]"
                         >
+                            <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"></div>
                             <span className="relative z-10 flex items-center gap-2">
                                 Start the Assessment <ArrowRight size={18} />
                             </span>
@@ -364,9 +434,9 @@ const Tier1AdsEN = () => {
                     <div className="flex flex-col lg:flex-row gap-8 items-start">
                         {/* Feature checklist */}
                         <div className="flex-1">
-                            <ul className="space-y-4">
+                            <ul className="space-y-4 stagger-reveal">
                                 {features.map((feature, i) => (
-                                    <li key={i} className="scroll-reveal flex items-start gap-3 text-textdark/80">
+                                    <li key={i} className="stagger-item flex items-start gap-3 text-textdark/80">
                                         <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                                             <Check size={12} className="text-accent" />
                                         </div>
@@ -392,7 +462,7 @@ const Tier1AdsEN = () => {
                             </div>
 
                             {/* ROI calculation */}
-                            <div className="bg-accent/5 border border-accent/20 rounded-xl p-4 mb-6 text-left">
+                            <div className="bg-accent/5 border border-accent/20 rounded-2xl p-4 mb-6 text-left">
                                 <p className="text-xs text-textdark/70 leading-relaxed">
                                     <span className="text-accent font-bold">468% ROI:</span> If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year on a €1,000 investment.
                                 </p>
@@ -400,8 +470,9 @@ const Tier1AdsEN = () => {
 
                             <Link
                                 to="/ads/assessment"
-                                className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
+                                className="magnetic-button group overflow-hidden relative flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03]"
                             >
+                                <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"></div>
                                 <span className="relative z-10 flex items-center gap-2">Get Your Recommendation <ArrowRight size={16} /></span>
                             </Link>
                         </div>
@@ -434,10 +505,10 @@ const Tier1AdsEN = () => {
                     </div>
 
                     {/* Monthly retainer breakdown */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 stagger-reveal">
                         {retainerFeatures.map((item, i) => (
-                            <div key={i} className="scroll-reveal bg-primary rounded-[2rem] p-8">
-                                <div className="w-10 h-10 rounded-xl bg-background/10 flex items-center justify-center mb-4">
+                            <div key={i} className="stagger-item bg-primary rounded-[2rem] p-8">
+                                <div className="w-10 h-10 rounded-2xl bg-background/10 flex items-center justify-center mb-4">
                                     {item.icon}
                                 </div>
                                 <h3 className="font-heading font-bold text-xl text-background mb-3">{item.title}</h3>
@@ -479,8 +550,9 @@ const Tier1AdsEN = () => {
                         <div className="scroll-reveal">
                             <Link
                                 to="/ads/assessment"
-                                className="magnetic-button inline-flex items-center gap-2 bg-primary text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-primary/90 transition-colors"
+                                className="magnetic-button group overflow-hidden relative inline-flex items-center gap-2 bg-primary text-background px-8 py-4 rounded-[2rem] font-sans font-medium transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03]"
                             >
+                                <div className="absolute inset-0 bg-accent translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"></div>
                                 <span className="relative z-10 flex items-center gap-2">
                                     Start Your Assessment <ArrowRight size={18} />
                                 </span>
@@ -490,49 +562,8 @@ const Tier1AdsEN = () => {
                 </div>
             </section>
 
-            {/* ========== 8. PORTFOLIO PROOF ========== */}
-            <section className="bg-background py-20 md:py-32 px-6">
-                <div className="max-w-5xl mx-auto">
-                    <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
-                        Our work
-                    </p>
-                    <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-16">
-                        Built for Restaurants Like Yours
-                    </h2>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        {portfolio.map((project, i) => (
-                            <div key={i} className="scroll-reveal group rounded-2xl overflow-hidden bg-white/60 border border-primary/10">
-                                <div className="aspect-[16/10] overflow-hidden relative">
-                                    <img
-                                        src={project.image}
-                                        alt={`${project.name} website by Vonzie Studio`}
-                                        loading="lazy"
-                                        decoding="async"
-                                        width="800"
-                                        height="500"
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                    />
-                                    <span className="absolute top-3 left-3 font-data text-[10px] font-bold tracking-widest text-background bg-primary/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                                        {project.tier}
-                                    </span>
-                                </div>
-                                <div className="p-5">
-                                    <p className="font-heading font-bold text-primary mb-1">{project.name}</p>
-                                    <p className="text-textdark/50 text-sm">{project.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    <p className="scroll-reveal font-data text-center text-xs text-textdark/40 tracking-widest uppercase mt-12">
-                        Restaurants launched across Europe & Asia
-                    </p>
-                </div>
-            </section>
-
             {/* ========== 9. OBJECTION HANDLING / FAQ ========== */}
-            <section className="bg-background pb-20 md:pb-32 px-6">
+            <section className="bg-background py-20 md:py-32 px-6">
                 <div className="max-w-3xl mx-auto">
                     <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
                         Common questions
@@ -541,11 +572,11 @@ const Tier1AdsEN = () => {
                         Straight Answers
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 stagger-reveal">
                         {faqs.map((faq, i) => (
                             <div
                                 key={i}
-                                className="scroll-reveal bg-white/60 border border-primary/10 rounded-2xl overflow-hidden cursor-pointer"
+                                className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] overflow-hidden cursor-pointer"
                                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
                             >
                                 <div className="flex items-center justify-between p-6 md:p-8">
@@ -583,9 +614,9 @@ const Tier1AdsEN = () => {
                         Start with Tier_01 and upgrade as your restaurant grows. Each tier builds on the previous.
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-reveal">
                         {/* Tier 01 — highlighted */}
-                        <div className="scroll-reveal bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
+                        <div className="stagger-item bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_01</span>
                             <h3 className="font-heading font-bold text-3xl mb-2">Essential</h3>
                             <p className="text-accent font-data text-sm font-bold mb-6">€1,000 + €65/mo</p>
@@ -602,7 +633,7 @@ const Tier1AdsEN = () => {
                         </div>
 
                         {/* Tier 02 */}
-                        <div className="scroll-reveal bg-white/60 border border-primary/10 rounded-[2rem] p-8 md:p-10 flex flex-col">
+                        <div className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_02</span>
                             <h3 className="font-heading font-bold text-3xl text-primary mb-2">Performance</h3>
                             <p className="text-accent font-data text-sm font-bold mb-6">€2,500 + €175/mo</p>
@@ -619,7 +650,7 @@ const Tier1AdsEN = () => {
                         </div>
 
                         {/* Tier 03 */}
-                        <div className="scroll-reveal bg-white/60 border border-primary/10 rounded-[2rem] p-8 md:p-10 flex flex-col">
+                        <div className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_03</span>
                             <h3 className="font-heading font-bold text-3xl text-primary mb-2">Enterprise</h3>
                             <p className="text-accent font-data text-sm font-bold mb-6">Custom — multi-location</p>
@@ -658,8 +689,9 @@ const Tier1AdsEN = () => {
                     <div className="scroll-reveal">
                         <Link
                             to="/ads/assessment"
-                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg hover:bg-accent/90 transition-colors shadow-lg"
+                            className="magnetic-button group overflow-hidden relative inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03] shadow-lg"
                         >
+                            <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"></div>
                             <span className="relative z-10 flex items-center gap-2">
                                 GET YOUR FREE RECOMMENDATION <ArrowRight size={20} />
                             </span>
@@ -675,7 +707,7 @@ const Tier1AdsEN = () => {
                         VONZIE STUDIO. &nbsp;|&nbsp; EST. 2026
                     </p>
                     <p className="text-background/40 text-xs leading-relaxed max-w-2xl mx-auto mb-4">
-                        This page does not use tracking cookies. We use Google Analytics with anonymized data collection for ad performance measurement. Your data is processed in accordance with GDPR. By submitting the contact form, you consent to being contacted about our services.
+                        This page does not use tracking cookies. We use Google Tag Manager for anonymized analytics and ad performance measurement. Your data is processed in accordance with GDPR. By taking the assessment, you consent to being contacted about our services.
                     </p>
                     <div className="flex items-center justify-center gap-4 text-xs">
                         <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-background/40 hover:text-background/70 transition-colors underline">
