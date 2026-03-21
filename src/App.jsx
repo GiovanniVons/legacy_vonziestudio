@@ -11,10 +11,7 @@ const OfferPerformance = lazy(() => import('./pages/OfferPerformance'));
 const OfferMulti = lazy(() => import('./pages/OfferMulti'));
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDogHouse = lazy(() => import('./pages/ProjectDogHouse'));
-const ProjectPigstone = lazy(() => import('./pages/ProjectPigstone'));
-const ProjectBigMeat = lazy(() => import('./pages/ProjectBigMeat'));
 const ProjectPlaza = lazy(() => import('./pages/ProjectPlaza'));
-const ProjectNagiKitchen = lazy(() => import('./pages/ProjectNagiKitchen'));
 const ProjectRemesa = lazy(() => import('./pages/ProjectRemesa'));
 const ProjectOlympiana = lazy(() => import('./pages/ProjectOlympiana'));
 const ProjectChinaStarGroup = lazy(() => import('./pages/ProjectChinaStarGroup'));
@@ -93,10 +90,7 @@ function App() {
                         <Route path="/offers/multi-location" element={<OfferMulti />} />
                         <Route path="/projects" element={<Projects />} />
                         <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
-                        <Route path="/projects/pigstone-taphouse" element={<ProjectPigstone />} />
-                        <Route path="/projects/the-big-meat-bali" element={<ProjectBigMeat />} />
                         <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
-                        <Route path="/projects/nagi-kitchen" element={<ProjectNagiKitchen />} />
                         <Route path="/projects/remesa" element={<ProjectRemesa />} />
                         <Route path="/projects/olympiana-creamery" element={<ProjectOlympiana />} />
                         <Route path="/projects/china-star-group" element={<ProjectChinaStarGroup />} />

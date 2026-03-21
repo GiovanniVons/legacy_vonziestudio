@@ -104,10 +104,10 @@ const faqs = [
 ];
 
 const portfolio = [
+    { name: "China Star Group", image: "/assets/projects/chinese.webp", tier: "TIER_02", desc: "Luxury brand platform for a 60+ location restaurant group in Hong Kong." },
     { name: "The Dog House Bali", image: "/assets/projects/doghousebali.webp", tier: "TIER_01", desc: "Sports bar & grill with live event booking in Canggu, Bali." },
-    { name: "Pigstone Taphouse", image: "/assets/projects/pigstone.webp", tier: "TIER_01", desc: "Craft beer taphouse with dynamic tap list in Ubud, Bali." },
-    { name: "Nagi Kitchen", image: "/assets/projects/nagi-kitchen.webp", tier: "TIER_01", desc: "Japanese fusion restaurant with smart menu system in Ubud, Bali." },
-    { name: "Olympiana Creamery", image: "/assets/projects/olympiana.webp", tier: "TIER_01", desc: "Artisan creamery with online ordering in Ubud, Bali." }
+    { name: "Plaza de Vogel", image: "/assets/plaza de vogel.avif", tier: "TIER_02", desc: "Family restaurant balancing online ordering with dining reservations." },
+    { name: "Olympiana Creamery", image: "/assets/projects/olympiana.webp", tier: "TIER_02", desc: "Artisan Greek cheese brand with cinematic storytelling website." }
 ];
 
 const seoSchema = JSON.stringify({

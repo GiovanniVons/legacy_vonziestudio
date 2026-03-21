@@ -330,7 +330,7 @@ const CaseStudyLayout = ({
                 </div>
             )}
 
-            <div className={kpis ? 'max-w-4xl mx-auto px-6' : ''}>
+            <div className="max-w-4xl mx-auto px-6">
                 {/* Quote */}
                 <div className="mb-32 fade-up">
                     {quoteVariant === 'dark' ? (

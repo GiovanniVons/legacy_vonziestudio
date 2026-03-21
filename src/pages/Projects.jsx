@@ -65,15 +65,6 @@ const Projects = () => {
             image: '/assets/projects/remesa-hero.webp'
         },
         {
-            id: 'nagi-kitchen',
-            title: 'Nagi Kitchen',
-            client: 'Nagi Kitchen (凪)',
-            category: 'Hospitality / Japanese Fusion',
-            tier: 'Tier_01',
-            description: 'Minimalist "Digital Zen" architecture that elegantly organizes a diverse cafe footprint into a frictionless, high-converting mobile reservation system.',
-            image: '/assets/projects/Nagi Kitchen.webp'
-        },
-        {
             id: 'plaza-de-vogel',
             title: 'Plaza de Vogel',
             client: 'Plaza de Vogel',
@@ -81,24 +72,6 @@ const Projects = () => {
             tier: 'Tier_02',
             description: 'A robust dual-purpose platform balancing online ordering velocity with relaxed dining reservations, managed entirely by a custom Webflow architecture.',
             image: '/assets/plaza de vogel.avif'
-        },
-        {
-            id: 'the-big-meat-bali',
-            title: 'The Big Meat',
-            client: 'The Big Meat Bali',
-            category: 'Premium Butchery & Steakhouse',
-            tier: 'Tier_01',
-            description: 'A "0% Vegan" fast-loading digital storefront managing high-traffic reservations and butchery operations for a highly specialized small-concept venue.',
-            image: '/assets/projects/bigmeat.webp'
-        },
-        {
-            id: 'pigstone-taphouse',
-            title: 'Pigstone Taphouse',
-            client: 'Pigstone Taphouse',
-            category: 'Hospitality / Craft Brewery',
-            tier: 'Tier_01',
-            description: 'A multi-concept venue in Kedungu featuring craft beers, authentic Italian cuisine, and a unique lifestyle hub combining a skate bowl and live music.',
-            image: '/assets/projects/pigstone.webp'
         },
         {
             id: 'the-dog-house-bali',
