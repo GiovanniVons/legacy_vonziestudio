@@ -83,7 +83,7 @@ const Insights = () => {
                     <span className="fade-up inline-block text-sm text-accent font-data tracking-widest uppercase mb-4 flex items-center gap-2">
                         <BookOpen size={16} /> Knowledge Base
                     </span>
-                    <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                    <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
                         Architecture Notes
                     </h1>
                     <p className="fade-up text-xl text-textdark/70 max-w-2xl">

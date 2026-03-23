@@ -123,7 +123,7 @@ const CaseStudyLayout = ({
                     </div>
                 )}
 
-                <h1 className="font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-8">
+                <h1 className="font-heading font-bold text-fluid-hero text-primary tracking-tight mb-8">
                     {title}
                 </h1>
 
@@ -177,6 +177,7 @@ const CaseStudyLayout = ({
                         loading="eager"
                         decoding="async"
                         className="w-full h-full object-cover"
+                        style={{ filter: 'saturate(0.92) contrast(1.02) brightness(1.01)' }}
                     />
                 </div>
             </div>
@@ -237,7 +238,7 @@ const CaseStudyLayout = ({
                         <h3 className="font-heading font-bold text-xl text-primary mb-6">Key Features & Execution:</h3>
                         <div className="space-y-6">
                             {features.map((feature, i) => (
-                                <div key={i} className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+                                <div key={i} className="bg-primary/5 p-6 rounded-xl border border-primary/10">
                                     <h4 className="font-bold text-primary mb-2 flex items-center gap-2">
                                         <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent">
                                             <Check size={12} />

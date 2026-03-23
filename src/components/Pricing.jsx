@@ -26,7 +26,7 @@ const Pricing = () => {
         <section id="pricing" ref={containerRef} className="py-32 px-6 bg-background">
             <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-20">
-                    <h2 className="font-heading font-bold text-4xl md:text-6xl text-primary tracking-tight mb-4">
+                    <h2 className="font-heading font-bold text-fluid-section text-primary tracking-tight mb-4">
                         Collaboration foundations
                     </h2>
                     <p className="font-data text-textdark/60 max-w-xl mx-auto uppercase tracking-widest text-sm">
@@ -65,7 +65,7 @@ const Pricing = () => {
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             RECOMMENDED
                         </div>
-                        <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_02</span>
+                        <span className="font-data text-background/70 font-bold text-sm tracking-widest mb-4">TIER_02</span>
                         <h3 className="font-heading font-bold text-4xl mb-2 text-background">Performance</h3>
                         <p className="font-sans text-background/60 text-sm mb-4">
                             Growth-focused restaurants wanting highly customized design and deep data analytics.
@@ -83,7 +83,7 @@ const Pricing = () => {
                             </p>
                             <p className="font-data text-xs text-background/50 mt-1">+ €175/month (min. 12-month commit)</p>
                         </div>
-                        <Link to="/offers/performance" className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90">
+                        <Link to="/offers/performance" className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-[#B84E2D]">
                             <span className="relative z-10 flex items-center justify-center gap-2">View Offer Details</span>
                             <span className="hover-bg bg-white/10"></span>
                         </Link>

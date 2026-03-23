@@ -248,7 +248,7 @@ const RestaurantAssessment = ({ standalone }) => {
                             <button
                                 key={i}
                                 onClick={() => handleVenueSelect(option)}
-                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
                             >
                                 <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
                                 <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
@@ -275,7 +275,7 @@ const RestaurantAssessment = ({ standalone }) => {
                             <button
                                 key={i}
                                 onClick={() => handleLocationSelect(option.weight)}
-                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
                             >
                                 <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
                                 <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
@@ -308,13 +308,13 @@ const RestaurantAssessment = ({ standalone }) => {
                                 <button
                                     key={item.id}
                                     onClick={() => toggleEssential(item.id)}
-                                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center gap-4
+                                    className={`w-full text-left p-5 rounded-xl border transition-all duration-300 flex items-center gap-4
                                         ${isChecked
                                             ? 'bg-primary/5 border-primary/30'
                                             : 'bg-background/50 border-primary/10 hover:border-primary/20'}
                                     `}
                                 >
-                                    <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors
+                                    <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border transition-colors
                                         ${isChecked
                                             ? 'bg-primary border-primary text-background'
                                             : 'border-primary/20 text-transparent'}
@@ -355,7 +355,7 @@ const RestaurantAssessment = ({ standalone }) => {
                             <button
                                 key={i}
                                 onClick={() => handleGoalSelect(option.weight)}
-                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
                             >
                                 <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
                                 <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
@@ -382,7 +382,7 @@ const RestaurantAssessment = ({ standalone }) => {
                             <button
                                 key={i}
                                 onClick={() => handleTimelineSelect(option.weight)}
-                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
                             >
                                 <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
                                 <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
@@ -424,7 +424,7 @@ const RestaurantAssessment = ({ standalone }) => {
                                     key={addon.id}
                                     onClick={() => !isDisabled && toggleAddon(addon.id)}
                                     disabled={isDisabled}
-                                    className={`text-left p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden
+                                    className={`text-left p-5 rounded-xl border transition-all duration-300 relative overflow-hidden
                                         ${isDisabled ? 'bg-primary/5 border-primary/10 opacity-60 cursor-not-allowed' :
                                             isSelected ? 'bg-primary/5 border-accent shadow-sm' :
                                                 'bg-background/50 border-primary/10 hover:border-primary/30'}
@@ -436,7 +436,7 @@ const RestaurantAssessment = ({ standalone }) => {
                                             <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">{addon.price}</span>
                                         </div>
                                         {!isDisabled && (
-                                            <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
+                                            <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
                                                 <Check size={14} />
                                             </div>
                                         )}
@@ -481,7 +481,7 @@ const RestaurantAssessment = ({ standalone }) => {
                 {/* ROI microcopy for Tier 1 */}
                 {currentTier === 'essential' && (
                     <p className="font-sans text-sm text-background/50 mb-4 italic">
-                        If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year — a 468% return on your €1,000 investment.
+                        If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year, a 468% return on your €1,000 investment.
                     </p>
                 )}
 
@@ -491,7 +491,7 @@ const RestaurantAssessment = ({ standalone }) => {
                         <div className="flex items-center gap-2 mb-4">
                             <AlertCircle size={16} className="text-accent" />
                             <p className="font-data text-[10px] tracking-widest uppercase text-accent font-bold">
-                                {gaps.length} feature{gaps.length !== 1 ? 's' : ''} you need — all included
+                                {gaps.length} feature{gaps.length !== 1 ? 's' : ''} you need, all included
                             </p>
                         </div>
                         <div className="space-y-4">
@@ -551,7 +551,7 @@ const RestaurantAssessment = ({ standalone }) => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                     to={buildContactUrl()}
-                    className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90"
+                    className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D]"
                 >
                     <span className="relative z-10">Get Started</span>
                 </Link>

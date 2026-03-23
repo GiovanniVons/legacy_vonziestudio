@@ -22,7 +22,7 @@ const Footer = () => {
                         <span className="font-data text-[10px] tracking-widest uppercase text-background/80">Open For Projects</span>
                     </div>
 
-                    <Link to="/builder" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-accent/90 transition-all duration-300">
+                    <Link to="/builder" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-[#B84E2D] transition-all duration-300">
                         Start Your Project <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                 </div>

@@ -1,11 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, ArrowRight, Rocket, Shield, Zap, Server, Lock, Wrench, Gauge, ChevronDown } from 'lucide-react';
 import SEO from '../../components/SEO';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const features = [
     "A Website Built for Your Restaurant",
@@ -52,12 +49,12 @@ const steps = [
     {
         num: "3",
         title: "We Handle Everything",
-        desc: "Branding, copywriting, architecture, deployment — all done for you."
+        desc: "Branding, copywriting, architecture, deployment. All done for you."
     },
     {
         num: "4",
         title: "Live in 1 Week",
-        desc: "Your fully built website goes live. Custom-made, not automated — this is where we invest all our effort."
+        desc: "Your fully built website goes live. Custom-made, not automated. This is where we invest all our effort."
     }
 ];
 
@@ -87,11 +84,11 @@ const retainerFeatures = [
 const faqs = [
     {
         q: "\"It's too expensive for my restaurant.\"",
-        a: "If your website brings in just 3 extra guests per week at €30 average spend, that's €4,680/year — a 468% return on your €1,000 investment. That's about €2/day. Less than a cup of coffee."
+        a: "If your website brings in just 3 extra guests per week at €30 average spend, that's €4,680/year, a 468% return on your €1,000 investment. That's about €2/day. Less than a cup of coffee."
     },
     {
         q: "\"I already have social media, why do I need a website?\"",
-        a: "77% of diners check a restaurant's website before visiting. Google (19%) beats social media (15%) for restaurant discovery. Social media is rented space — one algorithm change and your audience disappears. A website is owned real estate that works 24/7."
+        a: "77% of diners check a restaurant's website before visiting. Google (19%) beats social media (15%) for restaurant discovery. Social media is rented space. One algorithm change and your audience disappears. A website is owned real estate that works 24/7."
     },
     {
         q: "\"I don't have time for this.\"",
@@ -99,7 +96,7 @@ const faqs = [
     },
     {
         q: "\"Can't I just use Wix or Squarespace?\"",
-        a: "Wix/Squarespace with restaurant features cost €30–€50/month — that's €1,080–€1,800 over 3 years, plus 10–40 hours of your own time. Vonzie: €1,000 setup + €780/year, fully done-for-you, with reservation management and GDPR compliance included."
+        a: "Wix/Squarespace with restaurant features cost €30–€50/month, totaling €1,080–€1,800 over 3 years, plus 10–40 hours of your own time. Vonzie: €1,000 setup + €780/year, fully done-for-you, with reservation management and GDPR compliance included."
     }
 ];
 
@@ -215,8 +212,8 @@ const Tier1AdsEN = () => {
 
                 {/* Hero content */}
                 <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24 pb-16 md:pb-24 max-w-6xl">
-                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio" className="fade-up h-5 w-auto opacity-80 mb-8" />
-                    <p className="fade-up font-data text-accent text-xs tracking-[0.3em] uppercase mb-8">
+                    <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio" className="fade-up h-5 w-auto self-start opacity-80 mb-8" />
+                    <p className="fade-up font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-8">
                         Tier_01 Architecture
                     </p>
                     <h1 className="fade-up font-heading font-bold text-4xl md:text-6xl lg:text-8xl text-background tracking-tight leading-[1.05] mb-6">
@@ -330,7 +327,7 @@ const Tier1AdsEN = () => {
                             { value: "100%", label: "Custom Architecture" }
                         ].map((stat, i) => (
                             <div key={i} className="stagger-item bg-primary rounded-[2rem] p-8 text-center">
-                                <p className="font-heading font-bold text-4xl md:text-5xl text-accent mb-2">{stat.value}</p>
+                                <p className="font-heading font-bold text-4xl md:text-5xl text-background mb-2">{stat.value}</p>
                                 <p className="font-data text-xs text-background/60 tracking-widest uppercase">{stat.label}</p>
                             </div>
                         ))}
@@ -462,7 +459,7 @@ const Tier1AdsEN = () => {
                             </div>
 
                             {/* ROI calculation */}
-                            <div className="bg-accent/5 border border-accent/20 rounded-2xl p-4 mb-6 text-left">
+                            <div className="bg-accent/5 border border-accent/20 rounded-xl p-4 mb-6 text-left">
                                 <p className="text-xs text-textdark/70 leading-relaxed">
                                     <span className="text-accent font-bold">468% ROI:</span> If your website brings in just 3 extra guests per week at €30 average, that's €4,680/year on a €1,000 investment.
                                 </p>
@@ -498,7 +495,7 @@ const Tier1AdsEN = () => {
                                     fast hosting + ongoing maintenance.
                                 </p>
                                 <p className="text-accent font-data text-xs font-bold tracking-widest uppercase mt-4">
-                                    That's about €2/day — less than a cup of coffee.
+                                    That's about €2/day. Less than a cup of coffee.
                                 </p>
                             </div>
                         </div>
@@ -508,7 +505,7 @@ const Tier1AdsEN = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 stagger-reveal">
                         {retainerFeatures.map((item, i) => (
                             <div key={i} className="stagger-item bg-primary rounded-[2rem] p-8">
-                                <div className="w-10 h-10 rounded-2xl bg-background/10 flex items-center justify-center mb-4">
+                                <div className="w-10 h-10 rounded-xl bg-background/10 flex items-center justify-center mb-4">
                                     {item.icon}
                                 </div>
                                 <h3 className="font-heading font-bold text-xl text-background mb-3">{item.title}</h3>
@@ -522,7 +519,7 @@ const Tier1AdsEN = () => {
             {/* ========== 7. BUILT IN 1 DAY ========== */}
             <section className="overflow-hidden">
                 <div className="flex flex-col md:flex-row min-h-[80vh]">
-                    {/* Left — accent background */}
+                    {/* Left -- accent background */}
                     <div className="w-full md:w-1/2 bg-accent px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <p className="scroll-reveal font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-6">
                             Live in
@@ -539,7 +536,7 @@ const Tier1AdsEN = () => {
                         </p>
                     </div>
 
-                    {/* Right — light background */}
+                    {/* Right -- light background */}
                     <div className="w-full md:w-1/2 bg-background px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <h3 className="scroll-reveal font-heading font-bold text-3xl md:text-4xl text-primary mb-4">
                             Speed is a feature.
@@ -615,16 +612,16 @@ const Tier1AdsEN = () => {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-reveal">
-                        {/* Tier 01 — highlighted */}
+                        {/* Tier 01 -- highlighted */}
                         <div className="stagger-item bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
-                            <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_01</span>
+                            <span className="font-data text-background/70 font-bold text-xs tracking-widest mb-3">TIER_01</span>
                             <h3 className="font-heading font-bold text-3xl mb-2">Essential</h3>
-                            <p className="text-accent font-data text-sm font-bold mb-6">€1,000 + €65/mo</p>
+                            <p className="text-background/70 font-data text-sm font-bold mb-6">€1,000 + €65/mo</p>
                             <div className="border-t border-background/10 pt-6">
                                 <ul className="space-y-3 text-sm text-background/70">
                                     {["Custom Architecture", "Fast, Reliable Hosting", "Digital Menus", "GDPR Compliance"].map((item, i) => (
                                         <li key={i} className="flex items-start gap-3">
-                                            <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                                            <Check size={16} className="text-background/70 mt-0.5 flex-shrink-0" />
                                             {item}
                                         </li>
                                     ))}
@@ -653,7 +650,7 @@ const Tier1AdsEN = () => {
                         <div className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-8 md:p-10 flex flex-col">
                             <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_03</span>
                             <h3 className="font-heading font-bold text-3xl text-primary mb-2">Enterprise</h3>
-                            <p className="text-accent font-data text-sm font-bold mb-6">Custom — multi-location</p>
+                            <p className="text-accent font-data text-sm font-bold mb-6">Custom, multi-location</p>
                             <div className="border-t border-primary/10 pt-6">
                                 <ul className="space-y-3 text-sm text-textdark/70">
                                     {["Everything in Tier_01 & 02", "Custom CMS", "Central Reservation Hub", "Multi-Localization"].map((item, i) => (
@@ -715,7 +712,7 @@ const Tier1AdsEN = () => {
                         </Link>
                     </div>
                     <p className="font-data text-background/20 text-xs tracking-widest mt-6">
-                        &copy; 2026 Vonzie Studio. Rotterdam, Netherlands.
+                        &copy; 2026 Vonzie Studio. The Netherlands.
                     </p>
                 </div>
             </footer>
@@ -731,7 +728,7 @@ const Tier1AdsEN = () => {
                     </div>
                     <Link
                         to="/ads/assessment"
-                        className="bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-accent/90 transition-colors"
+                        className="bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-[#B84E2D] transition-colors"
                     >
                         Get Started
                     </Link>

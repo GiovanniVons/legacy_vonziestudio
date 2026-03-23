@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Diagnostic Shuffler Component
 const DiagnosticShuffler = () => {
@@ -30,7 +31,7 @@ const DiagnosticShuffler = () => {
                 return (
                     <div
                         key={card.id}
-                        className="absolute w-full max-w-[240px] bg-background border border-primary/20 rounded-2xl p-4 shadow-xl flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                        className="absolute w-full max-w-[240px] bg-background border border-primary/20 rounded-xl p-4 shadow-xl flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                         style={{
                             transform: `translateY(${index * 12}px) scale(${1 - index * 0.05})`,
                             zIndex: 10 - index,
@@ -99,7 +100,7 @@ const TelemetryTypewriter = () => {
     }, []);
 
     return (
-        <div className="h-48 bg-textdark rounded-2xl p-4 mb-6 relative overflow-hidden flex flex-col justify-end">
+        <div className="h-48 bg-textdark rounded-xl p-4 mb-6 relative overflow-hidden flex flex-col justify-end">
             <div className="absolute top-4 left-4 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                 <span className="font-data text-[10px] text-accent font-bold tracking-widest uppercase">Live Feed</span>
@@ -185,11 +186,27 @@ const ReactorCoreVisualizer = () => {
 };
 
 const Features = () => {
+    const sectionRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from('.features-heading', {
+                y: 40, opacity: 0, duration: 0.8, ease: 'power2.out',
+                scrollTrigger: { trigger: '.features-heading', start: 'top 80%', once: true }
+            });
+            gsap.from('.features-card', {
+                y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+                scrollTrigger: { trigger: '.features-grid', start: 'top 80%', once: true }
+            });
+        }, sectionRef);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section id="features" className="py-32 px-6 bg-background">
+        <section ref={sectionRef} id="features" className="py-32 px-6 bg-background">
             <div className="max-w-7xl mx-auto">
-                <div className="mb-20 md:text-center md:mx-auto md:flex md:flex-col md:items-center">
-                    <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-4 md:max-w-3xl">
+                <div className="features-heading mb-20 md:text-center md:mx-auto md:flex md:flex-col md:items-center">
+                    <h2 className="font-heading font-bold text-fluid-section text-primary tracking-tight leading-[1.1] mb-4 md:max-w-3xl">
                         The era of faster and better without compromise has arrived.
                     </h2>
                     <p className="font-data text-textdark/60 max-w-xl leading-relaxed md:max-w-2xl">
@@ -197,9 +214,9 @@ const Features = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="features-grid grid grid-cols-1 md:grid-cols-3 gap-8">
                     {/* Card 1 */}
-                    <div className="bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
+                    <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <DiagnosticShuffler />
                         <h3 className="font-heading font-bold text-2xl text-primary mb-2">Minutes, not months</h3>
                         <p className="font-sans text-sm text-textdark/70">
@@ -208,7 +225,7 @@ const Features = () => {
                     </div>
 
                     {/* Card 2 */}
-                    <div className="bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
+                    <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <TelemetryTypewriter />
                         <h3 className="font-heading font-bold text-2xl text-primary mb-2">Built in 1 week</h3>
                         <p className="font-sans text-sm text-textdark/70">
@@ -217,7 +234,7 @@ const Features = () => {
                     </div>
 
                     {/* Card 3 */}
-                    <div className="bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
+                    <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <ReactorCoreVisualizer />
                         <h3 className="font-heading font-bold text-2xl text-primary mb-2">Harder. Better.</h3>
                         <p className="font-sans text-sm text-textdark/70">

@@ -60,14 +60,14 @@ const Offers = () => {
             />
             {/* Header */}
             <div className="max-w-7xl mx-auto px-6 mb-24 text-center">
-                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
                     Architectural Tiers
                 </h1>
                 <p className="fade-up font-data text-textdark/60 text-sm tracking-widest uppercase mb-12">
                     Systems designed for scale
                 </p>
                 <div className="fade-up inline-block">
-                    <Link to="/builder" className="magnetic-button block bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90">
+                    <Link to="/builder" className="magnetic-button block bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D]">
                         <span className="relative z-10">Start Project Builder</span>
                         <span className="hover-bg bg-white/20"></span>
                     </Link>
@@ -107,7 +107,7 @@ const Offers = () => {
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             RECOMMENDED
                         </div>
-                        <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_02</span>
+                        <span className="font-data text-background/70 font-bold text-sm tracking-widest mb-4">TIER_02</span>
                         <h3 className="font-heading font-bold text-4xl mb-2 text-background">Performance</h3>
                         <p className="text-background/60 text-sm mb-6">Growth-focused restaurants wanting highly customized design and deep data analytics.</p>
                         <div className="mb-8 border-b border-white/10 pb-8">
@@ -124,7 +124,7 @@ const Offers = () => {
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Guest Reviews Built In</li>
                             <li className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> Works with Guestplan, Zenchef, etc.</li>
                         </ul>
-                        <Link to="/offers/performance" className="magnetic-button flex items-center justify-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90 transition-colors">
+                        <Link to="/offers/performance" className="magnetic-button flex items-center justify-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-[#B84E2D] transition-colors">
                             <span className="relative z-10">View Offer Details</span>
                         </Link>
                     </div>
@@ -162,7 +162,7 @@ const Offers = () => {
             {/* Proprietary Tools ecosystem */}
             <div className="bg-textdark py-32 px-6 mb-32 rounded-[3rem] mx-4 md:mx-auto max-w-[96%] relative overflow-hidden">
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <div className="mb-20 max-w-2xl">
+                    <div className="mb-20 max-w-2xl mx-auto text-center">
                         <h2 className="font-heading font-bold text-4xl md:text-5xl text-background tracking-tight mb-4">
                             Technical Ecosystem
                         </h2>
@@ -172,7 +172,7 @@ const Offers = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                        <div className="bg-background/5 border border-white/10 rounded-[2rem] p-8 hover:bg-white/10 transition-colors">
                             <RemesaIcon className="text-accent mb-6" size={40} />
                             <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie ReMesa</h3>
                             <p className="text-sm text-background/60">Intelligent reservation management with real-time availability, guest profiles, and predictive no-show reduction.</p>
@@ -181,7 +181,7 @@ const Offers = () => {
                                 <p className="text-xs text-background/40 mt-1">Essential → Growth → Multi-Location</p>
                             </div>
                         </div>
-                        <div className="bg-background/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
+                        <div className="bg-background/5 border border-white/10 rounded-[2rem] p-8 hover:bg-white/10 transition-colors">
                             <NexusIcon className="text-accent mb-6" size={40} />
                             <h3 className="font-heading font-bold text-xl text-background mb-3">Vonzie Nexus</h3>
                             <p className="text-sm text-background/60">Full GDPR & privacy compliance, localized cookie consent, and dynamic policy generation.</p>
@@ -195,10 +195,10 @@ const Offers = () => {
             </div>
 
             {/* The Onboarding Process */}
-            <div className="process-container max-w-5xl mx-auto px-6 mb-32">
+            <div className="process-container max-w-4xl mx-auto px-6 mb-32">
                 <h2 className="font-heading font-bold text-4xl text-primary tracking-tight mb-16 text-center">How It Works</h2>
 
-                <div className="relative border-l border-primary/20 ml-4 md:ml-12 space-y-16 py-8">
+                <div className="relative border-l border-primary/20 ml-4 md:ml-8 space-y-16 py-8">
 
                     <div className="process-step relative pl-10 md:pl-16">
                         <div className="absolute top-1 left-[-21px] w-10 h-10 rounded-full bg-background border-2 border-accent flex items-center justify-center font-data text-xs text-accent font-bold">1</div>
@@ -227,8 +227,8 @@ const Offers = () => {
                 </div>
 
                 {/* Tier-specific timelines */}
-                <div className="mt-16 bg-primary/5 rounded-[2rem] p-8 md:p-10 border border-primary/10 max-w-3xl text-center md:text-left flex flex-col md:flex-row items-center gap-6">
-                    <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-accent flex-shrink-0">
+                <div className="mt-16 bg-primary/5 rounded-[2rem] p-8 md:p-10 border border-primary/10 max-w-3xl mx-auto text-center md:text-left flex flex-col md:flex-row items-center gap-6">
+                    <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-background flex-shrink-0">
                         <Activity size={32} />
                     </div>
                     <div>
@@ -245,24 +245,24 @@ const Offers = () => {
             <div className="max-w-7xl mx-auto px-6 text-center">
                 <h2 className="font-heading font-bold text-3xl text-primary tracking-tight mb-12">Optional Expansions</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div className="border border-accent/30 bg-accent/5 px-8 py-6 rounded-2xl hover:bg-accent/10 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                    <div className="border border-accent/30 bg-accent/5 px-8 py-6 rounded-xl hover:bg-accent/10 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                         <p className="font-sans font-bold text-primary mb-1 text-lg group-hover:text-accent transition-colors">Express 24-Hour Delivery</p>
                         <p className="font-data text-sm text-accent font-bold">€500</p>
                         <p className="text-xs text-textdark/50 mt-2">Tier 1 only. The 24-hour clock starts once we receive your assets and payment. Final delivery, no revision round.</p>
                     </div>
-                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                         <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Full Branding Package</p>
                         <p className="font-data text-sm text-textdark/60">€1,000</p>
                     </div>
-                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                         <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Web Experience Upgrade</p>
                         <p className="font-data text-sm text-textdark/60">€5,000</p>
                     </div>
-                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                         <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Professional Copywriting</p>
                         <p className="font-data text-sm text-textdark/60">€200 / page</p>
                     </div>
-                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-2xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
+                    <div className="border border-primary/20 bg-background px-8 py-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                         <p className="font-sans font-bold text-primary mb-2 text-lg group-hover:text-accent transition-colors">Geolocation Translation</p>
                         <p className="font-data text-sm text-textdark/60">€500 + €45/mo</p>
                     </div>

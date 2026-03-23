@@ -41,7 +41,7 @@ const OfferMulti = () => {
                     ← Back to Offers
                 </Link>
 
-                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
                     Multi-Location & Chains
                 </h1>
                 <p className="fade-up text-xl text-textdark/70 mb-12 max-w-2xl">
@@ -63,7 +63,7 @@ const OfferMulti = () => {
                                 ))}
                             </ul>
                         </div>
-                        <div className="w-full md:w-1/3 bg-textdark text-background rounded-3xl p-8 shrink-0">
+                        <div className="w-full md:w-1/3 bg-textdark text-background rounded-[2rem] p-8 shrink-0">
                             <p className="font-data text-xs text-background/50 tracking-widest font-bold mb-2 uppercase">Initial Investment</p>
                             <p className="font-heading text-4xl font-bold text-background mb-1">Custom</p>
                             <p className="font-sans text-sm text-background/60 mb-6 pb-6 border-b border-background/10">Tailored to your portfolio</p>
@@ -71,7 +71,7 @@ const OfferMulti = () => {
                             <p className="font-heading text-xl font-bold text-background mb-1">Bespoke Timeline</p>
                             <p className="font-sans text-sm text-background/60 mb-8">scoped post-discovery</p>
 
-                            <Link to="/contact?tier=enterprise" className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold hover:bg-accent/90 transition-colors">
+                            <Link to="/contact?tier=enterprise" className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold hover:bg-[#B84E2D] transition-colors">
                                 <span className="relative z-10 flex items-center gap-2">Contact Partner <ArrowRight size={16} /></span>
                             </Link>
                         </div>

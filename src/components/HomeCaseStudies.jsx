@@ -79,7 +79,7 @@ const HomeCaseStudies = () => {
                         <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-4 block">
                             [_portfolio]
                         </span>
-                        <h2 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight">
+                        <h2 className="font-heading font-bold text-fluid-section text-primary tracking-tight">
                             Selected work
                         </h2>
                     </div>

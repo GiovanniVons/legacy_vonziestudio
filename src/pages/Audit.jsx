@@ -69,7 +69,7 @@ const Audit = () => {
                 {/* Left Column: Context */}
                 <div className="w-full lg:w-5/12 pt-10">
                     <span className="fade-up inline-block text-sm text-accent font-data tracking-widest uppercase mb-6">Technical Evaluation</span>
-                    <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight leading-[1.1] mb-8">
+                    <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight leading-[1.1] mb-8">
                         Is your architecture costing you covers?
                     </h1>
                     <p className="fade-up text-xl text-textdark/70 leading-relaxed mb-12">
@@ -112,23 +112,23 @@ const Audit = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-3">
                                         <label htmlFor="name" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Name</label>
-                                        <input name="Name" required type="text" id="name" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="John Doe" />
+                                        <input name="Name" required type="text" id="name" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="John Doe" />
                                     </div>
                                     <div className="space-y-3">
                                         <label htmlFor="email" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Email</label>
-                                        <input name="Email" required type="email" id="email" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="john@restaurant.com" />
+                                        <input name="Email" required type="email" id="email" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="john@restaurant.com" />
                                     </div>
                                 </div>
 
                                 <div className="space-y-3">
                                     <label htmlFor="url" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Current Website URL</label>
-                                    <input name="Website URL" required type="url" id="url" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="https://example.com" />
+                                    <input name="Website URL" required type="url" id="url" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg" placeholder="https://example.com" />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-3">
                                         <label htmlFor="platform" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Current CMS/Platform</label>
-                                        <select name="Current Platform" required id="platform" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg appearance-none">
+                                        <select name="Current Platform" required id="platform" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg appearance-none">
                                             <option value="">Select Platform...</option>
                                             <option value="wordpress">WordPress</option>
                                             <option value="squarespace">Squarespace / Wix</option>
@@ -139,7 +139,7 @@ const Audit = () => {
                                     </div>
                                     <div className="space-y-3">
                                         <label htmlFor="booking" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Booking System</label>
-                                        <select name="Booking System" required id="booking" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg appearance-none">
+                                        <select name="Booking System" required id="booking" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg appearance-none">
                                             <option value="">Select Widget...</option>
                                             <option value="sevenrooms">SevenRooms</option>
                                             <option value="opentable">OpenTable</option>
@@ -151,13 +151,13 @@ const Audit = () => {
 
                                 <div className="space-y-3">
                                     <label htmlFor="painpoints" className="block text-sm font-bold tracking-widest uppercase font-data text-primary">Primary Pain Points (Optional)</label>
-                                    <textarea name="Pain Points" id="painpoints" rows="4" className="w-full bg-background border border-primary/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg resize-none" placeholder="Is the site slow? Are mobile reservations dropping off?"></textarea>
+                                    <textarea name="Pain Points" id="painpoints" rows="4" className="w-full bg-background border border-primary/10 rounded-xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-lg resize-none" placeholder="Is the site slow? Are mobile reservations dropping off?"></textarea>
                                 </div>
 
                                 <button
                                     type="submit"
                                     disabled={formStatus === 'submitting'}
-                                    className="w-full inline-flex justify-center items-center gap-3 bg-accent text-background px-10 py-6 rounded-2xl font-bold text-xl hover:bg-primary transition-colors disabled:opacity-50"
+                                    className="w-full inline-flex justify-center items-center gap-3 bg-accent text-background px-10 py-6 rounded-xl font-bold text-xl hover:bg-primary transition-colors disabled:opacity-50"
                                 >
                                     {formStatus === 'submitting' ? 'Deploying Request...' : 'Request Technical Audit'}
                                     {formStatus !== 'submitting' && <ArrowRight size={20} />}

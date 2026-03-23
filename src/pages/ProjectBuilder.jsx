@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ChevronRight, ArrowLeft, Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 
 const questions = [
     {
@@ -110,6 +111,10 @@ const ProjectBuilder = () => {
 
     return (
         <div className="pt-32 pb-24 px-6 min-h-[85vh] flex flex-col items-center justify-center">
+            <SEO
+                title="Project Builder | Vonzie Studio"
+                description="Answer a few questions to find the right website package for your restaurant. Get matched with the perfect tier in under 2 minutes."
+            />
 
             <div className="w-full max-w-2xl bg-white/60 border border-primary/10 rounded-[3rem] p-8 md:p-12 shadow-sm backdrop-blur-sm relative overflow-hidden min-h-[400px] flex flex-col">
                 {/* Progress Bar */}
@@ -139,7 +144,7 @@ const ProjectBuilder = () => {
                                         <button
                                             key={i}
                                             onClick={() => handleSelect(option.weight)}
-                                            className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-2xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
+                                            className="w-full text-left bg-background/50 hover:bg-white border border-primary/10 hover:border-accent p-6 rounded-xl flex items-center justify-between group transition-all duration-300 relative overflow-hidden"
                                         >
                                             <span className="font-sans text-lg text-primary relative z-10">{option.label}</span>
                                             <ChevronRight className="text-primary/30 group-hover:text-accent relative z-10 transition-colors shrink-0 ml-4" />
@@ -177,7 +182,7 @@ const ProjectBuilder = () => {
                                                 key={addon.id}
                                                 onClick={() => !isDisabled && toggleAddon(addon.id)}
                                                 disabled={isDisabled}
-                                                className={`text-left p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden 
+                                                className={`text-left p-5 rounded-xl border transition-all duration-300 relative overflow-hidden 
                                                     ${isDisabled ? 'bg-primary/5 border-primary/10 opacity-60 cursor-not-allowed' :
                                                         isSelected ? 'bg-primary/5 border-accent shadow-sm' :
                                                             'bg-background/50 border-primary/10 hover:border-primary/30'}
@@ -189,7 +194,7 @@ const ProjectBuilder = () => {
                                                         <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">{addon.price}</span>
                                                     </div>
                                                     {!isDisabled && (
-                                                        <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
+                                                        <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
                                                             <Check size={14} />
                                                         </div>
                                                     )}
@@ -246,7 +251,7 @@ const ProjectBuilder = () => {
                             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                                 <Link
                                     to={buildContactUrl()}
-                                    className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90"
+                                    className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D]"
                                 >
                                     <span className="relative z-10">Proceed to Application</span>
                                 </Link>

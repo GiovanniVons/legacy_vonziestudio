@@ -15,7 +15,7 @@ export const TierEssentialEmail = ({ name, restaurant, addons }) => {
     const content = `
         <p>Hello ${name},</p>
         <p>Thanks for getting started! We're setting everything up for <strong>${restaurant}</strong>.</p>
-        <p>You've chosen the Essential package — a custom-built website designed to bring more guests through your door.</p>
+        <p>You've chosen the Essential package, a custom-built website designed to bring more guests through your door.</p>
 
         <p>We're getting your project ready. Within the next 24 working hours, you'll receive a link to upload your menu and brand assets.</p>
 
@@ -37,7 +37,7 @@ export const TierEssentialEmail = ({ name, restaurant, addons }) => {
     `;
 
     return EmailTemplateBase({
-        previewText: `Thanks for getting started — we're setting up your project now.`,
+        previewText: `Thanks for getting started. We're setting up your project now.`,
         title: "We're On It.",
         tierTag: "CONFIRMATION",
         content: content

@@ -16,7 +16,7 @@ export const TierPerformanceEmail = ({ name, restaurant, addons }) => {
         <p>Hello ${name},</p>
         <p>Thanks for getting started! We've received your project details for <strong>${restaurant}</strong>.</p>
 
-        <p>You've chosen the Performance package — a deeply customized website with ongoing optimization to maximize your online revenue.</p>
+        <p>You've chosen the Performance package, a deeply customized website with ongoing optimization to maximize your online revenue.</p>
 
         <p>Our team is reviewing your submission. We'll be in touch shortly to schedule your onboarding call.</p>
 
@@ -38,7 +38,7 @@ export const TierPerformanceEmail = ({ name, restaurant, addons }) => {
     `;
 
     return EmailTemplateBase({
-        previewText: `Thanks for getting started — we've received your project details.`,
+        previewText: `Thanks for getting started. We've received your project details.`,
         title: "We've Got Your Details.",
         tierTag: "CONFIRMATION",
         content: content

@@ -52,38 +52,41 @@ const About = () => {
                 description="We are a digital studio focused entirely on restaurants and hospitality brands. We understand the chaotic beauty of the kitchen, and build websites that mirror that experience."
             />
             {/* Hero / Mission */}
-            <div className="max-w-4xl mb-32">
-                <h1 className="about-reveal font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-8">
-                    The mission
-                </h1>
-                <p className="about-reveal font-drama italic text-3xl md:text-5xl text-primary/80 leading-tight mb-12">
-                    "Restaurant websites built with and for the AI era. Cheaper, faster AND better."
-                </p>
-                <p className="about-reveal font-sans text-lg text-textdark/70 max-w-2xl leading-relaxed mb-12">
-                    We have taken our custom website build procedure which we developed over the last 7 years and created a system to build websites with 250% more speed, more precision and better results.
-                </p>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 mb-32 pt-8">
+                {/* Left: Mission + Quote */}
+                <div className="md:col-span-7">
+                    <h1 className="about-reveal font-heading font-bold text-fluid-hero text-primary tracking-tight leading-[1.1] mb-8">
+                        The mission
+                    </h1>
+                    <p className="about-reveal font-drama italic text-3xl md:text-5xl text-primary/80 leading-tight mb-12">
+                        "Restaurant websites built with and for the AI era. Cheaper, faster AND better."
+                    </p>
+                    <p className="about-reveal font-sans text-lg text-textdark/70 max-w-2xl leading-relaxed">
+                        We have taken our custom website build procedure which we developed over the last 7 years and created a system to build websites with 250% more speed, more precision and better results.
+                    </p>
+                </div>
 
-                {/* 3 Pillars */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 about-reveal border-t border-primary/10 pt-12">
-                    <div>
-                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-4 text-accent">
+                {/* Right: 3 Pillars stacked */}
+                <div className="md:col-span-4 md:col-start-9 flex flex-col gap-8 about-reveal md:pt-4">
+                    <div className="border-l-2 border-accent/30 pl-6">
+                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-3 text-accent">
                             <Target className="w-5 h-5" />
                         </div>
-                        <h4 className="font-heading font-bold text-xl text-primary mb-2">Cheaper</h4>
+                        <h4 className="font-heading font-bold text-xl text-primary mb-1">Cheaper</h4>
                         <p className="font-sans text-sm text-textdark/60">Obvious value without the agency bloat.</p>
                     </div>
-                    <div>
-                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-4 text-accent">
+                    <div className="border-l-2 border-accent/30 pl-6">
+                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-3 text-accent">
                             <Zap className="w-5 h-5" />
                         </div>
-                        <h4 className="font-heading font-bold text-xl text-primary mb-2">Faster</h4>
+                        <h4 className="font-heading font-bold text-xl text-primary mb-1">Faster</h4>
                         <p className="font-sans text-sm text-textdark/60">Higher ROI through immediate deployment.</p>
                     </div>
-                    <div>
-                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-4 text-accent">
+                    <div className="border-l-2 border-accent/30 pl-6">
+                        <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mb-3 text-accent">
                             <TrendingUp className="w-5 h-5" />
                         </div>
-                        <h4 className="font-heading font-bold text-xl text-primary mb-2">Better</h4>
+                        <h4 className="font-heading font-bold text-xl text-primary mb-1">Better</h4>
                         <p className="font-sans text-sm text-textdark/60">A fine-tuned instrument for more guests.</p>
                     </div>
                 </div>
@@ -96,11 +99,11 @@ const About = () => {
                 <style>{`wistia-player[media-id='gpsusksbu0']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/gpsusksbu0/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }`}</style>
             </Helmet>
 
-            <div className="about-reveal mb-32 flex flex-col md:flex-row gap-12 items-center">
-                <div className="w-full md:w-5/12 bg-primary/5 rounded-[2rem] overflow-hidden relative drop-shadow-2xl">
+            <div className="about-reveal mb-32 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-center">
+                <div className="md:col-span-5 md:-ml-12 bg-primary/5 rounded-[2rem] overflow-hidden relative drop-shadow-2xl">
                     <wistia-player media-id="gpsusksbu0" aspect="1.7777777777777777"></wistia-player>
                 </div>
-                <div className="w-full md:w-7/12">
+                <div className="md:col-span-6 md:col-start-7">
                     <span className="font-data text-accent font-bold text-sm tracking-widest mb-4 block">THE FOUNDER</span>
                     <h2 className="font-heading font-bold text-4xl text-primary mb-6">Giovanni Vons</h2>
                     <p className="font-sans text-lg text-textdark/70 mb-6">
@@ -144,19 +147,19 @@ const About = () => {
 
                 <div className="space-y-8 relative z-10">
                     <div className="border-t border-white/20 pt-8">
-                        <h3 className="font-data text-accent font-bold tracking-widest text-sm mb-2">01. FOR THE NOW & BEYOND</h3>
+                        <h3 className="font-data text-background/70 font-bold tracking-widest text-sm mb-2">01. FOR THE NOW & BEYOND</h3>
                         <p className="font-sans text-xl text-background/80 max-w-2xl">Using the absolute best modern tooling for immediate performance results.</p>
                     </div>
                     <div className="border-t border-white/20 pt-8">
-                        <h3 className="font-data text-accent font-bold tracking-widest text-sm mb-2">02. BEAUTY + PERFORMANCE</h3>
+                        <h3 className="font-data text-background/70 font-bold tracking-widest text-sm mb-2">02. BEAUTY + PERFORMANCE</h3>
                         <p className="font-sans text-xl text-background/80 max-w-2xl">High-end design that tastes as good as it looks. Speed without sacrificing aesthetics.</p>
                     </div>
                     <div className="border-t border-white/20 pt-8">
-                        <h3 className="font-data text-accent font-bold tracking-widest text-sm mb-2">03. PARTNERSHIP APPROACH</h3>
+                        <h3 className="font-data text-background/70 font-bold tracking-widest text-sm mb-2">03. PARTNERSHIP APPROACH</h3>
                         <p className="font-sans text-xl text-background/80 max-w-2xl">Long-term commitment. We are not a "build and disappear" agency.</p>
                     </div>
                     <div className="border-t border-white/20 pt-8 pb-8">
-                        <h3 className="font-data text-accent font-bold tracking-widest text-sm mb-2">04. BEST VALUE</h3>
+                        <h3 className="font-data text-background/70 font-bold tracking-widest text-sm mb-2">04. BEST VALUE</h3>
                         <p className="font-sans text-xl text-background/80 max-w-2xl">Guaranteed return on investment through continued add-ons and memberships.</p>
                     </div>
                 </div>

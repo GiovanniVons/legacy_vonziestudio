@@ -10,6 +10,13 @@ import './index.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Respect prefers-reduced-motion: disable all GSAP animations
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.globalTimeline.timeScale(1000)
+    gsap.defaults({ duration: 0 })
+    ScrollTrigger.defaults({ animation: undefined })
+}
+
 function sendToGA({ name, delta, id }) {
     trackWebVital(name, delta, id)
 }

@@ -192,7 +192,7 @@ export const EmailTemplateBase = ({ previewText, content, tierTag, title }) => `
         
         <div class="footer">
             © ${new Date().getFullYear()} Vonzie Studio.<br>
-            Rotterdam, Netherlands.<br>
+            The Netherlands.<br>
             <br>
             You're receiving this email because you contacted Vonzie Studio.
         </div>

@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, ArrowRight, Rocket, Shield, Zap, Server, Lock, Wrench, Gauge } from 'lucide-react';
 import SEO from '../../components/SEO';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Tier1LandingNL = () => {
     const containerRef = useRef(null);
@@ -55,7 +52,7 @@ const Tier1LandingNL = () => {
                     </Link>
                     <Link
                         to="/assessment"
-                        className="magnetic-button bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-accent/90 transition-colors"
+                        className="magnetic-button bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-[#B84E2D] transition-colors"
                     >
                         <span className="relative z-10">Start Bouw</span>
                     </Link>
@@ -63,7 +60,7 @@ const Tier1LandingNL = () => {
 
                 {/* Hero content */}
                 <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24 pb-16 md:pb-24 max-w-6xl">
-                    <p className="fade-up font-data text-accent text-xs tracking-[0.3em] uppercase mb-8">
+                    <p className="fade-up font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-8">
                         Tier_01 Architectuur | Sales Brief
                     </p>
                     <h1 className="fade-up font-heading font-bold text-4xl md:text-6xl lg:text-8xl text-background tracking-tight leading-[1.05] mb-6">
@@ -77,7 +74,7 @@ const Tier1LandingNL = () => {
                     <div className="fade-up">
                         <Link
                             to="/assessment"
-                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
+                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D] transition-colors"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 Start jouw project <ArrowRight size={18} />
@@ -119,7 +116,7 @@ const Tier1LandingNL = () => {
                                 desc: "Bureaus rekenen duizenden euro's en doen er maanden over om iets middelmatigs op te leveren."
                             }
                         ].map((item, i) => (
-                            <div key={i} className="scroll-reveal bg-white/60 border-l-4 border-accent rounded-2xl p-6 md:p-8">
+                            <div key={i} className="scroll-reveal bg-white/60 border-l-4 border-accent rounded-xl p-6 md:p-8">
                                 <h3 className="font-heading font-bold text-xl text-primary mb-3">{item.title}</h3>
                                 <p className="text-textdark/70 leading-relaxed">{item.desc}</p>
                             </div>
@@ -173,8 +170,8 @@ const Tier1LandingNL = () => {
                             { value: "0", label: "Externe Afhankelijkheden" },
                             { value: "100%", label: "Maatwerk Architectuur" }
                         ].map((stat, i) => (
-                            <div key={i} className="scroll-reveal bg-primary rounded-2xl p-8 text-center">
-                                <p className="font-heading font-bold text-4xl md:text-5xl text-accent mb-2">{stat.value}</p>
+                            <div key={i} className="scroll-reveal bg-primary rounded-xl p-8 text-center">
+                                <p className="font-heading font-bold text-4xl md:text-5xl text-background mb-2">{stat.value}</p>
                                 <p className="font-data text-xs text-background/60 tracking-widest uppercase">{stat.label}</p>
                             </div>
                         ))}
@@ -297,7 +294,7 @@ const Tier1LandingNL = () => {
                             </div>
                             <Link
                                 to="/assessment"
-                                className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-accent/90 transition-colors"
+                                className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D] transition-colors"
                             >
                                 <span className="relative z-10 flex items-center gap-2">Start Bouw <ArrowRight size={16} /></span>
                             </Link>
@@ -354,7 +351,7 @@ const Tier1LandingNL = () => {
             {/* ========== 8. BUILT IN 1 DAY ========== */}
             <section className="overflow-hidden">
                 <div className="flex flex-col md:flex-row min-h-[80vh]">
-                    {/* Left — accent background */}
+                    {/* Left -- accent background */}
                     <div className="w-full md:w-1/2 bg-accent px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <p className="scroll-reveal font-data text-background/60 text-xs tracking-[0.3em] uppercase mb-6">
                             Live in
@@ -371,7 +368,7 @@ const Tier1LandingNL = () => {
                         </p>
                     </div>
 
-                    {/* Right — light background with steps */}
+                    {/* Right -- light background with steps */}
                     <div className="w-full md:w-1/2 bg-background px-6 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
                         <h3 className="scroll-reveal font-heading font-bold text-3xl md:text-4xl text-primary mb-4">
                             Snelheid is een feature
@@ -432,27 +429,27 @@ const Tier1LandingNL = () => {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {/* Tier 01 — highlighted */}
+                        {/* Tier 01 -- highlighted */}
                         <div className="scroll-reveal bg-primary text-background rounded-[2rem] p-8 md:p-10 flex flex-col">
-                            <span className="font-data text-accent font-bold text-xs tracking-widest mb-3">TIER_01</span>
+                            <span className="font-data text-background/70 font-bold text-xs tracking-widest mb-3">TIER_01</span>
                             <h3 className="font-heading font-bold text-3xl mb-2">Essentieel</h3>
-                            <p className="text-accent font-data text-sm font-bold mb-6">€1.000 + €65/mo</p>
+                            <p className="text-background/70 font-data text-sm font-bold mb-6">€1.000 + €65/mo</p>
                             <div className="border-t border-background/10 pt-6">
                                 <ul className="space-y-3 text-sm text-background/70">
                                     <li className="flex items-start gap-3">
-                                        <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                                        <Check size={16} className="text-background/70 mt-0.5 flex-shrink-0" />
                                         Maatwerk Architectuur
                                     </li>
                                     <li className="flex items-start gap-3">
-                                        <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                                        <Check size={16} className="text-background/70 mt-0.5 flex-shrink-0" />
                                         Snelle, Betrouwbare Hosting
                                     </li>
                                     <li className="flex items-start gap-3">
-                                        <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                                        <Check size={16} className="text-background/70 mt-0.5 flex-shrink-0" />
                                         Digitale Menu's
                                     </li>
                                     <li className="flex items-start gap-3">
-                                        <Check size={16} className="text-accent mt-0.5 flex-shrink-0" />
+                                        <Check size={16} className="text-background/70 mt-0.5 flex-shrink-0" />
                                         AVG Compliance
                                     </li>
                                 </ul>
@@ -536,7 +533,7 @@ const Tier1LandingNL = () => {
                     <div className="scroll-reveal">
                         <Link
                             to="/assessment"
-                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg hover:bg-accent/90 transition-colors shadow-lg"
+                            className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg hover:bg-[#B84E2D] transition-colors shadow-lg"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 START BOUW <ArrowRight size={20} />

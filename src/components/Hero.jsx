@@ -13,14 +13,10 @@ const Hero = () => {
         const ctx = gsap.context(() => {
             if (!textRef1.current || !textRef2.current || !btnRef.current) return;
 
-            gsap.from([textRef1.current, textRef2.current, btnRef.current], {
-                y: 40,
-                opacity: 0,
-                duration: 1.2,
-                stagger: 0.15,
-                ease: 'power3.out',
-                delay: 0.2
-            });
+            const tl = gsap.timeline({ delay: 0.2 });
+            tl.from(textRef1.current, { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' })
+              .from(textRef2.current, { y: 40, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.4')
+              .from(btnRef.current, { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.3');
 
             // Scroll zoom-out effect on hero background
             if (bgRef.current) {
@@ -70,13 +66,13 @@ const Hero = () => {
                         </span>
                         <span
                             ref={textRef2}
-                            className="font-drama italic text-6xl md:text-8xl lg:text-[9rem] leading-[0.85] md:leading-[0.75] pr-4"
+                            className="font-drama italic text-fluid-display leading-[0.85] md:leading-[0.75] pr-4"
                         >
                             Instrument to more guests.
                         </span>
                     </h1>
 
-                    <div ref={btnRef} className="mt-12 inline-block">
+                    <div ref={btnRef} className="mt-12 inline-block lg:ml-8">
                         <Link to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
                             <span className="relative z-10">Start your project</span>
                             <span className="hover-bg bg-white/20"></span>

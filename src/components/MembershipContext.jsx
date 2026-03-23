@@ -97,8 +97,8 @@ const OffersVariant = () => {
                     <p className="font-data text-xs md:text-sm font-bold tracking-widest text-[#F2F0E9]/80 uppercase mb-4">
                         The Model
                     </p>
-                    <h2 className="font-heading font-bold text-4xl md:text-6xl text-background tracking-tighter leading-none mb-8">
-                        Why a <span className="font-drama italic text-accent font-normal px-2">Membership?</span>
+                    <h2 className="font-heading font-bold text-fluid-section text-background tracking-tighter leading-none mb-8">
+                        Why a <span className="font-drama italic text-ivory font-normal px-2">Membership?</span>
                     </h2>
                     <div className="font-sans text-background/80 text-lg md:text-xl leading-relaxed font-light flex flex-col gap-6">
                         <p>
@@ -118,7 +118,7 @@ const OffersVariant = () => {
                         <div
                             key={feature.title}
                             ref={el => cardsRef.current[index] = el}
-                            className="bg-gradient-to-br from-background/20 to-background/5 border border-background/20 rounded-2xl p-8 hover:bg-background/20 hover:border-accent/40 transition-colors duration-500 group"
+                            className="bg-gradient-to-br from-background/20 to-background/5 border border-background/20 rounded-xl p-8 hover:bg-background/20 hover:border-accent/40 transition-colors duration-500 group"
                         >
                             <div className="w-12 h-12 rounded-xl bg-primary/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-accent transition-all duration-500">
                                 {feature.icon}
@@ -131,7 +131,7 @@ const OffersVariant = () => {
                             </p>
                             {feature.value && (
                                 <div className="mt-4 pt-3 border-t border-background/10">
-                                    <span className="font-data text-xs text-accent font-bold tracking-widest uppercase">
+                                    <span className="font-data text-xs text-background/70 font-bold tracking-widest uppercase">
                                         {feature.value}
                                     </span>
                                 </div>
@@ -142,9 +142,9 @@ const OffersVariant = () => {
 
                 <div
                     ref={footerRef}
-                    className="mt-12 bg-accent/10 border border-accent/20 rounded-2xl p-6 md:p-8 text-center"
+                    className="mt-12 bg-accent/10 border border-accent/20 rounded-xl p-6 md:p-8 text-center"
                 >
-                    <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-3">
+                    <p className="font-data text-xs text-background/70 font-bold tracking-widest uppercase mb-3">
                         Total bundled value in every retainer
                     </p>
                     <p className="font-heading text-3xl md:text-4xl font-bold text-background tracking-tight mb-2">
@@ -227,11 +227,11 @@ const HomeVariant = () => {
 
             <div className="max-w-4xl mx-auto px-6 relative z-10">
                 <div ref={headerRef} className="text-center mb-20">
-                    <p className="font-data text-xs md:text-sm font-bold tracking-widest text-background/50 uppercase mb-6">
+                    <p className="font-data text-xs md:text-sm font-bold tracking-widest text-background/60 uppercase mb-6">
                         [_the_model]
                     </p>
-                    <h2 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-background tracking-tight leading-[1.1] mb-8">
-                        Why a <span className="font-drama italic text-accent font-normal">Membership?</span>
+                    <h2 className="font-heading font-bold text-fluid-section text-background tracking-tight leading-[1.1] mb-8">
+                        Why a <span className="font-drama italic text-ivory font-normal">Membership?</span>
                     </h2>
                     <p className="font-sans text-background/70 text-lg md:text-xl leading-relaxed font-light max-w-2xl mx-auto">
                         Your website isn't a one-time project. It's a living system. We bundle everything into one predictable retainer so you can focus on your guests, not your tech stack.
@@ -252,7 +252,7 @@ const HomeVariant = () => {
                             className="flex items-start gap-6"
                         >
                             <div className="flex items-center gap-4 shrink-0">
-                                <span className="font-data text-accent/40 text-sm font-bold tracking-widest">
+                                <span className="font-data text-background/60 text-sm font-bold tracking-widest">
                                     {feature.label}
                                 </span>
                                 <div className="w-12 h-12 rounded-xl bg-background/10 border border-background/10 flex items-center justify-center">

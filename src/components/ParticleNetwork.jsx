@@ -4,7 +4,13 @@ const ParticleNetwork = () => {
     const canvasRef = useRef(null);
 
     useEffect(() => {
+        // Skip on mobile (too small to be meaningful) and for reduced-motion users
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobile = window.innerWidth < 768;
+        if (prefersReducedMotion || isMobile) return;
+
         const canvas = canvasRef.current;
+        if (!canvas) return;
         const ctx = canvas.getContext('2d');
 
         let width = canvas.width = canvas.parentElement.clientWidth;
@@ -147,20 +153,20 @@ const ParticleNetwork = () => {
             }
         };
 
-        const animate = () => {
-            requestAnimationFrame(animate);
+        initParticles();
+        const animationId = { current: null };
+        const animateLoop = () => {
+            animationId.current = requestAnimationFrame(animateLoop);
             ctx.clearRect(0, 0, width, height);
-
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
             }
             connectParticles();
         };
-
-        initParticles();
-        animate();
+        animateLoop();
 
         return () => {
+            if (animationId.current) cancelAnimationFrame(animationId.current);
             window.removeEventListener('resize', handleResize);
             canvas.removeEventListener('mousemove', handleMouseMove);
             canvas.removeEventListener('mouseleave', handleMouseLeave);

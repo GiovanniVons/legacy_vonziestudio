@@ -6,6 +6,14 @@
   body {
     @apply bg-background text-textdark font-sans antialiased overflow-x-hidden;
   }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary rounded;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-textdark;
+  }
 }
 
 @layer utilities {

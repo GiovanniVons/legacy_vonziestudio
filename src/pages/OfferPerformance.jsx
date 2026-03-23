@@ -40,7 +40,7 @@ const OfferPerformance = () => {
                     ← Back to Offers
                 </Link>
 
-                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-background tracking-tight mb-6">
+                <h1 className="fade-up font-heading font-bold text-fluid-hero text-background tracking-tight mb-6">
                     Performance Tier
                 </h1>
                 <p className="fade-up text-xl text-background/70 mb-12 max-w-2xl">
@@ -62,7 +62,7 @@ const OfferPerformance = () => {
                                 ))}
                             </ul>
                         </div>
-                        <div className="w-full md:w-1/3 bg-background rounded-3xl p-8 border border-white/10 shrink-0 text-primary">
+                        <div className="w-full md:w-1/3 bg-background rounded-[2rem] p-8 border border-white/10 shrink-0 text-primary">
                             <p className="font-data text-xs text-textdark/50 tracking-widest font-bold mb-2 uppercase">Initial Investment</p>
                             <p className="font-heading text-4xl font-bold text-primary mb-1">€2,500</p>
                             <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">custom setup build (3-4 week delivery)</p>
@@ -70,7 +70,7 @@ const OfferPerformance = () => {
                             <p className="font-heading text-2xl font-bold text-primary mb-1">+ €175</p>
                             <p className="font-sans text-sm text-textdark/60 mb-8">monthly (12-mo commit)</p>
 
-                            <Link to="/contact?tier=performance" className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-accent/90 transition-colors">
+                            <Link to="/contact?tier=performance" className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-bold shadow-lg hover:bg-[#B84E2D] transition-colors">
                                 <span className="relative z-10 flex items-center gap-2">Initiate Build <ArrowRight size={16} /></span>
                             </Link>
                         </div>
@@ -82,7 +82,7 @@ const OfferPerformance = () => {
 
                     <div className="relative border-l border-background/20 ml-4 space-y-10 py-2">
                         <div className="relative pl-10">
-                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-accent flex items-center justify-center font-data text-xs text-accent font-bold">1</div>
+                            <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-primary border-2 border-background/30 flex items-center justify-center font-data text-xs text-background font-bold">1</div>
                             <h4 className="font-heading font-bold text-lg text-background mb-1">Onboarding & Discovery</h4>
                             <p className="text-background/70 text-sm">A deep dive into your restaurant, your guest data, and your business goals. We analyze your competitors and map out the opportunity.</p>
                         </div>
@@ -108,7 +108,7 @@ const OfferPerformance = () => {
                         <div className="relative pl-10">
                             <div className="absolute top-1 left-[-17px] w-8 h-8 rounded-full bg-accent flex items-center justify-center font-data text-xs text-background font-bold shadow-[0_0_12px_rgba(204,88,51,0.4)]">5</div>
                             <h4 className="font-heading font-bold text-lg text-background mb-1">Launch & Optimize</h4>
-                            <p className="text-background/70 text-sm">Your site goes live in 3-4 weeks. Then the real work starts — quarterly optimization based on real guest behavior data. More reservations, less friction.</p>
+                            <p className="text-background/70 text-sm">Your site goes live in 3-4 weeks. Then the real work starts: quarterly optimization based on real guest behavior data. More reservations, less friction.</p>
                         </div>
                     </div>
                 </div>
@@ -116,7 +116,7 @@ const OfferPerformance = () => {
                 <div className="fade-up mt-16 bg-accent/10 border border-accent/20 rounded-[2rem] p-6 md:p-8">
                     <div className="flex flex-col md:flex-row items-center gap-6">
                         <div className="flex-shrink-0 text-center">
-                            <p className="font-data text-xs text-accent font-bold tracking-widest uppercase mb-1">Bundled monthly value</p>
+                            <p className="font-data text-xs text-background/70 font-bold tracking-widest uppercase mb-1">Bundled monthly value</p>
                             <p className="font-heading text-3xl font-bold text-background">€145–€270</p>
                             <p className="text-xs text-background/50">if purchased separately</p>
                         </div>

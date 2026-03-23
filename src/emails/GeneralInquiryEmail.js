@@ -25,7 +25,7 @@ export const GeneralInquiryEmail = ({ name, restaurant }) => {
     `;
 
     return EmailTemplateBase({
-        previewText: `We've received your message — we'll get back to you within 24 hours.`,
+        previewText: `We've received your message. We'll get back to you within 24 hours.`,
         title: "Message Received.",
         tierTag: "GENERAL INQUIRY",
         content: content

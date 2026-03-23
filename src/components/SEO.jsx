@@ -5,7 +5,7 @@ const SEO = ({ title, description, keywords, image, url, schema, noindex }) => {
     const defaultTitle = "Vonzie Studio | Web Design for Restaurants";
     const defaultDescription = "Vonzie Studio crafts bespoke digital experiences for high-end restaurants, craft breweries, and hospitality groups. We build modern, high-performance websites for ambitious brands.";
     const defaultKeywords = "web design, restaurant marketing, hospitality digital agency, react websites, bali web design, hospitality group marketing";
-    const defaultImage = "https://vonzie.studio/assets/vonzie-og-image.jpg"; // Replace with actual absolute URL when deployed
+    const defaultImage = "https://vonzie.studio/og-image.jpg";
     const defaultUrl = "https://vonzie.studio";
 
     return (

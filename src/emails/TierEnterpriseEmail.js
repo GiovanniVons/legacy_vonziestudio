@@ -37,7 +37,7 @@ export const TierEnterpriseEmail = ({ name, restaurant, addons }) => {
     `;
 
     return EmailTemplateBase({
-        previewText: `Thanks for reaching out — our founder will be in touch to schedule a call.`,
+        previewText: `Thanks for reaching out. Our founder will be in touch to schedule a call.`,
         title: "Let's Talk.",
         tierTag: "ENTERPRISE",
         content: content

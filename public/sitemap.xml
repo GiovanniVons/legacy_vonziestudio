@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Pages -->
+  <url><loc>https://vonzie.studio/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vonzie.studio/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vonzie.studio/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vonzie.studio/audit</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/assessment</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+
+  <!-- Offers -->
+  <url><loc>https://vonzie.studio/offers</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vonzie.studio/offers/essential</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vonzie.studio/offers/performance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vonzie.studio/offers/multi-location</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Projects -->
+  <url><loc>https://vonzie.studio/projects</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vonzie.studio/projects/the-dog-house-bali</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/projects/plaza-de-vogel</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/projects/remesa</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/projects/olympiana-creamery</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/projects/china-star-group</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+
+  <!-- Insights -->
+  <url><loc>https://vonzie.studio/insights</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vonzie.studio/insights/restaurant-performance-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/digital-menu-vs-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/aesthetic-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/cafe-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/ai-search-infrastructure</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/three-pillars-restaurant-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/google-ads-venue-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/essential-tier-value</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/performance-tier-value</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/systematic-speed</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/website-clarity</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vonzie.studio/insights/webflow-performance-architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Build Journal: ReMesa -->
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/building-the-booking-widget-flow</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/real-time-availability-engine</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/building-the-onboarding-wizard</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/reservation-status-lifecycle</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/reservation-detail-panel</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/building-the-daily-dashboard</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/guest-confirmations-reminders-email-templates</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/opening-hours-special-closures-configuration</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/auto-guest-profiles-every-booking-becomes-relationship</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/stripe-subscriptions-trials-tier-gating</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/smart-waitlists-turning-cancellations-into-filled-tables</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/visual-floor-plan-editor-canvas</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/why-your-guest-data-should-belong-to-you</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/multi-language-widget-five-european-languages</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/white-label-vip-tags-pro-guest-experience</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/how-to-reduce-no-shows-without-punishing-guests</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/ai-daily-briefing-churn-prediction-webhooks</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/setting-up-your-booking-widget-in-5-minutes</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vonzie.studio/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

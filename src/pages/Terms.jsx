@@ -36,7 +36,7 @@ const Terms = () => {
                 </Link>
 
                 <div className="fade-up mb-24 border-b border-primary/10 pb-16">
-                    <h1 className="font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-8">
+                    <h1 className="font-heading font-bold text-fluid-hero text-primary tracking-tight mb-8">
                         Terms and Conditions
                     </h1>
                     <div className="text-textdark/60 space-y-3 font-data text-sm tracking-wide">

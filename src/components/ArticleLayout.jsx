@@ -78,7 +78,7 @@ const ArticleLayout = ({ meta, header, summary, children, cta }) => {
 
                 {/* AEO Executive Summary */}
                 <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
-                    <strong className="text-primary font-bold text-xs tracking-widest uppercase mb-3 block">
+                    <strong className="font-data text-primary font-bold text-xs tracking-widest uppercase mb-3 block">
                         Executive Summary (TL;DR)
                     </strong>
                     <p className="text-textdark/80 text-lg m-0 leading-relaxed">{summary}</p>

@@ -88,7 +88,7 @@ const OfferFeatures = () => {
                             <h3 className={`font-heading font-bold text-3xl mb-2 ${tier.isHighlighted ? 'text-background' : 'text-primary'}`}>
                                 {tier.title}
                             </h3>
-                            <p className={`font-data text-sm tracking-widest uppercase ${tier.isHighlighted ? 'text-accent' : 'text-textdark/50'}`}>
+                            <p className={`font-data text-sm tracking-widest uppercase ${tier.isHighlighted ? 'text-background/60' : 'text-textdark/50'}`}>
                                 {tier.description}
                             </p>
                         </div>
@@ -98,7 +98,7 @@ const OfferFeatures = () => {
                             {tier.features.map((feature, idx) => (
                                 <div key={idx} className="flex items-start gap-4">
                                     <div className="mt-1 shrink-0">
-                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${tier.isHighlighted ? 'bg-accent/20 text-accent' : 'bg-primary/10 text-primary'}`}>
+                                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${tier.isHighlighted ? 'bg-background/20 text-background' : 'bg-primary/10 text-primary'}`}>
                                             <Check size={12} strokeWidth={3} />
                                         </div>
                                     </div>

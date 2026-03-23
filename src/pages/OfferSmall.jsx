@@ -43,7 +43,7 @@ const OfferSmall = () => {
                     ← Back to Offers
                 </Link>
 
-                <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
                     Small Restaurants & Cafes
                 </h1>
                 <p className="fade-up text-xl text-textdark/70 mb-12 max-w-2xl">
@@ -65,7 +65,7 @@ const OfferSmall = () => {
                                 ))}
                             </ul>
                         </div>
-                        <div className="w-full md:w-1/3 bg-background rounded-3xl p-8 border border-primary/10 shrink-0">
+                        <div className="w-full md:w-1/3 bg-background rounded-[2rem] p-8 border border-primary/10 shrink-0">
                             <p className="font-data text-xs text-textdark/50 tracking-widest font-bold mb-2 uppercase">Investment</p>
                             <p className="font-heading text-4xl font-bold text-primary mb-1">€1,000</p>
                             <p className="font-sans text-sm text-textdark/60 mb-6 pb-6 border-b border-primary/10">one-time setup fee</p>

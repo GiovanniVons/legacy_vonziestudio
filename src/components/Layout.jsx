@@ -32,7 +32,7 @@ const Navbar = () => {
                     "pointer-events-auto flex items-center justify-between px-6 py-3 rounded-[2rem]",
                     "transition-all duration-500 ease-out",
                     "bg-transparent border border-transparent",
-                    "[&.nav-scrolled]:bg-[#0a0a0a]/60 [&.nav-scrolled]:backdrop-blur-xl [&.nav-scrolled]:border-[#2a2a2a]"
+                    "[&.nav-scrolled]:bg-void/60 [&.nav-scrolled]:backdrop-blur-xl [&.nav-scrolled]:border-slate"
                 )}
                 style={{ width: 'max-content', minWidth: '320px', maxWidth: '100%' }}
             >
@@ -40,8 +40,8 @@ const Navbar = () => {
                     <img src="/assets/vonzie-logo-white.svg" alt="Vonzie Studio Logo" className="h-5 w-auto" />
                 </Link>
                 <div className="flex items-center gap-6">
-                    <Link to="/offers" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">Offers</Link>
-                    <Link to="/about" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">About</Link>
+                    <Link to="/offers" className="text-sm font-medium text-background/70 hover:text-background transition-colors hidden sm:block">Offers</Link>
+                    <Link to="/about" className="text-sm font-medium text-background/70 hover:text-background transition-colors hidden sm:block">About</Link>
                     <Link to="/contact" className="group relative overflow-hidden bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold transition-magnetic hover:scale-105 active:scale-95 leading-none flex items-center gap-2">
                         <span className="relative z-10 flex items-center gap-1">
                             Contact Us
@@ -56,48 +56,48 @@ const Navbar = () => {
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-[#050505] rounded-t-[4rem] px-6 md:px-12 lg:px-24 pt-32 pb-12 mt-[-4rem] relative z-40 border-t border-border/30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+        <footer className="w-full bg-void rounded-t-[4rem] px-6 md:px-12 lg:px-24 pt-32 pb-12 mt-[-4rem] relative z-40 border-t border-slate/30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
             <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6">
 
                 <div className="lg:col-span-2">
                     <Link to="/" className="mb-8 block hover:opacity-80 transition-opacity">
                         <img src="/assets/vonzie-logo-brand.svg" alt="Vonzie Studio Logo" className="h-10 w-auto" />
                     </Link>
-                    <p className="text-foreground/60 max-w-sm mb-12">
+                    <p className="text-background/60 max-w-sm mb-12">
                         Restaurant websites built for the now and beyond. We run your website, you run your restaurant.
                     </p>
 
-                    <div className="inline-flex items-center gap-3 px-4 py-2 border border-border rounded-full bg-card/30">
+                    <div className="inline-flex items-center gap-3 px-4 py-2 border border-slate rounded-full bg-slate/30">
                         <span className="relative flex h-3 w-3">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-3 w-3 bg-success"></span>
                         </span>
-                        <span className="font-mono text-xs uppercase tracking-widest text-foreground/80">System Operational</span>
+                        <span className="font-data text-xs uppercase tracking-widest text-background/80">System Operational</span>
                     </div>
                 </div>
 
                 <div>
-                    <h4 className="font-sans font-bold text-foreground mb-6 uppercase text-sm tracking-wider">Services</h4>
-                    <ul className="space-y-4 text-foreground/60 text-sm">
-                        <li><Link to="/offers/essential" className="hover:text-primary transition-colors">Cafe & Small Restaurants</Link></li>
-                        <li><Link to="/offers/performance" className="hover:text-primary transition-colors">Performance Venues</Link></li>
-                        <li><Link to="/offers/multi-location" className="hover:text-primary transition-colors">Multi-Location</Link></li>
-                        <li><Link to="/builder" className="hover:text-primary transition-colors text-primary italic font-serif text-lg ml-[-2px]">Start Your Build &rarr;</Link></li>
+                    <h4 className="font-data font-bold text-background mb-6 uppercase text-sm tracking-widest">Services</h4>
+                    <ul className="space-y-4 text-background/60 text-sm">
+                        <li><Link to="/offers/essential" className="hover:text-accent transition-colors">Cafe & Small Restaurants</Link></li>
+                        <li><Link to="/offers/performance" className="hover:text-accent transition-colors">Performance Venues</Link></li>
+                        <li><Link to="/offers/multi-location" className="hover:text-accent transition-colors">Multi-Location</Link></li>
+                        <li><Link to="/builder" className="hover:text-accent transition-colors text-accent italic font-drama text-lg">Start Your Build &rarr;</Link></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 className="font-sans font-bold text-foreground mb-6 uppercase text-sm tracking-wider">Company</h4>
-                    <ul className="space-y-4 text-foreground/60 text-sm">
-                        <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
-                        <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-                        <li><Link to="/search" className="hover:text-primary transition-colors">Search</Link></li>
+                    <h4 className="font-data font-bold text-background mb-6 uppercase text-sm tracking-widest">Company</h4>
+                    <ul className="space-y-4 text-background/60 text-sm">
+                        <li><Link to="/about" className="hover:text-accent transition-colors">About</Link></li>
+                        <li><Link to="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
+                        <li><Link to="/search" className="hover:text-accent transition-colors">Search</Link></li>
                     </ul>
                 </div>
 
             </div>
 
-            <div className="max-w-[1400px] mx-auto mt-32 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between text-xs text-foreground/40 font-mono">
+            <div className="max-w-[1400px] mx-auto mt-32 pt-8 border-t border-slate flex flex-col md:flex-row items-center justify-between text-xs text-background/50 font-data">
                 <p>© {new Date().getFullYear()} Vonzie Studio. All rights reserved.</p>
                 <p className="mt-4 md:mt-0">Designed & Engineered in Europe</p>
             </div>
@@ -107,7 +107,7 @@ const Footer = () => {
 
 export default function Layout() {
     return (
-        <div className="relative w-full bg-background selection:bg-primary selection:text-foreground">
+        <div className="relative w-full bg-background selection:bg-primary selection:text-background">
             <Navbar />
             <main className="min-h-screen">
                 <Outlet />

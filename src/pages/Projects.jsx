@@ -95,7 +95,7 @@ const Projects = () => {
                     <span className="fade-up inline-block text-sm text-accent font-data tracking-widest uppercase mb-4">
                         Case Studies
                     </span>
-                    <h1 className="fade-up font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-6">
+                    <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
                         Featured Projects
                     </h1>
                     <p className="fade-up text-xl text-textdark/70 max-w-2xl">
@@ -103,12 +103,19 @@ const Projects = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {projects.map((project, index) => (
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    {projects.map((project, index) => {
+                        // Masonry pattern: 8+4, 6+6, full-width
+                        const spanClass = index === 0 ? 'md:col-span-8'
+                            : index === 1 ? 'md:col-span-4'
+                            : index === 2 ? 'md:col-span-6'
+                            : index === 3 ? 'md:col-span-6'
+                            : 'md:col-span-8 md:col-start-3';
+                        return (
                         <Link
                             key={project.id}
                             to={`/projects/${project.id}`}
-                            className={`project-card group flex flex-col h-full relative overflow-hidden rounded-[3rem] bg-background border border-primary/20 shadow-sm transition-colors duration-300 hover:shadow-2xl hover:border-accent/40 ${index === 0 ? 'md:col-span-2' : ''}`}
+                            className={`project-card group flex flex-col h-full relative overflow-hidden rounded-[3rem] bg-background border border-primary/20 shadow-sm transition-colors duration-300 hover:shadow-2xl hover:border-accent/40 ${spanClass}`}
                         >
                             <div className="relative w-full shrink-0 overflow-hidden aspect-video">
                                 <div className="absolute inset-0 bg-primary/20 z-20 group-hover:bg-transparent transition-colors duration-500" />
@@ -120,6 +127,7 @@ const Projects = () => {
                                     loading={index === 0 ? "eager" : "lazy"}
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-10"
+                                    style={{ filter: 'saturate(0.92) contrast(1.02) brightness(1.01)' }}
                                 />
                             </div>
 
@@ -147,7 +155,8 @@ const Projects = () => {
                                 </div>
                             </div>
                         </Link>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </div>

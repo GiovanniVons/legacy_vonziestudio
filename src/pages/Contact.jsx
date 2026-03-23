@@ -192,7 +192,7 @@ const Contact = ({ standalone }) => {
                         <div className="absolute -top-12 -right-12 w-40 h-40 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.1),transparent_70%)] rounded-full blur-xl pointer-events-none" />
 
                         <h1 className="contact-elem font-heading font-bold text-3xl md:text-4xl text-primary tracking-tight mb-4">
-                            Almost there — let's set up your project.
+                            Almost there. Let's set up your project.
                         </h1>
 
                         {/* Pre-selected tier summary */}
@@ -244,27 +244,27 @@ const Contact = ({ standalone }) => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="flex flex-col gap-2">
-                                    <label className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
-                                    <input name="Restaurant Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
+                                    <label htmlFor="sa-restaurant" className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
+                                    <input id="sa-restaurant" name="Restaurant Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
                                 </div>
                                 <div className="flex flex-col gap-2">
-                                    <label className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
-                                    <input name="Contact Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
+                                    <label htmlFor="sa-name" className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
+                                    <input id="sa-name" name="Contact Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
                                 </div>
                             </div>
 
                             <div className="flex flex-col gap-2">
-                                <label className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
-                                <input name="Email" required type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
+                                <label htmlFor="sa-email" className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
+                                <input id="sa-email" name="Email" required type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
                             </div>
 
                             <div className="flex flex-col gap-2">
-                                <label className="font-data text-xs font-bold text-primary tracking-wider">ANYTHING ELSE?</label>
-                                <textarea name="Project Details" rows="3" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full resize-none" placeholder="Anything else we should know? (optional)"></textarea>
+                                <label htmlFor="sa-details" className="font-data text-xs font-bold text-primary tracking-wider">ANYTHING ELSE?</label>
+                                <textarea id="sa-details" name="Project Details" rows="3" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full resize-none" placeholder="Anything else we should know? (optional)"></textarea>
                             </div>
 
                             {/* Bot Protection */}
-                            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} aria-hidden="true" />
 
                             <button disabled={isSubmitting} type="submit" className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 mt-2 hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed">
                                 <span className="relative z-10 flex items-center gap-2">
@@ -281,16 +281,16 @@ const Contact = ({ standalone }) => {
 
     // --- DEFAULT LAYOUT (organic traffic, inside Layout wrapper) ---
     return (
-        <div ref={containerRef} className="pt-32 pb-40 px-6 max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24 min-h-[85vh] items-center">
+        <div ref={containerRef} className="pt-32 pb-40 px-6 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 min-h-[85vh] items-center">
             <SEO
                 title="Contact | Vonzie Studio"
                 description="Ready to get started on your restaurant's new website? Get in touch with Vonzie Studio."
             />
 
             {/* Information Side */}
-            <div className="w-full md:w-5/12">
-                <h1 className="contact-elem font-heading font-bold text-5xl md:text-7xl text-primary tracking-tight mb-8">
-                    Almost there — let's set up your project.
+            <div className="md:col-span-5">
+                <h1 className="contact-elem font-heading font-bold text-fluid-hero text-primary tracking-tight leading-[1.1] mb-8">
+                    Almost there. Let's set up your project.
                 </h1>
                 <p className="contact-elem font-sans text-lg text-textdark/70 mb-12 max-w-md">
                     Fill in your details below and we'll take it from here.
@@ -333,12 +333,12 @@ const Contact = ({ standalone }) => {
             </div>
 
             {/* Form Side */}
-            <div className="contact-elem w-full md:w-7/12 bg-white/60 border border-primary/10 rounded-[3rem] p-8 md:p-12 shadow-sm backdrop-blur-sm relative overflow-hidden">
+            <div className="contact-elem md:col-span-6 md:col-start-7 bg-white/60 border border-primary/10 rounded-[3rem] p-8 md:p-12 shadow-sm backdrop-blur-sm relative overflow-hidden">
                 <div className="absolute -top-12 -right-12 w-40 h-40 bg-[radial-gradient(circle_at_center,rgba(204,88,51,0.1),transparent_70%)] rounded-full blur-xl pointer-events-none" />
 
                 <form className="relative z-10 flex flex-col gap-6" onSubmit={handleSubmit}>
 
-                    {/* Tier Selection — show selector when no tier from URL, show summary when pre-selected */}
+                    {/* Tier Selection -- show selector when no tier from URL, show summary when pre-selected */}
                     {cameFromAssessment && selectedTier && tierLabels[selectedTier] ? (
                         <div className="flex flex-col gap-3 mb-2 pb-6 border-b border-primary/10">
                             <label className="font-data text-xs font-bold text-primary tracking-wider flex items-center gap-2">
@@ -442,25 +442,26 @@ const Contact = ({ standalone }) => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="flex flex-col gap-2">
-                            <label className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
-                            <input name="Restaurant Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
+                            <label htmlFor="contact-restaurant" className="font-data text-xs font-bold text-primary tracking-wider">RESTAURANT NAME</label>
+                            <input id="contact-restaurant" name="Restaurant Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="e.g. The French Laundry" />
                         </div>
                         <div className="flex flex-col gap-2">
-                            <label className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
-                            <input name="Contact Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
+                            <label htmlFor="contact-name" className="font-data text-xs font-bold text-primary tracking-wider">YOUR NAME</label>
+                            <input id="contact-name" name="Contact Name" required type="text" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="John Doe" />
                         </div>
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
-                        <input name="Email" required type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
+                        <label htmlFor="contact-email" className="font-data text-xs font-bold text-primary tracking-wider">EMAIL ADDRESS</label>
+                        <input id="contact-email" name="Email" required type="email" className="bg-background/50 border border-primary/20 rounded-xl px-4 py-3 font-sans text-sm focus:outline-none focus:border-accent transition-colors w-full" placeholder="john@restaurant.com" />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label className="font-data text-xs font-bold text-primary tracking-wider">
+                        <label htmlFor="contact-details" className="font-data text-xs font-bold text-primary tracking-wider">
                             {cameFromAssessment ? 'ANYTHING ELSE?' : 'PROJECT SUMMARY'}
                         </label>
                         <textarea
+                            id="contact-details"
                             name="Project Details"
                             required={!cameFromAssessment}
                             rows={cameFromAssessment ? 3 : 4}
@@ -471,7 +472,7 @@ const Contact = ({ standalone }) => {
 
                     {/* Project Scope Estimate Block */}
                     {(selectedTier) && (
-                        <div className="mt-4 p-6 bg-primary/5 border border-primary/10 rounded-2xl relative overflow-hidden">
+                        <div className="mt-4 p-6 bg-primary/5 border border-primary/10 rounded-xl relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-xl -mr-10 -mt-10 pointer-events-none" />
 
                             <div className="flex items-center gap-2 mb-4">
@@ -481,22 +482,22 @@ const Contact = ({ standalone }) => {
 
                             <div className="grid grid-cols-2 gap-4 mb-4 pb-4 border-b border-primary/10">
                                 <div>
-                                    <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Package</p>
+                                    <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Package</p>
                                     <p className="font-sans font-bold text-sm text-primary">{estimate.pageCount}</p>
                                 </div>
                                 {selectedTier === 'enterprise' ? (
                                     <div className="col-span-1">
-                                        <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
+                                        <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
                                         <p className="font-heading font-bold text-xl text-primary">€{estimate.oneTimeFee.toLocaleString()}+</p>
                                     </div>
                                 ) : (
                                     <>
                                         <div>
-                                            <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Estimated Setup</p>
                                             <p className="font-heading font-bold text-xl text-primary">€{estimate.oneTimeFee.toLocaleString()}</p>
                                         </div>
                                         <div>
-                                            <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mt-4 mb-1">Monthly Retainer</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mt-4 mb-1">Monthly Retainer</p>
                                             <p className="font-heading font-bold text-lg text-primary">€{estimate.monthlyFee.toLocaleString()}<span className="text-sm font-normal text-primary/60">/mo</span></p>
                                         </div>
                                     </>
@@ -510,7 +511,7 @@ const Contact = ({ standalone }) => {
                     )}
 
                     {/* Bot Protection */}
-                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} aria-hidden="true" />
 
                     <button disabled={isSubmitting} type="submit" className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 mt-4 hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed">
                         <span className="relative z-10 flex items-center gap-2">

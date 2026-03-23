@@ -140,7 +140,7 @@ const MachineryBlueprint = () => {
                 {/* The Context */}
                 <div
                     ref={contextRef}
-                    className="mb-16 p-8 rounded-2xl border"
+                    className="mb-16 p-8 rounded-xl border"
                     style={{ backgroundColor: '#171717', borderColor: '#262626' }}
                 >
                     <h2 className="text-xl font-heading font-bold mb-4 flex items-center gap-3">
@@ -161,7 +161,7 @@ const MachineryBlueprint = () => {
                         <div
                             key={pillar.num}
                             ref={el => pillarsRef.current[idx] = el}
-                            className="p-8 rounded-2xl border relative overflow-hidden group transition-colors hover:border-[rgba(204,88,51,0.5)]"
+                            className="p-8 rounded-xl border relative overflow-hidden group transition-colors hover:border-[rgba(204,88,51,0.5)]"
                             style={{
                                 backgroundColor: '#0a0a0a',
                                 borderColor: '#262626'
@@ -235,7 +235,7 @@ const MachineryBlueprint = () => {
 
             {/* Footer */}
             <footer className="text-center text-sm text-gray-600 pb-8 pt-12 relative z-10 font-data">
-                &copy; 2026 Vonzie Studio. Rotterdam, Netherlands.<br />
+                &copy; 2026 Vonzie Studio. The Netherlands.<br />
                 Giovanni Vons. Designer, Developer, Ex-Chef.
             </footer>
         </div>

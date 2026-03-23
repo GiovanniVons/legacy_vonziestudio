@@ -24,7 +24,7 @@ const Success = ({ standalone }) => {
                 return {
                     tag: "REQUEST RECEIVED",
                     title: "You're all set!",
-                    message: "We've received your project details. Check your inbox — you'll get a confirmation email with next steps within 24 hours.",
+                    message: "We've received your project details. Check your inbox for a confirmation email with next steps within 24 hours.",
                     closing: "We're excited to build your restaurant's new website.",
                     themeColor: "text-accent"
                 };
@@ -126,7 +126,7 @@ const Success = ({ standalone }) => {
 
                         {/* Request Summary */}
                         {(tier || addons.length > 0) && (
-                            <div className="success-elem w-full bg-primary/5 border border-primary/10 rounded-2xl p-6 text-left mb-12 relative overflow-hidden">
+                            <div className="success-elem w-full bg-primary/5 border border-primary/10 rounded-xl p-6 text-left mb-12 relative overflow-hidden">
                                 <div className="flex items-center gap-2 mb-6 border-b border-primary/10 pb-4">
                                     <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                                     <h4 className="font-data text-xs font-bold text-primary tracking-wider uppercase">Your Request</h4>
@@ -135,14 +135,14 @@ const Success = ({ standalone }) => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8">
                                     {tier && (
                                         <div>
-                                            <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Package</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Package</p>
                                             <p className="font-sans font-bold text-sm text-primary uppercase">{tier}</p>
                                         </div>
                                     )}
 
                                     {addons.length > 0 && (
                                         <div>
-                                            <p className="font-sans text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Add-ons</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Add-ons</p>
                                             <ul className="space-y-1">
                                                 {addons.map((addon, index) => (
                                                     <li key={index} className="font-sans font-bold text-sm text-primary flex items-start gap-2">

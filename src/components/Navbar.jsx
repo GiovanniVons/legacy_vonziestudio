@@ -91,7 +91,7 @@ const Navbar = () => {
                     <Link to="/builder" className={`
                         hidden md:block magnetic-button px-6 py-2.5 rounded-[2rem] font-sans font-medium text-sm transition-colors duration-300
                         ${isScrolled
-                            ? 'bg-accent text-background hover:bg-accent/90'
+                            ? 'bg-accent text-background hover:bg-[#B84E2D]'
                             : 'bg-background text-textdark hover:bg-background/90'
                         }
                     `}>
@@ -149,7 +149,7 @@ const Navbar = () => {
                 </div>
 
                 <div className="mobile-link w-full z-10 pt-6 mt-4 shrink-0 relative">
-                    <Link to="/builder" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-2xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
+                    <Link to="/builder" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
                         <span className="font-sans font-medium text-[15px]">Project Builder</span>
                         <span className="font-sans font-medium text-lg group-hover:translate-x-1 transition-transform">→</span>
                     </Link>

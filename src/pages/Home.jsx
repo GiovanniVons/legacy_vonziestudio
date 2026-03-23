@@ -36,8 +36,7 @@ const Home = () => {
             <Features />
             <Philosophy />
 
-            <div className="h-32 bg-background w-full" />
-            <div className="relative z-10 bg-background border-t-0 -mt-10 pt-10 rounded-t-[4rem]">
+            <div className="relative z-10 bg-background -mt-16 pt-16 rounded-t-[4rem] shadow-[0_-20px_40px_rgba(0,0,0,0.15)]">
                 <Protocol />
                 <HomeCaseStudies />
                 <Pricing />
