@@ -42,6 +42,9 @@ const MachineryBlueprint = lazy(() => import('./pages/blueprints/MachineryBluepr
 // Marketing Landing Pages (standalone, no main layout)
 const Tier1LandingNL = lazy(() => import('./pages/marketing/Tier1LandingNL'));
 
+// Client Proposals (standalone, noindex)
+const ProposalLeThe = lazy(() => import('./pages/proposals/ProposalLeThe'));
+
 // Google Ads Landing Pages (standalone, no main nav/footer)
 const Tier1AdsEN = lazy(() => import('./pages/ads/Tier1AdsEN'));
 const RestaurantAssessmentAds = lazy(() => import('./pages/RestaurantAssessment'));
@@ -74,6 +77,9 @@ function App() {
 
                     {/* Marketing Landing Pages - standalone, no main nav/footer */}
                     <Route path="/marketing/restaurant-website" element={<Tier1LandingNL />} />
+
+                    {/* Client Proposals - standalone, noindex */}
+                    <Route path="/client/proposal/le-the" element={<ProposalLeThe />} />
 
                     {/* Google Ads Landing Pages - standalone, no main nav/footer */}
                     <Route path="/ads/restaurant-website" element={<Tier1AdsEN />} />
