@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { Helmet } from 'react-helmet-async';
 import { Target, Zap, TrendingUp } from 'lucide-react';
@@ -113,6 +114,17 @@ const About = () => {
                         Now combining these skillsets to build websites exclusively for the restaurant industry in the era of AI, with AI.
                     </p>
                 </div>
+            </div>
+
+            {/* Credentials */}
+            <div className="about-reveal mb-32 flex items-center gap-4 border border-primary/10 rounded-[2rem] px-8 py-6 bg-primary/[0.02]">
+                <Link to="/webflow" className="flex items-center gap-4 group">
+                    <img src="/assets/certified_partner_badge_blue.svg" alt="Webflow Certified Expert" className="h-10 w-auto opacity-80 group-hover:opacity-100 transition-opacity" />
+                    <div>
+                        <p className="font-heading font-bold text-primary text-sm group-hover:text-accent transition-colors">Webflow Certified Expert Developer</p>
+                        <p className="font-data text-xs text-textdark/40 tracking-widest uppercase">Official Certification</p>
+                    </div>
+                </Link>
             </div>
 
             {/* Value Proposition Grid */}

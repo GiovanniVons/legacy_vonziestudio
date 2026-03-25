@@ -43,9 +43,14 @@ const OfferPerformance = () => {
                 <h1 className="fade-up font-heading font-bold text-fluid-hero text-background tracking-tight mb-6">
                     Performance Tier
                 </h1>
-                <p className="fade-up text-xl text-background/70 mb-12 max-w-2xl">
+                <p className="fade-up text-xl text-background/70 mb-8 max-w-2xl">
                     For restaurants ready to grow. Deeply customized design, real performance data, and continuous optimization to maximize your online revenue.
                 </p>
+
+                <Link to="/webflow" className="fade-up flex items-center gap-3 mb-12 group">
+                    <img src="/assets/certified_partner_badge_blue.svg" alt="Webflow Certified Expert" className="h-8 w-auto opacity-80 group-hover:opacity-100 transition-opacity" />
+                    <span className="font-data text-xs text-background/50 group-hover:text-accent tracking-widest uppercase transition-colors">Built by Webflow Certified Experts</span>
+                </Link>
 
                 <div className="fade-up bg-background/5 border border-white/10 rounded-[3rem] p-8 md:p-12 shadow-2xl relative overflow-hidden mb-16">
                     <div className="flex flex-col md:flex-row gap-12 items-start justify-between">

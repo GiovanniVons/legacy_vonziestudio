@@ -13,10 +13,15 @@ const Hero = () => {
         const ctx = gsap.context(() => {
             if (!textRef1.current || !textRef2.current || !btnRef.current) return;
 
+            // Set initial state so elements are hidden before timeline starts (prevents flash)
+            gsap.set(textRef1.current, { y: 30, opacity: 0 });
+            gsap.set(textRef2.current, { y: 40, opacity: 0 });
+            gsap.set(btnRef.current, { y: 24, opacity: 0 });
+
             const tl = gsap.timeline({ delay: 0.2 });
-            tl.from(textRef1.current, { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' })
-              .from(textRef2.current, { y: 40, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.4')
-              .from(btnRef.current, { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.3');
+            tl.to(textRef1.current, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' })
+              .to(textRef2.current, { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.4')
+              .to(btnRef.current, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out' }, '-=0.3');
 
             // Scroll zoom-out effect on hero background
             if (bgRef.current) {
@@ -60,19 +65,19 @@ const Hero = () => {
                     <h1 className="text-background flex flex-col gap-2">
                         <span
                             ref={textRef1}
-                            className="font-heading font-bold text-2xl md:text-3xl lg:text-4xl tracking-tight"
+                            className="font-heading font-bold text-2xl md:text-3xl lg:text-4xl tracking-tight opacity-0"
                         >
                             Your website is the
                         </span>
                         <span
                             ref={textRef2}
-                            className="font-drama italic text-fluid-display leading-[0.85] md:leading-[0.75] pr-4"
+                            className="font-drama italic text-fluid-display leading-[0.85] md:leading-[0.75] pr-4 opacity-0"
                         >
                             Instrument to more guests.
                         </span>
                     </h1>
 
-                    <div ref={btnRef} className="mt-12 inline-block lg:ml-8">
+                    <div ref={btnRef} className="mt-12 inline-block lg:ml-8 opacity-0">
                         <Link to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
                             <span className="relative z-10">Start your project</span>
                             <span className="hover-bg bg-white/20"></span>

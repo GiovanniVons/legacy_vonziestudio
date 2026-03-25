@@ -31,6 +31,7 @@ const dynamicRoutes = [
     '/insights/systematic-speed',
     '/insights/website-clarity',
     '/insights/webflow-performance-architecture',
+    '/webflow',
     '/machinery-blueprint',
     '/marketing/restaurant-website',
     // Remesa Build Journal

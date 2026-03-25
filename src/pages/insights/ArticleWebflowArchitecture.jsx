@@ -23,8 +23,8 @@ const ArticleWebflowArchitecture = () => (
         cta={{
             heading: 'Scale Your Content Velocity',
             description: "Stop fighting with legacy CMS platforms. Align your engineering and marketing workflows with our bespoke Webflow architecture.",
-            buttonText: 'Discuss Infrastructure',
-            buttonTo: '/contact',
+            buttonText: 'Explore Our Webflow Expertise',
+            buttonTo: '/webflow',
         }}
     >
         <h2>The Developer-Marketing Synthesis</h2>

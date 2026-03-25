@@ -70,13 +70,17 @@ const Pricing = () => {
                         <p className="font-sans text-background/60 text-sm mb-4">
                             Growth-focused restaurants wanting highly customized design and deep data analytics.
                         </p>
-                        <ul className="font-sans text-xs text-background/50 space-y-1.5 mb-6">
+                        <ul className="font-sans text-xs text-background/50 space-y-1.5 mb-4">
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Everything in Tier 1</li>
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Custom UX/UI design</li>
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />ReMesa Growth Suite</li>
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Advanced analytics & heatmaps</li>
                             <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent shrink-0" />Quarterly optimization rounds</li>
                         </ul>
+                        <Link to="/webflow" className="flex items-center gap-2 mb-6 group">
+                            <img src="/assets/certified_partner_badge_blue.svg" alt="" className="h-5 w-auto opacity-60 group-hover:opacity-90 transition-opacity" />
+                            <span className="font-data text-[10px] text-background/40 group-hover:text-accent tracking-widest uppercase transition-colors">Webflow Certified</span>
+                        </Link>
                         <div className="mb-8 mt-auto">
                             <p className="font-heading text-5xl font-bold flex items-baseline gap-1 text-background">
                                 €2,500 <span className="text-xl font-normal text-background/50 font-sans tracking-tight">setup</span>

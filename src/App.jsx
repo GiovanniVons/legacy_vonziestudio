@@ -33,6 +33,7 @@ const ArticleTierTwoValue = lazy(() => import('./pages/insights/ArticleTierTwoVa
 const ArticleSystematicSpeed = lazy(() => import('./pages/insights/ArticleSystematicSpeed'));
 const ArticleWebsiteClarity = lazy(() => import('./pages/insights/ArticleWebsiteClarity'));
 const ArticleWebflowArchitecture = lazy(() => import('./pages/insights/ArticleWebflowArchitecture'));
+const WebflowPage = lazy(() => import('./pages/Webflow'));
 const Success = lazy(() => import('./pages/Success'));
 const JournalRemesaArticle = lazy(() => import('./pages/journal/JournalRemesaArticle'));
 
@@ -101,6 +102,7 @@ function App() {
                         <Route path="/projects/olympiana-creamery" element={<ProjectOlympiana />} />
                         <Route path="/projects/china-star-group" element={<ProjectChinaStarGroup />} />
                         <Route path="/contact" element={<Contact />} />
+                        <Route path="/webflow" element={<WebflowPage />} />
                         <Route path="/audit" element={<Audit />} />
                         <Route path="/builder" element={<ProjectBuilder />} />
                         <Route path="/assessment" element={<RestaurantAssessment />} />

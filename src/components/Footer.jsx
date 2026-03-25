@@ -33,6 +33,7 @@ const Footer = () => {
                         <Link to="/" className="text-background/60 hover:text-background transition-colors block">Home</Link>
                         <Link to="/about" className="text-background/60 hover:text-background transition-colors block">About</Link>
                         <Link to="/offers" className="text-background/60 hover:text-background transition-colors block">Offers</Link>
+                        <Link to="/webflow" className="text-background/60 hover:text-background transition-colors block">Webflow</Link>
                         <Link to="/contact" className="text-background/60 hover:text-background transition-colors block">Contact</Link>
                     </div>
                     <div className="flex flex-col gap-4">
