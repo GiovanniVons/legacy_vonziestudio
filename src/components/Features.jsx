@@ -1,22 +1,21 @@
 import React, { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLang } from '../context/LanguageContext';
+import { features } from '../data/copy/home';
 
 // Diagnostic Shuffler Component
 const DiagnosticShuffler = () => {
-    const [cards, setCards] = useState([
-        { id: 1, label: 'Intake form', desc: 'Capture requirements' },
-        { id: 2, label: 'Scope definition', desc: 'Outline deliverables' },
-        { id: 3, label: 'Auto-proposal', desc: 'Secure agreement' },
-    ]);
+    const { t } = useLang();
+    const [order, setOrder] = useState([0, 1, 2]);
 
     useEffect(() => {
         const interval = setInterval(() => {
-            setCards((prev) => {
-                const newCards = [...prev];
-                const last = newCards.pop();
-                newCards.unshift(last);
-                return newCards;
+            setOrder((prev) => {
+                const newOrder = [...prev];
+                const last = newOrder.pop();
+                newOrder.unshift(last);
+                return newOrder;
             });
         }, 3000);
         return () => clearInterval(interval);
@@ -24,25 +23,24 @@ const DiagnosticShuffler = () => {
 
     return (
         <div className="h-48 relative flex items-center justify-center mb-6 mt-4 perspective-[1000px]">
-            {cards.map((card, index) => {
-                const isFront = index === 0;
-                const isMiddle = index === 1;
+            {order.map((cardIndex, position) => {
+                const card = features.diagnosticCards[cardIndex];
 
                 return (
                     <div
-                        key={card.id}
+                        key={cardIndex}
                         className="absolute w-full max-w-[240px] bg-background border border-primary/20 rounded-xl p-4 shadow-xl flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                         style={{
-                            transform: `translateY(${index * 12}px) scale(${1 - index * 0.05})`,
-                            zIndex: 10 - index,
-                            opacity: 1 - index * 0.3,
+                            transform: `translateY(${position * 12}px) scale(${1 - position * 0.05})`,
+                            zIndex: 10 - position,
+                            opacity: 1 - position * 0.3,
                         }}
                     >
                         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                             <div className="w-3 h-3 rounded-full bg-accent" />
                         </div>
-                        <p className="font-data text-xs text-primary font-bold mb-1">{card.label}</p>
-                        <p className="font-sans text-[10px] text-textdark/50">{card.desc}</p>
+                        <p className="font-data text-xs text-primary font-bold mb-1">{t(card.label)}</p>
+                        <p className="font-sans text-[10px] text-textdark/50">{t(card.desc)}</p>
                     </div>
                 );
             })}
@@ -52,15 +50,10 @@ const DiagnosticShuffler = () => {
 
 // Telemetry Typewriter Component
 const TelemetryTypewriter = () => {
+    const { t } = useLang();
     const [text, setText] = useState('');
     const [cursorVisible, setCursorVisible] = useState(true);
-    const messages = [
-        "Initializing Restaurant Build...",
-        "Compiling Menu components...",
-        "Optimizing Reservation Module...",
-        "Deploying to production...",
-        "Build complete. Elapsed: 1 week."
-    ];
+    const messages = features.telemetryMessages.map(m => t(m));
 
     useEffect(() => {
         let currentMsgIdx = 0;
@@ -97,13 +90,13 @@ const TelemetryTypewriter = () => {
             clearTimeout(typingTimeout);
             clearInterval(cursorInterval);
         };
-    }, []);
+    }, [messages]);
 
     return (
         <div className="h-48 bg-textdark rounded-xl p-4 mb-6 relative overflow-hidden flex flex-col justify-end">
             <div className="absolute top-4 left-4 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span className="font-data text-[10px] text-accent font-bold tracking-widest uppercase">Live Feed</span>
+                <span className="font-data text-[10px] text-accent font-bold tracking-widest uppercase">{t(features.liveFeed)}</span>
             </div>
             <p className="font-data text-sm text-background mt-8 leading-tight">
                 <span className="text-primary/60 mr-2">$</span>
@@ -116,6 +109,7 @@ const TelemetryTypewriter = () => {
 
 // Reactor Core Visualizer Component
 const ReactorCoreVisualizer = () => {
+    const { t } = useLang();
     const coreRef = useRef(null);
     const ring1Ref = useRef(null);
     const ring2Ref = useRef(null);
@@ -148,7 +142,7 @@ const ReactorCoreVisualizer = () => {
         <div className="h-48 relative mb-6 flex items-center justify-center overflow-hidden">
             <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-background border border-primary/10 px-2 py-1 xl:px-3 xl:py-1.5 rounded-full shadow-sm z-20">
                 <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-accent animate-pulse" />
-                <span className="font-data text-[8px] md:text-[10px] tracking-widest text-primary uppercase font-bold">110% Overclocked</span>
+                <span className="font-data text-[8px] md:text-[10px] tracking-widest text-primary uppercase font-bold">{t(features.overclocked)}</span>
             </div>
 
             {/* Reactor Core */}
@@ -186,6 +180,7 @@ const ReactorCoreVisualizer = () => {
 };
 
 const Features = () => {
+    const { t } = useLang();
     const sectionRef = useRef(null);
 
     useEffect(() => {
@@ -207,10 +202,10 @@ const Features = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="features-heading mb-20 md:text-center md:mx-auto md:flex md:flex-col md:items-center">
                     <h2 className="font-heading font-bold text-fluid-section text-primary tracking-tight leading-[1.1] mb-4 md:max-w-3xl">
-                        The era of faster and better without compromise has arrived.
+                        {t(features.heading)}
                     </h2>
                     <p className="font-data text-textdark/60 max-w-xl leading-relaxed md:max-w-2xl">
-                        7 Years of web design experience refined into a process that delivers in days, not months.
+                        {t(features.subheading)}
                     </p>
                 </div>
 
@@ -218,27 +213,27 @@ const Features = () => {
                     {/* Card 1 */}
                     <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <DiagnosticShuffler />
-                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Minutes, not months</h3>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">{t(features.card1Title)}</h3>
                         <p className="font-sans text-sm text-textdark/70">
-                            Project request in minutes. We bypass the bloated agency red tape to capture requirements instantly and efficiently.
+                            {t(features.card1Desc)}
                         </p>
                     </div>
 
                     {/* Card 2 */}
                     <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <TelemetryTypewriter />
-                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Built in 1 week</h3>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">{t(features.card2Title)}</h3>
                         <p className="font-sans text-sm text-textdark/70">
-                            Website built within a week. Our monitoring system tracks the build process, accelerating your go-to-market.
+                            {t(features.card2Desc)}
                         </p>
                     </div>
 
                     {/* Card 3 */}
                     <div className="features-card bg-white/50 backdrop-blur-sm border border-primary/10 rounded-[2rem] p-8 shadow-sm flex flex-col justify-end group hover:border-accent/40 transition-colors duration-500">
                         <ReactorCoreVisualizer />
-                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">Harder. Better.</h3>
+                        <h3 className="font-heading font-bold text-2xl text-primary mb-2">{t(features.card3Title)}</h3>
                         <p className="font-sans text-sm text-textdark/70">
-                            Faster, stronger is what we do. Our automated protocol schedulers optimize every interaction to maximize conversions.
+                            {t(features.card3Desc)}
                         </p>
                     </div>
                 </div>

@@ -9,8 +9,10 @@
   <meta name="theme-color" content="#fbf7ec" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" type="image/jpeg" href="/assets/vonzie-home-hero.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="preload" as="image" type="image/webp" href="/assets/vonzie-home-hero.webp" fetchpriority="high" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
 
   <meta name="description"
     content="Vonzie Studio is a specialized web design agency that builds high-conversion digital architecture exclusively for restaurants, cafes, and hospitality groups." />
@@ -70,16 +72,16 @@
   })(window,document,'script','dataLayer','GTM-KR4H6FSM');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Vonzie Nexus Cookie Consent (excluded on /ads/* landing pages) -->
+  <!-- Vonzie Nexus Cookie Consent (deferred until after page load, excluded on /ads/* pages) -->
   <script>
-    (function() {
+    window.addEventListener('load', function() {
       if (!window.location.pathname.startsWith('/ads/')) {
         var s = document.createElement('script');
         s.src = 'https://atshvftlpuvtnredbjgc.supabase.co/functions/v1/widget?p=20ef2bf3-0f47-45e7-bd8a-41a2cdef9ed1';
         s.async = true;
         document.head.appendChild(s);
       }
-    })();
+    });
   </script>
   <!-- End Vonzie Nexus -->
 </head>

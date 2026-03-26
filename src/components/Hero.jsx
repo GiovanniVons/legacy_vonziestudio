@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
+import { useLang } from '../context/LanguageContext';
+import { hero } from '../data/copy/home';
 
 const Hero = () => {
+    const { t } = useLang();
     const containerRef = useRef(null);
     const bgRef = useRef(null);
     const textRef1 = useRef(null);
@@ -44,16 +47,19 @@ const Hero = () => {
     return (
         <section ref={containerRef} className="relative w-full h-[100dvh] overflow-hidden flex items-end">
             {/* Background Image - Dark Forest / Laboratory vibe */}
-            <img
-                ref={bgRef}
-                src="/assets/vonzie-home-hero.jpg"
-                alt="Premium restaurant interior"
-                fetchpriority="high"
-                decoding="sync"
-                width="1920"
-                height="1072"
-                className="absolute inset-0 z-0 h-full w-full object-cover object-center scale-105"
-            />
+            <picture>
+                <source srcSet="/assets/vonzie-home-hero.webp" type="image/webp" />
+                <img
+                    ref={bgRef}
+                    src="/assets/vonzie-home-hero.jpg"
+                    alt={t(hero.heroAlt)}
+                    fetchpriority="high"
+                    decoding="async"
+                    width="1920"
+                    height="1072"
+                    className="absolute inset-0 z-0 h-full w-full object-cover object-center scale-105"
+                />
+            </picture>
 
             {/* Heavy primary-to-black gradient overlay */}
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-textdark via-primary/80 to-transparent mix-blend-multiply" />
@@ -67,23 +73,23 @@ const Hero = () => {
                             ref={textRef1}
                             className="font-heading font-bold text-2xl md:text-3xl lg:text-4xl tracking-tight opacity-0"
                         >
-                            Your website is the
+                            {t(hero.headlinePart1)}
                         </span>
                         <span
                             ref={textRef2}
                             className="font-drama italic text-fluid-display leading-[0.85] md:leading-[0.75] pr-4 opacity-0"
                         >
-                            Instrument to more guests.
+                            {t(hero.headlinePart2)}
                         </span>
                     </h1>
 
                     <div ref={btnRef} className="mt-12 inline-block lg:ml-8 opacity-0">
-                        <Link to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
-                            <span className="relative z-10">Start your project</span>
+                        <LangLink to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
+                            <span className="relative z-10">{t(hero.cta)}</span>
                             <span className="hover-bg bg-white/20"></span>
-                        </Link>
+                        </LangLink>
                         <p className="mt-6 font-data text-background/60 text-sm max-w-md leading-relaxed">
-                            Vonzie Studio. Building websites exclusively for restaurants.
+                            {t(hero.tagline)}
                         </p>
                     </div>
                 </div>

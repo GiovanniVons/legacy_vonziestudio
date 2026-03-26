@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ParticleNetwork from './ParticleNetwork';
-
-const phrases = [
-    { title: "Results", text: "Measure and iterate" },
-    { title: "Guests", text: "User experience and storytelling" },
-    { title: "Architecture", text: "Strong foundations and scalability" },
-    { title: "Pricing", text: "Extreme value and transparency" }
-];
+import { useLang } from '../context/LanguageContext';
+import { philosophy } from '../data/copy/home';
 
 const TypewriterEffect = () => {
+    const { t } = useLang();
+    const phrases = philosophy.phrases.map(p => ({
+        title: t(p.title),
+        text: t(p.text),
+    }));
+
     const [index, setIndex] = useState(0);
     const [subIndex, setSubIndex] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
@@ -74,6 +75,7 @@ const TypewriterEffect = () => {
 };
 
 const Philosophy = () => {
+    const { t } = useLang();
     const containerRef = useRef(null);
     const bgRef = useRef(null);
     const text1Ref = useRef(null);
@@ -132,9 +134,9 @@ const Philosophy = () => {
                     ref={text1Ref}
                     className="font-sans text-background/60 text-xl md:text-2xl lg:text-3xl mb-16 max-w-4xl leading-relaxed"
                 >
-                    Most agencies focus on:<br aria-hidden="true" className="hidden md:block" />
+                    {t(philosophy.agencyFocus)}<br aria-hidden="true" className="hidden md:block" />
                     <span className="text-background border-b border-primary/30 border-dashed pb-1 md:ml-2">
-                        bloated timelines, generic templates and pricing structures from the middle ages.
+                        {t(philosophy.agencyFocusHighlight)}
                     </span>
                 </p>
 
@@ -143,7 +145,7 @@ const Philosophy = () => {
                     className="flex flex-col items-center justify-center w-full mt-4"
                 >
                     <h2 className="font-heading font-bold text-5xl md:text-7xl lg:text-8xl text-background tracking-tight leading-none text-center">
-                        Our focus:
+                        {t(philosophy.ourFocus)}
                     </h2>
                     <TypewriterEffect />
                 </div>

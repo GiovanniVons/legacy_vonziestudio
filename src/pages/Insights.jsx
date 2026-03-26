@@ -1,23 +1,26 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import SEO from '../components/SEO';
+import LangLink from '../components/LangLink';
+import { useLang } from '../context/LanguageContext';
+import { insightsSeo, insightsSchema, insightsPage } from '../data/copy/misc';
 import { allArticles } from '../data/articles';
 
 const ARTICLES_PER_PAGE = 9;
 
-// Type-level filters (top-level distinction)
-const TYPE_FILTERS = [
-    { key: 'all', label: 'All' },
-    { key: 'architecture-note', label: 'Architecture Notes' },
-    { key: 'build-journal', label: 'Build Journal' }
-];
-
 const Insights = () => {
+    const { t } = useLang();
     const containerRef = useRef(null);
     const [activeType, setActiveType] = useState('all');
     const [visibleCount, setVisibleCount] = useState(ARTICLES_PER_PAGE);
+
+    // Type-level filters (top-level distinction)
+    const TYPE_FILTERS = [
+        { key: 'all', label: t(insightsPage.filterAll) },
+        { key: 'architecture-note', label: t(insightsPage.filterArchitectureNotes) },
+        { key: 'build-journal', label: t(insightsPage.filterBuildJournal) }
+    ];
 
     const filteredArticles = activeType === 'all'
         ? allArticles
@@ -66,28 +69,28 @@ const Insights = () => {
     const schemaData = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Blog",
-        "name": "Vonzie Studio Engineering Insights",
-        "description": "Technical architecture notes, build journals, and digital strategy for modern hospitality.",
+        "name": t(insightsSchema.name),
+        "description": t(insightsSchema.description),
         "url": "https://vonzie.studio/insights"
     });
 
     return (
         <div ref={containerRef} className="pt-32 pb-40 px-6 font-sans min-h-screen">
             <SEO
-                title="Engineering Insights | Vonzie Studio"
-                description="Technical architecture notes, build journals, and digital strategy thought leadership for modern restaurants and hospitality groups."
+                title={t(insightsSeo.title)}
+                description={t(insightsSeo.description)}
                 schema={schemaData}
             />
             <div className="max-w-4xl mx-auto">
                 <div className="mb-16">
                     <span className="fade-up inline-block text-sm text-accent font-data tracking-widest uppercase mb-4 flex items-center gap-2">
-                        <BookOpen size={16} /> Knowledge Base
+                        <BookOpen size={16} /> {t(insightsPage.knowledgeBase)}
                     </span>
                     <h1 className="fade-up font-heading font-bold text-fluid-hero text-primary tracking-tight mb-6">
-                        Architecture Notes
+                        {t(insightsPage.heading)}
                     </h1>
                     <p className="fade-up text-xl text-textdark/70 max-w-2xl">
-                        Technical deep-dives, engineering insights, build journals, and digital strategy specifically published for ambitious hospitality brands overriding the status quo.
+                        {t(insightsPage.subheading)}
                     </p>
                 </div>
 
@@ -117,7 +120,7 @@ const Insights = () => {
                 {/* Article Grid */}
                 <div className="grid grid-cols-1 gap-8">
                     {visibleArticles.map((article, index) => (
-                        <Link
+                        <LangLink
                             key={article.id}
                             to={article.linkTo}
                             className="insight-card group block p-8 md:p-12 rounded-[2.5rem] bg-primary/5 border border-primary/10 transition-[background-color,border-color,box-shadow] duration-300 hover:bg-background hover:border-accent/40 hover:shadow-2xl"
@@ -137,7 +140,7 @@ const Insights = () => {
                                     </span>
                                 </div>
                                 <span className="font-data text-xs text-textdark/50 tracking-widest uppercase">
-                                    {article.readTime} min read
+                                    {article.readTime} {t(insightsPage.minRead)}
                                 </span>
                             </div>
 
@@ -149,9 +152,9 @@ const Insights = () => {
                             </p>
 
                             <div className="flex items-center gap-2 font-data text-sm font-bold tracking-widest uppercase text-primary group-hover:text-accent transition-colors">
-                                Read Article <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                                {t(insightsPage.readArticle)} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                             </div>
-                        </Link>
+                        </LangLink>
                     ))}
                 </div>
 
@@ -162,9 +165,9 @@ const Insights = () => {
                             onClick={() => setVisibleCount(prev => prev + ARTICLES_PER_PAGE)}
                             className="inline-flex items-center gap-3 font-data text-sm font-bold tracking-widest uppercase px-10 py-4 rounded-full border-2 border-primary/20 text-primary hover:border-accent hover:text-accent transition-all duration-300"
                         >
-                            Load More Articles
+                            {t(insightsPage.loadMore)}
                             <span className="text-textdark/40">
-                                ({filteredArticles.length - visibleCount} remaining)
+                                ({filteredArticles.length - visibleCount} {t(insightsPage.remaining)})
                             </span>
                         </button>
                     </div>

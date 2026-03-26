@@ -8,25 +8,106 @@
   targetPort = 5173
   port = 8888
 
-# Offer URL redirects (old paths, site was live with these)
+# Legacy offer URL redirects (old paths, site was live with these)
 [[redirects]]
   from = "/our-offers/small-restaurant-and-cafe"
-  to = "/offers/essential"
+  to = "/en/offers/essential"
   status = 301
 
 [[redirects]]
   from = "/our-offers/performance-restaurants"
-  to = "/offers/performance"
+  to = "/en/offers/performance"
   status = 301
 
 [[redirects]]
   from = "/our-offers/multi-location-restaurants"
-  to = "/offers/multi-location"
+  to = "/en/offers/multi-location"
   status = 301
 
 [[redirects]]
   from = "/our-offers/*"
-  to = "/offers"
+  to = "/en/offers"
+  status = 301
+
+# Legacy unprefixed core pages -> /en/ equivalents
+[[redirects]]
+  from = "/about"
+  to = "/en/about"
+  status = 301
+
+[[redirects]]
+  from = "/offers"
+  to = "/en/offers"
+  status = 301
+
+[[redirects]]
+  from = "/offers/essential"
+  to = "/en/offers/essential"
+  status = 301
+
+[[redirects]]
+  from = "/offers/performance"
+  to = "/en/offers/performance"
+  status = 301
+
+[[redirects]]
+  from = "/offers/multi-location"
+  to = "/en/offers/multi-location"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/en/projects"
+  status = 301
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/en/projects/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/en/contact"
+  status = 301
+
+[[redirects]]
+  from = "/webflow"
+  to = "/en/webflow"
+  status = 301
+
+[[redirects]]
+  from = "/audit"
+  to = "/en/audit"
+  status = 301
+
+[[redirects]]
+  from = "/builder"
+  to = "/en/builder"
+  status = 301
+
+[[redirects]]
+  from = "/assessment"
+  to = "/en/assessment"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/en/terms"
+  status = 301
+
+[[redirects]]
+  from = "/insights"
+  to = "/en/insights"
+  status = 301
+
+[[redirects]]
+  from = "/insights/*"
+  to = "/en/insights/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/success"
+  to = "/en/success"
   status = 301
 
 # SPA fallback for React Router

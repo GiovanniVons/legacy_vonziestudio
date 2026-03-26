@@ -1,9 +1,13 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import SEO from '../components/SEO';
+import LangLink from '../components/LangLink';
+import { useLang } from '../context/LanguageContext';
+import { termsSeo, termsPage } from '../data/copy/misc';
 
 const Terms = () => {
+    const { lang, t } = useLang();
+
     useEffect(() => {
         window.scrollTo(0, 0);
 
@@ -26,18 +30,30 @@ const Terms = () => {
     return (
         <div className="min-h-screen bg-background pt-32 pb-24 selection:bg-accent/30">
             <SEO
-                title="Terms and Conditions | Vonzie Studio"
-                description="Official Terms and Conditions for Vonzie Studio's website development, hosting, and digital ecosystem services."
+                title={t(termsSeo.title)}
+                description={t(termsSeo.description)}
             />
 
             <div className="max-w-3xl mx-auto px-6">
-                <Link to="/" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors">
-                    &larr; Back to Home
-                </Link>
+                <LangLink to="/" className="fade-up inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors">
+                    {t(termsPage.backToHome)}
+                </LangLink>
+
+                {/* Dutch disclaimer banner */}
+                {lang === 'nl' && (
+                    <div className="fade-up mb-8 p-6 bg-accent/10 border border-accent/20 rounded-2xl">
+                        <p className="font-sans text-primary font-medium mb-2">
+                            {t(termsPage.dutchDisclaimer)}
+                        </p>
+                        <LangLink to="/terms" className="font-sans text-sm text-accent hover:text-primary transition-colors font-medium">
+                            {t(termsPage.dutchDisclaimerLink)}
+                        </LangLink>
+                    </div>
+                )}
 
                 <div className="fade-up mb-24 border-b border-primary/10 pb-16">
                     <h1 className="font-heading font-bold text-fluid-hero text-primary tracking-tight mb-8">
-                        Terms and Conditions
+                        {t(termsPage.heading)}
                     </h1>
                     <div className="text-textdark/60 space-y-3 font-data text-sm tracking-wide">
                         <p className="font-sans font-bold text-primary text-base mb-6 block">Effective Date: February 1, 2026</p>

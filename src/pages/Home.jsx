@@ -9,28 +9,22 @@ import HomeCaseStudies from '../components/HomeCaseStudies';
 import HomeInsights from '../components/HomeInsights';
 import FAQSchema from '../components/FAQSchema';
 import SEO from '../components/SEO';
-
-const homeFaqs = [
-    {
-        question: "What's included in the monthly retainer?",
-        answer: "Every retainer includes full access to Vonzie ReMesa (reservation and guest management, no per-cover fees), Vonzie Nexus (GDPR compliance and cookie consent), fast and secure hosting, continuous security monitoring, and local search optimization. These tools alone cost €55–€140/month if purchased separately."
-    },
-    {
-        question: "How fast can I get my website?",
-        answer: "Tier 1 launches within one week. We start with a personal onboarding call (~30 minutes), you deliver your brand assets and menu, and we build your site custom, share a draft for your feedback, and launch. Need it faster? Our Express option delivers in 24 hours (+€500). Tier 2 builds take 3-4 weeks with milestone tracking."
-    },
-    {
-        question: "What happens after my website launches?",
-        answer: "Launch is just the start. We continuously gather user behavior data, monitor conversion paths, and make informed iterations to maximize your ROI. Performance tier clients receive quarterly optimization rounds based on heatmaps and analytics."
-    }
-];
+import { useLang } from '../context/LanguageContext';
+import { seo, homeFaqs as homeFaqsCopy } from '../data/copy/home';
 
 const Home = () => {
+    const { t } = useLang();
+
+    const homeFaqs = homeFaqsCopy.map(f => ({
+        question: t(f.question),
+        answer: t(f.answer),
+    }));
+
     return (
         <>
             <SEO
-                title="Vonzie Studio | High-Performance Websites for Restaurants"
-                description="We design and develop custom, high-converting digital architecture exclusively for the hospitality industry. Scale your restaurant with Vonzie Studio."
+                title={t(seo.title)}
+                description={t(seo.description)}
             />
             <Hero />
             <Features />

@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight, Check, ExternalLink, Activity, Users, Search } from 'lucide-react';
 import SEO from './SEO';
+import LangLink from './LangLink';
+import { useLang } from '../context/LanguageContext';
+import { caseStudyLabels } from '../data/copy/projects';
 
 const KPI_ICONS = { Activity, Users, Search };
 
@@ -16,13 +18,14 @@ const CaseStudyLayout = ({
     solutionIntro,
     features,
     secondaryImage,
-    resultsTitle = '4. Results',
+    resultsTitle,
     resultsIntro,
     results,
     kpis,
     quote,
     cta = {},
 }) => {
+    const { t } = useLang();
     const containerRef = useRef(null);
 
     useEffect(() => {
@@ -70,12 +73,14 @@ const CaseStudyLayout = ({
         industry,
     } = meta;
 
+    const resolvedResultsTitle = resultsTitle || t(caseStudyLabels.defaultResultsTitle);
+
     const {
-        tagline = 'Looking for a custom digital solution?',
-        heading = 'Discover more at vonzie.studio',
-        primaryLabel = 'Start a Project',
+        tagline = t(caseStudyLabels.defaultCtaTagline),
+        heading = t(caseStudyLabels.defaultCtaHeading),
+        primaryLabel = t(caseStudyLabels.defaultPrimaryLabel),
         primaryTo = '/contact',
-        secondaryLabel = 'Use Project Builder',
+        secondaryLabel = t(caseStudyLabels.defaultSecondaryLabel),
         secondaryTo = '/builder',
         secondaryState,
     } = cta;
@@ -105,12 +110,12 @@ const CaseStudyLayout = ({
 
             {/* Header Section */}
             <div className="px-6 max-w-5xl mx-auto mb-20 fade-up">
-                <Link
+                <LangLink
                     to="/projects"
                     className="inline-block text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-12 transition-colors"
                 >
-                    ← Back to Projects
-                </Link>
+                    {t(caseStudyLabels.backToProjects)}
+                </LangLink>
 
                 {tierBadge && (
                     <div className="flex items-center gap-4 mb-4">
@@ -129,22 +134,22 @@ const CaseStudyLayout = ({
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 py-8 border-y border-primary/10">
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Client</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.clientLabel)}</p>
                         <p className="font-bold text-primary">{client}</p>
                     </div>
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Architecture</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.architectureLabel)}</p>
                         <p className="font-bold text-accent">{tier}</p>
                     </div>
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Live Site</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.liveSiteLabel)}</p>
                         <a
                             href={siteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-bold text-primary hover:text-accent transition-colors flex items-center gap-1 group"
                         >
-                            Visit Site{' '}
+                            {t(caseStudyLabels.visitSite)}{' '}
                             <ExternalLink
                                 size={14}
                                 className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -152,16 +157,16 @@ const CaseStudyLayout = ({
                         </a>
                     </div>
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Location</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.locationLabel)}</p>
                         <p className="font-bold text-primary">{location}</p>
                     </div>
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Industry</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.industryLabel)}</p>
                         <p className="font-bold text-primary text-sm leading-tight">{industry}</p>
                     </div>
                     <div>
-                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">Agency</p>
-                        <p className="font-bold text-primary">Vonzie Studio</p>
+                        <p className="font-data text-xs text-textdark/50 tracking-widest uppercase mb-1">{t(caseStudyLabels.agencyLabel)}</p>
+                        <p className="font-bold text-primary">{caseStudyLabels.agencyName}</p>
                     </div>
                 </div>
             </div>
@@ -187,7 +192,7 @@ const CaseStudyLayout = ({
                 {/* 1. Overview */}
                 <div className="mb-24 fade-up flex flex-col md:flex-row gap-8 md:gap-16">
                     <div className="md:w-1/3">
-                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">1. Overview</h2>
+                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">{t(caseStudyLabels.sectionOverview)}</h2>
                     </div>
                     <div className="md:w-2/3 text-textdark/70 text-lg leading-relaxed">
                         {overview.map((p, i) => (
@@ -201,7 +206,7 @@ const CaseStudyLayout = ({
                 {/* 2. The Challenge */}
                 <div className="mb-24 fade-up flex flex-col md:flex-row gap-8 md:gap-16">
                     <div className="md:w-1/3">
-                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">2. The Challenge</h2>
+                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">{t(caseStudyLabels.sectionChallenge)}</h2>
                     </div>
                     <div className="md:w-2/3 text-textdark/70 text-lg leading-relaxed">
                         <p className="mb-8">{challengeIntro}</p>
@@ -231,11 +236,11 @@ const CaseStudyLayout = ({
                 {/* 3. The Solution */}
                 <div className={`${kpis ? 'mb-32' : 'mb-24'} fade-up flex flex-col md:flex-row gap-8 md:gap-16`}>
                     <div className="md:w-1/3">
-                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">3. The Solution</h2>
+                        <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">{t(caseStudyLabels.sectionSolution)}</h2>
                     </div>
                     <div className="md:w-2/3 text-textdark/70 text-lg leading-relaxed">
                         <p className="mb-8">{solutionIntro}</p>
-                        <h3 className="font-heading font-bold text-xl text-primary mb-6">Key Features & Execution:</h3>
+                        <h3 className="font-heading font-bold text-xl text-primary mb-6">{t(caseStudyLabels.keyFeatures)}</h3>
                         <div className="space-y-6">
                             {features.map((feature, i) => (
                                 <div key={i} className="bg-primary/5 p-6 rounded-xl border border-primary/10">
@@ -269,7 +274,7 @@ const CaseStudyLayout = ({
                 {results && !kpis && (
                     <div className="mb-24 fade-up flex flex-col md:flex-row gap-8 md:gap-16">
                         <div className="md:w-1/3">
-                            <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">{resultsTitle}</h2>
+                            <h2 className="font-heading font-bold text-3xl text-primary sticky top-24">{resolvedResultsTitle}</h2>
                         </div>
                         <div className="md:w-2/3 text-textdark/70 text-lg leading-relaxed">
                             {resultsIntro && <p className="mb-8">{resultsIntro}</p>}
@@ -300,10 +305,10 @@ const CaseStudyLayout = ({
 
                     <div className="max-w-4xl mx-auto relative z-10 fade-up">
                         <span className="font-data text-accent font-bold text-sm tracking-widest uppercase mb-4 block">
-                            Tier_02 Performance Analytics
+                            {t(caseStudyLabels.kpiAnalyticsLabel)}
                         </span>
                         <h2 className="font-heading font-bold text-4xl text-background mb-4">
-                            4. Expected Results & Optimization
+                            {t(caseStudyLabels.kpiResultsHeading)}
                         </h2>
                         <p className="text-background/70 text-lg mb-12">{kpis.intro}</p>
                     </div>
@@ -358,21 +363,21 @@ const CaseStudyLayout = ({
                     </span>
                     <h2 className="font-heading font-bold text-4xl text-primary mb-8">{heading}</h2>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link
+                        <LangLink
                             to={primaryTo}
                             className="magnetic-button bg-primary text-background px-8 py-4 rounded-full font-sans font-bold hover:bg-primary/90 transition-colors w-full sm:w-auto text-center flex items-center justify-center gap-2"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 {primaryLabel} <ArrowRight size={18} />
                             </span>
-                        </Link>
-                        <Link
+                        </LangLink>
+                        <LangLink
                             to={secondaryTo}
                             state={secondaryState}
                             className="magnetic-button border border-primary/20 bg-transparent text-primary px-8 py-4 rounded-full font-sans font-bold hover:bg-primary/5 transition-colors w-full sm:w-auto text-center"
                         >
                             <span className="relative z-10">{secondaryLabel}</span>
-                        </Link>
+                        </LangLink>
                     </div>
                 </div>
             </div>

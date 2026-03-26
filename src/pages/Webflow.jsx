@@ -1,86 +1,51 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { Check, ArrowRight, ChevronDown, Layout, BarChart3, Globe, Settings, Utensils, Gauge } from 'lucide-react';
 import SEO from '../components/SEO';
+import LangLink from '../components/LangLink';
+import { useLang } from '../context/LanguageContext';
+import {
+    webflowSeo,
+    webflowSchemaData,
+    webflowHero,
+    webflowProblem,
+    webflowSolution,
+    webflowCapabilities,
+    webflowCaseStudy,
+    webflowPricingPath,
+    webflowFaq,
+    webflowCta,
+    webflowStickyCta,
+} from '../data/copy/misc';
 
-const capabilities = [
-    {
-        icon: <Utensils className="text-accent" size={24} />,
-        title: 'Dynamic Menu Architecture',
-        desc: 'CMS-powered menus that your team updates in minutes. Seasonal rotations, daily specials, allergen info -- all managed without touching code.',
-    },
-    {
-        icon: <Layout className="text-accent" size={24} />,
-        title: 'Modular Component Systems',
-        desc: 'Developers define strict UI logic. Your marketing team populates content safely, without breaking layouts or performance.',
-    },
-    {
-        icon: <BarChart3 className="text-accent" size={24} />,
-        title: 'Webflow Analyze',
-        desc: 'Granular user journey tracking. See where guests hesitate, how far they scroll your menu, and what drives confirmed reservations.',
-    },
-    {
-        icon: <Globe className="text-accent" size={24} />,
-        title: 'Multi-Location Architecture',
-        desc: 'Centralized brand consistency across every venue with per-location content autonomy. One CMS, many restaurants.',
-    },
-    {
-        icon: <Settings className="text-accent" size={24} />,
-        title: 'Booking Integration',
-        desc: 'Vonzie ReMesa reservation management built into your Webflow architecture. No third-party widget conflicts.',
-    },
-    {
-        icon: <Gauge className="text-accent" size={24} />,
-        title: 'Performance Optimization',
-        desc: 'Quarterly conversion optimization rounds based on real guest behavior data. We improve your site every single quarter.',
-    },
+const capabilityIcons = [
+    <Utensils className="text-accent" size={24} />,
+    <Layout className="text-accent" size={24} />,
+    <BarChart3 className="text-accent" size={24} />,
+    <Globe className="text-accent" size={24} />,
+    <Settings className="text-accent" size={24} />,
+    <Gauge className="text-accent" size={24} />,
 ];
-
-const caseStudyKpis = [
-    { value: '+25-30%', label: 'Bookings Increase' },
-    { value: '+40%', label: 'Session Retention' },
-    { value: '2', label: 'Sites, One CMS' },
-];
-
-const faqs = [
-    {
-        q: 'What does "Webflow Certified Expert" actually mean?',
-        a: "Webflow's Certified Expert program is a vetted credential. It means we have proven, deep expertise in Webflow's platform -- architecture, CMS, interactions, performance optimization, and enterprise deployments. Fewer than 1% of Webflow users hold this certification.",
-    },
-    {
-        q: 'Why Webflow instead of WordPress or Squarespace?',
-        a: "WordPress requires plugins for everything and breaks constantly. Squarespace is rigid and slow. Webflow gives us full design control with enterprise-grade hosting, a visual CMS your team can actually use, and built-in analytics. It's the only platform that bridges engineering precision with marketing agility.",
-    },
-    {
-        q: 'Can my team update the website themselves?',
-        a: "Absolutely. That's the whole point. We build the architecture and components. Your team updates menus, specials, events, and blog posts through Webflow's Editor -- a clean, intuitive interface that requires zero technical knowledge.",
-    },
-    {
-        q: 'Which tier includes Webflow?',
-        a: 'Webflow is the CMS architecture for our Performance (Tier 2) and Multi-Location (Tier 3) builds. Tier 1 (Essential) uses a streamlined stack optimized for speed and simplicity. As your restaurant grows, you can upgrade to the Webflow architecture.',
-    },
-];
-
-const seoSchema = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Webflow Certified Expert Restaurant Website Development',
-    provider: {
-        '@type': 'Organization',
-        name: 'Vonzie Studio',
-        url: 'https://vonzie.studio',
-    },
-    description:
-        'Webflow Certified Expert development for restaurants. Custom CMS architecture, dynamic menus, and quarterly performance optimization for hospitality brands.',
-    areaServed: 'Europe',
-    serviceType: 'Web Development',
-});
 
 const WebflowPage = () => {
+    const { t } = useLang();
     const containerRef = useRef(null);
     const [openFaq, setOpenFaq] = useState(null);
     const [showStickyCta, setShowStickyCta] = useState(false);
+
+    const seoSchema = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: t(webflowSchemaData.name),
+        provider: {
+            '@type': 'Organization',
+            name: 'Vonzie Studio',
+            url: 'https://vonzie.studio',
+        },
+        description: t(webflowSchemaData.description),
+        areaServed: 'Europe',
+        serviceType: 'Web Development',
+    });
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -138,10 +103,10 @@ const WebflowPage = () => {
     return (
         <div ref={containerRef} className="font-sans">
             <SEO
-                title="Webflow Certified Expert for Restaurants | Vonzie Studio"
-                description="Vonzie Studio is a Webflow Certified Expert building custom restaurant websites with dynamic menus, CMS-powered content, and quarterly performance optimization."
+                title={t(webflowSeo.title)}
+                description={t(webflowSeo.description)}
                 url="https://vonzie.studio/webflow"
-                keywords="webflow certified expert, webflow restaurant website, webflow hospitality, webflow cms restaurant, webflow expert developer"
+                keywords={t(webflowSeo.keywords)}
                 schema={seoSchema}
             />
 
@@ -159,40 +124,40 @@ const WebflowPage = () => {
                         />
                     </div>
                     <p className="fade-up font-data text-background/50 text-xs tracking-[0.3em] uppercase mb-6">
-                        Webflow Certified Expert
+                        {t(webflowHero.certifiedLabel)}
                     </p>
                     <h1 className="fade-up font-heading font-bold text-4xl md:text-6xl lg:text-8xl text-background tracking-tight leading-[1.05] mb-6">
-                        Restaurant Websites<br />
-                        Built on Webflow
+                        {t(webflowHero.headingLine1)}<br />
+                        {t(webflowHero.headingLine2)}
                     </h1>
                     <p className="fade-up text-background/60 text-lg md:text-xl max-w-2xl mb-10">
-                        We combine Webflow Certified expertise with 10+ years of restaurant industry knowledge. The result: websites your team can actually manage, with performance data that drives more reservations every quarter.
+                        {t(webflowHero.description)}
                     </p>
                     <div className="fade-up flex flex-col sm:flex-row items-start gap-4">
-                        <Link
+                        <LangLink
                             to="/contact?source=webflow"
                             className="magnetic-button group overflow-hidden relative w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent text-background px-8 py-5 rounded-[2rem] font-sans font-medium text-lg transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03]"
                         >
                             <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" />
                             <span className="relative z-10 flex items-center justify-center gap-2">
-                                Discuss Your Project <ArrowRight size={20} />
+                                {t(webflowHero.ctaPrimary)} <ArrowRight size={20} />
                             </span>
-                        </Link>
-                        <Link
+                        </LangLink>
+                        <LangLink
                             to="/offers/performance"
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-background/20 text-background/70 hover:text-background px-8 py-5 rounded-[2rem] font-sans font-medium text-lg transition-colors"
                         >
-                            View Performance Tier
-                        </Link>
+                            {t(webflowHero.ctaSecondary)}
+                        </LangLink>
                     </div>
 
                     <div className="fade-up flex flex-wrap gap-4 mt-12">
-                        {['Webflow Certified', 'Restaurant Specialists', 'Quarterly Optimization'].map((badge) => (
+                        {webflowHero.badges.map((badge, i) => (
                             <span
-                                key={badge}
+                                key={i}
                                 className="font-data text-xs text-background/50 tracking-widest uppercase border border-background/10 rounded-full px-4 py-2"
                             >
-                                {badge}
+                                {t(badge)}
                             </span>
                         ))}
                     </div>
@@ -203,37 +168,20 @@ const WebflowPage = () => {
             <section className="bg-background py-20 md:py-32 px-6">
                 <div className="max-w-5xl mx-auto">
                     <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
-                        The problem
+                        {t(webflowProblem.sectionLabel)}
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-6 max-w-4xl">
-                        Generic Websites Don't Work for Restaurants
+                        {t(webflowProblem.heading)}
                     </h2>
                     <p className="scroll-reveal text-textdark/70 text-lg mb-16 max-w-3xl">
-                        Most web agencies treat restaurant websites like any other project. They don't understand seasonal menus, reservation flows, multi-location content, or how a Friday night surge breaks a poorly built booking system.
+                        {t(webflowProblem.description)}
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-reveal">
-                        {[
-                            {
-                                title: 'Content Bottlenecks',
-                                desc: "Your marketing team submits a ticket to developers every time the menu changes. By the time it's live, the special is already over.",
-                            },
-                            {
-                                title: 'Template Limitations',
-                                desc: "Squarespace and Wix templates can't handle dynamic menus, multi-location content, or the CMS complexity a growing restaurant group needs.",
-                            },
-                            {
-                                title: 'No Performance Data',
-                                desc: "You have no idea how guests interact with your website. No scroll data, no booking funnel analysis, no way to improve what you can't measure.",
-                            },
-                            {
-                                title: 'Developer Dependency',
-                                desc: 'Every small change requires a developer. Your website becomes a cost center instead of a revenue driver.',
-                            },
-                        ].map((item, i) => (
+                        {webflowProblem.cards.map((item, i) => (
                             <div key={i} className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-6 md:p-8">
-                                <h3 className="font-heading font-bold text-xl text-primary mb-3">{item.title}</h3>
-                                <p className="text-textdark/70 leading-relaxed">{item.desc}</p>
+                                <h3 className="font-heading font-bold text-xl text-primary mb-3">{t(item.title)}</h3>
+                                <p className="text-textdark/70 leading-relaxed">{t(item.desc)}</p>
                             </div>
                         ))}
                     </div>
@@ -249,26 +197,21 @@ const WebflowPage = () => {
                     <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-start">
                         <div className="md:w-2/3">
                             <p className="scroll-reveal font-data text-background/50 text-xs tracking-[0.3em] uppercase mb-4">
-                                The solution
+                                {t(webflowSolution.sectionLabel)}
                             </p>
                             <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-background tracking-tight mb-6">
-                                Webflow Expertise Meets Restaurant Knowledge
+                                {t(webflowSolution.heading)}
                             </h2>
                             <p className="scroll-reveal text-background/60 text-lg mb-8">
-                                Vonzie Studio is one of the few agencies that combines Webflow Certified Expert credentials with real restaurant industry experience. Our founder spent 10+ years in the kitchen and on the floor before building websites for the industry. We don't just build Webflow sites -- we build restaurant systems that happen to run on Webflow.
+                                {t(webflowSolution.description)}
                             </p>
                             <ul className="space-y-4 scroll-reveal">
-                                {[
-                                    'Certified by Webflow -- vetted expertise in architecture, CMS, and performance',
-                                    'Custom CMS structures designed for hospitality operations',
-                                    'Your team manages content. We handle engineering.',
-                                    'Quarterly optimization with Webflow Analyze data',
-                                ].map((item, i) => (
+                                {webflowSolution.checkpoints.map((item, i) => (
                                     <li key={i} className="flex items-start gap-3 text-background/80">
                                         <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                                             <Check size={12} className="text-accent" />
                                         </div>
-                                        <span>{item}</span>
+                                        <span>{t(item)}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -280,9 +223,9 @@ const WebflowPage = () => {
                                     alt="Webflow Certified Expert Developer"
                                     className="h-16 w-auto mx-auto mb-6"
                                 />
-                                <p className="font-heading font-bold text-xl text-background mb-2">Certified Expert</p>
+                                <p className="font-heading font-bold text-xl text-background mb-2">{t(webflowSolution.certifiedTitle)}</p>
                                 <p className="text-background/50 text-sm">
-                                    Vonzie Studio holds official Webflow Certified Expert Developer credentials.
+                                    {t(webflowSolution.certifiedDesc)}
                                 </p>
                             </div>
                         </div>
@@ -294,23 +237,23 @@ const WebflowPage = () => {
             <section className="bg-background py-20 md:py-32 px-6">
                 <div className="max-w-5xl mx-auto">
                     <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
-                        What we build
+                        {t(webflowCapabilities.sectionLabel)}
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-16">
-                        Restaurant-Grade Webflow Architecture
+                        {t(webflowCapabilities.heading)}
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-reveal">
-                        {capabilities.map((cap, i) => (
+                        {webflowCapabilities.items.map((cap, i) => (
                             <div
                                 key={i}
                                 className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] p-8 hover:border-accent/30 transition-colors"
                             >
                                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
-                                    {cap.icon}
+                                    {capabilityIcons[i]}
                                 </div>
-                                <h3 className="font-heading font-bold text-xl text-primary mb-3">{cap.title}</h3>
-                                <p className="text-textdark/70 text-sm leading-relaxed">{cap.desc}</p>
+                                <h3 className="font-heading font-bold text-xl text-primary mb-3">{t(cap.title)}</h3>
+                                <p className="text-textdark/70 text-sm leading-relaxed">{t(cap.desc)}</p>
                             </div>
                         ))}
                     </div>
@@ -321,17 +264,17 @@ const WebflowPage = () => {
             <section className="bg-background pb-20 md:pb-32 px-6">
                 <div className="max-w-5xl mx-auto">
                     <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
-                        Case study
+                        {t(webflowCaseStudy.sectionLabel)}
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-primary tracking-tight mb-12">
-                        Plaza de Vogel: Webflow in Action
+                        {t(webflowCaseStudy.heading)}
                     </h2>
 
                     <div className="scroll-reveal flex flex-col md:flex-row gap-8 items-start">
                         <div className="w-full md:w-1/2 rounded-[2rem] overflow-hidden border border-primary/10">
                             <img
                                 src="/assets/plaza de vogel.avif"
-                                alt="Plaza de Vogel restaurant website built on Webflow by Vonzie Studio"
+                                alt={t(webflowCaseStudy.imageAlt)}
                                 loading="lazy"
                                 decoding="async"
                                 width="800"
@@ -341,22 +284,22 @@ const WebflowPage = () => {
                         </div>
                         <div className="w-full md:w-1/2">
                             <p className="text-textdark/70 text-lg mb-6 leading-relaxed">
-                                A family restaurant in the Netherlands needing both online ordering and dining reservations. We built a fully custom Webflow platform with dynamic CMS menus, dual-site architecture, and dynamic event booking forms.
+                                {t(webflowCaseStudy.description)}
                             </p>
                             <div className="grid grid-cols-3 gap-4 mb-8">
-                                {caseStudyKpis.map((kpi, i) => (
+                                {webflowCaseStudy.kpis.map((kpi, i) => (
                                     <div key={i} className="bg-primary rounded-xl p-4 text-center">
                                         <p className="font-heading font-bold text-2xl md:text-3xl text-background mb-1">{kpi.value}</p>
-                                        <p className="font-data text-[10px] text-background/50 tracking-widest uppercase">{kpi.label}</p>
+                                        <p className="font-data text-[10px] text-background/50 tracking-widest uppercase">{t(kpi.label)}</p>
                                     </div>
                                 ))}
                             </div>
-                            <Link
+                            <LangLink
                                 to="/projects/plaza-de-vogel"
                                 className="inline-flex items-center gap-2 text-accent font-sans font-medium hover:text-primary transition-colors"
                             >
-                                Read full case study <ArrowRight size={16} />
-                            </Link>
+                                {t(webflowCaseStudy.readFullStudy)} <ArrowRight size={16} />
+                            </LangLink>
                         </div>
                     </div>
                 </div>
@@ -367,13 +310,13 @@ const WebflowPage = () => {
                 <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
                 <div className="max-w-5xl mx-auto relative z-10">
                     <p className="scroll-reveal font-data text-background/50 text-xs tracking-[0.3em] uppercase mb-4">
-                        Growth path
+                        {t(webflowPricingPath.sectionLabel)}
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl lg:text-6xl text-background tracking-tight mb-4">
-                        Where Webflow Fits
+                        {t(webflowPricingPath.heading)}
                     </h2>
                     <p className="scroll-reveal text-background/60 text-lg mb-16 max-w-2xl">
-                        Webflow powers our Performance and Multi-Location tiers. Start with Essential, upgrade to the full Webflow CMS architecture when you're ready.
+                        {t(webflowPricingPath.description)}
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 stagger-reveal">
@@ -385,36 +328,34 @@ const WebflowPage = () => {
                                     alt=""
                                     className="h-6 w-auto opacity-70"
                                 />
-                                <span className="font-data text-accent font-bold text-xs tracking-widest">TIER_02</span>
+                                <span className="font-data text-accent font-bold text-xs tracking-widest">{webflowPricingPath.performanceTier.tierLabel}</span>
                             </div>
-                            <h3 className="font-heading font-bold text-3xl text-background mb-2">Performance</h3>
+                            <h3 className="font-heading font-bold text-3xl text-background mb-2">{t(webflowPricingPath.performanceTier.title)}</h3>
                             <p className="text-background/60 text-sm mb-6">
-                                Growth-focused restaurants wanting custom design, Webflow CMS, and deep data analytics.
+                                {t(webflowPricingPath.performanceTier.desc)}
                             </p>
                             <div className="border-t border-background/10 pt-6 mb-6">
                                 <p className="font-heading text-4xl font-bold text-background mb-1">
-                                    €2,500 <span className="text-lg font-normal text-background/50 font-sans">setup</span>
+                                    {webflowPricingPath.performanceTier.setup} <span className="text-lg font-normal text-background/50 font-sans">{t(webflowPricingPath.performanceTier.setupSuffix)}</span>
                                 </p>
-                                <p className="font-data text-xs text-background/50">+ €175/month (12-month commit)</p>
+                                <p className="font-data text-xs text-background/50">{t(webflowPricingPath.performanceTier.retainer)}</p>
                             </div>
                             <ul className="space-y-3 text-sm text-background/60 mb-8">
-                                {['Custom Webflow CMS Architecture', 'Dynamic Menu Management', 'Webflow Analyze Integration', 'Quarterly Optimization Rounds', 'ReMesa Growth Suite'].map(
-                                    (item, i) => (
-                                        <li key={i} className="flex items-start gap-3">
-                                            <Check size={14} className="text-accent mt-0.5 flex-shrink-0" />
-                                            {item}
-                                        </li>
-                                    )
-                                )}
+                                {webflowPricingPath.performanceTier.features.map((item, i) => (
+                                    <li key={i} className="flex items-start gap-3">
+                                        <Check size={14} className="text-accent mt-0.5 flex-shrink-0" />
+                                        {t(item)}
+                                    </li>
+                                ))}
                             </ul>
-                            <Link
+                            <LangLink
                                 to="/offers/performance"
                                 className="magnetic-button w-full bg-accent text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-bold hover:bg-[#B84E2D] transition-colors"
                             >
                                 <span className="relative z-10 flex items-center gap-2">
-                                    View Performance Tier <ArrowRight size={16} />
+                                    {t(webflowPricingPath.performanceTier.cta)} <ArrowRight size={16} />
                                 </span>
-                            </Link>
+                            </LangLink>
                         </div>
 
                         {/* Multi-Location Tier */}
@@ -425,34 +366,32 @@ const WebflowPage = () => {
                                     alt=""
                                     className="h-6 w-auto opacity-70"
                                 />
-                                <span className="font-data text-background/50 font-bold text-xs tracking-widest">TIER_03</span>
+                                <span className="font-data text-background/50 font-bold text-xs tracking-widest">{webflowPricingPath.multiLocationTier.tierLabel}</span>
                             </div>
-                            <h3 className="font-heading font-bold text-3xl text-background mb-2">Multi-Location</h3>
+                            <h3 className="font-heading font-bold text-3xl text-background mb-2">{t(webflowPricingPath.multiLocationTier.title)}</h3>
                             <p className="text-background/60 text-sm mb-6">
-                                Enterprise-grade Webflow systems for restaurant groups requiring centralized architecture.
+                                {t(webflowPricingPath.multiLocationTier.desc)}
                             </p>
                             <div className="border-t border-background/10 pt-6 mb-6">
-                                <p className="font-heading text-4xl font-bold text-background">Custom</p>
-                                <p className="font-data text-xs text-background/50">Tailored to your portfolio</p>
+                                <p className="font-heading text-4xl font-bold text-background">{t(webflowPricingPath.multiLocationTier.customLabel)}</p>
+                                <p className="font-data text-xs text-background/50">{t(webflowPricingPath.multiLocationTier.tailoredLabel)}</p>
                             </div>
                             <ul className="space-y-3 text-sm text-background/60 mb-8">
-                                {['Multi-Location Webflow Architecture', 'Centralized Brand CMS', 'Per-Venue Content Autonomy', 'Dedicated Account Management', 'Custom Integrations'].map(
-                                    (item, i) => (
-                                        <li key={i} className="flex items-start gap-3">
-                                            <Check size={14} className="text-accent mt-0.5 flex-shrink-0" />
-                                            {item}
-                                        </li>
-                                    )
-                                )}
+                                {webflowPricingPath.multiLocationTier.features.map((item, i) => (
+                                    <li key={i} className="flex items-start gap-3">
+                                        <Check size={14} className="text-accent mt-0.5 flex-shrink-0" />
+                                        {t(item)}
+                                    </li>
+                                ))}
                             </ul>
-                            <Link
+                            <LangLink
                                 to="/offers/multi-location"
                                 className="magnetic-button w-full border border-background/20 text-background flex items-center justify-center px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-background/5 transition-colors"
                             >
                                 <span className="relative z-10 flex items-center gap-2">
-                                    View Multi-Location Tier <ArrowRight size={16} />
+                                    {t(webflowPricingPath.multiLocationTier.cta)} <ArrowRight size={16} />
                                 </span>
-                            </Link>
+                            </LangLink>
                         </div>
                     </div>
                 </div>
@@ -462,21 +401,21 @@ const WebflowPage = () => {
             <section className="bg-background py-20 md:py-32 px-6">
                 <div className="max-w-3xl mx-auto">
                     <p className="scroll-reveal font-data text-accent text-xs tracking-[0.3em] uppercase mb-4">
-                        Questions
+                        {t(webflowFaq.sectionLabel)}
                     </p>
                     <h2 className="scroll-reveal font-heading font-bold text-3xl md:text-5xl text-primary tracking-tight mb-12">
-                        Straight Answers
+                        {t(webflowFaq.heading)}
                     </h2>
 
                     <div className="space-y-4 stagger-reveal">
-                        {faqs.map((faq, i) => (
+                        {webflowFaq.items.map((faq, i) => (
                             <div
                                 key={i}
                                 className="stagger-item bg-white/60 border border-primary/10 rounded-[2rem] overflow-hidden cursor-pointer"
                                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
                             >
                                 <div className="flex items-center justify-between p-6 md:p-8">
-                                    <h3 className="font-heading font-bold text-lg text-primary pr-4">{faq.q}</h3>
+                                    <h3 className="font-heading font-bold text-lg text-primary pr-4">{t(faq.q)}</h3>
                                     <ChevronDown
                                         size={20}
                                         className={`text-primary/40 flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-180' : ''}`}
@@ -487,7 +426,7 @@ const WebflowPage = () => {
                                 >
                                     <div className="overflow-hidden">
                                         <p className="text-textdark/70 leading-relaxed text-sm px-6 md:px-8 pb-6 md:pb-8">
-                                            {faq.a}
+                                            {t(faq.a)}
                                         </p>
                                     </div>
                                 </div>
@@ -511,28 +450,28 @@ const WebflowPage = () => {
                         />
                     </div>
                     <h2 className="scroll-reveal font-heading font-bold text-4xl md:text-6xl lg:text-7xl text-background tracking-tight mb-4">
-                        Ready to Build on<br />
-                        <span className="text-accent">Webflow?</span>
+                        {t(webflowCta.headingLine1)}<br />
+                        <span className="text-accent">{t(webflowCta.headingAccent)}</span>
                     </h2>
                     <p className="scroll-reveal text-background/60 text-lg mb-10 max-w-2xl">
-                        Let's talk about your restaurant's digital architecture. Whether you're upgrading from a template or building your first serious website, we'll design the right Webflow system for your operation.
+                        {t(webflowCta.description)}
                     </p>
                     <div className="scroll-reveal flex flex-col sm:flex-row gap-4">
-                        <Link
+                        <LangLink
                             to="/contact?source=webflow"
                             className="magnetic-button group overflow-hidden relative inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-[1.03] shadow-lg"
                         >
                             <div className="absolute inset-0 bg-primary/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" />
                             <span className="relative z-10 flex items-center gap-2">
-                                Start Your Project <ArrowRight size={20} />
+                                {t(webflowCta.ctaPrimary)} <ArrowRight size={20} />
                             </span>
-                        </Link>
-                        <Link
+                        </LangLink>
+                        <LangLink
                             to="/assessment"
                             className="inline-flex items-center gap-2 border border-background/20 text-background/70 hover:text-background px-10 py-5 rounded-[2rem] font-sans font-medium text-lg transition-colors"
                         >
-                            Take the Assessment
-                        </Link>
+                            {t(webflowCta.ctaSecondary)}
+                        </LangLink>
                     </div>
                 </div>
             </section>
@@ -543,15 +482,15 @@ const WebflowPage = () => {
             >
                 <div className="bg-primary/95 backdrop-blur-md border-t border-background/10 px-4 py-3 flex items-center justify-between">
                     <div>
-                        <p className="font-heading font-bold text-background text-sm">Webflow Expert</p>
-                        <p className="font-data text-background/40 text-[10px] tracking-wider">Restaurant Specialists</p>
+                        <p className="font-heading font-bold text-background text-sm">{t(webflowStickyCta.title)}</p>
+                        <p className="font-data text-background/40 text-[10px] tracking-wider">{t(webflowStickyCta.subtitle)}</p>
                     </div>
-                    <Link
+                    <LangLink
                         to="/contact?source=webflow"
                         className="bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-[#B84E2D] transition-colors"
                     >
-                        Get Started
-                    </Link>
+                        {t(webflowStickyCta.button)}
+                    </LangLink>
                 </div>
             </div>
         </div>

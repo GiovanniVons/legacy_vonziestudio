@@ -1,33 +1,49 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLang } from '../context/LanguageContext';
+import { seoDefaults } from '../data/copy/common';
 
 const SEO = ({ title, description, keywords, image, url, schema, noindex }) => {
-    const defaultTitle = "Vonzie Studio | Web Design for Restaurants";
-    const defaultDescription = "Vonzie Studio crafts bespoke digital experiences for high-end restaurants, craft breweries, and hospitality groups. We build modern, high-performance websites for ambitious brands.";
-    const defaultKeywords = "web design, restaurant marketing, hospitality digital agency, react websites, bali web design, hospitality group marketing";
+    const { lang, t } = useLang();
+    const defaultTitle = t(seoDefaults.title);
+    const defaultDescription = t(seoDefaults.description);
     const defaultImage = "https://vonzie.studio/og-image.jpg";
     const defaultUrl = "https://vonzie.studio";
 
+    const resolvedTitle = title || defaultTitle;
+    const resolvedDescription = description || defaultDescription;
+    const resolvedUrl = url || defaultUrl;
+
+    const altLang = lang === "nl" ? "en" : "nl";
+    const altUrl = resolvedUrl.replace(`/${lang}/`, `/${altLang}/`).replace(`/${lang}`, `/${altLang}`);
+
     return (
         <Helmet>
-            <title>{title || defaultTitle}</title>
+            <html lang={lang} />
+            <title>{resolvedTitle}</title>
             {noindex && <meta name="robots" content="noindex, nofollow" />}
-            <meta name="description" content={description || defaultDescription} />
-            {keywords && <meta name="keywords" content={keywords || defaultKeywords} />}
-            <link rel="canonical" href={url || defaultUrl} />
+            <meta name="description" content={resolvedDescription} />
+            {keywords && <meta name="keywords" content={keywords} />}
+            <link rel="canonical" href={resolvedUrl} />
+
+            {/* Hreflang */}
+            <link rel="alternate" hrefLang={lang} href={resolvedUrl} />
+            <link rel="alternate" hrefLang={altLang} href={altUrl} />
+            <link rel="alternate" hrefLang="x-default" href={resolvedUrl.replace(`/${lang}/`, "/en/").replace(`/${lang}`, "/en")} />
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="website" />
-            <meta property="og:url" content={url || defaultUrl} />
-            <meta property="og:title" content={title || defaultTitle} />
-            <meta property="og:description" content={description || defaultDescription} />
+            <meta property="og:url" content={resolvedUrl} />
+            <meta property="og:title" content={resolvedTitle} />
+            <meta property="og:description" content={resolvedDescription} />
             <meta property="og:image" content={image || defaultImage} />
+            <meta property="og:locale" content={lang === "nl" ? "nl_NL" : "en_US"} />
 
             {/* Twitter */}
             <meta property="twitter:card" content="summary_large_image" />
-            <meta property="twitter:url" content={url || defaultUrl} />
-            <meta property="twitter:title" content={title || defaultTitle} />
-            <meta property="twitter:description" content={description || defaultDescription} />
+            <meta property="twitter:url" content={resolvedUrl} />
+            <meta property="twitter:title" content={resolvedTitle} />
+            <meta property="twitter:description" content={resolvedDescription} />
             <meta property="twitter:image" content={image || defaultImage} />
 
             {/* Custom Semantic Schema Injection */}

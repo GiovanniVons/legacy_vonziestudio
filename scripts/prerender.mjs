@@ -20,8 +20,10 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const DIST = join(__dirname, '..', 'dist');
 const PORT = 4173;
 
-// ── All routes to prerender ──────────────────────────────────────────
-const ROUTES = [
+// ── Route definitions ────────────────────────────────────────────────
+
+// Core marketing pages -- prerendered in both /en/ and /nl/
+const coreRoutes = [
   '/',
   '/about',
   '/offers',
@@ -40,6 +42,11 @@ const ROUTES = [
   '/assessment',
   '/terms',
   '/success',
+  '/webflow',
+];
+
+// Insight articles -- English only for now
+const insightRoutes = [
   '/insights',
   '/insights/restaurant-performance-architecture',
   '/insights/digital-menu-vs-pdf',
@@ -53,14 +60,10 @@ const ROUTES = [
   '/insights/systematic-speed',
   '/insights/website-clarity',
   '/insights/webflow-performance-architecture',
-  '/webflow',
-  '/machinery-blueprint',
-  '/marketing/restaurant-website',
-  '/ads/restaurant-website',
-  '/ads/assessment',
-  '/ads/contact',
-  '/ads/success',
-  // Remesa build journal articles
+];
+
+// Remesa build journal -- English only
+const journalRoutes = [
   '/insights/build-journal/remesa/building-the-onboarding-wizard',
   '/insights/build-journal/remesa/real-time-availability-engine',
   '/insights/build-journal/remesa/building-the-booking-widget-flow',
@@ -81,6 +84,32 @@ const ROUTES = [
   '/insights/build-journal/remesa/setting-up-your-booking-widget-in-5-minutes',
   '/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026',
   '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
+];
+
+// Standalone pages -- no language prefix
+const standaloneRoutes = [
+  '/machinery-blueprint',
+  '/marketing/restaurant-website',
+  '/ads/restaurant-website',
+  '/ads/assessment',
+  '/ads/contact',
+  '/ads/success',
+];
+
+// ── Build the full ROUTES array ──────────────────────────────────────
+const LANGS = ['en', 'nl'];
+const ROUTES = [
+  // Root redirect page
+  '/',
+  // Core pages in both languages
+  ...LANGS.flatMap((lang) =>
+    coreRoutes.map((r) => `/${lang}${r === '/' ? '' : r}`)
+  ),
+  // Insights + journal in English only
+  ...insightRoutes.map((r) => `/en${r}`),
+  ...journalRoutes.map((r) => `/en${r}`),
+  // Standalone (no prefix)
+  ...standaloneRoutes,
 ];
 
 // ── Minimal static file server ───────────────────────────────────────

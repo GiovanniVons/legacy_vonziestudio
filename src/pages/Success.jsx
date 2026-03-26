@@ -1,13 +1,26 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { CheckCircle2, ArrowRight, Home, LayoutList } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Home } from 'lucide-react';
 import { pushEvent } from '../utils/gtm';
 import SEO from '../components/SEO';
+import { useLangOptional } from '../context/LanguageContext';
+import LangLink from '../components/LangLink';
+import {
+    successSeo,
+    successTierConfigs,
+    requestSummary,
+    successNav,
+    successStandaloneHeader,
+} from '../data/copy/success';
 
 const Success = ({ standalone }) => {
     const containerRef = useRef(null);
     const [searchParams] = useSearchParams();
+    const { lang, t } = useLangOptional();
+
+    // Use LangLink for localized routes, plain Link for standalone ads routes
+    const NavLink = standalone ? Link : LangLink;
 
     const tier = searchParams.get('tier') || '';
     const addonsParam = searchParams.get('addons') || '';
@@ -18,42 +31,15 @@ const Success = ({ standalone }) => {
 
     const tierConfig = useMemo(() => {
         const normalizedTier = tier.toLowerCase();
-
-        switch (normalizedTier) {
-            case 'essential':
-                return {
-                    tag: "REQUEST RECEIVED",
-                    title: "You're all set!",
-                    message: "We've received your project details. Check your inbox for a confirmation email with next steps within 24 hours.",
-                    closing: "We're excited to build your restaurant's new website.",
-                    themeColor: "text-accent"
-                };
-            case 'performance':
-                return {
-                    tag: "REQUEST RECEIVED",
-                    title: "You're all set!",
-                    message: "We've received your project details. A team member will review your requirements and reach out within 24 hours to discuss your custom build.",
-                    closing: "Talk soon.",
-                    themeColor: "text-primary/80"
-                };
-            case 'enterprise':
-                return {
-                    tag: "REQUEST RECEIVED",
-                    title: "You're all set!",
-                    message: "Given the scale of your project, one of our architects will reach out personally to discuss your requirements and timeline.",
-                    closing: "We'll be in touch shortly.",
-                    themeColor: "text-primary"
-                };
-            default:
-                return {
-                    tag: "REQUEST RECEIVED",
-                    title: "Thanks for reaching out!",
-                    message: "We've received your inquiry. The team will get back to you within 24 hours.",
-                    closing: "Talk soon.",
-                    themeColor: "text-primary/70"
-                };
-        }
-    }, [tier]);
+        const config = successTierConfigs[normalizedTier] || successTierConfigs.default;
+        return {
+            tag: t(config.tag),
+            title: t(config.title),
+            message: t(config.message),
+            closing: t(config.closing),
+            themeColor: config.themeColor,
+        };
+    }, [tier, t]);
 
 
     useEffect(() => {
@@ -79,8 +65,8 @@ const Success = ({ standalone }) => {
     return (
         <div className={standalone ? 'min-h-screen bg-background' : ''}>
             <SEO
-                title="Request Sent | Vonzie Studio"
-                description="Your inquiry has been successfully sent to Vonzie Studio."
+                title={t(successSeo.title)}
+                description={t(successSeo.description)}
                 noindex={true}
             />
 
@@ -88,7 +74,7 @@ const Success = ({ standalone }) => {
             {standalone && (
                 <div className="px-6 py-6 flex justify-center">
                     <Link to="/ads/restaurant-website" className="font-data text-primary/60 text-sm tracking-[0.2em] hover:text-primary transition-colors">
-                        VONZIE STUDIO.
+                        {successStandaloneHeader.brandName}
                     </Link>
                 </div>
             )}
@@ -129,24 +115,24 @@ const Success = ({ standalone }) => {
                             <div className="success-elem w-full bg-primary/5 border border-primary/10 rounded-xl p-6 text-left mb-12 relative overflow-hidden">
                                 <div className="flex items-center gap-2 mb-6 border-b border-primary/10 pb-4">
                                     <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                                    <h4 className="font-data text-xs font-bold text-primary tracking-wider uppercase">Your Request</h4>
+                                    <h4 className="font-data text-xs font-bold text-primary tracking-wider uppercase">{t(requestSummary.heading)}</h4>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8">
                                     {tier && (
                                         <div>
-                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Package</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">{t(requestSummary.packageLabel)}</p>
                                             <p className="font-sans font-bold text-sm text-primary uppercase">{tier}</p>
                                         </div>
                                     )}
 
                                     {addons.length > 0 && (
                                         <div>
-                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">Add-ons</p>
+                                            <p className="font-data text-[10px] text-textdark/50 tracking-widest uppercase mb-1">{t(requestSummary.addonsLabel)}</p>
                                             <ul className="space-y-1">
                                                 {addons.map((addon, index) => (
                                                     <li key={index} className="font-sans font-bold text-sm text-primary flex items-start gap-2">
-                                                        <span className="text-accent mt-0.5">•</span> {addon}
+                                                        <span className="text-accent mt-0.5">&bull;</span> {addon}
                                                     </li>
                                                 ))}
                                             </ul>
@@ -161,16 +147,16 @@ const Success = ({ standalone }) => {
                         <div className="success-elem flex flex-col sm:flex-row gap-4 w-full justify-center">
                             {standalone ? (
                                 <Link to="/" className="inline-flex items-center justify-center gap-2 bg-primary text-background px-8 py-3 rounded-full font-bold text-sm hover:bg-primary/90 hover:-translate-y-0.5 transition-all duration-300 shadow-md">
-                                    Visit vonzie.studio <ArrowRight size={16} />
+                                    {t(successNav.visitSite)} <ArrowRight size={16} />
                                 </Link>
                             ) : (
                                 <>
-                                    <Link to="/" className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-primary/20 text-primary font-bold text-sm hover:bg-primary/5 hover:border-primary/40 transition-all duration-300">
-                                        <Home size={16} /> Back to Home
-                                    </Link>
-                                    <Link to="/insights" className="inline-flex items-center justify-center gap-2 bg-primary text-background px-8 py-3 rounded-full font-bold text-sm hover:bg-primary/90 hover:-translate-y-0.5 transition-all duration-300 shadow-md">
-                                        Read Our Insights <ArrowRight size={16} />
-                                    </Link>
+                                    <NavLink to="/" className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-primary/20 text-primary font-bold text-sm hover:bg-primary/5 hover:border-primary/40 transition-all duration-300">
+                                        <Home size={16} /> {t(successNav.backToHome)}
+                                    </NavLink>
+                                    <NavLink to="/insights" className="inline-flex items-center justify-center gap-2 bg-primary text-background px-8 py-3 rounded-full font-bold text-sm hover:bg-primary/90 hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                                        {t(successNav.readInsights)} <ArrowRight size={16} />
+                                    </NavLink>
                                 </>
                             )}
                         </div>

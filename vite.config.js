@@ -3,22 +3,32 @@ import react from '@vitejs/plugin-react'
 import Sitemap from 'vite-plugin-sitemap'
 import compression from 'vite-plugin-compression'
 
-const dynamicRoutes = [
-    '/',
+// Core pages that exist in both /en/ and /nl/
+const coreRoutes = [
+    '',
     '/about',
     '/offers',
-    '/our-offers/small-restaurant-and-cafe',
-    '/our-offers/performance-restaurants',
-    '/our-offers/multi-location-restaurants',
+    '/offers/essential',
+    '/offers/performance',
+    '/offers/multi-location',
     '/projects',
     '/projects/the-dog-house-bali',
     '/projects/plaza-de-vogel',
     '/projects/remesa',
+    '/projects/olympiana-creamery',
+    '/projects/china-star-group',
     '/contact',
+    '/webflow',
     '/audit',
     '/builder',
+    '/assessment',
     '/terms',
+    '/success',
     '/insights',
+];
+
+// Insight articles (English-only for now, under /en/ prefix)
+const insightRoutes = [
     '/insights/restaurant-performance-architecture',
     '/insights/digital-menu-vs-pdf',
     '/insights/aesthetic-architecture',
@@ -31,10 +41,10 @@ const dynamicRoutes = [
     '/insights/systematic-speed',
     '/insights/website-clarity',
     '/insights/webflow-performance-architecture',
-    '/webflow',
-    '/machinery-blueprint',
-    '/marketing/restaurant-website',
-    // Remesa Build Journal
+];
+
+// Remesa Build Journal (English-only for now)
+const journalRoutes = [
     '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
     '/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026',
     '/insights/build-journal/remesa/setting-up-your-booking-widget-in-5-minutes',
@@ -54,7 +64,23 @@ const dynamicRoutes = [
     '/insights/build-journal/remesa/reservation-status-lifecycle',
     '/insights/build-journal/remesa/building-the-booking-widget-flow',
     '/insights/build-journal/remesa/real-time-availability-engine',
-    '/insights/build-journal/remesa/building-the-onboarding-wizard'
+    '/insights/build-journal/remesa/building-the-onboarding-wizard',
+];
+
+// Non-localized standalone pages
+const standaloneRoutes = [
+    '/machinery-blueprint',
+    '/marketing/restaurant-website',
+];
+
+const dynamicRoutes = [
+    // Localized core pages (both languages)
+    ...coreRoutes.flatMap(r => [`/en${r}`, `/nl${r}`]),
+    // Insight articles + journal (en-only for now)
+    ...insightRoutes.map(r => `/en${r}`),
+    ...journalRoutes.map(r => `/en${r}`),
+    // Non-localized standalone pages
+    ...standaloneRoutes,
 ];
 
 // https://vitejs.dev/config/

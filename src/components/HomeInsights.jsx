@@ -1,14 +1,17 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { allArticles } from '../data/articles';
+import LangLink from './LangLink';
+import { useLang } from '../context/LanguageContext';
+import { homeInsights } from '../data/copy/home';
 
 // Take the 3 most recent articles across all categories
 const latestArticles = allArticles.slice(0, 3);
 
 const HomeInsights = () => {
+    const { t } = useLang();
     const sectionRef = useRef(null);
 
     useEffect(() => {
@@ -60,25 +63,25 @@ const HomeInsights = () => {
                 <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-20 relative z-10">
                     <div className="max-w-2xl">
                         <span className="home-insight-header inline-block text-sm text-accent font-data tracking-widest uppercase mb-4 flex items-center gap-2">
-                            <BookOpen size={16} /> Knowledge Base
+                            <BookOpen size={16} /> {t(homeInsights.knowledgeBase)}
                         </span>
                         <h2 className="home-insight-header font-heading font-bold text-4xl md:text-6xl text-primary tracking-tight mb-4">
-                            Architecture Notes
+                            {t(homeInsights.heading)}
                         </h2>
                         <p className="home-insight-header text-lg text-textdark/70">
-                            Technical deep-dives, engineering insights, and digital strategy published for ambitious hospitality brands.
+                            {t(homeInsights.subheading)}
                         </p>
                     </div>
                     <div className="home-insight-header shrink-0 pb-2">
-                        <Link to="/insights" className="group inline-flex items-center gap-2 font-data text-xs uppercase tracking-widest font-bold text-primary hover:text-accent transition-colors">
-                            View All Notes <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                        </Link>
+                        <LangLink to="/insights" className="group inline-flex items-center gap-2 font-data text-xs uppercase tracking-widest font-bold text-primary hover:text-accent transition-colors">
+                            {t(homeInsights.viewAllNotes)} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                        </LangLink>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
                     {latestArticles.map((article) => (
-                        <Link
+                        <LangLink
                             key={article.id}
                             to={article.linkTo}
                             className="home-insight-card group flex flex-col h-full p-8 md:p-10 rounded-[2.5rem] bg-primary/5 border border-primary/10 transition-[background-color,border-color,box-shadow] duration-300 hover:bg-white hover:border-accent/40 hover:shadow-xl"
@@ -103,9 +106,9 @@ const HomeInsights = () => {
                             </p>
 
                             <div className="flex items-center gap-2 font-data text-xs font-bold tracking-widest uppercase text-primary group-hover:text-accent transition-colors mt-auto">
-                                Read Article <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                {t(homeInsights.readArticle)} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                             </div>
-                        </Link>
+                        </LangLink>
                     ))}
                 </div>
             </div>

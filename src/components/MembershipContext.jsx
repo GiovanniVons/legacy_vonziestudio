@@ -2,55 +2,37 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Zap, Package, BarChart3, ShieldCheck } from 'lucide-react';
 import { RemesaIcon, NexusIcon } from '../assets/icons';
-
-const offersFeatures = [
-    {
-        icon: <RemesaIcon size={24} className="text-background" />,
-        title: "ReMesa Included",
-        description: "Every tier includes Vonzie ReMesa: reservation management that competitors charge €50–€80/month plus per-cover fees for. Zero transaction fees, ever.",
-        value: "Save €600–€960+/year"
-    },
-    {
-        icon: <NexusIcon size={24} className="text-background" />,
-        title: "Nexus Included",
-        description: "Full GDPR cookie consent, privacy policy generation, and consent analytics included natively. No third-party compliance tools needed.",
-        value: "Save €84–€360/year"
-    },
-    {
-        icon: <Zap size={24} className="text-background" />,
-        title: "Continuous Optimization",
-        description: "Your digital presence evolves with AI, search algorithms, and user behavior. We iterate based on real data, not guesswork.",
-        value: "Ongoing ROI"
-    }
-];
-
-const homeFeatures = [
-    {
-        icon: <Package size={24} className="text-background" />,
-        label: "01",
-        title: "All-Inclusive Stack",
-        description: "Hosting, reservation tools, privacy compliance, and maintenance bundled into one retainer. No separate subscriptions."
-    },
-    {
-        icon: <BarChart3 size={24} className="text-background" />,
-        label: "02",
-        title: "Data-Driven Growth",
-        description: "We continuously gather behavioral data and make informed iterations to drive more guests through your door."
-    },
-    {
-        icon: <ShieldCheck size={24} className="text-background" />,
-        label: "03",
-        title: "Zero Hidden Costs",
-        description: "Transparent, predictable monthly pricing. No per-transaction fees, no surprise hosting bills."
-    }
-];
+import { useLang } from '../context/LanguageContext';
+import { membershipHome, membershipOffers } from '../data/copy/home';
 
 // --- Offers variant ---
 const OffersVariant = () => {
+    const { t } = useLang();
     const sectionRef = useRef(null);
     const headerRef = useRef(null);
     const cardsRef = useRef([]);
     const footerRef = useRef(null);
+
+    const offersFeatures = [
+        {
+            icon: <RemesaIcon size={24} className="text-background" />,
+            title: t(membershipOffers.feature1Title),
+            description: t(membershipOffers.feature1Desc),
+            value: t(membershipOffers.feature1Value),
+        },
+        {
+            icon: <NexusIcon size={24} className="text-background" />,
+            title: t(membershipOffers.feature2Title),
+            description: t(membershipOffers.feature2Desc),
+            value: t(membershipOffers.feature2Value),
+        },
+        {
+            icon: <Zap size={24} className="text-background" />,
+            title: t(membershipOffers.feature3Title),
+            description: t(membershipOffers.feature3Desc),
+            value: t(membershipOffers.feature3Value),
+        }
+    ];
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -95,21 +77,15 @@ const OffersVariant = () => {
                     className="max-w-3xl mb-16 md:mb-24 mt-32 md:mt-48"
                 >
                     <p className="font-data text-xs md:text-sm font-bold tracking-widest text-[#F2F0E9]/80 uppercase mb-4">
-                        The Model
+                        {t(membershipOffers.label)}
                     </p>
                     <h2 className="font-heading font-bold text-fluid-section text-background tracking-tighter leading-none mb-8">
-                        Why a <span className="font-drama italic text-ivory font-normal px-2">Membership?</span>
+                        {t(membershipOffers.heading)} <span className="font-drama italic text-ivory font-normal px-2">{t(membershipOffers.headingEmphasis)}</span>
                     </h2>
                     <div className="font-sans text-background/80 text-lg md:text-xl leading-relaxed font-light flex flex-col gap-6">
-                        <p>
-                            Building the foundation of the website is just the start. The real value comes from gathering data over time and making calculated iterations based on that data.
-                        </p>
-                        <p>
-                            Our membership model ensures your digital presence adapts alongside fast-moving changes in AI, search, and local findability. We get to know your users over time, and based on their behavior, we make informed decisions to maximize your ROI.
-                        </p>
-                        <p>
-                            Every retainer includes full access to our proprietary ecosystem: Vonzie ReMesa for reservation management, Vonzie Nexus for GDPR compliance, enterprise-grade hosting, and ongoing maintenance. These are tools other providers charge separately for. We include them because we believe the complete stack should work as one.
-                        </p>
+                        {membershipOffers.description.map((para, i) => (
+                            <p key={i}>{t(para)}</p>
+                        ))}
                     </div>
                 </div>
 
@@ -145,13 +121,13 @@ const OffersVariant = () => {
                     className="mt-12 bg-accent/10 border border-accent/20 rounded-xl p-6 md:p-8 text-center"
                 >
                     <p className="font-data text-xs text-background/70 font-bold tracking-widest uppercase mb-3">
-                        Total bundled value in every retainer
+                        {t(membershipOffers.bundledValueLabel)}
                     </p>
                     <p className="font-heading text-3xl md:text-4xl font-bold text-background tracking-tight mb-2">
-                        €680 – €1,320+<span className="text-lg font-normal text-background/50"> /year</span>
+                        {membershipOffers.bundledValueAmount}<span className="text-lg font-normal text-background/50"> {t(membershipOffers.bundledValueSuffix)}</span>
                     </p>
                     <p className="text-background/60 text-sm max-w-lg mx-auto">
-                        in tools and licenses included at no additional cost, on top of hosting, maintenance, and continuous optimization.
+                        {t(membershipOffers.bundledValueDesc)}
                     </p>
                 </div>
             </div>
@@ -161,10 +137,32 @@ const OffersVariant = () => {
 
 // --- Home variant ---
 const HomeVariant = () => {
+    const { t } = useLang();
     const sectionRef = useRef(null);
     const glowRef = useRef(null);
     const headerRef = useRef(null);
     const featuresRef = useRef([]);
+
+    const homeFeatures = [
+        {
+            icon: <Package size={24} className="text-background" />,
+            label: "01",
+            title: t(membershipHome.feature1Title),
+            description: t(membershipHome.feature1Desc),
+        },
+        {
+            icon: <BarChart3 size={24} className="text-background" />,
+            label: "02",
+            title: t(membershipHome.feature2Title),
+            description: t(membershipHome.feature2Desc),
+        },
+        {
+            icon: <ShieldCheck size={24} className="text-background" />,
+            label: "03",
+            title: t(membershipHome.feature3Title),
+            description: t(membershipHome.feature3Desc),
+        }
+    ];
 
     const handleMouseMove = React.useCallback((e) => {
         if (!glowRef.current || !sectionRef.current) return;
@@ -228,13 +226,13 @@ const HomeVariant = () => {
             <div className="max-w-4xl mx-auto px-6 relative z-10">
                 <div ref={headerRef} className="text-center mb-20">
                     <p className="font-data text-xs md:text-sm font-bold tracking-widest text-background/60 uppercase mb-6">
-                        [_the_model]
+                        {t(membershipHome.label)}
                     </p>
                     <h2 className="font-heading font-bold text-fluid-section text-background tracking-tight leading-[1.1] mb-8">
-                        Why a <span className="font-drama italic text-ivory font-normal">Membership?</span>
+                        {t(membershipHome.heading)} <span className="font-drama italic text-ivory font-normal">{t(membershipHome.headingEmphasis)}</span>
                     </h2>
                     <p className="font-sans text-background/70 text-lg md:text-xl leading-relaxed font-light max-w-2xl mx-auto">
-                        Your website isn't a one-time project. It's a living system. We bundle everything into one predictable retainer so you can focus on your guests, not your tech stack.
+                        {t(membershipHome.description)}
                     </p>
                 </div>
 

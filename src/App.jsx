@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { trackPageView } from './utils/gtm';
+import { LanguageProvider } from './context/LanguageContext';
 import Layout from './layout/Layout';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -52,6 +53,10 @@ const RestaurantAssessmentAds = lazy(() => import('./pages/RestaurantAssessment'
 const ContactAds = lazy(() => import('./pages/Contact'));
 const SuccessAds = lazy(() => import('./pages/Success'));
 
+// i18n routing
+const LangRedirect = lazy(() => import('./components/LangRedirect'));
+const LegacyRedirect = lazy(() => import('./components/LegacyRedirect'));
+
 const RouteTracker = () => {
     const location = useLocation();
     useEffect(() => {
@@ -73,6 +78,9 @@ function App() {
                 </div>
             }>
                 <Routes>
+                    {/* Root redirect -- browser language detection */}
+                    <Route path="/" element={<LangRedirect />} />
+
                     {/* Blueprint Pages - standalone dark theme, no main nav/footer */}
                     <Route path="/machinery-blueprint" element={<MachineryBlueprint />} />
 
@@ -88,45 +96,49 @@ function App() {
                     <Route path="/ads/contact" element={<ContactAds standalone />} />
                     <Route path="/ads/success" element={<SuccessAds standalone />} />
 
-                    <Route element={<Layout />}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/about" element={<About />} />
-                        <Route path="/offers" element={<Offers />} />
-                        <Route path="/offers/essential" element={<OfferSmall />} />
-                        <Route path="/offers/performance" element={<OfferPerformance />} />
-                        <Route path="/offers/multi-location" element={<OfferMulti />} />
-                        <Route path="/projects" element={<Projects />} />
-                        <Route path="/projects/the-dog-house-bali" element={<ProjectDogHouse />} />
-                        <Route path="/projects/plaza-de-vogel" element={<ProjectPlaza />} />
-                        <Route path="/projects/remesa" element={<ProjectRemesa />} />
-                        <Route path="/projects/olympiana-creamery" element={<ProjectOlympiana />} />
-                        <Route path="/projects/china-star-group" element={<ProjectChinaStarGroup />} />
-                        <Route path="/contact" element={<Contact />} />
-                        <Route path="/webflow" element={<WebflowPage />} />
-                        <Route path="/audit" element={<Audit />} />
-                        <Route path="/builder" element={<ProjectBuilder />} />
-                        <Route path="/assessment" element={<RestaurantAssessment />} />
-                        <Route path="/terms" element={<Terms />} />
-                        <Route path="/success" element={<Success />} />
+                    {/* Localized routes -- all core pages under /:lang */}
+                    <Route path="/:lang" element={<LanguageProvider><Layout /></LanguageProvider>}>
+                        <Route index element={<Home />} />
+                        <Route path="about" element={<About />} />
+                        <Route path="offers" element={<Offers />} />
+                        <Route path="offers/essential" element={<OfferSmall />} />
+                        <Route path="offers/performance" element={<OfferPerformance />} />
+                        <Route path="offers/multi-location" element={<OfferMulti />} />
+                        <Route path="projects" element={<Projects />} />
+                        <Route path="projects/the-dog-house-bali" element={<ProjectDogHouse />} />
+                        <Route path="projects/plaza-de-vogel" element={<ProjectPlaza />} />
+                        <Route path="projects/remesa" element={<ProjectRemesa />} />
+                        <Route path="projects/olympiana-creamery" element={<ProjectOlympiana />} />
+                        <Route path="projects/china-star-group" element={<ProjectChinaStarGroup />} />
+                        <Route path="contact" element={<Contact />} />
+                        <Route path="webflow" element={<WebflowPage />} />
+                        <Route path="audit" element={<Audit />} />
+                        <Route path="builder" element={<ProjectBuilder />} />
+                        <Route path="assessment" element={<RestaurantAssessment />} />
+                        <Route path="terms" element={<Terms />} />
+                        <Route path="success" element={<Success />} />
 
                         {/* Knowledge Base Routes */}
-                        <Route path="/insights" element={<Insights />} />
-                        <Route path="/insights/restaurant-performance-architecture" element={<ArticleRestaurantArchitecture />} />
-                        <Route path="/insights/digital-menu-vs-pdf" element={<ArticleDigitalMenuVsPdf />} />
-                        <Route path="/insights/aesthetic-architecture" element={<ArticleAestheticArchitecture />} />
-                        <Route path="/insights/cafe-architecture" element={<ArticleCafeArchitecture />} />
-                        <Route path="/insights/ai-search-infrastructure" element={<ArticleAISearch />} />
-                        <Route path="/insights/three-pillars-restaurant-architecture" element={<ArticleThreePillars />} />
-                        <Route path="/insights/google-ads-venue-architecture" element={<ArticleGoogleAds />} />
-                        <Route path="/insights/essential-tier-value" element={<ArticleTierOneValue />} />
-                        <Route path="/insights/performance-tier-value" element={<ArticleTierTwoValue />} />
-                        <Route path="/insights/systematic-speed" element={<ArticleSystematicSpeed />} />
-                        <Route path="/insights/website-clarity" element={<ArticleWebsiteClarity />} />
-                        <Route path="/insights/webflow-performance-architecture" element={<ArticleWebflowArchitecture />} />
+                        <Route path="insights" element={<Insights />} />
+                        <Route path="insights/restaurant-performance-architecture" element={<ArticleRestaurantArchitecture />} />
+                        <Route path="insights/digital-menu-vs-pdf" element={<ArticleDigitalMenuVsPdf />} />
+                        <Route path="insights/aesthetic-architecture" element={<ArticleAestheticArchitecture />} />
+                        <Route path="insights/cafe-architecture" element={<ArticleCafeArchitecture />} />
+                        <Route path="insights/ai-search-infrastructure" element={<ArticleAISearch />} />
+                        <Route path="insights/three-pillars-restaurant-architecture" element={<ArticleThreePillars />} />
+                        <Route path="insights/google-ads-venue-architecture" element={<ArticleGoogleAds />} />
+                        <Route path="insights/essential-tier-value" element={<ArticleTierOneValue />} />
+                        <Route path="insights/performance-tier-value" element={<ArticleTierTwoValue />} />
+                        <Route path="insights/systematic-speed" element={<ArticleSystematicSpeed />} />
+                        <Route path="insights/website-clarity" element={<ArticleWebsiteClarity />} />
+                        <Route path="insights/webflow-performance-architecture" element={<ArticleWebflowArchitecture />} />
 
                         {/* Build Journal Routes */}
-                        <Route path="/insights/build-journal/remesa/:slug" element={<JournalRemesaArticle />} />
+                        <Route path="insights/build-journal/remesa/:slug" element={<JournalRemesaArticle />} />
                     </Route>
+
+                    {/* Backward compatibility -- old unprefixed URLs redirect to /en/ */}
+                    <Route path="*" element={<LegacyRedirect />} />
                 </Routes>
             </Suspense>
         </BrowserRouter>
