@@ -86,15 +86,11 @@ const journalRoutes = [
   '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
 ];
 
-// Standalone pages -- no language prefix
-const standaloneRoutes = [
-  '/machinery-blueprint',
-  '/marketing/restaurant-website',
-  '/ads/restaurant-website',
-  '/ads/assessment',
-  '/ads/contact',
-  '/ads/success',
-];
+// Standalone pages -- skipped from prerendering.
+// These use lazy-loaded components with third-party embeds that prevent
+// headless Chrome from reaching network idle. They work as client-rendered
+// SPAs and are reached via paid traffic, so prerendering isn't needed.
+const standaloneRoutes = [];
 
 // ── Build the full ROUTES array ──────────────────────────────────────
 const LANGS = ['en', 'nl'];
