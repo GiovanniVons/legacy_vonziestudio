@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, Clock, Calendar } from 'lucide-react';
+import LangLink from '../../components/LangLink';
+import { useLangOptional } from '../../context/LanguageContext';
+import { journalChrome } from '../../data/copy/misc';
 import SEO from '../../components/SEO';
 import JournalBlockRenderer from '../../components/JournalBlockRenderer';
 import journalArticles from '../../data/journal/remesa/index.json';
@@ -14,6 +17,7 @@ journalArticles.forEach(article => {
 
 const JournalRemesaArticle = () => {
     const { slug } = useParams();
+    const { lang, t } = useLangOptional();
     const containerRef = useRef(null);
     const article = articleMap[slug];
 
@@ -34,10 +38,17 @@ const JournalRemesaArticle = () => {
     }, [slug, article]);
 
     if (!article) {
-        return <Navigate to="/insights" replace />;
+        return <Navigate to={`/${lang}/insights`} replace />;
     }
 
-    const displayDate = new Date(article.date + 'T00:00:00').toLocaleDateString('en-US', {
+    const title = lang === 'nl' && article.title_nl ? article.title_nl : article.title;
+    const excerpt = lang === 'nl' && article.excerpt_nl ? article.excerpt_nl : article.excerpt;
+    const category = lang === 'nl' && article.category_nl ? article.category_nl : article.category;
+    const body = lang === 'nl' && article.body_nl ? article.body_nl : article.body;
+    const seoTitle = lang === 'nl' && article.seoTitle_nl ? article.seoTitle_nl : (article.seoTitle || `${title} | Remesa Build Journal`);
+    const seoDesc = lang === 'nl' && article.seoDescription_nl ? article.seoDescription_nl : (article.seoDescription || excerpt);
+
+    const displayDate = new Date(article.date + 'T00:00:00').toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-US', {
         month: 'short',
         year: 'numeric'
     });
@@ -45,7 +56,7 @@ const JournalRemesaArticle = () => {
     const schemaData = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": article.title,
+        "headline": title,
         "author": {
             "@type": "Organization",
             "name": "Vonzie Studio"
@@ -59,7 +70,7 @@ const JournalRemesaArticle = () => {
             }
         },
         "datePublished": article.date,
-        "description": article.seoDescription || article.excerpt,
+        "description": seoDesc,
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": `https://vonzie.studio/insights/build-journal/remesa/${article.slug}`
@@ -69,55 +80,55 @@ const JournalRemesaArticle = () => {
     return (
         <div ref={containerRef} className="pt-40 pb-40 px-6 font-sans min-h-screen">
             <SEO
-                title={article.seoTitle || `${article.title} | Remesa Build Journal`}
-                description={article.seoDescription || article.excerpt}
+                title={seoTitle}
+                description={seoDesc}
                 url={`https://vonzie.studio/insights/build-journal/remesa/${article.slug}`}
                 schema={schemaData}
             />
 
             <div className="max-w-3xl mx-auto">
-                <Link to="/insights" className="fade-up inline-flex items-center gap-2 text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors">
-                    <ArrowLeft size={16} /> Back to Insights
-                </Link>
+                <LangLink to="/insights" className="fade-up inline-flex items-center gap-2 text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors">
+                    <ArrowLeft size={16} /> {t(journalChrome.backToInsights)}
+                </LangLink>
 
                 <div className="fade-up mb-20">
                     <div className="flex flex-wrap items-center gap-6 mb-10">
                         <span className="font-data text-xs px-4 py-1.5 bg-accent/10 border border-accent/20 text-accent rounded-full uppercase font-bold tracking-widest">
-                            {article.category}
+                            {category}
                         </span>
                         <span className="font-data text-xs px-4 py-1.5 bg-primary/10 text-primary rounded-full uppercase font-bold tracking-widest">
-                            Remesa Build Journal
+                            {t(journalChrome.remesaBadge)}
                         </span>
                         <div className="flex items-center gap-2 text-textdark/50 font-data text-xs tracking-widest uppercase">
                             <Calendar size={14} /> {displayDate}
                         </div>
                         <div className="flex items-center gap-2 text-textdark/50 font-data text-xs tracking-widest uppercase">
-                            <Clock size={14} /> {article.readTime} Min Read
+                            <Clock size={14} /> {article.readTime} {t(journalChrome.minRead)}
                         </div>
                     </div>
 
                     <h1 className="font-heading font-bold text-4xl md:text-5xl text-primary tracking-tight mb-10 leading-[1.1]">
-                        {article.title}
+                        {title}
                     </h1>
 
                     <p className="text-2xl md:text-3xl text-textdark/70 leading-relaxed font-light">
-                        {article.excerpt}
+                        {excerpt}
                     </p>
                 </div>
 
                 <div className="fade-up">
-                    <JournalBlockRenderer body={article.body} />
+                    <JournalBlockRenderer body={body} />
                 </div>
 
                 <div className="mt-32 pt-16 border-t border-primary/10 fade-up">
                     <div className="bg-textdark text-background rounded-[3rem] p-12 md:p-20 text-center shadow-2xl">
-                        <h3 className="font-heading font-bold text-3xl md:text-5xl mb-6 tracking-tight text-white">Built for Restaurants</h3>
+                        <h3 className="font-heading font-bold text-3xl md:text-5xl mb-6 tracking-tight text-white">{t(journalChrome.ctaHeading)}</h3>
                         <p className="text-background/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-                            Remesa is the reservation system we wished existed. No per-cover fees, no marketplace, no compromises.
+                            {t(journalChrome.ctaBody)}
                         </p>
-                        <Link to="/contact" className="inline-flex items-center gap-3 bg-accent text-background px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-textdark transition-all duration-300 hover:-translate-y-1">
-                            Get in Touch <ArrowRight size={20} />
-                        </Link>
+                        <LangLink to="/contact" className="inline-flex items-center gap-3 bg-accent text-background px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-textdark transition-all duration-300 hover:-translate-y-1">
+                            {t(journalChrome.ctaButton)} <ArrowRight size={20} />
+                        </LangLink>
                     </div>
                 </div>
             </div>

@@ -1,12 +1,17 @@
 {
   "slug": "building-the-booking-widget-flow",
   "title": "Designing a booking flow guests actually complete: Remesa's 6-step widget",
+  "title_nl": "Een boekingsflow ontwerpen die gasten daadwerkelijk afronden: Remesa's 6-stappen widget",
   "excerpt": "A booking form should feel like a conversation, not a tax return. We designed an accordion-based widget that fits on any website, works in five languages, and weighs under 50KB.",
+  "excerpt_nl": "Een boekingsformulier moet aanvoelen als een gesprek, niet als een belastingaangifte. We ontwierpen een accordion-gebaseerde widget die op elke website past, in vijf talen werkt en minder dan 50KB weegt.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 8,
   "date": "2026-01-10",
   "seoTitle": "Designing Remesa's Embeddable Booking Widget | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Het Ontwerp van Remesa's Insluitbare Booking Widget | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we designed and built Remesa's embeddable booking widget. Accordion-based flow, five languages, anti-spam protection, and a 50KB bundle target.",
+  "seoDescription_nl": "Hoe we Remesa's insluitbare booking widget hebben ontworpen en gebouwd. Accordion-gebaseerde flow, vijf talen, antispambeveiliging en een bundeldoel van 50KB.",
   "body": [
     {
       "type": "paragraph",
@@ -159,6 +164,160 @@
     {
       "type": "paragraph",
       "text": "The widget is the front door of every restaurant on Remesa. It has to load fast, work everywhere, look like the restaurant's brand, and handle every edge case gracefully. Most guests will never notice the availability engine running behind the time slots, the honeypot catching spam, or the 150-millisecond delays making transitions feel smooth. That invisibility is the point. When the technology disappears, all that is left is the hospitality."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "De meeste online reserveringsformulieren presenteren de gast een muur van velden: datum, tijd, gezelschapsgrootte, naam, e-mail, telefoon, speciale verzoeken, algemene voorwaarden. Alles tegelijk zichtbaar. Alles vraagt tegelijkertijd om aandacht. Voor de gast voelt het alsof je een overheidsformulier invult om te gaan eten. Wij wilden dat de boekingservaring aanvoelt als een kort gesprek: een vraag per keer, waarbij elk antwoord vanzelf naar de volgende leidt."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een accordion-gebaseerde booking widget die gasten begeleidt door het kiezen van gezelschapsgrootte, datum en tijd in drie automatisch doorschuivende panelen, vervolgens hun gegevens verzamelt en de reservering bevestigt. De widget is in te sluiten op elke website met een enkele script tag, werkt in vijf talen en bevat ingebouwde spambeveiliging."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-accordion-flow",
+      "text": "De accordionflow"
+    },
+    {
+      "type": "paragraph",
+      "text": "De eerste stap van de widget bevat drie inklapbare secties: Gasten, Datum en Tijd. Ze openen in volgorde. De sectie Gasten is open wanneer de widget laadt. Nadat de gast een gezelschapsgrootte kiest (snelkeuzeknoppen voor 1 tot en met 8, of een stepper voor groepen tot 20), opent de Datum-sectie automatisch na een vertraging van 150 milliseconden. Die vertraging is bewust. Het geeft de visuele feedback van de knop de tijd om af te ronden voordat het volgende paneel animeert. Zonder die vertraging voelt de overgang gehaast."
+    },
+    {
+      "type": "paragraph",
+      "text": "De datumsectie toont een kalenderraster dat volledig client-side wordt berekend. Dagen waarop het restaurant gesloten is, zijn grijs weergegeven. Verstreken datums zijn geblokkeerd. De datum van vandaag krijgt een onderstreping als visueel ankerpunt. Navigeren tussen maanden haalt verse beschikbaarheidsgegevens op van de server, gecachet voor vijf minuten op CDN-niveau. Wanneer de gast een datum kiest, opent de tijdsectie automatisch met dezelfde beleefde vertraging van 150 milliseconden."
+    },
+    {
+      "type": "paragraph",
+      "text": "De tijdsectie groepeert beschikbare tijdslots in Ochtend, Middag en Avond. Periodes zonder beschikbare slots worden simpelweg weggelaten. Terwijl de data laadt, pulseren drie skeleton-rijen om aan te geven dat content onderweg is. Als elk slot bezet is, transformeert de sectie naar een wachtlijstflow in plaats van een lege toestand te tonen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Secties kunnen niet buiten volgorde worden geopend. Een gast kan niet naar Tijd springen zonder eerst zowel een gezelschapsgrootte als een datum te selecteren. Afgeronde secties klappen in en tonen hun geselecteerde waarden in de header, zodat de gast altijd een samenvatting ziet van wat er is gekozen."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "De CSS grid animatietruc",
+      "text": "De accordion in- en uitklapanimatie gebruikt CSS grid-template-rows die overgaat tussen 0fr en 1fr. Dit produceert een vloeiende hoogte-animatie zonder de werkelijke hoogte van het element in JavaScript te meten. Geen max-height hacks, geen layout thrashing. De overgang duurt 300ms met een cubic-bezier easing curve."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-details-form",
+      "text": "Het gegevensformulier"
+    },
+    {
+      "type": "paragraph",
+      "text": "Na het selecteren van gasten, datum en tijd verschijnt er bovenaan het volgende scherm een samenvattingschip met de selecties. Het formulier verzamelt naam, e-mail, telefoon (optioneel verplicht), speciale verzoeken en dieetwensen of allergieen. Als het restaurant aangepaste vragen heeft geconfigureerd (zoals \"Gelegenheid\" of \"Kinderstoel nodig?\"), worden deze dynamisch weergegeven op basis van hun type: tekstinvoer, textarea, dropdown of checkbox."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het nieuwsbrief opt-in selectievakje staat standaard aangevinkt, waardoor het opt-out is in plaats van opt-in. Acceptatie van voorwaarden, wanneer het restaurant boekingsbeleid heeft geconfigureerd, wordt getoond als een verplicht selectievakje met een link naar de volledige voorwaardenpagina. Verjaardagsverzameling, wanneer ingeschakeld, vraagt alleen om maand en dag. Geen jaar. De hulptekst luidt: \"We sturen je iets speciaals om te vieren.\" Dit is een CRM-functie, geen dataverzameling."
+    },
+    {
+      "type": "paragraph",
+      "text": "Validatie draait bij het verzenden, niet bij het verlaten van een veld. Elke foutmelding verschijnt inline onder het betreffende veld. Een formulierbreed foutblok verschijnt boven de verzendknop voor server-side problemen, zoals een slot dat door iemand anders is geboekt terwijl de gast aan het typen was."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-embed-script",
+      "text": "Een script tag, elke website"
+    },
+    {
+      "type": "paragraph",
+      "text": "De insluitbare widget is een enkel JavaScript-bestand dat restaurants aan hun site toevoegen. Geen npm install. Geen buildstap. Geen framework vereist. Een script tag met een data-slug attribuut is de volledige integratie."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het script maakt een zwevende \"Reserveer een Tafel\"-knop die in de onderhoek van het scherm is gepositioneerd. Erop klikken opent een paneel met een iframe dat de boekingspagina laadt. Alle configuratie gaat via HTML data-attributen op de script tag: de restaurant-slug, merkkleur, knoptekst en positie (rechtsonder, linksonder of midden-onder)."
+    },
+    {
+      "type": "paragraph",
+      "text": "De knop schakelt tussen twee toestanden. Wanneer de widget gesloten is, toont hij het Remesa-logomark en de knoptekst als een pill-vorm. Wanneer geopend, krimpt hij tot een cirkel met een X-sluiticoon. Het Remesa-logo is inline opgenomen als SVG-string direct in het script, dus er zijn nul externe asset-verzoeken."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het paneel schuift van onderen omhoog met een subtiele schaalanimatie: translateY van 12px naar 0 en scale van 0.98 naar 1, over 250 milliseconden. De animatie gebruikt een dubbele requestAnimationFrame om te garanderen dat de browser de begintoestand heeft vastgelegd voordat de overgang start. Bij sluiten vervaagt het paneel maar wordt het nooit vernietigd. De iframe blijft in de DOM zodat gasten hun boekingsvoortgang niet verliezen als ze de widget halverwege sluiten en heropenen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "responsive-without-a-framework",
+      "text": "Responsive zonder framework"
+    },
+    {
+      "type": "paragraph",
+      "text": "Het embed-script regelt zijn eigen responsive gedrag via een window resize listener. Op schermen breder dan 480 pixels is het paneel 400 pixels breed en verankerd aan de hoek. Onder 480 pixels strekt het zich uit om de volledige viewportbreedte te vullen met 8 pixels marge aan elke zijde. De paneelhoogte is beperkt tot het laagste van 680 pixels of de viewporthoogte minus 104 pixels, zodat de knop zichtbaar blijft onder het paneel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Binnen de iframe is de widgetkaart zelf beperkt tot 480 pixels breed met 2rem border radius. Op mobiel vult hij de beschikbare breedte vanzelf. Alle touch targets in de boekingsflow zijn minimaal 40 pixels hoog, en de gezelschapsgrootteknoppen zijn elk 40 bij 40 pixels. De kalendercellen en tijdslot-knoppen zijn gedimensioneerd voor comfortabel tikken met de duim."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-standalone-page",
+      "text": "De zelfstandige boekingspagina"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niet elk restaurant heeft een website. Niet elk restaurant wil een script insluiten. Remesa genereert een zelfstandige boekingspagina op een schone URL voor elk restaurant: /book/jouw-restaurant-slug. Dit is dezelfde widgetcomponent, maar full-screen gerenderd op een neutrale achtergrond in plaats van in een iframe-overlay."
+    },
+    {
+      "type": "paragraph",
+      "text": "De zelfstandige pagina bevat volledige SEO-metadata, Open Graph tags en JSON-LD structured data. Een restaurant kan deze URL delen op Instagram, als QR-code op hun menukaart drukken, of ernaar linken vanuit Google Maps. Geen website vereist. Geen developer vereist. De boekingspagina bestaat op het moment dat de onboarding wizard klaar is."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "five-languages",
+      "text": "Vijf talen, automatische detectie"
+    },
+    {
+      "type": "paragraph",
+      "text": "De widget ondersteunt Engels, Nederlands, Spaans, Frans en Duits. Taalherkenning volgt een prioriteitsketen: een expliciete lang-parameter in de embed-URL, de Accept-Language header van de browser, de standaardtaalinstelling van het restaurant, en tot slot Engels als terugvaloptie. De widget van een Nederlands restaurant staat automatisch op Nederlands."
+    },
+    {
+      "type": "paragraph",
+      "text": "Alleen de widget-vertaalnamespace wordt naar de client gestuurd. De rest van het taalbestand, dat adminstrings, authenticatiestrings en algemene app-strings bevat, blijft server-side. Tijdnotatie past zich aan de locale aan: Engels gebruikt het 12-uursformaat (2:30 PM) terwijl alle andere ondersteunde talen het 24-uursformaat gebruiken (14:30). Datums gebruiken de native Intl.DateTimeFormat van de browser voor locale-correcte maandnamen en dagvolgorde."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "spam-protection",
+      "text": "Stille spambeveiliging"
+    },
+    {
+      "type": "paragraph",
+      "text": "Het boekingsformulier bevat een verborgen honeypotveld genaamd \"website\" dat onzichtbaar is voor menselijke gebruikers maar aantrekkelijk voor autofill-bots. Als het veld een waarde bevat wanneer het formulier wordt ingediend, retourneert de server een nep-succesmelding met een nep-bevestigings-ID. De bot gelooft dat hij een boeking heeft afgerond. De database van het restaurant blijft ongewijzigd."
+    },
+    {
+      "type": "paragraph",
+      "text": "Aan de serverkant beperkt een in-memory rate limiter inzendingen tot 10 per IP-adres per 60 seconden. De beschikbaarheidsengine herverifieert het geselecteerde tijdslot op het moment van indienen, waardoor dubbelboekingen door gelijktijdige verzoeken worden voorkomen. Volledige Zod-schemavalidatie draait server-side op elk veld, ook nadat client-side validatie al is geslaagd."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "waitlist-not-dead-end",
+      "text": "Volgeboekt is geen doodlopend einde"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer elk tijdslot op een datum bezet is, toont de widget geen leeg scherm met een \"sorry\"-melding. De tijdsectie transformeert naar een wachtlijstflow. De gast kiest een voorkeurstijd van de dag (Ochtend, Middag, Avond of Elk Moment) en verstuurt zijn gegevens. Ze ontvangen een wachtrijpositienummer en een e-mail die bevestigt dat ze op de lijst staan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit is een fundamentele productkeuze. Een gast die je boekingspagina bereikt en ontdekt dat alles vol is, is nog steeds geinteresseerd in je restaurant. Ze met lege handen wegsturen is een gemiste kans. De wachtlijst vangt die vraag op en geeft het restaurant een manier om annuleringen automatisch op te vullen. Onbeschikbaarheid wordt vastgelegde interesse in plaats van een doodlopend einde."
+    },
+    {
+      "type": "paragraph",
+      "text": "De widget is de voordeur van elk restaurant op Remesa. Hij moet snel laden, overal werken, eruitzien als het merk van het restaurant en elke edge case elegant afhandelen. De meeste gasten zullen nooit de beschikbaarheidsengine opmerken die achter de tijdslots draait, de honeypot die spam vangt, of de vertragingen van 150 milliseconden die overgangen vloeiend maken. Die onzichtbaarheid is precies het punt. Wanneer de technologie verdwijnt, blijft er alleen de gastvrijheid over."
     }
   ]
 }

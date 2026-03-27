@@ -47,7 +47,7 @@ export const features = {
   },
   subheading: {
     en: "7 Years of web design experience refined into a process that delivers in days, not months.",
-    nl: "7 jaar webdesign ervaring verfijnd tot een proces dat levert in dagen, niet maanden.",
+    nl: "7 jaar webdesignervaring, verfijnd tot een proces dat in dagen oplevert in plaats van maanden.",
   },
   diagnosticCards: [
     {
@@ -56,11 +56,11 @@ export const features = {
     },
     {
       label: { en: "Scope definition", nl: "Scopebepaling" },
-      desc: { en: "Outline deliverables", nl: "Omschrijf deliverables" },
+      desc: { en: "Outline deliverables", nl: "Opleverpunten vastleggen" },
     },
     {
       label: { en: "Auto-proposal", nl: "Auto-voorstel" },
-      desc: { en: "Secure agreement", nl: "Bevestig overeenkomst" },
+      desc: { en: "Secure agreement", nl: "Overeenkomst bevestigen" },
     },
   ],
   telemetryMessages: [

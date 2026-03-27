@@ -2,16 +2,14 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { allArticles } from '../data/articles';
+import { buildAllArticles } from '../data/articles';
 import LangLink from './LangLink';
 import { useLang } from '../context/LanguageContext';
 import { homeInsights } from '../data/copy/home';
 
-// Take the 3 most recent articles across all categories
-const latestArticles = allArticles.slice(0, 3);
-
 const HomeInsights = () => {
-    const { t } = useLang();
+    const { lang, t } = useLang();
+    const latestArticles = buildAllArticles(lang).slice(0, 3);
     const sectionRef = useRef(null);
 
     useEffect(() => {

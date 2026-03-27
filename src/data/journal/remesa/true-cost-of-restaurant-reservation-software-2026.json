@@ -1,8 +1,11 @@
 {
   "slug": "true-cost-of-restaurant-reservation-software-2026",
   "title": "What we learned comparing 12 reservation platforms before building Remesa",
+  "title_nl": "Wat we leerden toen we 12 reserveringsplatformen vergeleken voordat we Remesa bouwden",
   "excerpt": "Before writing a single line of code, we researched the total cost of ownership across 12 platforms. Here is what restaurant owners actually pay -- and the pricing gap we built Remesa to fill.",
+  "excerpt_nl": "Voordat we een enkele regel code schreven, onderzochten we de totale eigendomskosten van 12 platformen. Dit is wat restauranteigenaren werkelijk betalen, en de prijskloof die we met Remesa wilden vullen.",
   "category": "Industry Insights",
+  "category_nl": "Branche-inzichten",
   "readTime": 10,
   "date": "2026-03-10",
   "body": [
@@ -37,6 +40,40 @@
     {
       "type": "paragraph",
       "text": "The true cost of reservation software is not just the monthly invoice. It is the per-cover taxes on your success, the hidden fees that nickel-and-dime your confirmations, the contract traps that lock you in when you want to leave, and the data exploitation that turns your guests into someone else's marketing list. This research shaped every pricing decision we made when building Remesa."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Als je ooit hebt geprobeerd om prijzen van reserveringssoftware te vergelijken, ken je de frustratie. Het ene platform rekent kosten per couvert, het andere bundelt e-mailnotificaties als add-on, en een derde vereist een telefoontje alleen al om de prijs te achterhalen. Transparante prijzen zijn de uitzondering, niet de regel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Voordat we Remesa bouwden, besteedden we twee maanden aan het onderzoeken van de werkelijke totale eigendomskosten van 12 reserveringsplatformen, inclusief maandelijkse kosten, kosten per couvert, notificatiekosten, add-ons en verborgen kosten. Dit is wat we ontdekten."
+    },
+    {
+      "type": "paragraph",
+      "text": "Aan de budgetkant vind je kleinere regionale platformen die functioneel reserveringsbeheer bieden zonder kosten per couvert, doorgaans varierend van 34 tot 177 euro per maand. Het zijn eerlijke tools, maar ze missen meestal POS-integratie, geavanceerde CRM en marketingautomatisering."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het middensegment is waar de prijzen verwarrend worden. De grootste platformen met kosten per couvert beginnen rond $149 per maand, met daar bovenop $1 tot $2 per netwerkcouvert en extra kosten per widgetcouvert. Een restaurant dat 3.000 couverts per maand plaatst via een mix van kanalen kan gemakkelijk $400 tot $600 per maand betalen in totaal. Andere mid-tier platformen beginnen bij $249 per maand zonder kosten per couvert, wat een vast bedrag is, maar een fors bedrag voor een cafe met 30 zitplaatsen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enterprise-platformen in het bereik van $499 tot $899+ per maand richten zich op multi-locatiebedrijven met geavanceerde CRM, marketingautomatisering en een dedicated accountmanager. Het zijn krachtige tools, maar volstrekt onbereikbaar voor onafhankelijke restaurants."
+    },
+    {
+      "type": "paragraph",
+      "text": "De optimale prijsklasse voor kleine tot middelgrote onafhankelijke restaurants ligt bij $49 tot $99 per maand vast. Toch bedienen opvallend weinig platformen dit segment goed. De meeste schieten er overheen met enterprise-functies of bieden te weinig met uitgeklede functionaliteit."
+    },
+    {
+      "type": "paragraph",
+      "text": "We hebben Remesa ontworpen voor precies deze kloof. Essential voor 19 euro per maand, Grow voor 39, Pro voor 79. Geen kosten per couvert, geen notificatietoeslagen, geen verborgen add-ons. Abonnementen schalen op functies, teamgrootte en boekingskanalen, vanaf slechts 19 euro per maand zonder kosten per couvert op welk plan dan ook."
+    },
+    {
+      "type": "paragraph",
+      "text": "De werkelijke kosten van reserveringssoftware zijn niet alleen de maandelijkse factuur. Het zijn de belastingen per couvert op je succes, de verborgen kosten die je bevestigingen uithollen, de contractvalkuilen die je vastzetten wanneer je wilt vertrekken, en de data-exploitatie die je gasten verandert in de marketinglijst van iemand anders. Dit onderzoek heeft elke prijsbeslissing gevormd die we maakten bij het bouwen van Remesa."
     }
   ]
 }

@@ -1,12 +1,17 @@
 {
   "slug": "visual-floor-plan-editor-canvas",
   "title": "Building a canvas-based floor plan editor for restaurants",
+  "title_nl": "Een canvas-gebaseerde plattegrondeditor bouwen voor restaurants",
   "excerpt": "A restaurant is not a spreadsheet. We built a full Konva canvas editor for placing tables and drawing walls, a live operations view for real-time seating, and a compact viewer for table assignment.",
+  "excerpt_nl": "Een restaurant is geen spreadsheet. We bouwden een volledige Konva canvas-editor voor het plaatsen van tafels en tekenen van muren, een live operationele weergave voor realtime plaatsing, en een compacte viewer voor tafeltoewijzing.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 11,
   "date": "2026-02-18",
   "seoTitle": "Building a Canvas-Based Restaurant Floor Plan Editor | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Een canvas-gebaseerde plattegrondeditor voor restaurants bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we built three floor plan experiences for Remesa on a single Konva canvas engine. A full-screen editor for setup, a real-time manager for operations, and a compact viewer for table assignment.",
+  "seoDescription_nl": "Hoe we drie plattegrondervaringen voor Remesa bouwden op \u00e9\u00e9n Konva canvas-engine. Een volledig-scherm editor voor inrichting, een realtime manager voor operaties, en een compacte viewer voor tafeltoewijzing.",
   "body": [
     {
       "type": "paragraph",
@@ -153,6 +158,154 @@
     {
       "type": "paragraph",
       "text": "Three experiences, one canvas engine. The builder is for setup: creative, full-screen, every tool available. The manager is for service: real-time, tap-driven, focused on what is happening now. The viewer is for assignment: compact, embedded, one purpose. They share the same table shapes, the same zone polygons, the same wall lines. But each one strips away everything that is not relevant to its context. The floor plan is a map. The three experiences are three different reasons to look at that map."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een restaurant is geen spreadsheet. Het is een fysieke ruimte met tafels, muren, secties en zichtlijnen. Wanneer een gastheer een gezelschap van vier moet plaatsen, denkt die niet in databaserijen. Die denkt in plattegrondgeografie: die hoektafel is vrij, maar die bij het raam is te klein. We moesten de fysieke indeling in de software brengen."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we gebouwd hebben",
+      "text": "Drie plattegrondervaringen gebouwd op een gedeelde Konva canvas-engine. De Builder is een volledig-scherm editor waar restaurants tafels plaatsen, muren tekenen en sectiezones defini\u00ebren. De Manager is een live operationele weergave waar medewerkers de realtime tafelstatus zien en gasten plaatsen met een tik. De Viewer is een compact, alleen-lezen canvas ingebed in het reserveringspaneel voor visuele tafeltoewijzing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-builder",
+      "text": "De builder: een volledig-scherm canvas-editor"
+    },
+    {
+      "type": "paragraph",
+      "text": "De builder opent als een volledig-scherm overlay wanneer een restaurant naar de plattegrondinstellingen navigeert. Het neemt de volledige viewport over met een driedelige layout: een tafellijst links, het canvas in het midden, en een eigenschappenpaneel rechts. Een werkbalk bovenaan bevat tekengereedschappen, zoomknoppen, ongedaan maken en opnieuw uitvoeren, een rasterknop en een opslaanknop."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tafels worden geplaatst door erop te klikken in het linkerpaneel. Ze verschijnen op het canvas op een willekeurige positie en kunnen naar de juiste plek worden gesleept. Drie vormen worden ondersteund: rond (Konva Circle), vierkant (Konva Rect met afgeronde hoeken) en rechthoekig (Konva Rect met een 5:8 beeldverhouding). Standaardafmetingen schalen mee met capaciteit. Een ronde 4-persoonstafel is 74 pixels in diameter. Een rechthoekige 6-persoonstafel is 102 bij 64 pixels. Elke tafel toont zijn naam in monospace en de capaciteit als secundair label."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het eigenschappenpaneel rechts toont besturingselementen voor het geselecteerde element. Voor tafels: rotatie (een schuifregelaar van 0 tot 360 graden met voorinstelling-knoppen op 0, 45, 90, 135 en 180), breedte en hoogte. Voor muren: lijndikte en kleur. Voor zones: de toegewezen sectienaam en vuldekkracht. Wijzigingen worden lokaal bijgehouden in een Zustand store en pas naar de database geschreven wanneer de gebruiker op Opslaan klikt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "walls-and-zones",
+      "text": "Muren en zones tekenen"
+    },
+    {
+      "type": "paragraph",
+      "text": "De werkbalk bevat vijf tekengereedschappen: Selecteren (pijl), Verplaatsen (hand), Muur (lijn), Rechthoekige zone en Polygoonzone. Een Wis-gereedschap verwijdert elementen met een klik. Muren worden getekend door punten te plaatsen op het canvas. Elke klik voegt een hoekpunt toe. Dubbelklikken of Enter indrukken legt de muur vast als een meerpunts-polylijn. Escape annuleert de huidige tekening."
+    },
+    {
+      "type": "paragraph",
+      "text": "Muren worden gerenderd als drie gestapelde Konva Line-nodes: een schaduwlaag voor diepte, de hoofdlijn in houtskoolgrijs, en een binnenste highlight op 15% witte dekkracht die een subtiel 3D-effect cre\u00ebert. Afscheidingen gebruiken dezelfde structuur maar met stippellijnen en afgeronde uiteinden in plaats van scherpe hoeken. Het visuele onderscheid is direct: vaste muren zijn structureel, gestippelde afscheidingen zijn scheidingswanden of koorden."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sectiezones zijn gevulde polygonen die tonen welk deel van de vloer bij welke eetsectie hoort. Het polygoongereedschap werkt als het muurgereedschap: klik om hoekpunten te plaatsen, dubbelklik om te sluiten. Het rechthoekgereedschap is sneller: sleep om een vak te tekenen. Na voltooiing vraagt een dialoogvenster welke sectie aan de zone toegewezen moet worden. De zone vult zich met een semi-transparante kleur uit een samengesteld palet van acht restaurantgeschikte tinten: terracotta, houtskool, goud, petrol, paars, ros\u00e9, blauw en amber."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-grid-and-snap",
+      "text": "Het raster- en snapsysteem"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een puntenraster rendert achter alles op het canvas. De punten worden getekend met directe Canvas 2D API-aanroepen voor prestatie in plaats van individuele Konva-shapes. De rasterdichtheid past zich aan het zoomniveau aan: bij minder dan 50% zoom verschijnt er elke 80 pixels een punt; bij minder dan 80% zoom elke 40 pixels; bij volle zoom elke 20 pixels. De puntradius schaalt omgekeerd met zoom, zodat punten visueel consistent blijven ongeacht de schaal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Snap-naar-raster is schakelbaar en rondt elke positie af naar het dichtstbijzijnde 20-pixel-kruispunt. Wanneer ingeschakeld, lijnen tafels en tekenpunten uit op een consistent raster. Wanneer uitgeschakeld, kunnen elementen met pixelprecisie geplaatst worden. Zowel de rasterzichtbaarheid als het snapgedrag zijn onafhankelijke schakelaars in de werkbalk."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "undo-redo",
+      "text": "Volledig ongedaan maken en opnieuw uitvoeren"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke wijziging op het canvas wordt bijgehouden in een undo-stack. Het verplaatsen van een tafel, het roteren ervan, het tekenen van een muur, het verwijderen van een element en het bijwerken van een zone pushen allemaal een snapshot naar de stack. Ongedaan maken haalt de laatste snapshot op en pusht de huidige staat naar de redo-stack. Opnieuw uitvoeren keert dit om. De stack houdt maximaal 50 snapshots vast. Sneltoetsen volgen de standaard: Cmd+Z voor ongedaan maken, Cmd+Shift+Z voor opnieuw uitvoeren."
+    },
+    {
+      "type": "paragraph",
+      "text": "Alle wijzigingen zijn lokaal totdat Opslaan wordt ingedrukt. De Zustand store houdt lopende tafelposities, lopende zone-updates, lopende nieuwe elementen en lopende verwijderingen bij als aparte collecties. Een dirty-vlag activeert de Opslaan-knop en triggert een beforeunload-waarschuwing als de gebruiker probeert weg te navigeren. Opslaan voert alle lopende mutaties parallel uit en wist de lopende staat bij succes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-manager",
+      "text": "De manager: live operaties tijdens service"
+    },
+    {
+      "type": "paragraph",
+      "text": "De plattegrondmanager is een volledig aparte pagina ontworpen voor de servicetijd. Het deelt dezelfde Konva-componenten (TableShape, SectionZone, WallElement) maar gebruikt ze in een alleen-lezen context. Tafels kunnen niet gesleept worden. Zones en muren zijn niet-interactief. De enige interactieve elementen zijn de tafels zelf."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke tafel is kleurgecodeerd op bezettingsstatus. Zeven statussen verwijzen naar zeven kleuren: beschikbaar in groen, gereserveerd in amber, gezeten in blauw, dessert-check in paars, schoonmaken in geel, geblokkeerd in grijs, en inactief in lichtgrijs. De kleuren worden toegepast als 10% tintvullingen met 40% tintlijnen, waardoor tafels semi-transparant blijven zodat de vloerindeling eronder zichtbaar blijft."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dubbeltikken op een tafel schakelt de status door. Gereserveerd wordt gezeten (geschreven naar de database). Gezeten wordt dessert-check (alleen client-side, een Zustand-override). Dessert-check wordt schoonmaken. Schoonmaken wordt beschikbaar (geschreven als afgerond). De 350-milliseconde dubbeltikdetectie gebruikt een ref-gebaseerde timer. Twee van deze statussen, dessert-check en schoonmaken, bestaan alleen in de Zustand store en worden nooit opgeslagen. Het zijn operationele signalen tussen medewerkers, geen databaserecords."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom alleen-client-statussen",
+      "text": "Dessert-check en schoonmaken zijn vluchtig. Een tafel kan 10 minuten in dessert-check staan en 5 minuten in schoonmaken. Dit naar de database schrijven zou ruis cre\u00ebren in de reserveringsgeschiedenis en analytics. Ze bestaan om de gastheer de vloer in realtime te laten zien. Wanneer de tafel terugkeert naar beschikbaar, vuurt de daadwerkelijke database-overgang: de reserveringsstatus gaat naar afgerond, de bezoekteller wordt opgehoogd, en het gastprofiel wordt bijgewerkt. De vluchtige statussen blijven vluchtig."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "real-time-sync",
+      "text": "Realtime synchronisatie"
+    },
+    {
+      "type": "paragraph",
+      "text": "De manager abonneert zich op Supabase Realtime op de reserveringstabel. Wanneer een reservering wordt aangemaakt, bijgewerkt of verwijderd, invalideert het abonnement de React Query-cache voor de reserveringen van die datum. Een databridge-hook kruisverwijst geplaatste tafels met actieve reserveringen om een tafel-naar-status-kaart te bouwen. Als een gastheer een inloopgast plaatst op \u00e9\u00e9n apparaat, wordt de tafel binnen seconden blauw op elk ander apparaat."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "walk-in-from-floor",
+      "text": "Inloop vanuit de plattegrond"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tikken op een beschikbare tafel in de manager opent een minimaal inloopdialoog. Twee velden: gastnaam (voorgevuld met \"Inloop\") en gezelschapsgrootte (een stepper van 1 tot 20). Bevestigen cre\u00ebert een reservering direct in de status \"gezeten\" met de bron ingesteld op \"walk_in\" en de tafel vooraf toegewezen. Dit is het snelste pad van een aankomende gast naar een geregistreerde reservering: twee tikken en een nummer. Geen navigatie naar de reserveringspagina. Geen formulier om in te vullen. De gast is geplaatst en geregistreerd."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tap-to-assign",
+      "text": "Tik-om-toe-te-wijzen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een zijbalk met aankomende reserveringen toont bevestigde boekingen die binnen 60 minuten arriveren, gegroepeerd op tijd. Tikken op een reservering activeert toewijzingsmodus: een banner verschijnt met \"Tik op een tafel om [gastnaam] te plaatsen,\" en beschikbare tafels lichten op. Tikken op een beschikbare tafel wijst deze toe aan de reservering en zet de status in \u00e9\u00e9n actie om naar gezeten. De gastheer gaat van \"wie komt er hierna\" naar \"ze zitten aan die tafel\" in twee tikken."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-viewer",
+      "text": "De viewer: compact en alleen-lezen"
+    },
+    {
+      "type": "paragraph",
+      "text": "De derde plattegrondervaring is een compacte viewer ingebed in het reserveringsdetailpaneel. Wanneer een gastheer een tafel aan een reservering moet toewijzen, kan deze schakelen van de keuzelijstweergave naar de plattegrondweergave. De viewer laadt dezelfde canvasdata in een frame van 250 pixels hoog. Tafels zijn klikbaar voor selectie maar niet sleepbaar. Zones zijn niet-interactief. De geselecteerde tafel wordt gemarkeerd met een blauwe ring. Tikken op een andere tafel wijzigt de toewijzing."
+    },
+    {
+      "type": "paragraph",
+      "text": "De viewer past alle geplaatste tafels automatisch in bij het laden, door een bounding box te berekenen en een schaal te bepalen die de volledige vloer met padding toont. Het ondersteunt zoomen via scrollwiel en pannen via slepen, zodat een gastheer een grote plattegrond kan verkennen binnen het kleine frame. Het co\u00f6rdinatensysteem komt exact overeen met de editor, dus tafels verschijnen op dezelfde posities."
+    },
+    {
+      "type": "paragraph",
+      "text": "Drie ervaringen, \u00e9\u00e9n canvas-engine. De builder is voor inrichting: creatief, volledig scherm, elk gereedschap beschikbaar. De manager is voor service: realtime, tikgestuurd, gefocust op wat er nu gebeurt. De viewer is voor toewijzing: compact, ingebed, \u00e9\u00e9n doel. Ze delen dezelfde tafelvormen, dezelfde zone-polygonen, dezelfde muurlijnen. Maar elk onderdeel stript alles weg wat niet relevant is voor de context. De plattegrond is een kaart. De drie ervaringen zijn drie verschillende redenen om naar die kaart te kijken."
     }
   ]
 }

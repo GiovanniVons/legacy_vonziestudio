@@ -1,12 +1,17 @@
 {
   "slug": "building-the-onboarding-wizard",
   "title": "Engineering a 5-step onboarding wizard that gets restaurants live in 10 minutes",
+  "title_nl": "Een 5-stappen onboarding wizard bouwen die restaurants in 10 minuten live krijgt",
   "excerpt": "Most restaurant software starts with a 30-field form and a demo call. We built Remesa's onboarding to create a live booking page before you finish your coffee.",
+  "excerpt_nl": "De meeste restaurantsoftware begint met een formulier van 30 velden en een demo-gesprek. Wij bouwden Remesa's onboarding zodat je een live boekingspagina hebt voordat je koffie op is.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 7,
   "date": "2026-01-03",
   "seoTitle": "Engineering a Restaurant Onboarding Wizard | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Een Restaurant Onboarding Wizard Bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we engineered Remesa's 5-step onboarding wizard for restaurant reservation software. From sign-up to live booking page in under 10 minutes.",
+  "seoDescription_nl": "Hoe we Remesa's 5-stappen onboarding wizard voor restaurantreserveringssoftware hebben gebouwd. Van aanmelding tot live boekingspagina in minder dan 10 minuten.",
   "body": [
     {
       "type": "paragraph",
@@ -161,6 +166,162 @@
     {
       "type": "paragraph",
       "text": "Onboarding is the first thing a new user touches after signing up. It sets the tone for everything that follows. If it feels clumsy, slow, or confusing, the user assumes the rest of the product will be the same. We built the wizard to feel like a conversation: a few questions, sensible suggestions, and a result you can see immediately. Your restaurant is live before you finish your coffee."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Het instellen van restaurantreserveringssoftware zou niet moeten aanvoelen als het invullen van een belastingaangifte. Toch beginnen de meeste platforms de relatie met een formulier van 30 velden, een verplicht demo-gesprek en een installatieperiode die in dagen wordt gemeten. We wisten vanaf het begin dat we een restaurant van aanmelding naar een werkende, live boekingspagina moesten krijgen in een enkele sessie."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een begeleide wizard van 6 stappen die je gegevens verzamelt, je een abonnement laat kiezen, je openingstijden instelt, een preview van je eigen widget toont en je volledige restaurantconfiguratie aanmaakt in een enkele server action. Van eerste klik tot live boekingspagina in minder dan 10 minuten."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "why-the-wizard-exists",
+      "text": "Waarom de wizard bestaat"
+    },
+    {
+      "type": "paragraph",
+      "text": "De typische onboarding van restaurantsoftware vraagt je om alles vooraf in te stellen: openingstijden, secties, tafels, personeelsaccounts, e-mailtemplates, widgetinstellingen. Het is grondig, maar ook overweldigend. Een restauranteigenaar die gewoon online boekingen wil ontvangen, hoeft geen capaciteitsregels per sectie te begrijpen voordat hij zijn eerste reservering kan zien."
+    },
+    {
+      "type": "paragraph",
+      "text": "We ontwierpen de wizard rond een enkel principe: snel naar waarde, later verfijnen. De wizard verzamelt alleen wat strikt noodzakelijk is om een werkende boekingspagina te maken. Al het andere, zoals tafelindelingen, personeelsaccounts, aangepaste vragen en e-mailtemplates, kan worden geconfigureerd nadat het restaurant al live is en boekingen ontvangt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-six-steps",
+      "text": "De zes stappen"
+    },
+    {
+      "type": "paragraph",
+      "text": "De wizard doorloopt zes schermen, elk gericht op een enkel onderwerp. Geen eindeloos scrollen door lange formulieren. Geen tabbladen. Gewoon een heldere volgorde met een voortgangsbalk die vult naarmate je vordert."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-1-account",
+      "text": "Stap 1: Jouw naam en jouw restaurant"
+    },
+    {
+      "type": "paragraph",
+      "text": "Twee velden. Jouw naam en de naam van je restaurant. Als je je hebt aangemeld via Google of je naam hebt opgegeven bij registratie, zijn deze al ingevuld. Het ingelogde e-mailadres wordt getoond in een alleen-lezen pill, zodat je precies weet welk account je instelt. Placeholders zijn Europees getint: \"Jean Dupont\" en \"Le Petit Bistro\", passend bij Remesa's Euro-first positionering."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-2-plan",
+      "text": "Stap 2: Kies je abonnement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Drie kaarten: Essential voor EUR 19/maand, Grow voor EUR 39/maand, Pro voor EUR 79/maand. Elke kaart toont precies drie functies, zodat de vergelijking direct duidelijk is. Grow is voorgeselecteerd en gemarkeerd als \"Populairst\" omdat het de sweet spot dekt voor zelfstandige restaurants: de websitewidget, plattegrond, wachtlijst en gast-CRM functies die de meeste restaurants nodig hebben. De tekst onder de kaarten luidt: \"Begin met een gratis proefperiode van 14 dagen. Geen creditcard vereist.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "We tonen de abonnementskeuze vroeg, in stap 2 in plaats van bij het afrekenen. Dit is bewust. We wilden dat de gebruiker begrijpt welk niveau ze uitproberen voordat ze tijd investeren in het configureren van hun restaurant. Er is geen verrassende betaalmuur aan het eind."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-3-details",
+      "text": "Stap 3: Restaurantgegevens"
+    },
+    {
+      "type": "paragraph",
+      "text": "Adres, stad, telefoon, aantal zitplaatsen, keukentype en een optionele website-URL. Het aantal zitplaatsen staat standaard op 30, het midden van Remesa's doelgroep voor kleine zelfstandige restaurants. De keuken-dropdown biedt 19 opties, van Frans en Mediterraan tot Tapas en Wijnbar, en dekt het landschap van zelfstandige restaurants zonder uitputtend te zijn. De kaarttitel luidt \"Over Le Petit Bistro\" (of hoe je je restaurant ook hebt genoemd), waarmee je gegevens voor het eerst naar je worden teruggespiegeld."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-4-hours",
+      "text": "Stap 4: Openingstijden"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit is de meest complexe stap, maar we hebben er hard aan gewerkt om het eenvoudig te laten aanvoelen. Drie one-click templates staan bovenaan: \"Di-zo, lunch & diner\", \"Ma-za, alleen diner\" en \"Elke dag, lunch & diner\". Klik er een aan en de hele week wordt ingevuld. Het standaardtemplate weerspiegelt de statistische norm voor Europese zelfstandige restaurants: maandag gesloten, dinsdag tot en met donderdag lunch van 12:00-14:30 en diner van 18:00-22:00, vrijdag en zaterdag met latere dinerservice vanaf 18:30 tot 23:00, en zondag alleen lunch."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke dag heeft een schakelaar. Zet een dag aan en deze wordt automatisch gevuld met lunch- en dinertijden. Je kunt maximaal 3 serviceperiodes per dag toevoegen of terugbrengen naar een. Tijdinvoer gebruikt de native tijdkiezer van de browser. Als er geen dag is ingeschakeld, wordt de Doorgaan-knop uitgeschakeld met een duidelijke melding: \"Minimaal een dag moet open zijn.\""
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-5-widget",
+      "text": "Stap 5: Geef je widget je huisstijl"
+    },
+    {
+      "type": "paragraph",
+      "text": "Acht zorgvuldig gekozen kleurstalen in een raster: Moss, Clay, Navy, Burgundy, Forest, Slate, Plum en Espresso. Dit is niet willekeurig. Elke kleur is een diepe, rijke, restaurantwaardige tint. Geen pasteltinten, geen primaire kleuren, geen zakelijk blauw. Moss, Remesa's merkkleur, is de standaard. Onder het raster laten een aangepaste kleurkiezer en hex-invoer je precies je eigen merkkleur kiezen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Terwijl je kleuren selecteert, wordt een live preview direct bijgewerkt. Het toont een voorbeeld-boekingsknop met de tekst \"Reserveer een Tafel bij Le Petit Bistro\" in je gekozen kleur, samen met een skelet van de widgetinterface waar je merkkleur doorheen is verweven in de voortgangsbalk en accenten. Je ziet wat je gasten zullen zien voordat je bevestigt."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "id": "step-6-ready",
+      "text": "Stap 6: Je bent live"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een vieringsscherm. Geen formulieren meer. Drie knoppen: \"Ga naar Dashboard\", \"Preview Booking Widget\" (opent je publieke boekingspagina in een nieuw tabblad) en \"Maak je Eerste Reservering\". Deze stap verschijnt pas nadat de server heeft bevestigd dat je restaurant succesvol is aangemaakt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "smart-defaults",
+      "text": "Slimme standaardwaarden die tijd besparen"
+    },
+    {
+      "type": "paragraph",
+      "text": "De wizard is snel omdat hij niet vanaf nul begint. Het abonnement is voorgeselecteerd op Grow. Het aantal zitplaatsen staat standaard op 30. De openingstijden komen vooringevuld met een realistisch Europees restaurantschema. De merkkleur staat standaard op Moss. Als je aanmelding je naam heeft vastgelegd, komt zelfs Stap 1 al ingevuld aan. Een restauranteigenaar die elke standaardwaarde accepteert, kan Stap 6 bereiken met ongeveer 10 toetsaanslagen: adres, stad en telefoon."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom standaardwaarden ertoe doen",
+      "text": "Elk veld dat leeg aankomt is een beslissing die de gebruiker moet nemen. Elk veld dat met een verstandige standaardwaarde aankomt is een beslissing die ze kunnen overslaan. Goede standaardwaarden zijn geen luiheid. Ze zijn een vorm van empathie voor de tijd van de gebruiker."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "one-action-four-records",
+      "text": "Een actie, vier records"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer je op \"Configuratie afronden\" klikt in Stap 5, wordt er een enkele server action uitgevoerd. Deze maakt vier databaserecords aan: het restaurant zelf (met je abonnementsniveau, proefperiodedatums en een unieke boekings-slug), het lidmaatschapsrecord van de eigenaar (met volledige rechten), een standaard eetsectie genaamd \"Hoofdzaal\" (voorgeconfigureerd met je aantal zitplaatsen, 90 minuten zitduur en 15 minuten buffer tussen reserveringen), en je widgetconfiguratie (ingeschakeld, in huisstijl, gepositioneerd rechtsonder)."
+    },
+    {
+      "type": "paragraph",
+      "text": "De boekings-slug wordt gegenereerd vanuit je restaurantnaam en beschermd tegen botsingen. Als \"Le Petit Bistro\" al bezet is, krijg je \"le-petit-bistro-2\". Proefperiodedatums worden ingesteld op precies 14 dagen vanaf aanmaak. Het hele proces is binnen een seconde afgerond."
+    },
+    {
+      "type": "paragraph",
+      "text": "We starten de server action in Stap 5, niet in Stap 6. Stap 6 is puur feestelijk. Als het aanmaken om welke reden dan ook mislukt, verschijnt de foutmelding op hetzelfde scherm waar de gebruiker op de knop klikte, direct naast de optie om opnieuw te proberen. Geen doodlopende schermen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "guard-rails",
+      "text": "Beveiligingen bij elk toegangspunt"
+    },
+    {
+      "type": "paragraph",
+      "text": "De wizard is beschermd tegen per ongeluk opnieuw binnenkomen. De pagina zelf is een server component die je authenticatie en restaurantlidmaatschap controleert voordat er HTML wordt verzonden. Als je niet bent ingelogd, word je doorgestuurd naar de inlogpagina. Als je al een restaurant hebt, word je doorgestuurd naar je dashboard. Als je de wizard op de een of andere manier in twee browsertabbladen tegelijk afrondt, detecteert de server action de duplicaat en stuurt je terug naar je bestaande restaurant in plaats van een tweede aan te maken."
+    },
+    {
+      "type": "paragraph",
+      "text": "Onboarding is het eerste wat een nieuwe gebruiker aanraakt na het aanmelden. Het zet de toon voor alles wat volgt. Als het onhandig, traag of verwarrend aanvoelt, neemt de gebruiker aan dat de rest van het product hetzelfde zal zijn. We bouwden de wizard zodat het aanvoelt als een gesprek: een paar vragen, verstandige suggesties en een resultaat dat je direct kunt zien. Je restaurant is live voordat je koffie op is."
     }
   ]
 }

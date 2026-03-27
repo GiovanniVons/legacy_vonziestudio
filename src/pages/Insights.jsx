@@ -5,12 +5,13 @@ import SEO from '../components/SEO';
 import LangLink from '../components/LangLink';
 import { useLang } from '../context/LanguageContext';
 import { insightsSeo, insightsSchema, insightsPage } from '../data/copy/misc';
-import { allArticles } from '../data/articles';
+import { buildAllArticles } from '../data/articles';
 
 const ARTICLES_PER_PAGE = 9;
 
 const Insights = () => {
-    const { t } = useLang();
+    const { lang, t } = useLang();
+    const allArticles = buildAllArticles(lang);
     const containerRef = useRef(null);
     const [activeType, setActiveType] = useState('all');
     const [visibleCount, setVisibleCount] = useState(ARTICLES_PER_PAGE);

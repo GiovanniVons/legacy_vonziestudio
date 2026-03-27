@@ -1,12 +1,17 @@
 {
   "slug": "opening-hours-special-closures-configuration",
   "title": "Engineering a three-layer scheduling system for restaurant hours",
+  "title_nl": "Een drielaags planningssysteem voor restauranttijden ontwikkelen",
   "excerpt": "A restaurant's schedule is never simple. We built a three-layer configuration system: weekly hours, holiday overrides, and manual closures, resolving from most specific to most general.",
+  "excerpt_nl": "Het rooster van een restaurant is nooit eenvoudig. We bouwden een drielaags configuratiesysteem: wekelijkse openingstijden, feestdagoverschrijvingen en handmatige sluitingen, opgelost van meest specifiek naar meest algemeen.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 6,
   "date": "2026-01-29",
   "seoTitle": "Engineering Remesa's Three-Layer Restaurant Scheduling System | Vonzie Studio",
+  "seoTitle_nl": "Het drielaags planningssysteem van Remesa voor restaurants ontwikkelen | Vonzie Studio",
   "seoDescription": "How we designed the configuration system behind Remesa's availability engine. Regular opening hours, special closures, sections, tables, and how they connect at query time.",
+  "seoDescription_nl": "Hoe we het configuratiesysteem achter de beschikbaarheidsengine van Remesa ontwierpen. Reguliere openingstijden, speciale sluitingen, secties, tafels en hoe ze samenkomen bij het opvragen.",
   "body": [
     {
       "type": "paragraph",
@@ -121,6 +126,122 @@
     {
       "type": "paragraph",
       "text": "Three configuration layers. Three settings pages. One query-time merge that produces a simple list of available times. The restaurant owner sets their hours, defines their sections, creates their tables, and the availability engine handles the rest. We designed the configuration to be where the restaurant describes its physical reality. The engine is where that reality becomes a booking experience."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Voordat de beschikbaarheidsengine kan bepalen of een tijdslot open is, moet het drie dingen weten: is het restaurant uberhaupt open op deze datum, wat zijn de servicevensters en wat zijn de capaciteitsregels per eetruimte. Dit klinkt als eenvoudige vragen. Dat zijn ze niet. Een restaurant dat dinsdag tot en met zondag open is met lunch en diner heeft 12 servicevensters per week. Voeg een feestdagsluiting toe, een prive-evenement dat het terras blokkeert en een oudejaarsavond met verlengde openingstijden, en de configuratieruimte wordt snel complex."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een drielaags configuratiesysteem. Reguliere openingstijden opgeslagen als een JSON-object op het restaurantrecord. Speciale uren die reguliere uren overschrijven voor specifieke datums. En secties met hun eigen zitduur, buffertijd en capaciteit. De beschikbaarheidsengine leest alle drie de lagen op het moment van opvragen en voegt ze samen tot een enkel antwoord: welke slots zijn open."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "regular-hours",
+      "text": "Reguliere openingstijden"
+    },
+    {
+      "type": "paragraph",
+      "text": "We slaan openingstijden op als een JSON-object in de instellingenkolom van het restaurant. Elke dag van de week verwijst naar een schema: een schakelaar of de dag open is, en maximaal drie tijdslots. Een typisch Europees restaurant heeft maandag gesloten, dinsdag tot en met donderdag lunch van 12:00 tot 14:30 en diner van 18:00 tot 22:00, en vrijdag en zaterdag een latere dinerdienst van 18:30 tot 23:00."
+    },
+    {
+      "type": "paragraph",
+      "text": "De instellingenpagina toont elke dag als een rij met een schakelaar en tijdinvoervelden. Schakel een dag in en het vult automatisch de standaard lunch- en dinerslots in. De plusknop voegt een derde slot toe voor restaurants met een theemenu of een latenachtmenu. Tijdinvoervelden gebruiken de native tijdkiezer van de browser, die mobiele gebruikers een scrollwiel geeft en desktopgebruikers een opgemaakt veld."
+    },
+    {
+      "type": "paragraph",
+      "text": "We kozen voor JSON in plaats van een aparte tabel omdat de structuur vast is: zeven dagen, elk met maximaal drie slots. Er zijn geen variabele gegevens. Geen joins nodig. Geen migratie nodig wanneer we een veld toevoegen. De volledige openingstijdenconfiguratie is een enkele JSON merge-update op het restaurantrecord."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "special-hours",
+      "text": "Speciale uren en sluitingen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reguliere uren dekken de normale week. Speciale uren dekken al het andere: feestdagsluitingen, prive-evenementen, verlengde openingstijden voor oudejaarsavond, een brunch-only zondag voor Moederdag. Elk speciaal-urenrecord richt zich op een enkele datum en markeert deze ofwel als volledig gesloten (met een verplichte reden) ofwel biedt aangepaste tijdslots die het reguliere schema volledig vervangen."
+    },
+    {
+      "type": "paragraph",
+      "text": "We ontwierpen dit zonder samenvoeging tussen reguliere en speciale uren. Als er een speciaal-urenrecord bestaat voor een datum, wint het volledig. De reguliere uren voor die dag van de week worden genegeerd. Dit houdt de logica eenvoudig en voorspelbaar. Een restaurant dat een brunchslot wil toevoegen op een zaterdag die normaal alleen lunch en diner heeft, maakt een speciaal-urenvermelding aan met alle drie de slots. Ze hoeven niet na te denken over hoe hun overschrijving samenwerkt met het basisschema."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elk speciaal-urenslot kan optioneel een eigen capaciteitsgetal dragen. Een oudejaarsavonddiner met verminderde capaciteit (minder tafels, langere zittingen) kan een lagere limiet per slot instellen zonder de permanente configuratie van de sectie te wijzigen. Wanneer het capaciteitsveld nul is of ontbreekt, geldt de standaardcapaciteit van de sectie."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "De instellingenpagina houdt alles bij elkaar",
+      "text": "Openingstijden en speciale uren staan op dezelfde instellingenpagina, als twee kaarten in een enkele weergave. De bovenste kaart is het weekschema. De onderste kaart toont alle speciale-urenvermeldingen met datum, status (gesloten of aangepaste uren) en een optionele reden. Een dialoogvenster handelt het aanmaken en bewerken van vermeldingen af. Alles op een pagina houden betekent dat de restauranteigenaar het volledige beeld van het rooster op een plek ziet."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "sections",
+      "text": "Secties: de capaciteitslaag"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een sectie is een logische groepering van tafels: de hoofdeetzaal, het terras, de prive-ruimte, het bargedeelte. Elke sectie heeft een eigen capaciteit (totaal aantal zitplaatsen), zitduur (hoe lang een gezelschap doorgaans een tafel bezet) en buffertijd (minuten tussen zittingen voor het afruimen van de tafel). Deze drie getallen zijn wat de beschikbaarheidsengine gebruikt bij het controleren of een tafel vrij is."
+    },
+    {
+      "type": "paragraph",
+      "text": "We stelden de standaard zitduur in op 90 minuten en de standaard buffer op 0 minuten. Dit zijn verstandige startwaarden voor een typisch restaurant. Een fine-diningrestaurant zou 120 minuten zittingen met een buffer van 15 minuten kunnen instellen. Een informele lunchgelegenheid gebruikt misschien 60 minuten zonder buffer. De getallen zijn per sectie, dus het terras kan een andere timing hebben dan de hoofdeetzaal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke sectie heeft ook twee booleaanse vlaggen. \"Actief\" bepaalt of de sectie uberhaupt in het beheer verschijnt. \"Accepteert online reserveringen\" bepaalt of de tafels van de sectie in de booking-widget verschijnen. Een prive-eetzaal kan actief zijn (personeel kan er tafels aan toewijzen) maar geen online reserveringen accepteren (gasten kunnen het niet via de widget boeken). Dit geeft het restaurant gedetailleerde controle over wat online boekbaar is versus wat handmatig wordt beheerd."
+    },
+    {
+      "type": "paragraph",
+      "text": "De instellingenpagina voor secties gebruikt Framer Motion drag-and-drop voor herordening. Elke sectierij toont de naam, capaciteit, duur en of deze online boekingen accepteert. De volgorde is belangrijk omdat deze de weergavevolgorde bepaalt in de dropdowns voor tafeltoewijzing en de plattegrondviewer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tables",
+      "text": "Tafels: de fysieke laag"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tafels behoren tot secties en hebben hun eigen eigenschappen: een korte naam (maximaal 5 tekens, zoals \"T1\" of \"A4\"), een maximale capaciteit, een minimale capaciteit (om te voorkomen dat een tafel voor 6 wordt aangeboden aan een alleenetende gast), een vorm (rond, vierkant of rechthoekig) en een combineerbaar-vlag voor tafels die samengevoegd kunnen worden met buren voor grotere gezelschappen."
+    },
+    {
+      "type": "paragraph",
+      "text": "De instellingenpagina voor tafels groepeert tafels per sectie met inklapbare groepen. Elke tafelrij toont de naam in monospace, het vormpictogram, het capaciteitsbereik en een inline sectieselector om tafels snel tussen secties te verplaatsen. Een bulkbewerkingswerkbalk verschijnt wanneer tafels zijn geselecteerd: verplaatsen naar sectie, bulkverwijdering of selectie wissen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het dialoogvenster voor bulkaanmaak is de snelste manier om een nieuw restaurant in te richten. Voer een prefix in (\"T\"), een startnummer (1), een eindnummer (10), kies een sectie en capaciteit, en maak 10 tafels aan in een enkele actie. Het dialoogvenster toont een live preview van de namen die worden aangemaakt. Een automatische naamsuggestie scant bestaande tafels, vindt het meest voorkomende prefixpatroon en stelt het volgende nummer voor. Als de hoogste tafel T7 is, is de suggestie voor een nieuwe tafel T8."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "how-it-connects",
+      "text": "Hoe alles samenkomt bij het opvragen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast een datum en gezelschapsgrootte kiest in de booking-widget, voert de beschikbaarheidsengine vijf parallelle queries uit: de restaurantinstellingen (voor openingstijden), alle actieve secties die online reserveringen accepteren, alle actieve tafels, eventuele speciale-urenoverschrijvingen voor de geselecteerde datum en elke niet-geannuleerde reservering op die datum. Vijf queries, een enkele round-trip."
+    },
+    {
+      "type": "paragraph",
+      "text": "De engine controleert eerst of er een speciaal-urenrecord bestaat. Als dat zo is en de datum als gesloten markeert, retourneert het direct een lege array. Als het speciale uren aangepaste slots biedt, worden die de open bereiken. Als er geen speciaal uur bestaat, leest de engine de reguliere openingstijden voor de dag van de week. Vanuit die bereiken genereert het kandidaattijdslots met intervallen van 30 minuten."
+    },
+    {
+      "type": "paragraph",
+      "text": "Voor elk kandidaatslot controleert de engine elke tafel in elke online sectie. Een tafel is beschikbaar als het gezelschap binnen het capaciteitsbereik past en geen bestaande reservering het tijdvenster van het slot overlapt. Het tijdvenster is de slotstart plus de zitduur van de sectie plus de buffer. Als ook maar een enkele tafel in aanmerking komt, wordt het slot als beschikbaar gemarkeerd en gaat de engine verder."
+    },
+    {
+      "type": "paragraph",
+      "text": "Drie configuratielagen. Drie instellingenpagina's. Een samenvoeging op het moment van opvragen die een eenvoudige lijst van beschikbare tijden oplevert. De restauranteigenaar stelt de openingstijden in, definieert de secties, maakt de tafels aan en de beschikbaarheidsengine doet de rest. We ontwierpen de configuratie als de plek waar het restaurant zijn fysieke werkelijkheid beschrijft. De engine is waar die werkelijkheid een boekingservaring wordt."
     }
   ]
 }

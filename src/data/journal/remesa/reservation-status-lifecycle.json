@@ -1,12 +1,17 @@
 {
   "slug": "reservation-status-lifecycle",
   "title": "Designing the reservation lifecycle: why Remesa has nine statuses",
+  "title_nl": "De reserveringslevenscyclus ontwerpen: waarom Remesa negen statussen heeft",
   "excerpt": "Pending, confirmed, seated, completed, cancelled, no-show, waitlisted, late, and rejected. We studied how restaurants actually manage their books and built a state machine around their reality.",
+  "excerpt_nl": "In afwachting, bevestigd, gezeten, afgerond, geannuleerd, no-show, wachtlijst, laat en afgewezen. We bestudeerden hoe restaurants werkelijk hun boeken beheren en bouwden een state machine rond hun realiteit.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 6,
   "date": "2026-01-14",
   "seoTitle": "Designing Remesa's Reservation Lifecycle | Vonzie Studio Build Journal",
+  "seoTitle_nl": "De Reserveringslevenscyclus van Remesa Ontwerpen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we designed the nine-status reservation lifecycle behind Remesa. Strict transition graph, automatic side effects, and an optimistic UI for restaurant hosts.",
+  "seoDescription_nl": "Hoe we de negen-statussen reserveringslevenscyclus achter Remesa ontwierpen. Strikte transitiegrafiek, automatische neveneffecten en een optimistic UI voor restaurantgastvrouwen en -heren.",
   "body": [
     {
       "type": "paragraph",
@@ -128,6 +133,129 @@
     {
       "type": "paragraph",
       "text": "Nine statuses might seem like a lot for a reservation system. But every one of them exists because a restaurant asked for it, or because a real scenario demanded it. \"In Option\" exists because a party of 12 called and the manager needs to check if two tables can be combined before committing. \"Spam\" exists because bots will find any public booking form. The status system does not just track where a reservation is. It gives the restaurant a shared language for describing what is happening on their floor, in their books, and with their guests."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een reservering is geen statisch record. Het is een levend iets dat door toestanden beweegt: het begint als een boeking, wordt bevestigd, verandert in een gezeten gast en wordt ofwel afgerond of niet. Sommige boekingen worden geannuleerd. Sommige gasten komen niet opdagen. Sommige reserveringen zijn voorlopige holds die werkelijkheid kunnen worden of kunnen vervagen. Elk systeem dat reserveringen behandelt als simpele ja-of-nee records zal falen op het moment dat een echte vrijdagavond plaatsvindt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-nine-statuses",
+      "text": "De negen statussen"
+    },
+    {
+      "type": "paragraph",
+      "text": "We kwamen uit op negen statussen na te bestuderen hoe restaurants werkelijk hun boeken beheren. Elke status heeft een duidelijke operationele betekenis en een onderscheidende visuele behandeling in de admininterface."
+    },
+    {
+      "type": "list",
+      "style": "numbered",
+      "items": [
+        "In afwachting. Een nieuwe online boeking die het restaurant nog niet heeft erkend. Dit is de standaard voor elke door een gast geinitieerde reservering.",
+        "Bevestigd. Het restaurant heeft de boeking erkend. De gast kan zijn tafel verwachten.",
+        "In optie. Een voorlopige hold. Personeel gebruikt dit wanneer ze iets moeten controleren voordat ze bevestigen: de logistiek van een groot gezelschap, een aanbetalingsvereiste, of tafelbeschikbaarheid voor een specifiek verzoek.",
+        "Wachtlijst. De datum is volgeboekt. De gast staat in de rij en wordt op de hoogte gesteld als er een plek vrijkomt.",
+        "Gezeten. De gast is gearriveerd en zit fysiek aan een tafel. Dit triggert een verhoging van de bezoekteller op het gastprofiel.",
+        "Afgerond. De maaltijd is klaar. Dit is een eindtoestand. Geen verdere transities.",
+        "Geannuleerd. De boeking is geannuleerd door de gast of het restaurant. Kan worden gereactiveerd naar in afwachting als de omstandigheden veranderen.",
+        "No-show. De gast is niet verschenen. Triggert een verhoging van de no-show teller. Kan worden teruggedraaid naar in afwachting als de gast contact opneemt met het restaurant met een verklaring.",
+        "Spam. Een frauduleuze of nepboeking. Eindtoestand. Geen transities mogelijk."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-transition-graph",
+      "text": "De transitiegrafiek"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niet elke status kan overgaan naar elke andere status. Een gezeten gast kan niet terug naar in afwachting. Een afgeronde reservering kan geen no-show worden. We codeerden deze regels in een strikte transitiegrafiek: in afwachting kan overgaan naar bevestigd, geannuleerd, spam of in optie. Bevestigd kan overgaan naar gezeten, geannuleerd, no-show of in optie. Gezeten kan alleen overgaan naar afgerond. Afgerond en spam zijn eindtoestanden zonder uitgaande transities."
+    },
+    {
+      "type": "paragraph",
+      "text": "De grafiek wordt gehandhaafd zowel in de UI als op de server. De statusbadge in de reserveringslijst is interactief: erop klikken opent een dropdown die alleen de geldige transities toont voor de huidige status. Als een status geen geldige transities heeft, wordt de badge als niet-interactief gerenderd. Op de server retourneert een poging tot een ongeldige transitie een foutmelding. De UI toont nooit een illegale optie, maar de server valideert onafhankelijk als vangnet."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom geannuleerd en no-show geen eindtoestanden zijn",
+      "text": "Zowel geannuleerd als no-show kunnen terug naar in afwachting. Een gast die annuleerde kan terugbellen om de boeking te herstellen. Een no-show kan de volgende dag contact opnemen met het restaurant met een verklaring. Door deze omkeerbaar te maken, krijgt het personeel de flexibiliteit om real-world situaties af te handelen zonder een geheel nieuwe reservering aan te moeten maken."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "automatic-side-effects",
+      "text": "Automatische neveneffecten"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bepaalde statuswijzigingen triggeren acties die verder gaan dan het bijwerken van het reserveringsrecord. Wanneer een reservering naar \"gezeten\" gaat, wordt de bezoekteller van de gekoppelde gast verhoogd via een databasefunctie. Als de gast nu drie keer of vaker is gezeten, wordt deze automatisch gepromoveerd naar MVP-status op het gastprofiel. Wanneer een reservering naar \"no-show\" gaat, wordt de no-show teller van de gast verhoogd. Wanneer een reservering wordt geannuleerd, wordt het annuleringstijdstip vastgelegd. Wanneer een wachtlijstreservering wordt omgezet naar een actieve status, wordt de wachtlijstconversie voorzien van een tijdstempel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke statuswijziging vuurt ook een uitgaand webhook-event voor restaurants die webhook-endpoints hebben geconfigureerd. Annuleringen en no-shows versturen een dedicated \"reservation.cancelled\" eventtype. Alle overige transities versturen \"reservation.updated\". Dit betekent dat externe systemen zoals POS-integraties of Slack-notificaties in real time kunnen reageren op statuswijzigingen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-list-view",
+      "text": "De reserveringslijst"
+    },
+    {
+      "type": "paragraph",
+      "text": "De reserveringenpagina toont elke boeking voor de geselecteerde datum, gesorteerd op tijd. De header toont de volledige datum, het totale aantal en hoeveel er zichtbaar zijn na filtering. Vier filterbesturingselementen staan eronder: een tekstzoekopdracht die overeenkomt met gastnaam, e-mail en telefoon; een multi-select statusfilter; een bronfilter (online, telefoon, walk-in, Google); en een sectiefilter wanneer het restaurant meerdere eetzalen heeft."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke reserveringsrij toont de boekingstijd in monospace, de gastnaam met een gezelschapsgroottebadge, de toegewezen tafel en sectie (indien ingesteld), eventuele kleurgecodeerde labels, ster- en vlagschakelaars en de interactieve statusbadge. Klikken waar dan ook op de rij opent het detailpaneel. Klikken op de ster, vlag of statusbadge opent het paneel niet. Dat zijn directe inline-acties met eigen click handlers die event propagation stoppen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Statusupdates vanuit de lijst zijn optimistic. Wanneer personeel op een statusbadge klikt en een nieuwe status selecteert, wordt de UI direct bijgewerkt zonder te wachten op de serverrespons. Als de server de transitie afwijst, herstelt de UI stilletjes naar de vorige toestand. Op een drukke avond is het verschil tussen 200 milliseconden wachten en een directe update het verschil tussen een soepele workflow en een frustrerende."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "manual-entry",
+      "text": "Walk-ins en telefonische boekingen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niet elke boeking komt van het internet. Een gastheer die de telefoon opneemt of een walk-in begroet, moet een reservering vanuit de admin kunnen aanmaken zonder dat een gast de widget doorloopt. De \"Walk-in\"-knop in de lijstheader opent het reserveringspaneel in aanmaakmodus met slimme standaardwaarden: de datum is vandaag, de tijd is afgerond op het dichtstbijzijnde kwartier, gezelschapsgrootte is 2, de bron staat op \"walk-in\" en de status wordt automatisch op \"bevestigd\" gezet in plaats van \"in afwachting\", aangezien door personeel aangemaakte boekingen geen handmatige bevestiging nodig hebben."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het gastveld bevat autocomplete. Zodra de gastheer twee tekens typt, verschijnt er een dropdown met overeenkomende gastprofielen uit het CRM. Het selecteren van een bestaande gast vult automatisch naam, e-mail en telefoon in. Als de gast allergieen of dieetbeperkingen in het dossier heeft staan, verschijnt er direct onder de gastsectie een amberkleurige waarschuwingsbanner zodat de gastheer de keuken kan briefen. Als er geen match wordt gevonden, wordt er automatisch een nieuw gastprofiel aangemaakt wanneer de reservering wordt opgeslagen."
+    },
+    {
+      "type": "paragraph",
+      "text": "De plattegrondbeheerder heeft een eigen walk-in snelkoppeling. Tikken op een lege tafel opent een minimaal dialoogvenster met twee velden: gastnaam (vooraf ingevuld met \"Walk-in\") en gezelschapsgrootte. Bevestigen maakt de reservering aan met de status direct op \"gezeten\" aangezien de gast al fysiek aan de tafel zit. Dit is het snelste pad van een arriverende gast naar een getrackte reservering: twee tikken en een nummer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-detail-panel",
+      "text": "Het detailpaneel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Klikken op een reserveringsrij opent een inschuifpaneel vanaf de rechterkant. Het paneel toont alles over de reservering in een enkele scrollbare weergave: de gekoppelde gast met profielgegevens, allergienwaarschuwingen, datum- en tijdkiezers, gezelschapsgrootte, tafeltoewijzing (met een schakelaar tussen een lijstweergave en een plattegrondviewer), bron- en statusselectoren, ster- en vlagschakelaars, aanbetalingsstatus indien van toepassing, en een notitiesectie met sneltag-knoppen en kleurgecodeerde labels."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tafeltoewijzing biedt twee modi. De lijstweergave bestaat uit twee dropdown-selecties: kies een sectie, kies vervolgens een tafel binnen die sectie. De plattegrondweergave laadt de visuele plattegrond van het restaurant in een compacte viewer van 250 pixels hoog. Tikken op een tafel in de plattegrond stelt zowel de tafel als de sectie in met een enkele actie. Beide modi updaten dezelfde onderliggende velden."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het paneel verwerkt zowel het bewerken van bestaande reserveringen als het aanmaken van nieuwe. De modus wordt bepaald door een enkele Zustand store waarde: als er een reserverings-ID is ingesteld, is het bewerkingsmodus; zo niet, dan is het aanmaakmodus. Dit betekent dat het paneel overal in de admin kan worden geopend: vanuit de reserveringslijst, de plattegrondbeheerder of de snelactieknoppen van het dashboard. Een component, een store-aanroep, consistent gedrag overal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Negen statussen lijken misschien veel voor een reserveringssysteem. Maar elke status bestaat omdat een restaurant erom vroeg, of omdat een realistisch scenario het vereiste. \"In optie\" bestaat omdat een gezelschap van 12 belde en de manager moet controleren of twee tafels gecombineerd kunnen worden voordat er wordt toegezegd. \"Spam\" bestaat omdat bots elk publiek boekingsformulier zullen vinden. Het statussysteem volgt niet alleen waar een reservering staat. Het geeft het restaurant een gedeelde taal om te beschrijven wat er gebeurt op hun vloer, in hun boeken en met hun gasten."
     }
   ]
 }

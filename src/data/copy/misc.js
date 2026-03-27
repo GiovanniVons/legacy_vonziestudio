@@ -189,7 +189,7 @@ export const webflowSolution = {
   },
   description: {
     en: "Vonzie Studio is one of the few agencies that combines Webflow Certified Expert credentials with real restaurant industry experience. Our founder spent 10+ years in the kitchen and on the floor before building websites for the industry. We don't just build Webflow sites -- we build restaurant systems that happen to run on Webflow.",
-    nl: "Vonzie Studio is een van de weinige bureaus die Webflow Gecertificeerd Expert credentials combineert met echte ervaring in de restaurantbranche. Onze oprichter bracht 10+ jaar door in de keuken en op de vloer voordat hij websites voor de branche ging bouwen. We bouwen niet zomaar Webflow-sites, we bouwen restaurantsystemen die op Webflow draaien.",
+    nl: "Vonzie Studio is een van de weinige bureaus die Webflow Gecertificeerd Expert-certificeringen combineert met echte ervaring in de restaurantbranche. Onze oprichter bracht 10+ jaar door in de keuken en in de bediening voordat hij websites voor de branche ging bouwen. We bouwen niet zomaar Webflow-sites, we bouwen restaurantsystemen die op Webflow draaien.",
   },
   checkpoints: [
     {
@@ -215,7 +215,7 @@ export const webflowSolution = {
   },
   certifiedDesc: {
     en: "Vonzie Studio holds official Webflow Certified Expert Developer credentials.",
-    nl: "Vonzie Studio beschikt over offici\u00eble Webflow Gecertificeerd Expert Developer credentials.",
+    nl: "Vonzie Studio beschikt over officiële Webflow Gecertificeerd Expert Developer-certificeringen.",
   },
 };
 
@@ -224,7 +224,7 @@ export const webflowCapabilities = {
   sectionLabel: { en: "What we build", nl: "Wat we bouwen" },
   heading: {
     en: "Restaurant-Grade Webflow Architecture",
-    nl: "Restaurant-grade Webflow-architectuur",
+    nl: "Webflow-architectuur op restaurantniveau",
   },
   items: [
     {
@@ -454,5 +454,55 @@ export const webflowStickyCta = {
   button: {
     en: "Get Started",
     nl: "Aan de slag",
+  },
+};
+
+// ============================================================
+// ARTICLE CHROME (shared UI strings for ArticleLayout)
+// ============================================================
+
+export const articleChrome = {
+  backToInsights: {
+    en: "Back to Insights",
+    nl: "Terug naar inzichten",
+  },
+  executiveSummary: {
+    en: "Executive Summary (TL;DR)",
+    nl: "Samenvatting (TL;DR)",
+  },
+  minRead: {
+    en: "Min Read",
+    nl: "min leestijd",
+  },
+};
+
+// ============================================================
+// JOURNAL CHROME (shared UI strings for JournalRemesaArticle)
+// ============================================================
+
+export const journalChrome = {
+  remesaBadge: {
+    en: "Remesa Build Journal",
+    nl: "Remesa bouwjournaal",
+  },
+  backToInsights: {
+    en: "Back to Insights",
+    nl: "Terug naar inzichten",
+  },
+  minRead: {
+    en: "Min Read",
+    nl: "min leestijd",
+  },
+  ctaHeading: {
+    en: "Built for Restaurants",
+    nl: "Gebouwd voor restaurants",
+  },
+  ctaBody: {
+    en: "Remesa is the reservation system we wished existed. No per-cover fees, no marketplace, no compromises.",
+    nl: "Remesa is het reserveringssysteem dat we zelf altijd wilden. Geen kosten per couvert, geen marktplaats, geen compromissen.",
+  },
+  ctaButton: {
+    en: "Get in Touch",
+    nl: "Neem contact op",
   },
 };

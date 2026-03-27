@@ -1,8 +1,11 @@
 {
   "slug": "why-we-will-never-charge-per-cover-fees",
   "title": "Why we built Remesa without per-cover fees",
+  "title_nl": "Waarom we Remesa bouwden zonder kosten per couvert",
   "excerpt": "Per-cover pricing penalizes restaurant success. When we designed Remesa's business model, flat monthly pricing was non-negotiable -- your growth should never cost you more.",
+  "excerpt_nl": "Prijzen per couvert bestraffen het succes van restaurants. Toen we het bedrijfsmodel van Remesa ontwierpen, was een vast maandbedrag niet onderhandelbaar. Jouw groei mag je nooit meer kosten.",
   "category": "Industry Insights",
+  "category_nl": "Branche-inzichten",
   "readTime": 6,
   "date": "2026-03-15",
   "body": [
@@ -37,6 +40,40 @@
     {
       "type": "paragraph",
       "text": "We built Remesa for the long term. If we make restaurant owners successful, we will be successful too. And we will never charge them more for achieving that success."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "De restaurantreserveringsbranche heeft een prijsprobleem. De dominante platformen met kosten per couvert rekenen restaurants een vergoeding voor elke gast die ze plaatsen. Aan de oppervlakte lijkt dit eerlijk: je betaalt alleen wanneer je waarde ontvangt. Maar kijk dieper, en het model onthult zichzelf als fundamenteel niet in lijn met de belangen van restaurants."
+    },
+    {
+      "type": "paragraph",
+      "text": "Een druk restaurant met 60 zitplaatsen dat 150 couverts per avond plaatst, zes avonden per week, kan gemakkelijk $20.000 tot $50.000 aan jaarlijkse kosten per couvert oplopen. Dat is geld dat naar betere ingredienten, hogere lonen of een keukenrenovatie had kunnen gaan. In plaats daarvan gaat het naar een technologiebedrijf dat je verbindt met gasten die in veel gevallen je naam al kenden."
+    },
+    {
+      "type": "paragraph",
+      "text": "De wreedste ironie van prijzen per couvert is dat het succes bestraft. Hoe meer couverts je plaatst, hoe meer je betaalt. Het is het tegenovergestelde van schaalvoordelen. Een restaurant dat zijn reserveringen verdubbelt krijgt geen volumekorting; het krijgt een verdubbelde rekening."
+    },
+    {
+      "type": "paragraph",
+      "text": "Toen we Remesa ontwierpen, was een vast maandelijks bedrag een niet-onderhandelbaar principe vanaf dag een. Essential begint bij 19 euro per maand, Grow bij 39, Pro bij 79. Of een restaurant nu 50 of 500 couverts plaatst, de rekening blijft hetzelfde. Hun groei is hun beloning, niet iets waar wij belasting op heffen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit was meer dan een prijsbeslissing. Het was een ontwerpfilosofie. Wij geloven dat restauranttechnologie infrastructuur moet zijn, geen tolpoort. Je betaalt je energiemaatschappij niet per maaltijd die je kookt. Je zou je reserveringsplatform niet per gast moeten betalen die je plaatst."
+    },
+    {
+      "type": "paragraph",
+      "text": "We hebben ook een bewuste keuze gemaakt om nooit een consumentenmarktplaats te bouwen. Marktplaatsen creeren een driezijdige dynamiek waarbij de belangen van het platform onvermijdelijk afwijken van die van het restaurant. Wanneer een commissiegebaseerde marktplaats Google Ads draait op de naam van jouw restaurant en jou laat betalen voor de resulterende boeking, monetiseren ze jouw merk. Wanneer hun loyaliteitsprogramma gasten punten laat sparen bij jouw restaurant en besteden bij je concurrent, bouwen ze loyaliteit aan het platform, niet aan jou."
+    },
+    {
+      "type": "paragraph",
+      "text": "Remesa is het systeem van het restaurant. Gasten boeken via hun widget, op hun website, met hun branding. Het platform doet nooit marketing richting hun gasten, deelt hun data niet en leidt ze niet ergens anders naartoe. Wanneer een restaurant zijn data exporteert, krijgt het alles. Wanneer ze vertrekken, gaat hun data met hen mee."
+    },
+    {
+      "type": "paragraph",
+      "text": "We hebben Remesa gebouwd voor de lange termijn. Als wij restauranteigenaren succesvol maken, worden wij ook succesvol. En we zullen ze nooit meer laten betalen voor het behalen van dat succes."
     }
   ]
 }

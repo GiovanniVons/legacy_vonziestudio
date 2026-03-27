@@ -1,8 +1,11 @@
 {
   "slug": "how-to-reduce-no-shows-without-punishing-guests",
   "title": "How we designed Remesa to reduce no-shows without punishing guests",
+  "title_nl": "Hoe we Remesa ontwierpen om no-shows te verminderen zonder gasten te straffen",
   "excerpt": "The knee-jerk reaction to no-shows is punishment. We built a three-layer system instead: automated reminders, smart deposits, and waitlist recovery -- protecting revenue while keeping the guest experience warm.",
+  "excerpt_nl": "De standaardreactie op no-shows is straffen. Wij bouwden een drielaags systeem: automatische herinneringen, slimme aanbetalingen en wachtlijstherstel. Zo bescherm je je omzet zonder de gastervaring te schaden.",
   "category": "Restaurant Operations",
+  "category_nl": "Restaurantbeheer",
   "readTime": 7,
   "date": "2026-02-28",
   "body": [
@@ -33,6 +36,36 @@
     {
       "type": "paragraph",
       "text": "Together, these three layers create a system that respects guests while protecting restaurant revenue. No blacklists, no aggressive fees, no adversarial dynamics. Just smart, automatic, human-centered hospitality technology."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "No-shows zijn een van de meest frustrerende aspecten van het runnen van een restaurant. Branchedata laat zien dat 10 tot 20 procent van de reserveringen op een willekeurige avond resulteert in no-shows. Voor een restaurant met 50 zitplaatsen betekent dat 5 tot 10 lege stoelen die omzet hadden kunnen genereren."
+    },
+    {
+      "type": "paragraph",
+      "text": "De standaardreactie is straffen: hoge annuleringskosten rekenen, vooraf een creditcard vereisen, of herhaalde overtreders op een zwarte lijst zetten. Maar bestraffende maatregelen werken vaak averechts. Ze creeren drempels voor gasten met goede bedoelingen en kunnen je reputatie beschadigen door negatieve online reviews."
+    },
+    {
+      "type": "paragraph",
+      "text": "We hebben Remesa ontworpen rond een drielaagse aanpak die no-shows vermindert en tegelijkertijd de gastervaring warm en gastvrij houdt."
+    },
+    {
+      "type": "paragraph",
+      "text": "Laag 1: Automatische herinneringen. De eenvoudigste en meest effectieve interventie. We hebben Remesa zo gebouwd dat het automatisch e-mailherinneringen stuurt 24 uur en 2 uur voor de reservering. Elke herinnering bevat een link waarmee gasten met een tik kunnen annuleren of wijzigen, zodat het moeiteloos is om hun tafel vrij te geven als plannen veranderen. Deze ene functie vermindert no-shows doorgaans met 20 tot 30 procent."
+    },
+    {
+      "type": "paragraph",
+      "text": "Laag 2: Slimme aanbetalingen. Voor piekuren (vrijdag- en zaterdagdiner, feestdagen, grote gezelschappen) vermindert zelfs een kleine aanbetaling van 5 tot 10 euro per persoon het aantal no-shows drastisch. We hebben Stripe geintegreerd om aanbetalingen vast te houden met handmatige incasso, wat betekent dat de betaling alleen wordt verwerkt als de gast niet komt opdagen. De psychologie is krachtig: mensen die geld investeren, investeren ook in aanwezigheid."
+    },
+    {
+      "type": "paragraph",
+      "text": "Laag 3: Wachtlijstherstel. Zelfs met herinneringen en aanbetalingen zijn sommige no-shows onvermijdelijk. We hebben een slimme wachtlijst gebouwd die automatisch het volgende gezelschap op de lijst op de hoogte stelt wanneer er een annulering plaatsvindt, waardoor een potentieel omzetverlies wordt omgezet in een bezette tafel. De gast die annuleert krijgt een soepele afhandeling; de gast op de wachtlijst krijgt een aangename verrassing."
+    },
+    {
+      "type": "paragraph",
+      "text": "Samen vormen deze drie lagen een systeem dat gasten respecteert en tegelijkertijd de omzet van het restaurant beschermt. Geen zwarte lijsten, geen agressieve kosten, geen vijandige dynamieken. Gewoon slimme, automatische, mensgerichte horecatechnologie."
     }
   ]
 }

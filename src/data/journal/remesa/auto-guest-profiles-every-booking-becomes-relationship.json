@@ -1,12 +1,17 @@
 {
   "slug": "auto-guest-profiles-every-booking-becomes-relationship",
   "title": "Why we built Remesa to turn every booking into a guest relationship",
+  "title_nl": "Waarom we Remesa bouwden om van elke boeking een gastrelatie te maken",
   "excerpt": "Most reservation systems treat guests as one-time transactions. We designed Remesa to automatically build guest profiles from every booking -- visit counts, preferences, allergies, and VIP status.",
+  "excerpt_nl": "De meeste reserveringssystemen behandelen gasten als eenmalige transacties. We ontwierpen Remesa om automatisch gastprofielen op te bouwen vanuit elke boeking: bezoektellingen, voorkeuren, allergieen en VIP-status.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 7,
   "date": "2026-02-03",
   "seoTitle": "Why We Built Remesa to Turn Every Booking Into a Guest Relationship | Vonzie Studio",
+  "seoTitle_nl": "Waarom we Remesa bouwden om van elke boeking een gastrelatie te maken | Vonzie Studio",
   "seoDescription": "How we built a guest CRM that populates itself from every booking. Auto-creation, visit tracking, MVP promotion, allergy flags, tags, import/export, and staff access control.",
+  "seoDescription_nl": "Hoe we een gast-CRM bouwden dat zichzelf vult vanuit elke boeking. Automatisch aanmaken, bezoektracking, MVP-promotie, allergievlaggen, tags, import/export en personeelstoegangscontrole.",
   "body": [
     {
       "type": "paragraph",
@@ -133,6 +138,134 @@
     {
       "type": "paragraph",
       "text": "We built Remesa around the belief that a guest database that builds itself is not a CRM feature -- it is a design decision about what a reservation means. A reservation is not just a time slot. It is a data point in a relationship. Every booking adds to the profile. Every visit increments the counter. Every allergy flag prevents a mistake. The CRM is not a separate module the restaurant has to maintain. It is the natural consequence of taking reservations."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "De meeste restaurantreserveringssystemen behandelen gasten als wegwerpdata. Een naam, een e-mailadres, een telefoonnummer gekoppeld aan een boeking. Na de maaltijd ligt de data in een tabelrij waar niemand naar kijkt. Bij het bouwen van Remesa wilden we dat elke reservering een relatie opbouwt. Elke boeking zou moeten bijdragen aan wat het restaurant weet over een gast, niet op zichzelf staan."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een gast-CRM dat zichzelf vult vanuit boekingen. Elke reservering maakt automatisch een gastprofiel aan of koppelt eraan. Bezoektellingen en no-show-tellingen worden verhoogd via databasefuncties. Gasten worden automatisch gepromoveerd tot MVP-status na drie bezoeken. Het CRM omvat allergietracking, dieetvlaggen, aangepaste tags, interne notities en een volledige reserveringsgeschiedenis per gast."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "auto-creation",
+      "text": "Elke boeking maakt een profiel aan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een reservering wordt aangemaakt zonder expliciete gastkoppeling, voert het systeem een zoek-of-maak-functie uit. Het zoekt eerst naar een bestaande gast op e-mailadres. Als er geen e-mailmatch wordt gevonden, zoekt het op telefoonnummer. Als geen van beide overeenkomt, wordt een nieuw gastprofiel aangemaakt met de bron ingesteld op \"reservering\" en nieuwsbriefinschrijving standaard ingeschakeld. De reservering wordt vervolgens gekoppeld aan dit gast-ID."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit betekent dat een gast die voor het eerst via de widget boekt automatisch een profiel krijgt. De tweede keer dat ze boeken met hetzelfde e-mailadres, herkent het systeem hen en koppelt de nieuwe reservering aan hun bestaande profiel. Hun bezoekgeschiedenis groeit met elke boeking. Geen handmatige data-invoer. Geen CRM-import. De database bouwt zichzelf op vanuit de stroom van reserveringen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "visit-tracking",
+      "text": "Bezoektelling en MVP-promotie"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een reserveringsstatus overgaat naar \"geplaatst\", verhoogt een databasefunctie de total_visits-teller van de gast en werkt de last_visit_date bij. Wanneer een reservering als \"no-show\" wordt gemarkeerd, verhoogt een aparte functie total_no_shows. Dit zijn functies op databaseniveau, geen applicatiecode, omdat ze atomisch en consistent moeten zijn ongeacht welk API-endpoint de statuswijziging activeert."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nadat de bezoekteller is verhoogd, controleert het systeem of de gast drie of meer bezoeken heeft bereikt. Als dat zo is en ze niet al gemarkeerd zijn, worden ze automatisch gepromoveerd tot MVP-status. De MVP-vlag verschijnt als een sterpictogram naast hun naam overal waar deze wordt getoond: de gastenlijst, het reserveringspaneel, het gastdetailpaneel. Geen actie van personeel vereist. Het systeem herkent stamgasten zelfstandig."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-guest-list",
+      "text": "De gastenlijst"
+    },
+    {
+      "type": "paragraph",
+      "text": "De gastenlijstpagina is een filterbaar, gepagineerd overzicht van elk gastprofiel. Elke rij toont de naam van de gast, contactgegevens, aantal bezoeken, aantal no-shows, datum laatste bezoek, bronbadge en eventuele tags of dieetwaarschuwingen. De lijst ondersteunt tekstzoekopdrachten over naam, e-mail, telefoon en bedrijfsvelden."
+    },
+    {
+      "type": "paragraph",
+      "text": "Filterchips boven de lijst verfijnen de weergave: alleen MVP-gasten, nieuwsbriefabonnees, onvolledige profielen (ontbrekend e-mailadres of telefoonnummer) en risicovolle gasten (Pro-niveau, aangedreven door het churn-voorspellingsmodel). Een brondropdown filtert op hoe de gast is aangemaakt: handmatig door personeel, automatisch vanuit een reservering of via CSV-import. Een tagdropdown filtert op aangepaste tags die het restaurant heeft geconfigureerd."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-detail-panel",
+      "text": "Het gastdetailpaneel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Klikken op een gastrij opent een uitschuifpaneel dat alles toont wat het restaurant weet over die persoon. De bovenste sectie toont bezoekstatistieken: totaal aantal bezoeken, aantal no-shows, datum laatste bezoek en een churn-risicobanner voor Pro-restaurants. Als de gast allergieen of dieetrestricties heeft, verschijnt er prominent onder de statistieken een amberkleurige waarschuwingsbanner."
+    },
+    {
+      "type": "paragraph",
+      "text": "De formuliersectie behandelt de kernvelden: naam, e-mail, telefoon, MVP-schakelaar en nieuwsbriefinschrijving. Daaronder toont de tagsectie (Pro-niveau) gekleurde pilchips die toegevoegd of verwijderd kunnen worden met een dropdownkiezer. De allergie- en dieetsectie (Grow-niveau) biedt veelvoorkomende presets als sneltoevoegchips samen met een vrije invoer voor ongewone restricties."
+    },
+    {
+      "type": "paragraph",
+      "text": "Interne notities geven personeel een privaat tekstveld dat nooit aan de gast wordt getoond. Een inklapbare sectie \"Meer details\" verbergt de minder gangbare velden: bedrijf, titel, verjaardag, taal en volledig adres. Onderaan toont de reserveringsgeschiedenis elke eerdere boeking met datum, tijd, gezelschapsgrootte en status. Klikken op een reservering opent deze direct in het reserveringsdetailpaneel."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Allergiepresets",
+      "text": "De allergiesectie biedt acht veelvoorkomende allergenen als chips met een tik: Noten, Schaaldieren, Zuivel, Eieren, Soja, Tarwe, Vis en Sesam. Dieetpresets omvatten Vegetarisch, Veganistisch, Glutenvrij, Halal, Koosjer en Lactosevrij. Deze dekken het overgrote deel van de praktijkgevallen. Voor alles wat ongebruikelijk is, handelt de vrije invoer het af. De presets bestaan om het gangbare geval snel te maken, niet om te beperken wat vastgelegd kan worden."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "import-and-export",
+      "text": "Import en export"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een restaurant dat overstapt van een ander systeem of vanuit een spreadsheet kan de gastenlijst importeren via CSV. Het importdialoogvenster doorloopt drie stappen: upload het bestand, koppel kolommen aan gastvelden en bevestig de import. De koppelaar detecteert automatisch kolomnamen uit de CSV-headers, dus een bestand met een \"Naam\"- en \"E-mail\"-kolom koppelt zichzelf zonder handmatige tussenkomst."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tijdens de import dedupliceert het systeem eerst op e-mail, daarna op telefoon. Bestaande gasten worden overgeslagen in plaats van overschreven, wat dataverlies voorkomt als een restaurant hetzelfde bestand twee keer importeert. Geimporteerde gasten krijgen de bron \"import\" en zijn standaard ingeschreven voor de nieuwsbrief. Exporteren naar CSV is een Pro-functie die een downloadbaar bestand genereert vanuit de huidige gefilterde weergave."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "employees-vs-users",
+      "text": "Medewerkers en gebruikers: twee aparte concepten"
+    },
+    {
+      "type": "paragraph",
+      "text": "We ontwierpen het beheer met twee aparte systemen voor mensen die in het restaurant werken. Medewerkers zijn operationele identiteiten: een naam, een rollabel (Gastheer, Bediening, Manager) en een kleur. Ze verschijnen op de plattegrond en bij reserveringstoewijzingen. Ze hebben geen inloggegevens. Ze zijn een visueel rooster, geen toegangscontrolesysteem."
+    },
+    {
+      "type": "paragraph",
+      "text": "Gebruikers zijn inlogaccounts gekoppeld aan echte authenticatiegegevens. Elke gebruiker heeft vier gedetailleerde rechten: reserveringen beheren, dagnotities beheren, toegang tot instellingen en toegang tot facturering. Een gastheer heeft misschien alleen reserveringsrechten. Een manager heeft misschien alles. Een accountant ziet misschien alleen de facturering. Gebruikers kunnen worden uitgeschakeld zonder verwijdering, en elke gebruiker heeft een instelbare inactiviteitstimeout voor gedeelde tabletopstellingen."
+    },
+    {
+      "type": "paragraph",
+      "text": "De niveaustructuur beperkt het aantal gebruikersplaatsen. Essential staat 2 personeelsgebruikers toe. Grow staat 5 toe. Pro is onbeperkt. Wanneer de limiet is bereikt, toont de gebruikersbeheerpagina een vergrendelingsbericht in plaats van een uitgeschakelde knop, zodat het duidelijk is dat een upgrade van het abonnement de weg vooruit is."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tags-system",
+      "text": "Aangepaste gasttags"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pro-restaurants kunnen aangepaste tags aanmaken met namen en kleuren. Tags zoals \"Pers\", \"Influencer\", \"Wijnclub\" of \"Prive-evenementen\" laten het restaurant hun gastenbestand segmenteren op manieren die relevant zijn voor hun specifieke bedrijfsvoering. Tags worden direct op het gastrecord opgeslagen als een array van tag-ID's. Geen koppeltabel. Het toevoegen of verwijderen van een tag is een enkele array-update."
+    },
+    {
+      "type": "paragraph",
+      "text": "Een instellingenpagina voor gasttags laat het restaurant tags aanmaken, bewerken, herordenen en verwijderen. Elke tag krijgt een kleur uit een samengesteld palet van 10 opties. Systeemtags (aangemaakt door het platform) kunnen niet worden bewerkt of verwijderd. Aangepaste tags zijn beperkt tot Pro, maar alle niveaus kunnen systeemtags zien. Tags verschijnen als gekleurde pilchips door de hele interface: in de gastenlijst, het gastdetailpaneel en het reserveringspaneel wanneer een gast is gekoppeld."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden Remesa rond de overtuiging dat een gastendatabase die zichzelf opbouwt geen CRM-functie is, maar een ontwerpbeslissing over wat een reservering betekent. Een reservering is niet alleen een tijdslot. Het is een datapunt in een relatie. Elke boeking voegt toe aan het profiel. Elk bezoek verhoogt de teller. Elke allergievlag voorkomt een fout. Het CRM is geen apart onderdeel dat het restaurant moet onderhouden. Het is het natuurlijke gevolg van het aannemen van reserveringen."
     }
   ]
 }

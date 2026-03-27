@@ -45,7 +45,7 @@ const coreRoutes = [
   '/webflow',
 ];
 
-// Insight articles -- English only for now
+// Insight articles -- both languages
 const insightRoutes = [
   '/insights',
   '/insights/restaurant-performance-architecture',
@@ -62,7 +62,7 @@ const insightRoutes = [
   '/insights/webflow-performance-architecture',
 ];
 
-// Remesa build journal -- English only
+// Remesa build journal -- both languages
 const journalRoutes = [
   '/insights/build-journal/remesa/building-the-onboarding-wizard',
   '/insights/build-journal/remesa/real-time-availability-engine',
@@ -101,9 +101,9 @@ const ROUTES = [
   ...LANGS.flatMap((lang) =>
     coreRoutes.map((r) => `/${lang}${r === '/' ? '' : r}`)
   ),
-  // Insights + journal in English only
-  ...insightRoutes.map((r) => `/en${r}`),
-  ...journalRoutes.map((r) => `/en${r}`),
+  // Insights + journal in both languages
+  ...LANGS.flatMap((lang) => insightRoutes.map((r) => `/${lang}${r}`)),
+  ...LANGS.flatMap((lang) => journalRoutes.map((r) => `/${lang}${r}`)),
   // Standalone (no prefix)
   ...standaloneRoutes,
 ];

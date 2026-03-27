@@ -1,12 +1,17 @@
 {
   "slug": "white-label-vip-tags-pro-guest-experience",
   "title": "Building Pro-tier guest tools: white-label branding, VIP tags, and data export",
+  "title_nl": "Pro-niveau gasttools bouwen: white-label branding, VIP-tags en data-export",
   "excerpt": "Pro restaurants want their software to disappear. We built white-label branding that removes every trace of Remesa from guest-facing touchpoints, custom VIP tags, and full CSV data export.",
+  "excerpt_nl": "Pro-restaurants willen dat hun software onzichtbaar wordt. We bouwden white-label branding die elk spoor van Remesa verwijdert uit gastgerichte contactpunten, aangepaste VIP-tags en volledige CSV data-export.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 8,
   "date": "2026-02-26",
   "seoTitle": "Building Pro-Tier White-Label Branding & VIP Tags for Remesa | Vonzie Studio Build Journal",
+  "seoTitle_nl": "White-label branding en VIP-tags voor Remesa's Pro-abonnement bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we built the Pro-tier guest experience tools in Remesa. White-label branding, custom VIP tags with colors, CSV export, and the design philosophy behind making software disappear.",
+  "seoDescription_nl": "Hoe we de Pro-niveau gastervaring-tools in Remesa bouwden. White-label branding, aangepaste VIP-tags met kleuren, CSV-export en de ontwerpfilosofie achter onzichtbare software.",
   "body": [
     {
       "type": "paragraph",
@@ -91,6 +96,92 @@
     {
       "type": "paragraph",
       "text": "Essential and Grow restaurants get a complete reservation system. They can take bookings, manage guests, and run their floor. Pro restaurants get that plus the tools to make the system feel like theirs. The emails look like they came from the restaurant. The guest profiles carry the restaurant's own vocabulary. The data can leave whenever the restaurant decides to. The software does its job and stays out of the way."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast een bevestigingsmail ontvangt van een restaurant, moet het voelen alsof het van het restaurant zelf komt. Niet van een softwareplatform waar ze nog nooit van hebben gehoord. Voor Essential- en Grow-restaurants is een kleine \"Powered by Remesa\"-regel in de footer een eerlijke ruil voor betaalbare software. Maar voor Pro-restaurants die 79 euro per maand betalen, moet de software onzichtbaar zijn. We ontwierpen Remesa's Pro-abonnement om precies dat te leveren: hun merk, hun stem, hun ervaring."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we gebouwd hebben",
+      "text": "Drie Pro-functies die de gastervaring naar een hoger niveau tillen. White-label branding verwijdert de naam Remesa uit alle gastgerichte e-mails en de booking widget. Aangepaste VIP-tags laten restaurants gasten categoriseren met gekleurde labels. CSV-export geeft restaurants volledige dataportabiliteit voor hun gastdatabase en reserveringsgeschiedenis."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "white-label",
+      "text": "White-label: elk spoor verwijderen"
+    },
+    {
+      "type": "paragraph",
+      "text": "White-label is een enkele schakelaar in de widgetinstellingen. Wanneer ingeschakeld, wordt de \"Powered by Remesa\"-footer verwijderd uit elke gastgerichte e-mail: bevestigingen, herinneringen, annuleringen, wachtlijstmeldingen en bedankberichten na het bezoek. De booking widget laat de Remesa-vermelding vallen. De gast ziet de platformnaam nooit."
+    },
+    {
+      "type": "paragraph",
+      "text": "De implementatie is een server-side controle. Voordat elke e-mail wordt gerenderd, controleert het systeem of het restaurant op Pro zit en of ze de branding in hun widgetconfiguratie hebben uitgeschakeld. De functie leest de brandinginstellingen uit de widget_configurations-tabel en retourneert een boolean. Als de \"Powered by Remesa\"-regel getoond moet worden, bevat het e-mailtemplate een kleine gecentreerde tekst in de footer. Zo niet, dan rendert de footer leeg."
+    },
+    {
+      "type": "paragraph",
+      "text": "Loyaliteitsmails (verjaardag, jubileum, heractivering) tonen nooit de Remesa-footer, ongeacht het abonnement. Dit zijn persoonlijke berichten van het restaurant aan hun gast. Een verjaardagsmail voorzien van een platformnaam zou de intimiteit van het bericht ondermijnen. Interne beheermeldingen tonen altijd \"Remesa\" in de footer omdat die intern zijn, niet gastgericht."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "vip-tags",
+      "text": "Aangepaste VIP-tags"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elk restaurant segmenteert gasten anders. Een wijnbar tagt vaste gasten misschien als \"Wijnclub\" en \"Proeverij.\" Een zakenlunchrestaurant gebruikt mogelijk \"Zakelijk\" en \"Pers.\" Een buurtbistro tagt misschien \"Buurtbewoners\" en \"Verjaardagsvaste gasten.\" Tags zijn hoe een restaurant de relaties beschrijft die belangrijk zijn voor hun specifieke bedrijfsvoering."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden het tagsysteem met een dedicated guest_tags-tabel met een naam, een kleur uit een samengesteld palet van 10 opties, en een positie voor drag-reorder. Tags worden opgeslagen op het gastrecord als een array van tag-ID's in plaats van een koppeltabel. Een tag toevoegen of verwijderen is een enkele array-update, geen rij invoegen of verwijderen. Dit maakt tagbewerkingen snel en atomair."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tags verschijnen als gekleurde pill-chips door de hele interface: in de gastenlijst naast de gastnaam, in het gastdetailpaneel als een bewerkbare picker, en in het reserveringspaneel wanneer een gast gekoppeld is. Het tag-pickercomponent is een dropdown met gekleurde punten die meervoudige selectie ondersteunt. Tags kunnen worden aangemaakt, bewerkt en herschikt op een speciale instellingenpagina. Systeemtags (aangemaakt door het platform) zijn zichtbaar maar niet bewerkbaar."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Tags in de AI-briefing",
+      "text": "Wanneer de AI een dagelijkse briefing genereert voor Pro-restaurants, neemt het gasttags mee in de analyse. Een reservering van een gast met de tag \"Pers\" of \"VIP\" wordt uitgelicht in de sectie opmerkelijke gasten. De briefing somt niet alleen namen op. Het geeft context: wie komt er, wat verwachten ze, en waar moet het team zich op voorbereiden. Tags voeden die context."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "csv-export",
+      "text": "CSV-export: jouw data, jouw uitweg"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pro-restaurants kunnen hun volledige gastdatabase en reserveringsgeschiedenis exporteren als CSV-bestanden. De gastexport bevat 17 kolommen: naam, e-mail, telefoon, bedrijf, functie, verjaardag, taal, volledig adres, bezoekenteller, no-show-teller, MVP-status, nieuwsbriefabonnement en bron. De reserveringsexport bevat 13 kolommen: datum, tijd, gastgegevens, gezelschapsgrootte, status, bron, tafel, notities en vlaggen."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden export als een bewuste dataportabiliteitsfunctie. Een restaurant dat besluit Remesa te verlaten, moet hun gastrelaties mee kunnen nemen. Geen lock-in. Geen datagijzeling. De exportknop genereert het bestand in de browser vanuit de huidige gefilterde weergave, zodat een restaurant alle gasten kan exporteren, alleen MVP's, of alleen gasten uit een specifieke bron."
+    },
+    {
+      "type": "paragraph",
+      "text": "CSV-import is beschikbaar op alle abonnementen, niet alleen Pro. Een restaurant dat overstapt naar Remesa vanuit een ander systeem of vanuit een spreadsheet kan hun gastenlijst meenemen vanaf dag \u00e9\u00e9n. Het importdialoog detecteert automatisch kolomkoppelingen uit headernamen, dedupliceert op e-mail en telefoon, en maakt gastprofielen in bulk aan. Export is Pro omdat het een portabiliteitsfunctie is. Import is universeel omdat het een onboardingfunctie is."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "design-philosophy",
+      "text": "De ontwerpfilosofie achter Pro"
+    },
+    {
+      "type": "paragraph",
+      "text": "We ontwierpen de Pro-functies van Remesa rondom \u00e9\u00e9n principe: controle. White-label geeft het restaurant controle over hun merkpresentatie. Tags geven controle over hoe ze relaties categoriseren. Export geeft controle over hun data. Elke functie beantwoordt dezelfde vraag: is het restaurant eigenaar van de ervaring, of de software?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential- en Grow-restaurants krijgen een compleet reserveringssysteem. Ze kunnen boekingen aannemen, gasten beheren en hun vloer runnen. Pro-restaurants krijgen dat plus de tools om het systeem als het hunne te laten voelen. De e-mails zien eruit alsof ze van het restaurant komen. De gastprofielen dragen het eigen vocabulaire van het restaurant. De data kan vertrekken wanneer het restaurant dat besluit. De software doet zijn werk en blijft op de achtergrond."
     }
   ]
 }

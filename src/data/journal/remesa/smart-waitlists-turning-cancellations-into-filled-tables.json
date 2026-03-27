@@ -1,12 +1,17 @@
 {
   "slug": "smart-waitlists-turning-cancellations-into-filled-tables",
   "title": "How we designed Remesa's waitlist to turn cancellations into filled tables",
+  "title_nl": "Hoe we de wachtlijst van Remesa ontwierpen om annuleringen om te zetten in gevulde tafels",
   "excerpt": "A fully booked restaurant should not mean a dead end for interested guests. We built a smart waitlist that captures demand and automatically fills cancellations.",
+  "excerpt_nl": "Een volgeboekt restaurant hoeft geen doodlopende weg te zijn voor ge\u00efnteresseerde gasten. We bouwden een slimme wachtlijst die vraag vastlegt en annuleringen automatisch opvult.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 6,
   "date": "2026-02-14",
   "seoTitle": "How We Designed Remesa's Smart Waitlist for Restaurants | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Hoe we de slimme wachtlijst van Remesa voor restaurants ontwierpen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we built the waitlist system in Remesa. When all slots are booked, the widget transforms into a waitlist flow. Staff can notify and confirm with one click. Conversion rates are tracked automatically.",
+  "seoDescription_nl": "Hoe we het wachtlijstsysteem in Remesa bouwden. Wanneer alle tijdslots geboekt zijn, transformeert de widget naar een wachtlijstflow. Medewerkers kunnen met \u00e9\u00e9n klik melden en bevestigen. Conversieratio's worden automatisch bijgehouden.",
   "body": [
     {
       "type": "paragraph",
@@ -117,6 +122,118 @@
     {
       "type": "paragraph",
       "text": "We built Remesa's waitlist around the belief that a full restaurant is not a dead end but a conversation. The traditional approach is a wall: sorry, we are full, try again tomorrow. Our approach captures the demand: we are full right now, but leave your details and the restaurant will reach out if that changes. Every waitlist entry is captured demand. Every notification is a recovered opportunity. The table that would have sat empty after a cancellation now gets filled, and the guest who thought they missed out gets a pleasant surprise in their inbox."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een gast bezoekt een reserveringspagina op een vrijdagavond en elk tijdslot is bezet. De meeste reserveringssystemen tonen een leeg scherm met een \"sorry\"-bericht. De gast vertrekt. Het restaurant wist niet eens dat er interesse was. Als er een uur later een annulering binnenkomt, blijft die tafel leeg omdat de vraag verloren is gegaan. Toen we Remesa bouwden, wilden we die vraag juist vastleggen."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we gebouwd hebben",
+      "text": "Wanneer elk tijdslot op een datum bezet is, transformeert de booking widget naar een wachtlijstflow. De gast kiest een voorkeurstijd van de dag, vult zijn gegevens in en ontvangt een wachtrijpositie. Medewerkers zien wachtlijstvermeldingen in hun reserveringslijst en kunnen ze promoveren met \u00e9\u00e9n knop: \"Melden en bevestigen\", die de gast een e-mail stuurt en de vermelding omzet naar een bevestigde reservering."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-widget-transform",
+      "text": "De widget transformeert, hij breekt niet"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer de beschikbaarheidsengine nul slots retourneert voor een geselecteerde datum, toont de tijdsectie van de booking widget geen lege staat. Het vervangt het tijdslotoverzicht door een wachtlijstinterface. Een \"Volgeboekt\"-label verschijnt met vier voorkeurstijdknoppen: Ochtend, Middag, Avond en Elk moment. De gast tikt op een voorkeur en gaat verder naar het gegevensformulier."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het gegevensformulier is identiek aan het reguliere boekingsformulier. Dezelfde velden: naam, e-mail, telefoon, speciale verzoeken, di\u00eetinformatie. Het enige visuele verschil is een amberkleurige samenvattingschip bovenaan met \"Wachtlijst\" in plaats van een specifiek tijdstip, en de verzendknop leest \"Op wachtlijst plaatsen\" in plaats van \"Reservering bevestigen.\" De gast vult hetzelfde formulier in als bij een reguliere boeking. De flow voelt doorlopend aan, niet als een terugvaloptie."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "not-a-separate-table",
+      "text": "Wachtlijstvermeldingen zijn reserveringen"
+    },
+    {
+      "type": "paragraph",
+      "text": "We hebben wachtlijstvermeldingen ontworpen als reguliere reserveringsrecords met de status \"wachtlijst\" in plaats van ze op te slaan in een aparte tabel. Dit is een bewuste architectuurkeuze. Het betekent dat wachtlijstvermeldingen in de reserveringslijst verschijnen naast bevestigde boekingen. Ze zijn onderworpen aan dezelfde statusovergangsregels. Ze linken op dezelfde manier naar gastprofielen. Ze verschijnen in dezelfde analytics-pipeline. Geen apart systeem om te onderhouden."
+    },
+    {
+      "type": "paragraph",
+      "text": "De voorkeurstijd van de dag wordt opgeslagen in het notitieveld van de reservering, voorafgegaan door een tag zoals \"[Voorkeur: avond].\" Het tijdveld op het record krijgt een representatief uur: ochtend wordt 12:00, middag 15:00, avond 19:00. Dit geeft de vermelding een sorteerbaar tijdstempel terwijl de werkelijke voorkeur van de gast behouden blijft als leesbare tekst."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "queue-position",
+      "text": "Wachtrijpositie"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast zich aanmeldt voor de wachtlijst, berekent de API de positie door te tellen hoeveel bestaande wachtlijstvermeldingen voor hetzelfde restaurant en dezelfde datum eerder zijn aangemaakt. Positie 1 is de eerste persoon die zich aanmeldde. De positie wordt prominent getoond op het bevestigingsscherm als een grote amberkleurige badge en meegenomen in de bevestigingsmail. Het geeft de gast een concreet beeld van waar ze staan zonder een belofte te doen over het daadwerkelijk krijgen van een tafel."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-confirmation",
+      "text": "De bevestigingservaring"
+    },
+    {
+      "type": "paragraph",
+      "text": "Na het indienen toont de widget een apart bevestigingsscherm met een amberkleurig icoon in plaats van het gebruikelijke groene vinkje. De kop leest: \"Je staat op de wachtlijst.\" De wachtrijpositie-badge staat gecentreerd en prominent. Daaronder: de datum, voorkeurstijd, gezelschapsgrootte en een referentiecode. De tekst meldt de gast: \"We stellen je per e-mail op de hoogte zodra er een tafel beschikbaar komt. Je hoeft niets te doen.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "De bevestigingsmail volgt hetzelfde patroon. Een wachtrijpositie-badge in de merkkleur van het restaurant, boekingsdetails en een knop \"Wachtlijstvermelding beheren\" die gebruikmaakt van hetzelfde HMAC-ondertekende tokensysteem dat reguliere reserveringsbeheerlinks aandrijft. De gast kan de wachtlijstvermelding op elk moment annuleren via deze link."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "notify-and-confirm",
+      "text": "Melden en bevestigen met \u00e9\u00e9n klik"
+    },
+    {
+      "type": "paragraph",
+      "text": "In het admin-paneel verschijnen wachtlijstvermeldingen in de reserveringslijst met een amberkleurige \"WL\"-badge waar normaal het tijdstip staat. Het openen van het reserveringsdetailpaneel toont de volledige vermelding met alle gastgegevens. De footer van het paneel bevat een speciale knop \"Melden en bevestigen\" die alleen verschijnt wanneer de reserveringsstatus \"wachtlijst\" is."
+    },
+    {
+      "type": "paragraph",
+      "text": "Erop klikken doet twee dingen in \u00e9\u00e9n actie. Ten eerste promoveert het de reservering van \"wachtlijst\" naar \"bevestigd.\" Ten tweede stuurt het de gast een e-mail \"Er is een tafel beschikbaar!\" met de datum, het tijdstip en een link om de boeking te beheren. De knop toont een laadspinner tijdens de API-aanroep en een succesmelding wanneer klaar. E\u00e9n klik, twee resultaten: de vermelding is omgezet en de gast is op de hoogte gesteld."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom niet automatisch melden",
+      "text": "We overwogen om automatisch de volgende persoon op de wachtlijst te melden wanneer er een annulering binnenkomt. We besloten het niet te doen. Het restaurant wil misschien het slot reserveren voor een VIP. Ze willen het misschien aanbieden aan een specifieke gezelschapsgrootte die past bij de vrijgekomen tafel. Ze willen het misschien helemaal niet vullen als het te dicht bij de servicetijd is. Automatisch melden haalt het beoordelingsvermogen van het restaurant uit de vergelijking. De knop met \u00e9\u00e9n klik behoudt de snelheid en de keuzevrijheid."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "conversion-tracking",
+      "text": "Conversietracking"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een wachtlijstvermelding gepromoveerd wordt naar een actieve status (bevestigd, gezeten, afgerond), wordt het reserveringsrecord gestempeld met waitlist_converted = true en een conversietijdstempel. Dit voedt de wachtlijstconversiemetriek in het analytics dashboard: hoeveel wachtlijstvermeldingen er in een periode zijn aangemaakt, hoeveel er zijn omgezet naar daadwerkelijke plaatsingen, en het conversiepercentage."
+    },
+    {
+      "type": "paragraph",
+      "text": "De metriek verschijnt pas in analytics wanneer het restaurant minimaal 10 wachtlijstvermeldingen heeft verzameld. Onder die drempel is de steekproef te klein voor een zinvol percentage. De analytics-pagina vergelijkt het conversiepercentage van de huidige periode met de vorige periode en toont de trend."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "spam-protection",
+      "text": "Spamprotectie op de wachtlijst"
+    },
+    {
+      "type": "paragraph",
+      "text": "De wachtlijst-API gebruikt dezelfde beschermingen als de reguliere booking-API. Een verborgen honeypotveld vangt bots. Als het ingevuld wordt, retourneert de server een nepsucces met een willekeurige wachtrijpositie tussen 1 en 5. De bot denkt dat hij op de wachtlijst staat. De database is onaangetast. Een IP-gebaseerde rate limiter beperkt inzendingen tot 10 per minuut. En Zod-validatie draait server-side op elk veld, zelfs na client-side validatie."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden de wachtlijst van Remesa vanuit de overtuiging dat een vol restaurant geen doodlopende weg is, maar een gesprek. De traditionele aanpak is een muur: sorry, we zitten vol, probeer het morgen opnieuw. Onze aanpak legt de vraag vast: we zitten nu vol, maar laat je gegevens achter en het restaurant neemt contact op als dat verandert. Elke wachtlijstvermelding is vastgelegde vraag. Elke melding is een herstelde kans. De tafel die leeg zou blijven na een annulering wordt nu gevuld, en de gast die dacht dat het niet meer kon krijgt een aangename verrassing in de inbox."
     }
   ]
 }

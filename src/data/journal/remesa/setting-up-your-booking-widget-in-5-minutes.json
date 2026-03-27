@@ -1,8 +1,11 @@
 {
   "slug": "setting-up-your-booking-widget-in-5-minutes",
   "title": "How we made Remesa's booking widget deployable in 5 minutes",
+  "title_nl": "Hoe we de booking widget van Remesa in 5 minuten installeerbaar maakten",
   "excerpt": "No npm install. No build step. No developer required. We engineered the embed flow so any restaurant owner can go from dashboard to live widget with a single script tag.",
+  "excerpt_nl": "Geen npm install. Geen buildstap. Geen developer nodig. We hebben de embed-flow zo ontworpen dat elke restauranteigenaar van dashboard naar live widget gaat met een enkele scripttag.",
   "category": "Getting Started",
+  "category_nl": "Aan de slag",
   "readTime": 4,
   "date": "2026-03-05",
   "body": [
@@ -37,6 +40,40 @@
     {
       "type": "paragraph",
       "text": "For restaurants without a website, Remesa generates a standalone booking page automatically at a clean URL they can share anywhere: on social media, in emails, or as a QR code on the menu. No website required."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "We hebben de booking widget van Remesa ontworpen om op elke website live te gaan in minder dan 5 minuten. Geen programmeerkennis vereist. Zo werkt het installatieproces."
+    },
+    {
+      "type": "paragraph",
+      "text": "Stap 1: Log in op het Remesa-dashboard en navigeer naar Instellingen, vervolgens Booking Widget. De widgetpreview laadt met de branding van het restaurant al toegepast. Kleuren, logo en taal worden automatisch overgenomen uit de accountinstellingen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Stap 2: Pas de widget aan. Kies tussen een ingesloten weergave (verschijnt inline op de pagina) of een zwevende knop (verschijnt in de hoek van de site). Selecteer de standaardtaal en voeg optioneel tot 3 aangepaste vragen toe, zoals 'Gelegenheid' of 'Dieetwensen'."
+    },
+    {
+      "type": "paragraph",
+      "text": "Stap 3: Kopieer het embed-fragment. Het is een enkele regel JavaScript: slechts een scripttag. Klik op 'Code kopieren' en het restaurant is klaar om te plakken."
+    },
+    {
+      "type": "paragraph",
+      "text": "Stap 4: Plak het fragment in de website. Of het restaurant nu WordPress, Squarespace, Wix of een ander CMS met een aangepast codeblok gebruikt, het fragment gaat in een HTML-embedelement. Bij directe HTML-bewerking komt het vlak voor de afsluitende body-tag."
+    },
+    {
+      "type": "paragraph",
+      "text": "Stap 5: Publiceer en test. Bezoek de website, klik op de boekingsknop en maak een testreservering. Deze verschijnt direct in het Remesa-dashboard."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dat is alles. Gasten kunnen nu direct reserveren via de website van het restaurant, 24/7, zonder telefoontjes of omleidingen naar derden. We hebben de widget ontworpen om minder dan 50KB te wegen, direct te laden en op elk apparaat te werken."
+    },
+    {
+      "type": "paragraph",
+      "text": "Voor restaurants zonder website genereert Remesa automatisch een losse boekingspagina op een nette URL die ze overal kunnen delen: op social media, in e-mails of als QR-code op de menukaart. Geen website nodig."
     }
   ]
 }

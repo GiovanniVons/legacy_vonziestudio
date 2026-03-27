@@ -1,12 +1,17 @@
 {
   "slug": "real-time-availability-engine",
   "title": "How we engineered Remesa's real-time availability engine",
+  "title_nl": "Hoe we Remesa's real-time beschikbaarheidsengine hebben gebouwd",
   "excerpt": "Every time slot a guest sees must be accurate. We built an availability engine that calculates open slots from overlapping reservations, section capacities, and service periods -- all in under 50 milliseconds.",
+  "excerpt_nl": "Elk tijdslot dat een gast ziet moet kloppen. We bouwden een beschikbaarheidsengine die open slots berekent op basis van overlappende reserveringen, sectiecapaciteit en serviceperiodes, allemaal in minder dan 50 milliseconden.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 9,
   "date": "2026-01-06",
   "seoTitle": "Engineering Remesa's Real-Time Availability Engine | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Remesa's Real-Time Beschikbaarheidsengine Bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we engineered the core availability algorithm behind Remesa's restaurant reservation system. Real-time slot calculation, double-booking prevention, and the tradeoffs we made.",
+  "seoDescription_nl": "Hoe we het kernalgoritme voor beschikbaarheid achter Remesa's restaurantreserveringssysteem hebben gebouwd. Real-time slotberekening, voorkomen van dubbelboekingen en de afwegingen die we maakten.",
   "body": [
     {
       "type": "paragraph",
@@ -159,6 +164,160 @@
     {
       "type": "paragraph",
       "text": "The availability engine is the piece of Remesa that no one thinks about when it is working correctly. That is exactly how it should be. A restaurant should never have to manually manage which slots are open. The system should know, in real time, based on the rules the restaurant already defined. Our job was to make that invisible."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Het moeilijkste probleem in restaurantreserveringssoftware is niet het boekingsformulier. Het is de vraag die stilletjes achter elk tijdslot draait dat een gast ziet: is dit slot daadwerkelijk beschikbaar? Het antwoord hangt af van openingstijden, speciale sluitingen, bestaande reserveringen, tafelgroottes, sectiecapaciteit, zitduur, buffertijd tussen zittingen en of het een boeking voor dezelfde dag is. Als je ook maar een van deze verkeerd hebt, boek je of een tafel dubbel, of verberg je een slot dat perfect beschikbaar was."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een real-time beschikbaarheidsengine die vijf databasequeries parallel afvuurt, kandidaat-tijdslots genereert op basis van openingstijden, elk slot controleert tegen de bezetting van elke tafel met interval-overlapberekeningen en resultaten retourneert in minder dan 200 milliseconden. Geen caching op slotdata. Beschikbaarheid is altijd live."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-pipeline",
+      "text": "De pipeline"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast een datum en gezelschapsgrootte kiest in de booking widget, roept de widget de beschikbaarheids-API aan. Die API voert een enkele functie uit, getAvailableSlots, die al het werk doet. De functie neemt drie invoerwaarden: het restaurant, de datum en de gezelschapsgrootte. Al het andere bepaalt hij zelf."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het eerste wat de functie doet is vijf databasequeries tegelijkertijd afvuren met Promise.all: de instellingen en tijdzone van het restaurant, alle actieve secties die online reserveringen accepteren, alle actieve tafels, eventuele speciale openingstijden voor de gevraagde datum, en elke niet-geannuleerde reservering op die datum. Vijf queries, een enkele netwerkronde. Deze parallelle fetch is de belangrijkste prestatiebeslissing in de engine. Deze sequentieel uitvoeren zou de latentie met vijf vermenigvuldigen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "generating-time-slots",
+      "text": "Tijdslots genereren"
+    },
+    {
+      "type": "paragraph",
+      "text": "Met de data in handen bepaalt de engine welke tijdvensters het restaurant open is. Dit is een driewegsplitsing. Als er een speciale openingstijdenoverride bestaat voor de datum en deze als gesloten markeert, retourneert de engine direct een lege array. Als de override aangepaste tijden definieert, vervangen deze het reguliere schema volledig. Als er geen override is, zoekt de engine de dag van de week op in de reguliere openingstijden van het restaurant."
+    },
+    {
+      "type": "paragraph",
+      "text": "Vanuit die tijdvensters genereert de engine kandidaat-slots met intervallen van 30 minuten. Een dinervenster van 18:00 tot 22:00 produceert acht slots: 18:00, 18:30, 19:00, enzovoort tot en met 21:30. Het laatste slot is altijd voor sluitingstijd, niet op sluitingstijd. Een restaurant dat om 22:00 sluit, biedt geen boeking aan om 22:00. Restaurants met meerdere servicevensters, zoals lunch van 12:00 tot 14:30 en diner van 18:00 tot 22:00, krijgen slots uit beide vensters onafhankelijk."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "same-day-cutoff",
+      "text": "De cutoff voor dezelfde dag"
+    },
+    {
+      "type": "paragraph",
+      "text": "Als de gevraagde datum vandaag is, past de engine een minimale voorbereidingstijd van 30 minuten toe. Een gast die om 19:45 aan het browsen is, ziet 20:30 als vroegst beschikbare slot, niet 20:00. Dit geeft het restaurant een minimale buffer om zich voor te bereiden op een last-minute reservering. De cutoff wordt berekend in minuten vanaf middernacht voor een nauwkeurige vergelijking met slottijden."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-occupancy-check",
+      "text": "De bezettingscontrole"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit is de kern van de engine. Voor elk kandidaat-slot stelt het de vraag: bestaat er minimaal een tafel die past bij deze gezelschapsgrootte en niet al bezet is op dit tijdstip?"
+    },
+    {
+      "type": "paragraph",
+      "text": "De controle doorloopt elke actieve tafel in elke online-boekbare sectie. Voor elke tafel verifieert het eerst of de gezelschapsgrootte past: het gezelschap moet gelijk zijn aan of kleiner dan de maximale capaciteit van de tafel en gelijk aan of groter dan het minimum. Een tafel voor 6 personen wordt niet aangeboden aan een alleen dinerende gast, en een tafel voor 2 personen wordt niet aangeboden aan een gezelschap van 4."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dan volgt de interval-overlaptest. Elke bestaande reservering op die tafel definieert een bezet venster: van de starttijd van de reservering tot de starttijd plus de zitduur van de sectie plus de buffer tussen reserveringen. Een reservering om 19:00 in een sectie met zittingen van 90 minuten en een buffer van 15 minuten bezet de tafel tot 20:45. Een nieuwe boeking zou de tafel bezetten van de starttijd tot de starttijd plus de zitduur. Als deze twee vensters overlappen, is de tafel bezet voor dat slot."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom de buffer belangrijk is",
+      "text": "De buffer wordt toegepast op de vertrekkende reservering, niet op de binnenkomende. Een buffer van 15 minuten betekent dat de tafel 15 minuten nodig heeft nadat de vorige zitting is afgelopen voordat er een nieuwe gast kan worden geplaatst. Dit is opruimtijd: de tafel resetten, linnen verwisselen, de volgende bediening briefen. Zonder de buffer zouden aaneengesloten reserveringen nul overgangstijd overlaten."
+    },
+    {
+      "type": "paragraph",
+      "text": "Op het moment dat er een enkele geschikte tafel wordt gevonden voor een slot, markeert de engine dat slot als beschikbaar en gaat door naar het volgende. Het telt niet hoeveel tafels vrij zijn. De gast hoeft niet te weten dat 3 van de 8 tafels beschikbaar zijn; ze moeten weten dat het tijdstip werkt. Deze early-exit optimalisatie betekent dat de engine het minimale werk per slot doet."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "unassigned-reservations",
+      "text": "De terugvaloptie voor niet-toegewezen reserveringen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niet elke reservering heeft een tafel toegewezen wanneer deze voor het eerst wordt aangemaakt. Een telefonische boeking door een gastheer kan simpelweg luiden \"gezelschap van 4, 20:00, vrijdag\" zonder tafeltoewijzing. Tijdens een drukke service wijst de gastheer tafels toe bij aankomst. Maar de beschikbaarheidsengine moet die couverts nog steeds meenemen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Als de controle op tafelniveau geen match vindt, voert de engine een tweede controle uit op basis van geaggregeerde capaciteit. Het telt het totale aantal couverts dat bezet is door overlappende reserveringen in een sectie, zowel toegewezen als niet-toegewezen, en vergelijkt dat totaal met de totale fysieke capaciteit van de sectie. Als de bestaande couverts plus de gevraagde gezelschapsgrootte binnen de totale capaciteit passen, wordt het slot als beschikbaar gemarkeerd."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit betekent dat het systeem correct werkt, zelfs wanneer er nog geen tafels zijn toegewezen. De gastheer kan twintig telefonische reserveringen aannemen en de beschikbaarheidsengine zal overboeking correct voorkomen op basis van ruwe couverttelling alleen. Tafeltoewijzing kan later plaatsvinden zonder de nauwkeurigheid van de beschikbaarheid te beinvloeden."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-calendar-tradeoff",
+      "text": "De kalenderafweging"
+    },
+    {
+      "type": "paragraph",
+      "text": "De booking widget heeft twee niveaus van beschikbaarheid: de kalender (welke datums zijn selecteerbaar?) en de tijdkiezer (welke slots zijn open op een geselecteerde datum?). De volledige bezettingscontrole per tafel uitvoeren voor elke dag in een maand zou extreem duur zijn: 30 datums maal N slots maal M tafels maal K reserveringen."
+    },
+    {
+      "type": "paragraph",
+      "text": "We maakten een bewuste afweging. De kalender gebruikt een lichtgewicht heuristiek: hij controleert of het restaurant open is op die dag (reguliere of speciale openingstijden) en of de datum in het verleden ligt. Hij controleert niet of het restaurant volledig volgeboekt is. Een dag kan selecteerbaar lijken in de kalender, ook als elk slot bezet is."
+    },
+    {
+      "type": "paragraph",
+      "text": "De echte beschikbaarheidspoort is de tijdkiezer. Wanneer een gast op een datum klikt, draait de volledige slotengine en retourneert een lijst met beschikbare tijden of een leeg resultaat. Als het leeg is, presenteert de widget de wachtlijstflow in plaats van een doodlopend einde. Op deze manier laadt de kalender direct en draait de gedetailleerde controle alleen voor de ene datum waar de gast daadwerkelijk om geeft."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het kalenderendpoint wordt 5 minuten gecachet op CDN-niveau. Of een restaurant open is op dinsdagen verandert niet van minuut tot minuut. Het slotendpoint wordt nooit gecachet. Slotbeschikbaarheid moet altijd de laatste boekingsstatus weerspiegelen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "preventing-double-bookings",
+      "text": "Dubbelboekingen voorkomen bij het indienen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tussen het moment dat een gast een tijdslot selecteert en op \"Reservering bevestigen\" klikt, kunnen er meerdere minuten verstrijken. Ze vullen hun naam, e-mail, telefoonnummer en eventuele aangepaste vragen in. In dat venster kan een andere gast hetzelfde laatste beschikbare slot boeken."
+    },
+    {
+      "type": "paragraph",
+      "text": "We lossen dit op met een server-side herverificatie. Wanneer het boekingsformulier wordt ingediend, voert de API een laatste keer getAvailableSlots uit en controleert of het geselecteerde slot nog in het resultaat zit. Als dat niet zo is, krijgt de gast een duidelijke melding: \"Dit tijdslot is niet meer beschikbaar. Selecteer een ander tijdstip.\" Het antwoord is een 409 Conflict, en de widget stuurt ze terug naar de tijdkiezer met verse data."
+    },
+    {
+      "type": "paragraph",
+      "text": "Deze herverificatie voegt ruwweg 100 milliseconden toe aan de boekingsinzending. Dat is een acceptabele prijs om dubbelboekingen volledig te elimineren. Het alternatief, optimistic locking of database-level reserveringsholds, zou aanzienlijke complexiteit toevoegen zonder de gastervaring merkbaar te verbeteren."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "what-the-guest-sees",
+      "text": "Wat de gast ziet"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niets van deze complexiteit is zichtbaar voor de persoon die een reservering maakt. Ze kiezen een gezelschapsgrootte, tikken op een datum in een kalender waar gesloten dagen al grijs zijn, en zien een lijst met beschikbare tijden gegroepeerd in Ochtend, Middag en Avond. Ze tikken op een tijd, vullen hun gegevens in en bevestigen. De engine doet zijn werk op de achtergrond, in de tijd die het kost om een pagina te laden."
+    },
+    {
+      "type": "paragraph",
+      "text": "Als elk slot bezet is, toont de widget geen leeg scherm. Het biedt de wachtlijst: kies je voorkeurstijd van de dag, laat je gegevens achter en het restaurant brengt je op de hoogte als er een plek vrijkomt. Onbeschikbaarheid is geen doodlopend einde. Het is vastgelegde vraag."
+    },
+    {
+      "type": "paragraph",
+      "text": "De beschikbaarheidsengine is het onderdeel van Remesa waar niemand over nadenkt wanneer het correct werkt. Dat is precies hoe het zou moeten zijn. Een restaurant zou nooit handmatig hoeven te beheren welke slots open zijn. Het systeem zou het moeten weten, in real time, op basis van de regels die het restaurant al heeft gedefinieerd. Onze taak was om dat onzichtbaar te maken."
     }
   ]
 }

@@ -1,12 +1,17 @@
 {
   "slug": "reservation-detail-panel",
   "title": "Building Remesa's reservation panel: one component, two modes, zero page loads",
+  "title_nl": "Het reserveringspaneel van Remesa bouwen: een component, twee modi, nul paginaladingen",
   "excerpt": "Every piece of information a host needs about a booking lives in a single slide-over panel. We built it to handle both viewing and editing without a single page navigation.",
+  "excerpt_nl": "Alle informatie die een gastheer nodig heeft over een boeking zit in een enkel uitschuifpaneel. We hebben het gebouwd om zowel bekijken als bewerken af te handelen zonder ook maar een paginanavigatie.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 5,
   "date": "2026-01-17",
   "seoTitle": "Building Remesa's Reservation Detail Panel | Vonzie Studio Build Journal",
+  "seoTitle_nl": "Het reserveringsdetailpaneel van Remesa bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we built a slide-over detail panel for Remesa's restaurant reservations. Guest search, allergy warnings, floor plan integration, and progressive disclosure in a single component.",
+  "seoDescription_nl": "Hoe we een uitschuifbaar detailpaneel bouwden voor de restaurantreserveringen van Remesa. Gasten zoeken, allergiewaarschuwingen, plattegrondintegratie en progressieve onthulling in een enkel component.",
   "body": [
     {
       "type": "paragraph",
@@ -117,6 +122,118 @@
     {
       "type": "paragraph",
       "text": "The reservation panel is the most complex single component in the admin interface. It touches guest profiles, availability data, floor plans, deposit tracking, and notification triggers. But from the host's perspective, it is just a side panel. Open it, see the reservation, make a change, close it. The complexity lives in the code. The simplicity lives in the experience."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een reserveringsrij in een lijst kan de essentie tonen: tijd, gastnaam, gezelschapsgrootte, status. Maar zodra een gastheer een dieetrestrictie moet controleren, een tafel moet hertoewijzen, een notitie moet toevoegen of een aanbetaling moet vastleggen, heeft hij het volledige beeld nodig. De vraag is waar je dat plaatst. Een aparte pagina betekent contextverlies. Een modaal blokkeert het zicht. Wij kozen voor een uitschuifpaneel: het opent vanaf rechts, bedekt een derde van het scherm en de reserveringslijst blijft zichtbaar eronder."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Een uitschuifpaneel van 1200 regels, gebouwd op Radix Sheet, dat zowel het aanmaken van nieuwe reserveringen als het bewerken van bestaande afhandelt. Het bevat gasten zoeken met autocomplete, allergiewaarschuwingen, datum- en tijdkiezers gefilterd op openingstijden, tafeltoewijzing met een ingebedde plattegrondviewer, aanbetalingstracking, notities met snelle tags en gekleurde labels, en een footer die de knoppen aanpast op basis van de reserveringsstatus."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "one-component-two-modes",
+      "text": "Een component, twee modi"
+    },
+    {
+      "type": "paragraph",
+      "text": "Het paneel werkt in twee modi, bepaald door een enkele waarde in een Zustand store. Als een reserverings-ID is ingesteld, opent het paneel in bewerkingsmodus en haalt het de bestaande gegevens op. Als er geen ID is ingesteld, opent het in aanmaakmodus met slimme standaardwaarden: de datum van vandaag, het dichtstbijzijnde kwartierslot, gezelschapsgrootte van 2 en de bron ingesteld op het toegangspunt dat het openen activeerde. Dit betekent dat hetzelfde component geopend kan worden vanuit de reserveringslijst, de plattegrondbeheerder, de snelactieknoppen op het dashboard of de walk-in-snelkoppeling. Een enkele store-aanroep, consistent gedrag overal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het volledige formulier wordt beheerd door React Hook Form met een Zod-schema dat elk veld valideert. Het schema is hetzelfde in beide modi. In bewerkingsmodus wordt het formulier vooraf ingevuld met de bestaande reserveringsgegevens. In aanmaakmodus begint het met de standaardwaarden. De submit-handler controleert de modus en roept dienovereenkomstig de create- of update-mutation aan."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-guest-section",
+      "text": "De gastsectie"
+    },
+    {
+      "type": "paragraph",
+      "text": "Het bovenste deel van het paneel is gewijd aan de gast. In aanmaakmodus toont het een zoekinvoer. Terwijl de gastheer typt, wordt na 300 milliseconden een vertraagde zoekopdracht uitgevoerd die overeenkomende gastprofielen uit het CRM retourneert. De dropdown toont de naam, het e-mailadres en het telefoonnummer van de gast, zodat de gastheer snel de juiste persoon kan kiezen. Het selecteren van een match vult automatisch de gastvelden in en koppelt de reservering aan dat profiel. Als er geen match bestaat, wordt automatisch een nieuw gastprofiel aangemaakt wanneer de reservering wordt opgeslagen."
+    },
+    {
+      "type": "paragraph",
+      "text": "In bewerkingsmodus verandert de gastsectie in een compacte kaart met de naam, tags en het aantal bezoeken van de gekoppelde gast. Als de gast drie of meer keer is geplaatst, draagt deze een MVP-badge. Een kleine \"Wijzigen\"-knop laat de gastheer de gekoppelde gast wisselen indien nodig, waardoor de sectie terugschakelt naar zoekmodus."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "De allergiewaarschuwing",
+      "text": "Als de gekoppelde gast allergieen of dieetrestricties in het dossier heeft, verschijnt er direct onder de gastkaart een amberkleurige waarschuwingsbanner. Deze toont de specifieke restricties zodat de gastheer ze ziet op het moment dat de reservering wordt geopend. Dit is niet verborgen in een tabblad of achter een klik. Het is het eerste na de naam van de gast, want tijdens een drukke service is een gemiste allergie de enige fout die je niet kunt herstellen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "date-time-party",
+      "text": "Datum, tijd en gezelschapsgrootte"
+    },
+    {
+      "type": "paragraph",
+      "text": "De detailsectie gebruikt drie aangepaste formuliervelden. De datumkiezer opent een kalender die de tijdzone van het restaurant respecteert. De tijdkiezer toont alleen slots die binnen de openingstijden van het restaurant vallen voor de geselecteerde datum, zodat personeel niet per ongeluk een reservering om 3 uur 's nachts kan boeken. Gezelschapsgrootte gebruikt een raster van knoppen voor 1 tot en met 12 en schakelt over naar handmatige numerieke invoer voor groepen van 13 of meer. Het raster is snel voor het gangbare geval. De handmatige invoer handelt het ongebruikelijke geval af zonder het raster te vervuilen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "table-assignment",
+      "text": "Tafeltoewijzing in twee modi"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tafeltoewijzing biedt twee manieren om een tafel te kiezen. De lijstweergave toont twee dropdownselecties: kies een sectie, kies vervolgens een tafel binnen die sectie. Snel en toetsenbordvriendelijk. De plattegrondweergave laadt de visuele plattegrond van het restaurant in een compacte viewer van 250 pixels hoog met Konva canvas, dynamisch geimporteerd zodat de canvasbibliotheek alleen laadt wanneer de gastheer daadwerkelijk naar het plattegrondtabblad schakelt. Een tik op een tafel in de plattegrond stelt zowel de tafel als de sectie in een enkele actie in."
+    },
+    {
+      "type": "paragraph",
+      "text": "Een schakelaar boven de twee modi laat de gastheer vrij wisselen. Beide modi schrijven naar dezelfde formuliervelden. De plattegrondviewer is alleen-lezen in die zin dat het niet toestaat om tafels te verplaatsen of te bewerken. Het staat alleen selectie toe. De volledige editor bevindt zich op de instellingenpagina. Hier, binnen het reserveringspaneel, is de plattegrond slechts een visuele manier om een tafel te kiezen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "progressive-disclosure",
+      "text": "Progressieve onthulling"
+    },
+    {
+      "type": "paragraph",
+      "text": "Niet elke reservering heeft elk veld nodig. Een walk-in voor twee heeft geen aanbetalingstracking nodig. Een telefonische boeking heeft geen allergiewaarschuwingen nodig, tenzij de gast deze in het dossier heeft. Het paneel gebruikt progressieve onthulling om de interface overzichtelijk te houden: de allergiebanner verschijnt alleen wanneer de gast restricties heeft. De aanbetalingsstatuskaart verschijnt alleen wanneer de reservering een aanbetaling heeft. De \"Melden & Bevestigen\"-knop verschijnt alleen wanneer de reservering van de wachtlijst kwam. Velden die niet relevant zijn, worden simpelweg niet weergegeven."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit betekent dat het paneel zijn hoogte en complexiteit aanpast aan de reservering die het toont. Een eenvoudige bevestigde boeking toont mogelijk zes velden en een footer. Een reservering op de wachtlijst met een gekoppelde VIP-gast die coeliakie heeft en een geautoriseerde aanbetaling toont de volledige suite: allergiewaarschuwing, aanbetalingskaart met vastlegknop, wachtlijstmeldingsknop, tags, labels en notities. Het component is hetzelfde. De inhoud schaalt mee met de context."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "notes-tags-labels",
+      "text": "Notities, tags en labels"
+    },
+    {
+      "type": "paragraph",
+      "text": "Onderaan het paneel bevinden zich drie annotatietools. Notities is een gewoon tekstveld voor vrije tekst: \"Verjaardagsdiner, verrassingstaart om 21:00\" of \"Allergisch voor schaaldieren, telefonisch bevestigd.\" Notitietags zijn snelactieknoppen die veelvoorkomende zinnen met een tik aan het notitieveld toevoegen: \"Verjaardag,\" \"Jubileum,\" \"Zakendiner,\" \"Raamplaats gevraagd.\" Labels zijn gekleurde stippen die verschijnen op de reserveringsrij in de lijstweergave. Ze bieden visuele categorisering in een oogopslag zonder het paneel te openen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-footer",
+      "text": "De footer"
+    },
+    {
+      "type": "paragraph",
+      "text": "De paneelfooter past de knoppen aan op basis van de context. In aanmaakmodus luidt de primaire knop \"Reservering aanmaken.\" In bewerkingsmodus luidt deze \"Reservering bijwerken.\" Een annuleerknop is altijd zichtbaar. Een verwijderknop verschijnt alleen in bewerkingsmodus, gestyled als een subtiele knop aan de linkerkant om onbedoelde tikken te voorkomen. Klikken op verwijderen opent een apart bevestigingsvenster, geen inline bevestiging, omdat het verwijderen van een reservering destructief en onomkeerbaar is."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer de reservering een boeking op de wachtlijst is, verschijnt een \"Melden & Bevestigen\"-knop tussen annuleren en de primaire actie. Hiermee kan de gastheer een wachtlijstvermelding omzetten naar een bevestigde reservering en in een enkele actie de notificatie-e-mail naar de gast versturen. De knop wordt alleen weergegeven wanneer de status \"wachtlijst\" is. In elke andere status is deze afwezig."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het reserveringspaneel is het meest complexe enkele component in de beheerinterface. Het raakt gastprofielen, beschikbaarheidsgegevens, plattegronden, aanbetalingstracking en notificatietriggers. Maar vanuit het perspectief van de gastheer is het gewoon een zijpaneel. Open het, bekijk de reservering, maak een wijziging, sluit het. De complexiteit zit in de code. De eenvoud zit in de ervaring."
     }
   ]
 }

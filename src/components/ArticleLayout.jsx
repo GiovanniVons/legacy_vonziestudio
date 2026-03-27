@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, Clock, Calendar } from 'lucide-react';
 import SEO from './SEO';
+import { useLangOptional } from '../context/LanguageContext';
+import { articleChrome } from '../data/copy/misc';
 
 const ArticleLayout = ({ meta, header, summary, children, cta }) => {
+    const { t } = useLangOptional();
     const containerRef = useRef(null);
 
     useEffect(() => {
@@ -47,12 +50,12 @@ const ArticleLayout = ({ meta, header, summary, children, cta }) => {
             />
 
             <div className="max-w-3xl mx-auto">
-                <Link
+                <LangLink
                     to="/insights"
                     className="fade-up inline-flex items-center gap-2 text-sm text-textdark/50 hover:text-accent font-data tracking-widest uppercase mb-16 transition-colors"
                 >
-                    <ArrowLeft size={16} /> Back to Insights
-                </Link>
+                    <ArrowLeft size={16} /> {t(articleChrome.backToInsights)}
+                </LangLink>
 
                 <div className="fade-up mb-20">
                     <div className="flex flex-wrap items-center gap-6 mb-10">
@@ -79,7 +82,7 @@ const ArticleLayout = ({ meta, header, summary, children, cta }) => {
                 {/* AEO Executive Summary */}
                 <div className="fade-up bg-primary/5 border-l-4 border-accent p-6 md:p-8 mb-16 rounded-r-3xl">
                     <strong className="font-data text-primary font-bold text-xs tracking-widest uppercase mb-3 block">
-                        Executive Summary (TL;DR)
+                        {t(articleChrome.executiveSummary)}
                     </strong>
                     <p className="text-textdark/80 text-lg m-0 leading-relaxed">{summary}</p>
                 </div>
@@ -98,12 +101,12 @@ const ArticleLayout = ({ meta, header, summary, children, cta }) => {
                         <p className="relative z-10 text-background/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
                             {cta.description}
                         </p>
-                        <Link
+                        <LangLink
                             to={cta.buttonTo}
                             className="relative z-10 inline-flex items-center gap-3 bg-accent text-background px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-textdark transition-all duration-300 hover:-translate-y-1"
                         >
                             {cta.buttonText} <ArrowRight size={20} />
-                        </Link>
+                        </LangLink>
                     </div>
                 </div>
             </div>

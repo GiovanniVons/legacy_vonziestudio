@@ -1,12 +1,17 @@
 {
   "slug": "stripe-subscriptions-trials-tier-gating",
   "title": "How we built Remesa's subscription system: Stripe, trials, and tier gating",
+  "title_nl": "Hoe we het abonnementssysteem van Remesa bouwden: Stripe, proefperiodes en niveaubeperking",
   "excerpt": "Pricing is a product decision, not just a business one. We engineered three tiers with 14-day trials, Stripe-managed billing, and runtime feature gating that unlocks capabilities per plan.",
+  "excerpt_nl": "Prijsstelling is een productbeslissing, niet alleen een zakelijke. We ontwikkelden drie niveaus met 14-daagse proefperiodes, Stripe-beheerde facturering en runtime-functiebeperking die mogelijkheden per abonnement ontgrendelt.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 10,
   "date": "2026-02-09",
   "seoTitle": "How We Built Remesa's Subscription System with Stripe & Tier Gating | Vonzie Studio",
+  "seoTitle_nl": "Hoe we het abonnementssysteem van Remesa bouwden met Stripe en niveaubeperking | Vonzie Studio",
   "seoDescription": "How we built Remesa's subscription billing with Stripe Checkout, 14-day trials, webhook-driven status updates, and a single can() function for feature gating across three tiers.",
+  "seoDescription_nl": "Hoe we de abonnementsfacturering van Remesa bouwden met Stripe Checkout, 14-daagse proefperiodes, webhook-gestuurde statusupdates en een enkele can()-functie voor functiebeperking over drie niveaus.",
   "body": [
     {
       "type": "paragraph",
@@ -151,6 +156,152 @@
     {
       "type": "paragraph",
       "text": "The billing system is the least glamorous part of a SaaS product. But it touches every interaction. Every page the restaurant loads checks their tier. Every feature they try is gated by a single function. Every email they receive is filtered by their plan. We built it with a clean trial, clear tier boundaries, and graceful degradation on downgrade so that the restaurant always understands what they are paying for and what they are getting. No surprises. No hidden fees. No per-cover taxes on a busy Saturday night."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Prijsstelling is een productbeslissing, niet alleen een zakelijke. Elke niveaugrens is een moment waarop een restaurant ofwel krijgt wat het nodig heeft, ofwel tegen een muur loopt. We ontwierpen de drie niveaus van Remesa rond restaurantgrootte: Essential voor kleine cafes, Grow voor zelfstandige restaurants en Pro voor grotere bedrijven. Geen kosten per couvert. Geen verrassingskosten. Een vast maandbedrag dat succes niet bestraft."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Stripe Checkout voor abonnementen met 6 prijs-ID's (3 niveaus, maandelijks en jaarlijks). Een 14-daagse proefperiode die bij onboarding wordt ingericht zonder creditcard. Een webhook-handler die Stripe-events vertaalt naar interne abonnementsstatussen. En een enkele useTier()-hook met een can()-functie die elke functie in het product beperkt, met server-side handhaving als vangnet."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-three-tiers",
+      "text": "De drie niveaus"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential voor 19 euro per maand is voor een klein cafe met 20 tot 40 zitplaatsen. Het omvat online boeken, e-mailbevestigingen, een basis dashboard en een gastendatabase. Grow voor 39 euro per maand is de sweet spot voor zelfstandige restaurants. Het voegt de insluitbare widget toe, e-mailherinneringen, wachtlijst, plattegrond, gastnotities en allergieen, en operationele analytics. Pro voor 79 euro per maand ontgrendelt aanbetalingen, white-label branding, VIP-tags, loyaliteitsautomatisering, AI-briefing, webhooks en onbeperkte personeelsplaatsen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Jaarlijkse facturering bespaart ongeveer 20 procent: 190, 390 en 790 euro per jaar. De prijspagina toont jaarprijzen als maandelijkse equivalenten zodat de vergelijking direct duidelijk is. We bouwden een kostencalculator met een interactieve slider waarmee restauranteigenaren de vaste prijzen van Remesa kunnen vergelijken met per-couvert-platforms en de besparing bij hun volume kunnen zien."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-trial",
+      "text": "De 14-daagse proefperiode"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elk restaurant begint met een 14-daagse gratis proefperiode op het abonnement dat ze kiezen tijdens de onboarding. Geen creditcard vereist. De proefperiode is geen apart niveau. Het is een tijdelijk venster waarin het restaurant volledige toegang krijgt tot de functies van het gekozen abonnement. Een restaurant dat Pro uitprobeert krijgt plattegronden, aanbetalingen, AI-briefings en alles wat Pro verder bevat."
+    },
+    {
+      "type": "paragraph",
+      "text": "We volgen de proefperiode met twee tijdstempelkolommen op het restaurantrecord: trial_started_at en trial_ends_at. De subscription_status wordt ingesteld op \"trialing\" en de subscription_tier op het gekozen abonnement. Een helperfunctie controleert of de proefperiode nog actief is door trial_ends_at te vergelijken met de huidige tijd. Een andere functie berekent de resterende dagen voor de banner in de beheershell."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer de proefperiode afloopt, wordt er niets verwijderd. Geen data wordt gewist. Geen account wordt uitgesloten van inzage. Het systeem stopt simpelweg met het accepteren van nieuwe boekingen via de widget en de can()-functie begint false te retourneren voor elke functie. De beheershell toont een rode banner: \"Proefperiode afgelopen. Nieuwe boekingen zijn gepauzeerd.\" De factureringspagina toont een duidelijke boodschap: \"Neem hieronder een abonnement om weer reserveringen te ontvangen. Al uw gegevens zijn veilig.\" Zodra ze een abonnement nemen, hervat alles direct."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Het zachte-vergrendeling ontwerp",
+      "text": "We kozen bewust voor een zachte vergrendeling boven een harde vergrendeling. Een harde vergrendeling zou het beheer volledig blokkeren en voorkomen dat het restaurant zelfs maar hun gegevens kan inzien. Een zachte vergrendeling laat hen hun reserveringen bladeren, gastprofielen bekijken en instellingen beoordelen. Ze kunnen alleen geen nieuwe boekingen accepteren. Dit respecteert de data van het restaurant terwijl het een duidelijke stimulans creert om een abonnement te nemen. De wortel is hun bestaande inrichting. De stok is gepauzeerde boekingen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "stripe-checkout",
+      "text": "Stripe Checkout en het klantportaal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een restaurant op \"Abonneren\" klikt op de factureringspagina, maken we een Stripe Checkout Session aan in abonnementsmodus met het geselecteerde prijs-ID. De sessie bevat het restaurant-ID in zowel de sessiemetadata als de abonnementsmetadata, zodat onze webhook kan identificeren welk restaurant bijgewerkt moet worden. Promotiecodes zijn ingeschakeld. De succes-URL keert terug naar de factureringspagina met een queryparameter die een succesmelding activeert."
+    },
+    {
+      "type": "paragraph",
+      "text": "Na het initieel abonnement verloopt al het factureringsbeheer via Stripe's gehoste Customer Portal: upgraden, downgraden, annuleren, betaalmethode bijwerken, facturen bekijken. We maken een portaalsessie aan en sturen door. Dit betekent dat we geen facturerings-UI bouwen of onderhouden buiten de initieel checkout-flow. Stripe handelt de complexiteit van verrekening, abonnementswijzigingen en betalingspogingen af. Wij reageren alleen op de webhooks."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-webhooks",
+      "text": "Vier webhook-events"
+    },
+    {
+      "type": "paragraph",
+      "text": "Onze Stripe webhook-handler verwerkt vier events. checkout.session.completed wordt afgevuurd wanneer een nieuw abonnement wordt aangemaakt. Het slaat het Stripe klant-ID en abonnements-ID op in het restaurantrecord en stelt de status in op \"active\". customer.subscription.updated wordt afgevuurd bij elke abonnementswijziging, statuswijziging of verlenging. Het vertaalt de abonnementsstatus van Stripe naar onze interne status-enum en bepaalt het nieuwe niveau op basis van het prijs-ID."
+    },
+    {
+      "type": "paragraph",
+      "text": "invoice.payment_failed wordt afgevuurd wanneer een betalingspoging mislukt. We stellen de abonnementsstatus in op \"past_due\", wat een waarschuwingsbadge toont op de factureringspagina. Stripe handelt het herhaalpogingenschema automatisch af. customer.subscription.deleted wordt afgevuurd wanneer een abonnement volledig is geannuleerd. Hier zit de slimheid."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een abonnement wordt verwijderd, stellen we het niveau in op \"essential\", de status op \"trialing\" en trial_ends_at op het huidige tijdstip. Dit lijkt tegenstrijdig. Waarom instellen op \"trialing\" met een al verlopen proefperiode? Omdat ons volledige toegangscontrolesysteem vertakt op twee voorwaarden: is de status \"trialing\" en ligt trial_ends_at in het verleden. Door deze bestaande controle te hergebruiken, wordt een geannuleerd abonnement direct zacht vergrendeld zonder dat er een aparte \"cancelled\" statustak door de hele codebase nodig is. Geen nieuwe proefperiode. Geen gratis toegang. Directe vergrendeling."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-can-function",
+      "text": "De can()-functie"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke functiebeperking in het product loopt via een enkele hook: useTier(). Het retourneert het huidige niveau, proefperiodestatus en een can()-functie. De can()-functie neemt een functienaamstring en retourneert een boolean. Als de proefperiode is verlopen en er geen actief abonnement is, retourneert can() false voor alles, ongeacht welk niveau op het record is opgeslagen. Anders controleert het of de functie bestaat in de functielijst van dat niveau."
+    },
+    {
+      "type": "paragraph",
+      "text": "De functiematrix is een plat object dat elk niveau koppelt aan een array van functiestrings en numerieke limieten. Essential heeft 6 functies en staat 2 personeelsgebruikers toe. Grow erft alle functies van Essential en voegt er 8 toe, met 5 personeelsgebruikers. Pro erft alles van Grow en voegt er 16 toe, met onbeperkt personeel. De limit()-functie handelt numerieke beperkingen af zoals personeelsplaatsen en aantal talen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Consistent can() gebruiken betekent dat geen enkel deel van de codebase ooit direct niveaunamen controleert. Niemand schrijft \"if tier === pro\". Ze schrijven \"if can('deposits')\". Dit ontkoppelt de functie van het niveau. Als we aanbetalingen volgend kwartaal van Pro naar Grow verplaatsen, is het een eenregelige wijziging in de functiematrix, geen zoek-en-vervang door de hele codebase."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "server-side-enforcement",
+      "text": "Server-side handhaving"
+    },
+    {
+      "type": "paragraph",
+      "text": "Client-side beperking via can() bepaalt wat de gebruiker ziet. Server-side beperking via hasFeature() bepaalt wat daadwerkelijk wordt uitgevoerd. Elke API-route die een niveaubeperkte actie uitvoert, controleert het abonnementsniveau van het restaurant onafhankelijk. Het aanbetalingsvastleg-endpoint retourneert een 403 als het restaurant niet op Pro zit. Het webhook-configuratie-endpoint controleert op de \"webhooks\"-functie. De e-mailcrons slaan restaurants onder het vereiste niveau over."
+    },
+    {
+      "type": "paragraph",
+      "text": "Deze dubbellaagse aanpak betekent dat de UI nooit een optie toont die de gebruiker niet kan gebruiken, en de server nooit een actie uitvoert die het niveau niet toestaat. De client-gate is de beleefde grens. De server-gate is de beveiligingsgrens."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "downgrade-behavior",
+      "text": "Wat er gebeurt bij een downgrade"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een restaurant downgradet via het Stripe Portal, vuurt de webhook af met het nieuwe prijs-ID, bepalen we het niveau en wordt de database bijgewerkt. Bij de volgende paginalading haalt useTier() het nieuwe niveau op en begint can() false te retourneren voor functies boven het nieuwe niveau. Functies van een hoger niveau worden ontoegankelijk, maar er wordt geen data verwijderd. De plattegrondindeling blijft in de database. Gasttags blijven op profielen staan. Widget-instellingen worden bewaard."
+    },
+    {
+      "type": "paragraph",
+      "text": "Personeelsplaatsen werken op dezelfde manier. Als een Pro-restaurant met 8 gebruikers downgradet naar Grow (limiet van 5), blijven de 8 bestaande gebruikers bestaan. Ze kunnen allemaal nog inloggen. Maar de gebruikersbeheerpagina toont een vergrendelingsbanner en voorkomt het toevoegen van nieuwe gebruikers totdat het aantal onder de limiet zakt. We kozen ervoor gebruikers niet geforceerd te verwijderen. Dat zou destructief en vijandig zijn. Het restaurant kan zelf beslissen welke accounts ze deactiveren."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "upgrade-prompts",
+      "text": "Upgradeprompts, geen betaalmuren"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een functie beperkt is, toont de UI geen lege pagina of een generieke \"upgrade vereist\"-fout. We bouwden elke beperkte functie met een eigen UpgradePrompt-component dat uitlegt wat de functie doet, welk niveau het ontgrendelt en een directe link naar de factureringspagina bevat. De plattegrondpagina op Essential toont een visueel voorbeeld van de plattegrondbouwer met een prompt die uitlegt dat deze beschikbaar is op Grow. De analyticspagina toont een voorbeeldgrafiek achter een semi-transparante overlay."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit is bewust. Een betaalmuur zegt \"dit kunt u niet hebben\". Een upgradeprompt zegt \"dit is wat u mist en zo krijgt u het\". Het verschil is of het restaurant zich buitengesloten voelt of uitgenodigd wordt om verder te gaan. Elke beperking is een verkoopkans, geen doodlopend einde."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het factureringssysteem is het minst glamoureuze onderdeel van een SaaS-product. Maar het raakt elke interactie. Elke pagina die het restaurant laadt, controleert het niveau. Elke functie die ze proberen wordt beperkt door een enkele functie. Elke e-mail die ze ontvangen wordt gefilterd op hun abonnement. We bouwden het met een heldere proefperiode, duidelijke niveaugrenzen en sierlijke degradatie bij een downgrade, zodat het restaurant altijd begrijpt waarvoor ze betalen en wat ze krijgen. Geen verrassingen. Geen verborgen kosten. Geen per-couvert-belasting op een drukke zaterdagavond."
     }
   ]
 }

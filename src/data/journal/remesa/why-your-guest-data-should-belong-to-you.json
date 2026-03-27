@@ -1,8 +1,11 @@
 {
   "slug": "why-your-guest-data-should-belong-to-you",
   "title": "Why we built Remesa with full data ownership for restaurants",
+  "title_nl": "Waarom we Remesa bouwden met volledig data-eigenaarschap voor restaurants",
   "excerpt": "Every major reservation platform is now owned by a corporation with interests beyond restaurants. We built Remesa around a principle: guest data belongs to the restaurant. Full stop.",
+  "excerpt_nl": "Elk groot reserveringsplatform is inmiddels eigendom van een bedrijf met belangen buiten de horeca. We bouwden Remesa rondom een principe: gastgegevens behoren toe aan het restaurant. Punt.",
   "category": "Industry Insights",
+  "category_nl": "Branche-inzichten",
   "readTime": 8,
   "date": "2026-02-20",
   "body": [
@@ -37,6 +40,40 @@
     {
       "type": "paragraph",
       "text": "Data ownership is not a feature. It is a principle. And in an industry where every major platform is now a subsidiary of a corporation with competing interests, it is a principle that matters more than ever. We designed Remesa to be the alternative."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Er is iets opmerkelijks gebeurd in de restauranttechnologie-industrie tussen 2019 en 2025: elk groot reserveringsplatform werd overgenomen door een bedrijf waarvan de kernactiviteit niet de horeca is."
+    },
+    {
+      "type": "paragraph",
+      "text": "Het grootste per-couvert-platform is nu eigendom van een hotel- en reisconglomeraat. Twee prominente reserveringsapps behoren toe aan een financieel dienstverlener. Een toonaangevend CRM-gericht platform werd overgenomen door een maaltijdbezorgbedrijf. Een groot Europees boekingsnetwerk is eigendom van een reisreviewsite. In elk geval heeft de koper een strategisch belang bij de gastgegevens die door deze platformen stromen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een financi\u00eble dienstverlener eigenaar is van een reserveringsplatform, voedt jouw gastdata hun kaarhouder-marketingprogramma's. Wanneer een bezorgbedrijf eigenaar is van een gastbeheertool, bestaan jouw interne gastprofielen naast bezorgorderdata in hetzelfde bedrijfsecosysteem. Wanneer een reisconglomeraat eigenaar is van een boekingsnetwerk, informeren de boekingspatronen van jouw restaurant hotelarrangement-aanbevelingen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dit is geen speculatie. Het is de strategische logica die overnames van miljarden rechtvaardigde. Deze bedrijven betaalden geen miljarden voor restaurantsoftware omdat ze van horeca houden. Ze betaalden voor de data."
+    },
+    {
+      "type": "paragraph",
+      "text": "Voor restauranteigenaren cre\u00ebert dit een ongemakkelijke realiteit: het platform dat je vertrouwt met je meest waardevolle bezit, je gastrelaties, heeft een moederbedrijf met belangen die mogelijk niet overeenkomen met de jouwe."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden Remesa rondom een fundamenteel principe: gastgegevens zijn eigendom van het restaurant. Punt. Het platform verkoopt, deelt of analyseert nooit gastgegevens voor eigen voordeel. Het verstuurt nooit marketing naar gasten. Het gebruikt nooit restaurantdata om consumentgerichte producten te bouwen die gasten naar concurrenten doorsturen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een restaurant zijn data exporteert uit Remesa, krijgt het alles: elk gastprofiel, elke notitie, elke bezoekgeschiedenis, elke allergietag. Wanneer ze hun abonnement opzeggen, is de data 90 dagen beschikbaar voor export en wordt daarna permanent verwijderd. Geen gijzeling, geen datalock-in."
+    },
+    {
+      "type": "paragraph",
+      "text": "Data-eigenaarschap is geen functie. Het is een principe. En in een branche waar elk groot platform inmiddels een dochteronderneming is van een bedrijf met concurrerende belangen, is het een principe dat belangrijker is dan ooit. We ontwierpen Remesa als het alternatief."
     }
   ]
 }

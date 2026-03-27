@@ -51,7 +51,7 @@ const Tier1LandingNL = () => {
                         VONZIE STUDIO.
                     </Link>
                     <Link
-                        to="/assessment"
+                        to="/nl/assessment"
                         className="magnetic-button bg-accent text-background px-5 py-2.5 rounded-full font-sans text-sm font-medium hover:bg-[#B84E2D] transition-colors"
                     >
                         <span className="relative z-10">Start Bouw</span>
@@ -73,7 +73,7 @@ const Tier1LandingNL = () => {
                     </p>
                     <div className="fade-up">
                         <Link
-                            to="/assessment"
+                            to="/nl/assessment"
                             className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D] transition-colors"
                         >
                             <span className="relative z-10 flex items-center gap-2">
@@ -293,7 +293,7 @@ const Tier1LandingNL = () => {
                                 <p className="font-data text-xs text-textdark/50">min. 12 maanden retainer</p>
                             </div>
                             <Link
-                                to="/assessment"
+                                to="/nl/assessment"
                                 className="magnetic-button flex justify-center items-center w-full bg-accent text-background px-6 py-4 rounded-[2rem] font-sans font-medium hover:bg-[#B84E2D] transition-colors"
                             >
                                 <span className="relative z-10 flex items-center gap-2">Start Bouw <ArrowRight size={16} /></span>
@@ -532,7 +532,7 @@ const Tier1LandingNL = () => {
                     </p>
                     <div className="scroll-reveal">
                         <Link
-                            to="/assessment"
+                            to="/nl/assessment"
                             className="magnetic-button inline-flex items-center gap-2 bg-accent text-background px-10 py-5 rounded-[2rem] font-sans font-bold text-lg hover:bg-[#B84E2D] transition-colors shadow-lg"
                         >
                             <span className="relative z-10 flex items-center gap-2">

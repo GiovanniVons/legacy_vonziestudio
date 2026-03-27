@@ -1,12 +1,17 @@
 {
   "slug": "guest-confirmations-reminders-email-templates",
   "title": "Building Remesa's email engine: confirmations, reminders, and branded templates",
+  "title_nl": "De e-mailmotor van Remesa bouwen: bevestigingen, herinneringen en merkgebonden templates",
   "excerpt": "Email is the invisible infrastructure of every reservation system. We built a template engine that sends branded confirmations, timed reminders, and cancellation notices -- all automatically.",
+  "excerpt_nl": "E-mail is de onzichtbare infrastructuur van elk reserveringssysteem. We bouwden een template-engine die merkgebonden bevestigingen, getimede herinneringen en annuleringsberichten verstuurt, volledig automatisch.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 8,
   "date": "2026-01-25",
   "seoTitle": "Building Remesa's Email Engine: Confirmations & Reminders | Vonzie Studio",
+  "seoTitle_nl": "De e-mailmotor van Remesa bouwen: bevestigingen en herinneringen | Vonzie Studio",
   "seoDescription": "How we built the email system behind Remesa. 10 templates via Resend, HMAC-signed manage links, 24-hour reminders, post-visit thank-yous, and loyalty automation.",
+  "seoDescription_nl": "Hoe we het e-mailsysteem achter Remesa bouwden. 10 templates via Resend, HMAC-ondertekende beheerlinks, 24-uursherinneringen, bedankmails na het bezoek en loyaliteitsautomatisering.",
   "body": [
     {
       "type": "paragraph",
@@ -161,6 +166,162 @@
     {
       "type": "paragraph",
       "text": "Emails are the thread that holds the reservation experience together. The guest sees a confirmation that looks like it came from the restaurant, not from software. They get a reminder that prevents a forgotten booking. They receive a thank-you that feels personal. And the restaurant never has to think about any of it. The crons run, the templates render, and the emails arrive. Automatically, reliably, and quietly."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een restaurant kan de beste booking-widget ter wereld hebben, maar als de bevestigingsmail eruitziet alsof hij in 2005 is ontworpen, zal de gast er geen vertrouwen in hebben. En als de herinnering niet de dag ervoor aankomt, stijgt het aantal no-shows. E-mail is de onzichtbare infrastructuur van elk reserveringssysteem. Het is het onderdeel dat niemand opmerkt totdat het kapotgaat."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we hebben gebouwd",
+      "text": "Tien e-mailtemplates verzonden via Resend, die de volledige reserveringscyclus dekken van bevestiging tot bedankmail na het bezoek. Een stateless HMAC-tokensysteem voor wijzig- en annuleerlinks. Een dagelijkse herinneringscron. Post-visit e-mails met gepersonaliseerde begroetingen op basis van bezoekgeschiedenis. En een loyaliteitsautomatisering die verjaardags-, jubileum- en heractiveringsmails op schema verstuurt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-template-system",
+      "text": "Een servicebestand, tien templates"
+    },
+    {
+      "type": "paragraph",
+      "text": "We centraliseerden alle e-mailverzending in een enkel servicebestand. Elke template is een functie die een data-object ontvangt en een HTML-string retourneert. Geen React-componenten. Geen templating-engine. Alleen functies die inline HTML met inline stijlen produceren. Dit houdt de e-mailrendering volledig server-side zonder client-side afhankelijkheden. Elke template deelt hetzelfde visuele systeem: de Cinematic Organic gebroken witte achtergrond, een witte kaart met afgeronde hoeken en een gekleurde accentbalk bovenaan die het e-mailtype aangeeft."
+    },
+    {
+      "type": "paragraph",
+      "text": "De kleur van de accentbalk draagt betekenis. Bevestigingsmails gebruiken terracotta. Adminmeldingen gebruiken bosgroen. Herinneringen gebruiken bosgroen. Annuleringen gebruiken een gedempd grijs. Wachtlijstmails gebruiken een gradient van terracotta naar groen. Bedankmails na het bezoek gebruiken een helder groen. Verjaardagsmails gebruiken warm goud. Elke template is visueel onderscheidend in een oogopslag, zelfs voordat de onderwerpregel is gelezen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-ten-templates",
+      "text": "De tien templates"
+    },
+    {
+      "type": "list",
+      "style": "numbered",
+      "items": [
+        "Gastbevestiging. Wordt direct verstuurd nadat een boeking is aangemaakt (of nadat een aanbetaling is geautoriseerd, wanneer aanbetalingen vereist zijn). Toont de datum, tijd, gezelschapsgrootte, bevestigingscode, eventuele notities en een knop \"Beheer uw reservering\".",
+        "Adminmelding. Wordt naar het e-mailadres van het restaurant gestuurd wanneer een nieuwe boeking binnenkomt. Dezelfde boekingsdetails, andere layout. De accentbalk is groen om deze te onderscheiden van gastgerichte e-mails in een volle inbox.",
+        "Gastannulering. Wordt verstuurd wanneer een reservering wordt geannuleerd, hetzij door de gast via de beheerlink, hetzij door personeel. Bevat een knop \"Maak een nieuwe reservering\" die teruglinkt naar de booking-widget.",
+        "Adminannulering. Waarschuwt het restaurant dat een boeking is geannuleerd. Gebruikt een terracotta accentbalk om aan te geven dat er aandacht nodig is.",
+        "Gastherinnering. Wordt 24 uur voor de reservering verstuurd. De onderwerpregel bevat het tijdstip en de restaurantnaam. Bevat dezelfde beheerlink voor last-minute annuleringen.",
+        "Wachtlijstbevestiging. Wordt verstuurd wanneer een gast zich op de wachtlijst plaatst. Toont hun wachtrijpositie en gewenst dagdeel.",
+        "Wachtlijst plek beschikbaar. Wordt verstuurd wanneer personeel een gast op de wachtlijst meldt dat er een tafel vrij is gekomen. Bevat een directe link om de reservering te bevestigen.",
+        "Aanbetalingsbewijs. Wordt verstuurd wanneer een aanbetaling wordt geind vanwege een no-show of late annulering. Gebruikt een amberkleurige accentbalk en legt de reden voor de afschrijving uit.",
+        "Bedankmail na het bezoek. Wordt een paar uur na de maaltijd verstuurd. Bevat een gepersonaliseerde begroeting op basis van bezoekgeschiedenis en een link om een review achter te laten.",
+        "Loyaliteitsmails (verjaardag, jubileum, heractivering). Drie templatevarianten met instelbare onderwerpregels, berichtteksten en aanbiedingstypen. Ondersteunen vervangingstokens zoals [voornaam], [aanbieding] en [vervaldatum]."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-manage-link",
+      "text": "De wijzig- en annuleerlink"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elke bevestigings- en herinneringsmail bevat een knop \"Beheer uw reservering\". We ontwierpen hiervoor een stateless HMAC-tokensysteem. Wanneer een boeking wordt aangemaakt, genereren we een token door het reserverings-ID te ondertekenen met een HMAC-SHA256-hash. De resulterende URL ziet eruit als /guest/uuid.signature. Geen databasetabel. Geen vervaldatum. Geen sessie."
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast op de link klikt, splitst de server het token, herberekent de HMAC en vergelijkt deze met een timing-safe vergelijking om timing-aanvallen te voorkomen. Als het geldig is, ziet de gast de reserveringsdetails en een annuleerknop. Als de reservering in het verleden ligt of al geannuleerd is, toont de pagina de juiste status zonder een foutmelding."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Waarom stateless tokens",
+      "text": "Een database-gebaseerd tokensysteem zou een tabel, een vervalkolom, een opschoontaak en een opzoekopdracht bij elke klik vereisen. De HMAC-aanpak vereist nul databaseopslag, verloopt nooit en verifieert in microseconden. De afweging is dat een token niet individueel ingetrokken kan worden. Maar omdat de annuleeractie zelf de reserveringsstatus server-side controleert, toont een verouderd token dat naar een reeds geannuleerde reservering wijst simpelweg de geannuleerde status. Geen schade."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-reminder-cron",
+      "text": "De herinneringscron"
+    },
+    {
+      "type": "paragraph",
+      "text": "We richtten een Netlify geplande functie in die elke ochtend om 10:00 UTC draait. Het berekent de datum van morgen, zoekt alle bevestigde en lopende reserveringen voor die datum die nog geen herinnering hebben ontvangen, en stuurt elk een herinneringsmail. Een reminder_sent_at tijdstempelkolom garandeert exact-eenmalige bezorging. Als de cron twee keer draait, vindt de tweede run geen onverstuurde herinneringen en stopt netjes."
+    },
+    {
+      "type": "paragraph",
+      "text": "De cron slaat demorestaurants over om Resend-quota niet te verspillen aan testdata. Het slaat ook restaurants op Essential-niveau over, omdat herinneringen een Grow- en Pro-functie zijn. Elk restaurant kan herinneringen volledig uitschakelen in hun meldingsinstellingen. De cron respecteert al deze drie voorwaarden voordat er ook maar een e-mail wordt verstuurd."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "post-visit-emails",
+      "text": "Bedankmails na het bezoek"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een aparte cron draait elk uur en controleert op voltooide reserveringen die nog geen post-visit e-mail hebben ontvangen. De vertraging tussen voltooiing en verzending is instelbaar: 2, 3 of 4 uur. De cron handhaaft ook stille uren tussen 22:00 en 07:00 in de tijdzone van het restaurant, zodat gasten nooit een bedankmail om middernacht ontvangen."
+    },
+    {
+      "type": "paragraph",
+      "text": "We bouwden de begroetingsregel om te personaliseren op basis van bezoekgeschiedenis. Gasten die voor het eerst komen krijgen \"Bedankt voor uw bezoek aan ons restaurant.\" Gasten met twee of meer bezoeken krijgen \"Fijn u weer te zien.\" Vijf of meer bezoeken: \"Welkom terug! Bedankt voor uw trouwe bezoeken.\" MVP-gasten krijgen \"Een van onze meest gewaardeerde gasten.\" De personalisatie is subtiel. De gast weet niet dat het algoritmisch is. Ze weten alleen dat het restaurant hen herinnert."
+    },
+    {
+      "type": "paragraph",
+      "text": "Een deduplicatievenster van 90 dagen voorkomt dat dezelfde gast meerdere post-visit e-mails ontvangt in een korte periode. Als een stamgast drie keer in een maand dineert, ontvangt deze een bedankje, geen drie. Het systeem stempelt de eerste en slaat de rest stilzwijgend over."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "loyalty-automation",
+      "text": "Verjaardag, jubileum en heractivering"
+    },
+    {
+      "type": "paragraph",
+      "text": "Een derde cron draait dagelijks om 6:30 UTC en verwerkt drie typen loyaliteitsmails, allemaal alleen voor het Pro-niveau. Verjaardagsmails worden een instelbaar aantal dagen voor de verjaardag van de gast verstuurd (standaard: 7 dagen). Jubileummails vieren het jubileum van het eerste bezoek van een gast. Heractiveringsmails richten zich op gasten die niet hebben bezocht binnen een instelbaar slapend venster (standaard: 90 dagen)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Elk type heeft zijn eigen deduplicatie. Verjaardags- en jubileummails worden gededupliceerd per kalenderjaar, zodat een gast er maximaal een per jaar ontvangt. Heractiveringsmails hebben een afkoelperiode (standaard: 180 dagen) om opdringerigheid te voorkomen. Het dagelijkse verzendvolume is begrensd per restaurant (standaard: 20 heractiveringsmails per dag) om plotselinge inbox-overstromingen te voorkomen wanneer een restaurant de functie voor het eerst inschakelt."
+    },
+    {
+      "type": "paragraph",
+      "text": "Berichtteksten ondersteunen vervangingstokens. Een restaurant kan schrijven \"Gefeliciteerd met uw verjaardag, [voornaam]! Geniet van [aanbieding] van ons\" en het systeem vervangt [voornaam] door de naam van de gast en [aanbieding] door de ingestelde aanbiedingstekst (een gratis dessert, een kortingspercentage of een aangepaste aanbieding). Elke loyaliteitsmail bevat een uitschrijflink in de footer, ondertekend met een eigen HMAC-token gericht op de gast en het restaurant."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "deposits-defer-confirmation",
+      "text": "Aanbetalingen vertragen de bevestiging"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een restaurant aanbetalingen vereist, wordt de bevestigingsmail niet op het moment van boeken verstuurd. De boeking wordt aangemaakt, maar de e-mail wordt vastgehouden totdat de aanbetaling via Stripe is geautoriseerd. Pas nadat het betalingsintent is bevestigd, stuurt het systeem zowel de gastbevestiging als de adminmelding. Dit voorkomt een scenario waarbij een gast een bevestigingsmail ontvangt maar de aanbetalingsbetaling mislukt, waardoor deze in verwarring raakt over of de boeking echt is."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "graceful-failure",
+      "text": "Robuuste foutafhandeling, overal"
+    },
+    {
+      "type": "paragraph",
+      "text": "We omhulden elke e-mailverzending met een try-catch die de fout logt en doorgaat. De booking-API stuurt bevestigingsmails met een fire-and-forget patroon: het antwoord keert direct terug naar de gast en de e-mail wordt asynchroon verstuurd. Als Resend niet beschikbaar is, slaagt de boeking toch. De gast krijgt de reservering. De e-mail arriveert later wanneer de dienst herstelt, of het restaurant bevestigt handmatig. E-mailfouten blokkeren nooit de primaire boekingsflow."
+    },
+    {
+      "type": "paragraph",
+      "text": "Als de Resend API-sleutel helemaal niet is geconfigureerd, retourneert de e-mailservice stilzwijgend bij elke aanroep. Dit betekent dat de volledige applicatie in ontwikkeling werkt zonder e-mailprovider. Geen mockserver. Geen testmodus. De e-maillaag wordt simpelweg een no-op. Wanneer je deployt met een echte API-sleutel, activeert het. Dit is geen slimme abstractie. Het is een enkele null-check bovenaan elke verzendfunctie."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "tier-gating",
+      "text": "Functiebeperking per niveau"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essential krijgt alleen bevestigingen. Grow voegt herinneringen toe. Pro ontgrendelt post-visit e-mails, loyaliteitsautomatisering en white-label branding (het verwijderen van de \"Powered by Remesa\"-footer). De beperking vindt plaats op cron-niveau, niet op templateniveau. De templates zelf zijn niveauonbewust. Ze renderen welke data ze ook ontvangen. De crons bepalen wie wat ontvangt."
+    },
+    {
+      "type": "paragraph",
+      "text": "E-mails zijn de draad die de reserveringservaring bij elkaar houdt. De gast ziet een bevestiging die eruitziet alsof deze van het restaurant komt, niet van software. Ze krijgen een herinnering die een vergeten boeking voorkomt. Ze ontvangen een bedankje dat persoonlijk aanvoelt. En het restaurant hoeft er nooit over na te denken. De crons draaien, de templates renderen en de e-mails arriveren. Automatisch, betrouwbaar en geruisloos."
     }
   ]
 }

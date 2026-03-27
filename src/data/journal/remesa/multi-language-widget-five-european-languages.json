@@ -1,12 +1,17 @@
 {
   "slug": "multi-language-widget-five-european-languages",
   "title": "Engineering Remesa's multi-language widget: five languages, automatic detection",
+  "title_nl": "De meertalige widget van Remesa: vijf talen, automatische detectie",
   "excerpt": "A Dutch restaurant serves guests from five countries in a single evening. We built the booking widget with automatic language detection and locale-aware formatting across English, Dutch, Spanish, French, and German.",
+  "excerpt_nl": "Een Nederlands restaurant bedient gasten uit vijf landen op \u00e9\u00e9n avond. We bouwden de booking widget met automatische taaldetectie en locale-bewuste opmaak voor Engels, Nederlands, Spaans, Frans en Duits.",
   "category": "Build Journal",
+  "category_nl": "Bouwjournaal",
   "readTime": 6,
   "date": "2026-02-22",
   "seoTitle": "Engineering Remesa's Multi-Language Booking Widget | Vonzie Studio Build Journal",
+  "seoTitle_nl": "De meertalige booking widget van Remesa bouwen | Vonzie Studio Bouwjournaal",
   "seoDescription": "How we built i18n into Remesa's booking widget. Five European languages, automatic detection, widget-only namespace shipping, and locale-aware time and date formatting.",
+  "seoDescription_nl": "Hoe we i18n inbouwden in de booking widget van Remesa. Vijf Europese talen, automatische detectie, alleen de widget-namespace naar de client, en locale-bewuste tijd- en datumopmaak.",
   "body": [
     {
       "type": "paragraph",
@@ -111,6 +116,112 @@
     {
       "type": "paragraph",
       "text": "Internationalization is one of those features that is invisible when it works. A French guest booking at a Dutch restaurant should never have to think about language. They see French because their browser told Remesa they speak French. The time shows 19:30 because that is how French people tell time. The date says \"sam. 8 mars\" because that is how French dates read. Every locale detail is handled before the guest notices there was a decision to make."
+    }
+  ],
+  "body_nl": [
+    {
+      "type": "paragraph",
+      "text": "Een restaurant in Amsterdam bedient gasten uit Nederland, Duitsland, Frankrijk, Spanje en het Verenigd Koninkrijk op \u00e9\u00e9n avond. Hun booking widget moet alle vijf talen spreken zonder dat het restaurant er iets voor hoeft te doen. We bouwden de widget van Remesa met vijf volledig vertaalde locales en een automatische taalresolutieketen die de juiste taal kiest voordat de gast een enkel woord ziet."
+    },
+    {
+      "type": "callout",
+      "variant": "key-takeaway",
+      "title": "Wat we gebouwd hebben",
+      "text": "Volledige i18n-ondersteuning voor Engels, Nederlands, Spaans, Frans en Duits met next-intl. Een vierstaps taalresolutieketen: expliciete URL-parameter, browser Accept-Language header, standaardtaal van het restaurant, dan Engels als terugval. Alleen de widget-vertaalnamespace wordt naar de client gestuurd. Tijdopmaak past zich aan per locale: 12-uurs voor Engels, 24-uurs voor alle anderen."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-resolution-chain",
+      "text": "De taalresolutieketen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Wanneer een gast de booking widget opent, lost de server de taal op via een vierstaps prioriteitsketen. Eerst controleert het op een expliciete lang-parameter in de URL of een data-lang attribuut op de embed-scripttag. Als een restaurant Frans forceert door data-lang=\"fr\" toe te voegen aan hun scripttag, ziet elke gast Frans ongeacht de browserinstellingen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Als er geen expliciete taal is ingesteld, leest de server de Accept-Language header van de browser. Een gast wiens browser is ingesteld op Duits ziet de widget automatisch in het Duits. Als de browsertaal niet overeenkomt met een van de vijf ondersteunde locales, valt de keten door naar de standaardtaalinstelling van het restaurant. De widget van een Nederlands restaurant staat standaard op Nederlands voor alle niet-herkende browsers. Als niets van dit alles overeenkomt, is Engels de uiteindelijke terugval."
+    },
+    {
+      "type": "paragraph",
+      "text": "Deze keten betekent dat de widget van een Nederlands restaurant correct werkt voor vier verschillende scenario's zonder configuratie: Nederlandse gasten zien Nederlands (via de restaurantstandaard), Duitse toeristen zien Duits (via hun browser), een restaurant dat Engels wil forceren kan dit doen via een URL-parameter, en randgevallen vallen terug op Engels. Het restaurant stelt \u00e9\u00e9nmalig de standaardtaal in tijdens de setup en de rest gaat automatisch."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "widget-namespace-only",
+      "text": "Alleen de widget-namespace gaat naar de client"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elk localebestand bevat vertalingen voor de gehele applicatie: admin-interface, authenticatieflows, landingspagina's en de booking widget. Maar de widget wordt geladen in een iframe op de website van het restaurant. Het volledige localebestand meesturen zou duizenden strings bevatten die de gast nooit ziet."
+    },
+    {
+      "type": "paragraph",
+      "text": "Op de server laadt de boekingspagina het volledige localebestand, extraheert alleen de widget-namespace en geeft die subset door aan de client-provider. De client ontvangt ongeveer 3KB aan widget-specifieke vertalingen in plaats van het volledige bestand. Admin-strings, instellingslabels en marketingteksten blijven server-side. Het embed-script zelf is volledig taalonafhankelijk. Het maakt een knop en een iframe aan. Alle taalafhandeling vindt plaats in de iframe op de server."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "time-formatting",
+      "text": "Locale-bewuste tijd- en datumopmaak"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engelstalige gasten verwachten 2:30 PM. Nederlandse, Duitse, Franse en Spaanse gasten verwachten 14:30. De tijdopmaakfunctie controleert een locale-naar-formaat-kaart: Engels gebruikt 12-uurs tijd met AM/PM. Alle andere ondersteunde talen gebruiken 24-uurs tijd. De database slaat tijden op in 24-uurs formaat. De conversie vindt alleen plaats op de weergavelaag, zodat de onderliggende data altijd consistent is."
+    },
+    {
+      "type": "paragraph",
+      "text": "Datumopmaak gebruikt de native Intl.DateTimeFormat van de browser met locale-specifieke tags. Engels rendert \"Sat, Mar 8\" met de maand voor de dag. Frans rendert \"sam. 8 mars\" met de dag voor de maand. Duits volgt dezelfde Europese conventie. De native Intl API handelt de volgorde, afkorting en hoofdletterregels voor elke locale af zonder aangepaste opmaaklogica."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "widget-customization",
+      "text": "Widgetaanpassing voorbij taal"
+    },
+    {
+      "type": "paragraph",
+      "text": "De widget-instellingenpagina geeft restaurants controle over uiterlijk, formuliervelden en branding. Merkkleur is selecteerbaar uit acht samengestelde presets of een aangepaste kleurkiezer. De tekst van de zwevende knop staat standaard op \"Reserveer een tafel\" maar kan naar wens worden aangepast. De knoppositie biedt drie opties: rechtsonder, linksonder of middenonder."
+    },
+    {
+      "type": "paragraph",
+      "text": "Formulierveld-schakelaars bepalen wat de gast gevraagd wordt tijdens het boeken. Telefoon kan optioneel of verplicht worden gemaakt. Het tekstvak voor speciale verzoeken kan verborgen worden. Nieuwsbrief-opt-in en verjaardagsverzameling kunnen onafhankelijk worden in- en uitgeschakeld. Elke schakelaar be\u00efnvloedt het widgetformulier in realtime zonder dat een codewijziging of herbouw nodig is."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "booking-policies",
+      "text": "Boekingsbeleid"
+    },
+    {
+      "type": "paragraph",
+      "text": "Grow- en Pro-restaurants kunnen aangepast boekingsbeleid configureren. Een \"voorwaarden accepteren\"-schakelaar voegt een verplicht selectievakje toe aan het boekingsformulier met aanpasbare labeltekst en een link naar de volledige voorwaardenpagina van het restaurant. Wanneer ingeschakeld, moeten gasten het vakje aanvinken voordat ze hun reservering kunnen indienen. De voorwaardentekst kan in elke taal worden geschreven om overeen te komen met de locale van de widget."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "the-embed-script",
+      "text": "Het embed-script blijft simpel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Het embed-script is 259 regels vanilla JavaScript. Geen framework. Geen vertaalbestanden. Geen locale-logica. Het maakt een zwevende knop aan, opent een iframe-paneel, handelt responsieve afmetingen af en beheert de open/sluit-animatie. Alle configuratie loopt via data-attributen op de scripttag: slug, kleur, taal, knoptekst en positie."
+    },
+    {
+      "type": "paragraph",
+      "text": "De iframe laadt de boekingspagina, een volledig server-gerenderde Next.js-pagina. De server lost de locale op, laadt de widget-namespace en rendert de boekingsflow in de juiste taal. Deze architectuur betekent dat het embed-script nooit bijgewerkt hoeft te worden wanneer we een nieuwe taal toevoegen. De taalafhandeling leeft volledig in de server-gerenderde pagina, niet in het script dat het restaurant op zijn site plaatst."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Taallimieten per abonnement",
+      "text": "Het Essential-abonnement ondersteunt 2 talen. Grow ondersteunt alle 5. Pro ondersteunt tot 10, klaar voor toekomstige uitbreiding. De limiet geldt voor het aantal talen dat het restaurant via hun widget kan aanbieden, niet hoeveel er in het systeem bestaan. Een restaurant op Essential kan een standaardtaal en \u00e9\u00e9n extra optie instellen. Upgraden naar Grow ontgrendelt de volledige Europese set."
+    },
+    {
+      "type": "paragraph",
+      "text": "Internationalisering is een van die functies die onzichtbaar is wanneer het werkt. Een Franse gast die boekt bij een Nederlands restaurant hoeft nooit na te denken over taal. Ze zien Frans omdat hun browser aan Remesa vertelde dat ze Frans spreken. De tijd toont 19:30 omdat Fransen zo de tijd lezen. De datum zegt \"sam. 8 mars\" omdat dat de Franse datumnotatie is. Elk locale-detail is afgehandeld voordat de gast merkt dat er een keuze gemaakt moest worden."
     }
   ]
 }
