@@ -29,7 +29,7 @@ const ArticleRestaurantArchitecture = () => {
 
     const header = {
         category: t({ en: 'Engineering', nl: 'Engineering' }),
-        date: 'Feb 2026',
+        date: t({ en: 'Feb 2026', nl: 'Feb 2026' }),
         readTime: t({ en: '6 Min Read', nl: '6 min leestijd' }),
         title: t({
             en: 'Performance Architecture for Restaurants: Why We Abandoned WordPress',

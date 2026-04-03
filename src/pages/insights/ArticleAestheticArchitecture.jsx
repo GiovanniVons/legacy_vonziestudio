@@ -29,7 +29,7 @@ const ArticleAestheticArchitecture = () => {
 
     const header = {
         category: t({ en: 'Creative Engineering', nl: 'Creatieve engineering' }),
-        date: 'Feb 2026',
+        date: t({ en: 'Feb 2026', nl: 'Feb 2026' }),
         readTime: t({ en: '4 Min Read', nl: '4 min leestijd' }),
         title: t({
             en: 'Digital Brutalism: Translating Physical Restaurant Aesthetics to the Web',

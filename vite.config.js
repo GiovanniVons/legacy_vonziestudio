@@ -27,7 +27,7 @@ const coreRoutes = [
     '/insights',
 ];
 
-// Insight articles (English-only for now, under /en/ prefix)
+// Insight articles (both languages)
 const insightRoutes = [
     '/insights/restaurant-performance-architecture',
     '/insights/digital-menu-vs-pdf',
@@ -43,7 +43,7 @@ const insightRoutes = [
     '/insights/webflow-performance-architecture',
 ];
 
-// Remesa Build Journal (English-only for now)
+// Remesa Build Journal (both languages)
 const journalRoutes = [
     '/insights/build-journal/remesa/why-we-will-never-charge-per-cover-fees',
     '/insights/build-journal/remesa/true-cost-of-restaurant-reservation-software-2026',
@@ -76,9 +76,9 @@ const standaloneRoutes = [
 const dynamicRoutes = [
     // Localized core pages (both languages)
     ...coreRoutes.flatMap(r => [`/en${r}`, `/nl${r}`]),
-    // Insight articles + journal (en-only for now)
-    ...insightRoutes.map(r => `/en${r}`),
-    ...journalRoutes.map(r => `/en${r}`),
+    // Insight articles + journal (both languages)
+    ...insightRoutes.flatMap(r => [`/en${r}`, `/nl${r}`]),
+    ...journalRoutes.flatMap(r => [`/en${r}`, `/nl${r}`]),
     // Non-localized standalone pages
     ...standaloneRoutes,
 ];

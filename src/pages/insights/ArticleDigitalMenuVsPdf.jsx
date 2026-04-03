@@ -29,7 +29,7 @@ const ArticleDigitalMenuVsPdf = () => {
 
     const header = {
         category: t({ en: 'Data & UX Research', nl: 'Data & UX-onderzoek' }),
-        date: 'Feb 2026',
+        date: t({ en: 'Feb 2026', nl: 'Feb 2026' }),
         readTime: t({ en: '5 Min Read', nl: '5 min leestijd' }),
         title: t({
             en: 'The Death of the PDF Menu: How Native Digital Architecture Increases Spend by 14%',
