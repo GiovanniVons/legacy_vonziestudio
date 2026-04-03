@@ -20,6 +20,9 @@ const defaultLabels = {
   monthlyLabel: 'Maandelijkse kosten na livegang',
   footerConfidential: 'Vertrouwelijk',
   totalLabel: 'Totaal excl. BTW',
+  coverFor: 'Voor:',
+  coverFrom: 'Van:',
+  coverDate: 'Datum:',
 };
 
 // ── Tiny helpers ──
@@ -43,7 +46,7 @@ const RichText = ({ html }) => (
 
 // ── Cover ──
 
-const Cover = ({ cover, meta }) => {
+const Cover = ({ cover, meta, labels }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -96,13 +99,13 @@ const Cover = ({ cover, meta }) => {
       <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
         <div className="flex flex-col gap-1">
           <span className="cover-meta-row font-data text-[0.65rem] text-smoke">
-            <strong className="text-primary font-bold">Voor:</strong> {meta.client} | {meta.company}
+            <strong className="text-primary font-bold">{labels.coverFor}</strong> {meta.client} | {meta.company}
           </span>
           <span className="cover-meta-row font-data text-[0.65rem] text-smoke">
-            <strong className="text-primary font-bold">Van:</strong> {meta.from} | {meta.fromCompany}
+            <strong className="text-primary font-bold">{labels.coverFrom}</strong> {meta.from} | {meta.fromCompany}
           </span>
           <span className="cover-meta-row font-data text-[0.65rem] text-smoke">
-            <strong className="text-primary font-bold">Datum:</strong> {meta.date}
+            <strong className="text-primary font-bold">{labels.coverDate}</strong> {meta.date}
           </span>
         </div>
         <span className="cover-badge bg-primary text-background font-data font-bold text-[0.6rem] tracking-[0.1em] uppercase px-5 py-2 rounded-full">
@@ -382,7 +385,7 @@ const ProposalLayout = ({ data }) => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <Cover cover={data.cover} meta={data.meta} />
+      <Cover cover={data.cover} meta={data.meta} labels={labels} />
 
       {data.sections.map((section) => {
         // Monthly section has its own pricing card (no payment grid)

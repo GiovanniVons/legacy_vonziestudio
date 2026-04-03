@@ -20,6 +20,9 @@ const doghouse = {
     monthlyLabel: 'Monthly costs',
     footerConfidential: 'Confidential',
     totalLabel: 'One-time setup total',
+    coverFor: 'For:',
+    coverFrom: 'From:',
+    coverDate: 'Date:',
   },
   cover: {
     overline: 'proposal // april 2026',
