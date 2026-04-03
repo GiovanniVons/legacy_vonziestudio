@@ -15,7 +15,7 @@ const ArticleSystematicSpeed = () => {
             en: "How we compress 7 years of hospitality web design experience into a 1-week Tier 01 deployment. The truth about proprietary restaurant architecture.",
             nl: "Hoe we 7 jaar ervaring in hospitality webdesign comprimeren tot een Tier 01 deployment van 1 week. De waarheid over onze eigen restaurant-architectuur.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/systematic-speed',
+        seoUrl: `https://vonzie.studio/${lang}/insights/systematic-speed`,
         seoKeywords: t({
             en: 'restaurant web design speed, hospitality custom website, decoupled restaurant architecture, fastest restaurant websites',
             nl: 'restaurant webdesign snelheid, hospitality maatwerk website, ontkoppelde restaurant-architectuur, snelste restaurant websites',

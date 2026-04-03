@@ -15,7 +15,7 @@ const ArticleTierOneValue = () => {
             en: "Why our entry-level decoupled React package outperforms €5k monolithic agency builds. The ultimate digital ROI for independent restaurants.",
             nl: "Waarom ons instap React-pakket beter presteert dan monolithische bureaubouwprojecten van €5k. De ultieme digitale ROI voor zelfstandige restaurants.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/essential-tier-value',
+        seoUrl: `https://vonzie.studio/${lang}/insights/essential-tier-value`,
         seoKeywords: t({
             en: 'restaurant website cost, affordable restaurant web design, custom website vs template, restaurant digital architecture',
             nl: 'restaurant website kosten, betaalbaar restaurant webdesign, maatwerk website vs template, restaurant digitale architectuur',

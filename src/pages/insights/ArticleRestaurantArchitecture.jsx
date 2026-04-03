@@ -15,7 +15,7 @@ const ArticleRestaurantArchitecture = () => {
             en: "Discover why high-volume hospitality groups are migrating from WordPress to decoupled React architecture to maximize reservation conversions and Core Web Vitals.",
             nl: "Ontdek waarom drukbezochte horecagroepen migreren van WordPress naar ontkoppelde React-architectuur om reserveringsconversies en Core Web Vitals te maximaliseren.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/restaurant-performance-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/restaurant-performance-architecture`,
         seoKeywords: t({
             en: 'restaurant wordpress alternative, hospitality web design, decoupled react for restaurants, restaurant core web vitals',
             nl: 'restaurant wordpress alternatief, horeca webdesign, ontkoppelde react voor restaurants, restaurant core web vitals',

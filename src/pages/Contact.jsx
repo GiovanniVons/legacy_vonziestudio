@@ -53,7 +53,8 @@ const Contact = ({ standalone }) => {
             tier: selectedTier || "None selected",
             venue: venueType ? (t(venueLabelsCopy[venueType]) || venueType) : undefined,
             gaps: identifiedGaps.map(id => gapDefs[id] ? t(gapDefs[id].label) : null).filter(Boolean),
-            addons: includedAddons.map(a => t(a.title))
+            addons: includedAddons.map(a => a.title?.en || t(a.title)),
+            lang: lang || 'en'
         };
 
         try {

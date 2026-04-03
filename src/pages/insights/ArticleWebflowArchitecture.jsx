@@ -15,7 +15,7 @@ const ArticleWebflowArchitecture = () => {
             en: "Discover how modern hospitality groups use Webflow to bridge engineering and marketing, enabling dynamic menus and quarterly conversion optimization.",
             nl: "Ontdek hoe moderne horecagroepen Webflow inzetten om engineering en marketing te verbinden, met dynamische menukaarten en kwartaalgewijze conversie-optimalisatie.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/webflow-performance-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/webflow-performance-architecture`,
         seoKeywords: t({
             en: 'webflow for restaurants, hospitality cms, dynamic restaurant menus, webflow analyze, restaurant conversion optimization',
             nl: 'webflow voor restaurants, horeca cms, dynamische restaurant menukaarten, webflow analyze, restaurant conversie-optimalisatie',

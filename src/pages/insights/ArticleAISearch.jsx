@@ -15,7 +15,7 @@ const ArticleAISearch = () => {
             en: "The old model of generic '5 Tips' blog posts is dead. AI engines summarize them instantly. To win now, hospitality brands need a Hyper-Niche Knowledge Base.",
             nl: "Het oude model van generieke '5 tips'-blogposts is dood. AI-engines vatten ze direct samen. Om nu te winnen hebben horecamerken een hyper-niche kennisbank nodig.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/ai-search-infrastructure',
+        seoUrl: `https://vonzie.studio/${lang}/insights/ai-search-infrastructure`,
         seoKeywords: t({
             en: 'restaurant AI search optimization, hospitality AEO, perplexity for restaurants, chatgpt search restaurant marketing',
             nl: 'restaurant AI-zoekoptimalisatie, horeca AEO, perplexity voor restaurants, chatgpt zoeken restaurantmarketing',

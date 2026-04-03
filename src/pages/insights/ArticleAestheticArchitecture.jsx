@@ -15,7 +15,7 @@ const ArticleAestheticArchitecture = () => {
             en: "How a generic website template destroys the perceived value of a premium dining experience. Translating physical ambiance into digital architecture.",
             nl: "Hoe een generiek website-template de waargenomen waarde van een premium dinerbeleving vernietigt. Het vertalen van fysieke ambiance naar digitale architectuur.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/aesthetic-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/aesthetic-architecture`,
         seoKeywords: t({
             en: 'aesthetic web design, restaurant web architecture, high-end hospitality marketing, digital luxury design',
             nl: 'esthetisch webdesign, restaurant webarchitectuur, high-end horeca marketing, digitaal luxe design',

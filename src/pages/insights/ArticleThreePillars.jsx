@@ -15,7 +15,7 @@ const ArticleThreePillars = () => {
             en: "The ultimate blueprint for hospitality websites. Why reservations, native React menus, and aligned aesthetics are the only metrics that matter.",
             nl: "De ultieme blauwdruk voor horecawebsites. Waarom reserveringen, native React-menu's en afgestemde esthetiek de enige metrics zijn die ertoe doen.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/three-pillars-restaurant-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/three-pillars-restaurant-architecture`,
         seoKeywords: t({
             en: 'restaurant website strategy, core web vitals hospitality, restaurant digital architecture, reservations integration',
             nl: 'restaurant website strategie, core web vitals horeca, restaurant digitale architectuur, reserveringen integratie',

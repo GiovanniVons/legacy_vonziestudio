@@ -46,6 +46,7 @@ const Tier1LandingNL = lazy(() => import('./pages/marketing/Tier1LandingNL'));
 
 // Client Proposals (standalone, noindex)
 const ProposalLeThe = lazy(() => import('./pages/proposals/ProposalLeThe'));
+const ProposalDogHouse = lazy(() => import('./pages/proposals/ProposalDogHouse'));
 
 // Google Ads Landing Pages (standalone, no main nav/footer)
 const Tier1AdsEN = lazy(() => import('./pages/ads/Tier1AdsEN'));
@@ -89,6 +90,7 @@ function App() {
 
                     {/* Client Proposals - standalone, noindex */}
                     <Route path="/client/proposal/le-the" element={<ProposalLeThe />} />
+                    <Route path="/client/proposal/doghouse" element={<ProposalDogHouse />} />
 
                     {/* Google Ads Landing Pages - standalone, no main nav/footer */}
                     <Route path="/ads/restaurant-website" element={<Tier1AdsEN />} />

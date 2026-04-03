@@ -12,7 +12,7 @@ const ArticleCafeArchitecture = () => {
             en: "Why your neighborhood café or diner actually needs enterprise-grade Next.js/React architecture to dominate local SEO and drive foot traffic.",
             nl: "Waarom jouw buurtcafé of lunchroom enterprise-grade Next.js/React-architectuur nodig heeft om lokale SEO te domineren en meer gasten binnen te halen.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/cafe-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/cafe-architecture`,
         seoKeywords: t({
             en: 'cafe web design, local SEO for coffee shops, restaurant nextjs architecture, independent diner website',
             nl: 'café webdesign, lokale SEO voor koffiezaken, restaurant nextjs architectuur, lunchroom website',

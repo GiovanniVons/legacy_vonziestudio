@@ -1,14 +1,16 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { seoDefaults } from '../data/copy/common';
 
 const SEO = ({ title, description, keywords, image, url, schema, noindex }) => {
     const { lang, t } = useLang();
+    const location = useLocation();
     const defaultTitle = t(seoDefaults.title);
     const defaultDescription = t(seoDefaults.description);
     const defaultImage = "https://vonzie.studio/og-image.jpg";
-    const defaultUrl = "https://vonzie.studio";
+    const defaultUrl = `https://vonzie.studio${location.pathname}`;
 
     const resolvedTitle = title || defaultTitle;
     const resolvedDescription = description || defaultDescription;

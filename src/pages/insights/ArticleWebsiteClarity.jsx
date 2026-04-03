@@ -15,7 +15,7 @@ const ArticleWebsiteClarity = () => {
             en: "Why your restaurant website is failing to convert. The difference between marketing (Instagram, PR) and the actual sales engine (your custom web architecture).",
             nl: "Waarom de website van jouw restaurant niet converteert. Het verschil tussen marketing (Instagram, PR) en de daadwerkelijke sales engine (jouw maatwerk webarchitectuur).",
         }),
-        seoUrl: 'https://vonzie.studio/insights/website-clarity',
+        seoUrl: `https://vonzie.studio/${lang}/insights/website-clarity`,
         seoKeywords: t({
             en: 'restaurant marketing strategy, website vs social media, hospitality digital sales engine, restaurant website conversion',
             nl: 'restaurant marketingstrategie, website vs social media, hospitality digitale sales engine, restaurant website conversie',

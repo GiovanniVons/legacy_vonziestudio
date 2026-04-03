@@ -15,7 +15,7 @@ const ArticleGoogleAds = () => {
             en: "Why your restaurant is burning ad spend. The mathematical link between frictionless website architecture and profitable Google Ads.",
             nl: "Waarom jouw restaurant advertentiebudget verbrandt. De wiskundige link tussen frictieloze websitearchitectuur en winstgevende Google Ads.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/google-ads-venue-architecture',
+        seoUrl: `https://vonzie.studio/${lang}/insights/google-ads-venue-architecture`,
         seoKeywords: t({
             en: 'restaurant google ads, hospitality digital marketing, restaurant website conversions, restaurant PPC',
             nl: 'restaurant google ads, horeca digitale marketing, restaurant website conversies, restaurant PPC',

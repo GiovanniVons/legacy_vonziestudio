@@ -7,6 +7,21 @@ import gsap from 'gsap';
    Feed it a data object, get a branded proposal.
    ──────────────────────────────────────────── */
 
+// ── Default labels (Dutch) -- override via data.labels ──
+
+const defaultLabels = {
+  gateTitle: 'Voorstel',
+  gateDescription: 'Dit document is vertrouwelijk. Voer de toegangscode in om verder te gaan.',
+  gatePlaceholder: 'Toegangscode',
+  gateError: 'Onjuiste code. Probeer het opnieuw.',
+  gateButton: 'Bekijk voorstel',
+  gateConfidential: 'Vertrouwelijk',
+  paymentHeading: 'Betalingsvoorwaarden',
+  monthlyLabel: 'Maandelijkse kosten na livegang',
+  footerConfidential: 'Vertrouwelijk',
+  totalLabel: 'Totaal excl. BTW',
+};
+
 // ── Tiny helpers ──
 
 const Overline = ({ children }) => (
@@ -125,7 +140,7 @@ const DeliverableGroup = ({ heading, items }) => (
 
 // ── Pricing card ──
 
-const PricingCard = ({ pricing }) => (
+const PricingCard = ({ pricing, totalLabel = 'Totaal excl. BTW' }) => (
   <div className="bg-ivory border border-primary/10 rounded-[2rem] p-6 md:p-8 my-6">
     <table className="w-full text-sm">
       <tbody>
@@ -140,26 +155,30 @@ const PricingCard = ({ pricing }) => (
         <tr className="border-t-2 border-primary">
           <td className="pt-4" />
           <td className="pt-4 flex justify-between items-baseline">
-            <span className="font-heading font-bold text-sm">Totaal excl. BTW</span>
+            <span className="font-heading font-bold text-sm">{totalLabel}</span>
             <span className="font-heading font-extrabold text-xl md:text-2xl text-textdark">
               {pricing.totalExcl}
             </span>
           </td>
         </tr>
-        <tr>
-          <td />
-          <td className="flex justify-between text-smoke text-xs pt-1">
-            <span>BTW (21%)</span>
-            <span>{pricing.btw}</span>
-          </td>
-        </tr>
-        <tr>
-          <td />
-          <td className="flex justify-between text-xs pt-1">
-            <span className="text-smoke">Totaal incl. BTW</span>
-            <span className="font-semibold text-textdark">{pricing.totalIncl}</span>
-          </td>
-        </tr>
+        {pricing.btw && (
+          <tr>
+            <td />
+            <td className="flex justify-between text-smoke text-xs pt-1">
+              <span>BTW (21%)</span>
+              <span>{pricing.btw}</span>
+            </td>
+          </tr>
+        )}
+        {pricing.totalIncl && (
+          <tr>
+            <td />
+            <td className="flex justify-between text-xs pt-1">
+              <span className="text-smoke">Totaal incl. BTW</span>
+              <span className="font-semibold text-textdark">{pricing.totalIncl}</span>
+            </td>
+          </tr>
+        )}
       </tbody>
     </table>
   </div>
@@ -167,7 +186,7 @@ const PricingCard = ({ pricing }) => (
 
 // ── Payment grid ──
 
-const PaymentGrid = ({ payment }) => (
+const PaymentGrid = ({ payment, labels = defaultLabels }) => (
   <div className="my-6">
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
       {payment.terms.map((term, i) => (
@@ -188,7 +207,7 @@ const PaymentGrid = ({ payment }) => (
     {payment.monthlyNote && (
       <div className="bg-ivory border border-primary/10 rounded-2xl p-5">
         <div className="font-data font-bold text-[0.6rem] tracking-[0.1em] uppercase text-accent mb-1.5">
-          Maandelijkse kosten na livegang
+          {labels.monthlyLabel}
         </div>
         <p
           className="text-primary/85 text-sm leading-relaxed"
@@ -259,7 +278,7 @@ const Closing = ({ closing }) => (
 
 // ── Password gate ──
 
-const PasswordGate = ({ password, title, onUnlock }) => {
+const PasswordGate = ({ password, title, onUnlock, labels }) => {
   const [input, setInput] = useState('');
   const [error, setError] = useState(false);
   const inputRef = useRef(null);
@@ -298,10 +317,10 @@ const PasswordGate = ({ password, title, onUnlock }) => {
         <div className="w-8 h-0.5 bg-accent mx-auto mb-8" />
 
         <h1 className="font-drama font-normal italic text-primary text-3xl md:text-4xl mb-2">
-          Voorstel
+          {labels.gateTitle}
         </h1>
         <p className="text-smoke text-sm mb-8">
-          Dit document is vertrouwelijk. Voer de toegangscode in om verder te gaan.
+          {labels.gateDescription}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -310,25 +329,25 @@ const PasswordGate = ({ password, title, onUnlock }) => {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Toegangscode"
+            placeholder={labels.gatePlaceholder}
             autoFocus
             className={`w-full bg-ivory border ${
               error ? 'border-red-400' : 'border-primary/15'
             } rounded-xl px-4 py-3.5 text-center font-sans text-base text-textdark placeholder:text-smoke/60 outline-none transition-colors duration-200 focus:border-primary/40`}
           />
           {error && (
-            <p className="text-red-500 text-xs font-medium">Onjuiste code. Probeer het opnieuw.</p>
+            <p className="text-red-500 text-xs font-medium">{labels.gateError}</p>
           )}
           <button
             type="submit"
             className="w-full bg-accent text-ivory font-sans font-semibold text-sm tracking-wide px-6 py-3.5 rounded-full transition-all duration-300 hover:bg-[#E8724F] hover:scale-[1.02] active:scale-[0.98] active:bg-[#A34628]"
           >
-            Bekijk voorstel
+            {labels.gateButton}
           </button>
         </form>
 
         <p className="text-smoke/50 text-[0.6rem] font-data mt-10">
-          Vertrouwelijk
+          {labels.gateConfidential}
         </p>
       </div>
     </div>
@@ -338,6 +357,7 @@ const PasswordGate = ({ password, title, onUnlock }) => {
 // ── Main layout ──
 
 const ProposalLayout = ({ data }) => {
+  const labels = { ...defaultLabels, ...data.labels };
   const [unlocked, setUnlocked] = useState(!data.password);
 
   if (!unlocked) {
@@ -346,6 +366,7 @@ const ProposalLayout = ({ data }) => {
         password={data.password}
         title={data.meta.title}
         onUnlock={() => setUnlocked(true)}
+        labels={labels}
       />
     );
   }
@@ -361,6 +382,24 @@ const ProposalLayout = ({ data }) => {
       <Cover cover={data.cover} meta={data.meta} />
 
       {data.sections.map((section) => {
+        // Monthly section has its own pricing card (no payment grid)
+        if (section.id === 'monthly') {
+          return (
+            <Section key={section.id}>
+              <Overline>{section.overline}</Overline>
+              <Divider />
+              <h2 className="font-heading font-extrabold text-textdark text-2xl md:text-3xl tracking-tight mb-2">
+                {section.title}
+              </h2>
+              {section.content?.map((p, i) => <RichText key={i} html={p} />)}
+              <PricingCard pricing={data.monthlyPricing} totalLabel={data.monthlyPricing?.totalLabel || labels.totalLabel} />
+              {section.footnote && (
+                <p className="text-smoke text-xs mt-4">{section.footnote}</p>
+              )}
+            </Section>
+          );
+        }
+
         // Investment section has special pricing/payment rendering
         if (section.id === 'investment') {
           return (
@@ -371,11 +410,11 @@ const ProposalLayout = ({ data }) => {
                 {section.title}
               </h2>
               {section.content?.map((p, i) => <RichText key={i} html={p} />)}
-              <PricingCard pricing={data.pricing} />
+              <PricingCard pricing={data.pricing} totalLabel={labels.totalLabel} />
               <h3 className="font-heading font-bold text-primary text-base md:text-lg mt-8 mb-3">
-                Betalingsvoorwaarden
+                {labels.paymentHeading}
               </h3>
-              <PaymentGrid payment={data.payment} />
+              <PaymentGrid payment={data.payment} labels={labels} />
             </Section>
           );
         }
@@ -416,7 +455,7 @@ const ProposalLayout = ({ data }) => {
           vonzie.studio
         </span>
         <span className="font-data font-medium text-[0.6rem] text-smoke tracking-wide">
-          Vertrouwelijk
+          {labels.footerConfidential}
         </span>
       </footer>
     </div>

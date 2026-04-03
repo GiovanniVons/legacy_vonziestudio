@@ -15,7 +15,7 @@ const ArticleDigitalMenuVsPdf = () => {
             en: "Why QR code PDF menus destroy restaurant conversion rates. Learn how native decoupled React digital menus drive higher average order values and SEO visibility.",
             nl: "Waarom QR-code PDF-menu's de conversieratio's van restaurants vernietigen. Ontdek hoe native ontkoppelde React digitale menu's de gemiddelde bestelwaarde en SEO-zichtbaarheid verhogen.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/digital-menu-vs-pdf',
+        seoUrl: `https://vonzie.studio/${lang}/insights/digital-menu-vs-pdf`,
         seoKeywords: t({
             en: 'restaurant pdf menu alternative, digital web app menu, restaurant QR code UX, decoupled react menu',
             nl: 'restaurant pdf menu alternatief, digitale webapp menu, restaurant QR-code UX, ontkoppeld react menu',

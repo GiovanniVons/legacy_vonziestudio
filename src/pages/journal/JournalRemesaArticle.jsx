@@ -73,7 +73,7 @@ const JournalRemesaArticle = () => {
         "description": seoDesc,
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://vonzie.studio/insights/build-journal/remesa/${article.slug}`
+            "@id": `https://vonzie.studio/${lang}/insights/build-journal/remesa/${article.slug}`
         }
     });
 
@@ -82,7 +82,7 @@ const JournalRemesaArticle = () => {
             <SEO
                 title={seoTitle}
                 description={seoDesc}
-                url={`https://vonzie.studio/insights/build-journal/remesa/${article.slug}`}
+                url={`https://vonzie.studio/${lang}/insights/build-journal/remesa/${article.slug}`}
                 schema={schemaData}
             />
 

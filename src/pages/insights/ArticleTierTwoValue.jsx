@@ -15,7 +15,7 @@ const ArticleTierTwoValue = () => {
             en: "Why launch-and-leave web design is dead for high-volume hospitality. Exploring the pure ROI of Vonzie Studio's Tier 02 continuous optimization package.",
             nl: "Waarom 'bouwen en vergeten' webdesign dood is voor high-volume horeca. De pure ROI van het Tier 02 continue optimalisatiepakket van Vonzie Studio.",
         }),
-        seoUrl: 'https://vonzie.studio/insights/performance-tier-value',
+        seoUrl: `https://vonzie.studio/${lang}/insights/performance-tier-value`,
         seoKeywords: t({
             en: 'restaurant conversion rate optimization, hospitality digital ROI, restaurant website analytics, performance web architecture',
             nl: 'restaurant conversie-optimalisatie, horeca digitale ROI, restaurant website analytics, performance webarchitectuur',

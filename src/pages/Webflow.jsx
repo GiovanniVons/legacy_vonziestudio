@@ -105,7 +105,6 @@ const WebflowPage = () => {
             <SEO
                 title={t(webflowSeo.title)}
                 description={t(webflowSeo.description)}
-                url="https://vonzie.studio/webflow"
                 keywords={t(webflowSeo.keywords)}
                 schema={seoSchema}
             />

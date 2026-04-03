@@ -31,6 +31,7 @@ export const handler = async (event, context) => {
             projectDetails,
             tier,
             addons,
+            lang = 'en',
             adminEmail = "hello@vonzie.studio"
         } = body;
 
@@ -49,17 +50,25 @@ export const handler = async (event, context) => {
         const normalizedTier = tier ? tier.toLowerCase() : 'none';
 
         if (normalizedTier === 'essential') {
-            htmlContent = TierEssentialEmail({ name, restaurant, addons });
-            subject = "Transmission Incoming... [Vonzie Studio]";
+            htmlContent = TierEssentialEmail({ name, restaurant, addons, lang });
+            subject = lang === 'nl'
+                ? "Transmissie binnenkomend... [Vonzie Studio]"
+                : "Transmission Incoming... [Vonzie Studio]";
         } else if (normalizedTier === 'performance') {
-            htmlContent = TierPerformanceEmail({ name, restaurant, addons });
-            subject = "Transmission Received. [Vonzie Studio]";
+            htmlContent = TierPerformanceEmail({ name, restaurant, addons, lang });
+            subject = lang === 'nl'
+                ? "Transmissie ontvangen. [Vonzie Studio]"
+                : "Transmission Received. [Vonzie Studio]";
         } else if (normalizedTier === 'enterprise') {
-            htmlContent = TierEnterpriseEmail({ name, restaurant, addons });
-            subject = "Automation Halts Here. [Vonzie Studio]";
+            htmlContent = TierEnterpriseEmail({ name, restaurant, addons, lang });
+            subject = lang === 'nl'
+                ? "Hier stopt de automatisering. [Vonzie Studio]"
+                : "Automation Halts Here. [Vonzie Studio]";
         } else {
-            htmlContent = GeneralInquiryEmail({ name, restaurant });
-            subject = "Transmission Secured. [Vonzie Studio]";
+            htmlContent = GeneralInquiryEmail({ name, restaurant, lang });
+            subject = lang === 'nl'
+                ? "Transmissie beveiligd. [Vonzie Studio]"
+                : "Transmission Secured. [Vonzie Studio]";
         }
 
         // 2. Send Auto-Reply to USER

@@ -1,13 +1,20 @@
-export const EmailTemplateBase = ({ previewText, content, tierTag, title }) => `
+export const EmailTemplateBase = ({ previewText, content, tierTag, title, lang = 'en' }) => {
+    const nl = lang === 'nl';
+    const ctaText = nl ? 'Bezoek het journaal' : 'Visit The Journal';
+    const footerText = nl
+        ? 'Je ontvangt deze e-mail omdat je contact hebt opgenomen met Vonzie Studio.'
+        : "You're receiving this email because you contacted Vonzie Studio.";
+
+    return `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${title}</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
-        
+
         body {
             font-family: 'Space Grotesk', sans-serif;
             background-color: #f7f6f2; /* background color */
@@ -17,7 +24,7 @@ export const EmailTemplateBase = ({ previewText, content, tierTag, title }) => `
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-        
+
         .container {
             max-width: 600px;
             margin: 0 auto;
@@ -184,19 +191,20 @@ export const EmailTemplateBase = ({ previewText, content, tierTag, title }) => `
                 <span class="tag">${tierTag}</span>
                 <h1>${title}</h1>
             </div>
-            
+
             ${content}
-            
-            <a href="https://vonzie.studio/insights" class="button">Visit The Journal</a>
+
+            <a href="https://vonzie.studio/${lang}/insights" class="button">${ctaText}</a>
         </div>
-        
+
         <div class="footer">
             © ${new Date().getFullYear()} Vonzie Studio.<br>
             The Netherlands.<br>
             <br>
-            You're receiving this email because you contacted Vonzie Studio.
+            ${footerText}
         </div>
     </div>
 </body>
 </html>
 `;
+};
