@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import SEO from '../../components/SEO';
+import { Helmet } from 'react-helmet-async';
 import gsap from 'gsap';
 
 /* ────────────────────────────────────────────
@@ -306,7 +306,10 @@ const PasswordGate = ({ password, title, onUnlock, labels }) => {
 
   return (
     <div className="bg-background min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
-      <SEO title={title} noindex />
+      <Helmet>
+        <title>{title}</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       {/* Film grain */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml,%3Csvg%20viewBox=%220%200%20256%20256%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22n%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22%20numOctaves=%224%22%20stitchTiles=%22stitch%22/%3E%3C/svg%3E')]" />
 
@@ -373,11 +376,11 @@ const ProposalLayout = ({ data }) => {
 
   return (
     <div className="bg-background text-primary font-sans antialiased min-h-screen">
-      <SEO
-        title={data.meta.title}
-        description={data.cover.description}
-        noindex
-      />
+      <Helmet>
+        <title>{data.meta.title}</title>
+        <meta name="description" content={data.cover.description} />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
 
       <Cover cover={data.cover} meta={data.meta} />
 
