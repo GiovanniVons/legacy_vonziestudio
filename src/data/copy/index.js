@@ -12,5 +12,4 @@ export * from './success';
 export * from './misc';
 export * from './about';
 export * from './audit';
-export * from './builder';
 export * from './assessment';

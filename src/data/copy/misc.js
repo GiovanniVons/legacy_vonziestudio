@@ -320,7 +320,7 @@ export const webflowPricingPath = {
   },
   performanceTier: {
     tierLabel: "TIER_02",
-    title: { en: "Performance", nl: "Performance" },
+    title: { en: "Growing Restaurants", nl: "Groeiende Restaurants" },
     desc: {
       en: "Growth-focused restaurants wanting custom design, Webflow CMS, and deep data analytics.",
       nl: "Groeigerichte restaurants die een op maat gemaakt design, Webflow CMS en diepgaande data-analyse willen.",
@@ -432,8 +432,8 @@ export const webflowCta = {
     nl: "Laten we praten over de digitale architectuur van je restaurant. Of je nu upgradet van een template of je eerste serieuze website bouwt, wij ontwerpen het juiste Webflow-systeem voor jouw zaak.",
   },
   ctaPrimary: {
-    en: "Start Your Project",
-    nl: "Start je project",
+    en: "Start the conversation",
+    nl: "Start het gesprek",
   },
   ctaSecondary: {
     en: "Take the Assessment",

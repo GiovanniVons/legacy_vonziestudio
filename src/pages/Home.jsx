@@ -4,7 +4,6 @@ import Features from '../components/Features';
 import Philosophy from '../components/Philosophy';
 import Protocol from '../components/Protocol';
 import Pricing from '../components/Pricing';
-import MembershipContext from '../components/MembershipContext';
 import HomeCaseStudies from '../components/HomeCaseStudies';
 import HomeInsights from '../components/HomeInsights';
 import FAQSchema from '../components/FAQSchema';
@@ -32,11 +31,10 @@ const Home = () => {
 
             <div className="relative z-10 bg-background -mt-16 pt-16 rounded-t-[4rem] shadow-[0_-20px_40px_rgba(0,0,0,0.15)]">
                 <Protocol />
-                <HomeCaseStudies />
                 <Pricing />
+                <HomeCaseStudies />
             </div>
 
-            <MembershipContext variant="home" />
             <HomeInsights />
             <FAQSchema faqs={homeFaqs} />
         </>

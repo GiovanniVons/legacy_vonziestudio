@@ -27,7 +27,7 @@ const Footer = () => {
                         <span className="font-data text-[10px] tracking-widest uppercase text-background/80">{t(footer.openForProjects)}</span>
                     </div>
 
-                    <LangLink to="/builder" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-[#B84E2D] transition-all duration-300">
+                    <LangLink to="/contact" className="group inline-flex items-center justify-center gap-3 bg-accent text-background px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-[#B84E2D] transition-all duration-300">
                         {t(footer.startProject)} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </LangLink>
 
@@ -41,7 +41,7 @@ const Footer = () => {
                         <span className="font-data text-xs text-accent font-bold tracking-widest mb-2">{t(footer.indexHeading)}</span>
                         <LangLink to="/" className="text-background/60 hover:text-background transition-colors block">{t(footer.home)}</LangLink>
                         <LangLink to="/about" className="text-background/60 hover:text-background transition-colors block">{t(footer.about)}</LangLink>
-                        <LangLink to="/offers" className="text-background/60 hover:text-background transition-colors block">{t(footer.offers)}</LangLink>
+                        <LangLink to="/offers" className="text-background/60 hover:text-background transition-colors block">{t(footer.menu)}</LangLink>
                         <LangLink to="/webflow" className="text-background/60 hover:text-background transition-colors block">{t(footer.webflow)}</LangLink>
                         <LangLink to="/contact" className="text-background/60 hover:text-background transition-colors block">{t(footer.contact)}</LangLink>
                     </div>

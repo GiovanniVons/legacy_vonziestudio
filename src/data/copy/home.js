@@ -1,37 +1,37 @@
 /**
- * Home page copy -- Hero, Features, Philosophy, Protocol, Pricing,
- * MembershipContext, HomeCaseStudies, HomeInsights, FAQs.
+ * Home page copy -- Hero, Features, Vision, Protocol, Pricing,
+ * HomeCaseStudies, HomeInsights, FAQs.
  */
 
 // --- SEO ---
 export const seo = {
   title: {
-    en: "Vonzie Studio | High-Performance Websites for Restaurants",
-    nl: "Vonzie Studio | Websites voor restaurants",
+    en: "Vonzie Studio | The Online Ecosystem for Restaurants",
+    nl: "Vonzie Studio | Het Online Ecosysteem voor Restaurants",
   },
   description: {
-    en: "We design and develop custom, high-converting digital architecture exclusively for the hospitality industry. Scale your restaurant with Vonzie Studio.",
-    nl: "Wij ontwerpen en bouwen op maat gemaakte, conversiegerichte websites exclusief voor de horeca. Laat je restaurant groeien met Vonzie Studio.",
+    en: "One online ecosystem for your restaurant. Website, reservations, privacy, and analytics built in-house and managed from one dashboard. No third parties.",
+    nl: "E\u00e9n online ecosysteem voor jouw restaurant. Website, reserveringen, privacy en analytics in eigen huis gebouwd en beheerd vanuit \u00e9\u00e9n dashboard. Geen derden.",
   },
 };
 
 // --- Hero ---
 export const hero = {
   headlinePart1: {
-    en: "Your website is the",
-    nl: "Je website is de",
+    en: "Your online presence,",
+    nl: "Je online aanwezigheid,",
   },
   headlinePart2: {
-    en: "Instrument to more guests.",
-    nl: "sleutel tot meer gasten.",
+    en: "fully handled.",
+    nl: "volledig geregeld.",
   },
   cta: {
-    en: "Start your project",
-    nl: "Start je project",
+    en: "Start the conversation",
+    nl: "Start het gesprek",
   },
   tagline: {
-    en: "Vonzie Studio. Building websites exclusively for restaurants.",
-    nl: "Vonzie Studio. Websites, speciaal gemaakt voor restaurants.",
+    en: "Website, reservations, privacy, and analytics. One ecosystem. No third parties.",
+    nl: "Website, reserveringen, privacy en analytics. E\u00e9n ecosysteem. Geen derden.",
   },
   heroAlt: {
     en: "Premium restaurant interior",
@@ -42,80 +42,72 @@ export const hero = {
 // --- Features ---
 export const features = {
   heading: {
-    en: "The era of faster and better without compromise has arrived.",
-    nl: "Het tijdperk van sneller en beter zonder compromissen is aangebroken.",
+    en: "Stop paying for tools that don't talk to each other.",
+    nl: "Stop met betalen voor tools die niet met elkaar praten.",
   },
   subheading: {
-    en: "7 Years of web design experience refined into a process that delivers in days, not months.",
-    nl: "7 jaar webdesignervaring, verfijnd tot een proces dat in dagen oplevert in plaats van maanden.",
+    en: "Here is what changes when everything is built by one team.",
+    nl: "Dit verandert er wanneer alles door \u00e9\u00e9n team is gebouwd.",
   },
   diagnosticCards: [
     {
-      label: { en: "Intake form", nl: "Intakeformulier" },
-      desc: { en: "Capture requirements", nl: "Vastleggen van wensen" },
+      label: { en: "Reservations", nl: "Reserveringen" },
+      desc: { en: "Guest management", nl: "Gastenbeheer" },
     },
     {
-      label: { en: "Scope definition", nl: "Scopebepaling" },
-      desc: { en: "Outline deliverables", nl: "Opleverpunten vastleggen" },
+      label: { en: "Privacy", nl: "Privacy" },
+      desc: { en: "Cookie consent & GDPR", nl: "Cookieconsent & AVG" },
     },
     {
-      label: { en: "Auto-proposal", nl: "Auto-voorstel" },
-      desc: { en: "Secure agreement", nl: "Overeenkomst bevestigen" },
+      label: { en: "Analytics", nl: "Analytics" },
+      desc: { en: "Real guest data", nl: "Echte gastdata" },
     },
   ],
   telemetryMessages: [
-    { en: "Initializing Restaurant Build...", nl: "Restaurant Build initialiseren..." },
-    { en: "Compiling Menu components...", nl: "Menu componenten compileren..." },
-    { en: "Optimizing Reservation Module...", nl: "Reserveringsmodule optimaliseren..." },
-    { en: "Deploying to production...", nl: "Deployen naar productie..." },
-    { en: "Build complete. Elapsed: 1 week.", nl: "Build compleet. Duur: 1 week." },
+    { en: "234 reservations this month...", nl: "234 reserveringen deze maand..." },
+    { en: "Page 1 for 'restaurant amsterdam'...", nl: "Pagina 1 voor 'restaurant amsterdam'..." },
+    { en: "Privacy audit: fully compliant...", nl: "Privacy-audit: volledig compliant..." },
+    { en: "Bounce rate down 23% this quarter...", nl: "Bouncepercentage 23% gedaald dit kwartaal..." },
+    { en: "Monthly cost: 63% below industry avg...", nl: "Maandkosten: 63% onder branchegemiddelde..." },
   ],
   liveFeed: { en: "Live Feed", nl: "Live Feed" },
-  overclocked: { en: "110% Overclocked", nl: "110% Overclocked" },
-  card1Title: { en: "Minutes, not months", nl: "Minuten, geen maanden" },
+  overclocked: { en: "Zero Third Parties", nl: "Geen Derden" },
+  card1Title: { en: "One ecosystem, one login", nl: "E\u00e9n ecosysteem, \u00e9\u00e9n login" },
   card1Desc: {
-    en: "Project request in minutes. We bypass the bloated agency red tape to capture requirements instantly and efficiently.",
-    nl: "Projectaanvraag in minuten. Zonder de bureaucratie van traditionele bureaus leggen wij je wensen direct en effici\u00ebnt vast.",
+    en: "Reservations, privacy, analytics, CMS. All built in-house, all in one dashboard. One login, one bill.",
+    nl: "Reserveringen, privacy, analytics, CMS. Alles in eigen huis gebouwd, alles in \u00e9\u00e9n dashboard. E\u00e9n login, \u00e9\u00e9n factuur.",
   },
-  card2Title: { en: "Built in 1 week", nl: "Gebouwd in 1 week" },
+  card2Title: { en: "Real results, tracked", nl: "Echte resultaten, gemeten" },
   card2Desc: {
-    en: "Website built within a week. Our monitoring system tracks the build process, accelerating your go-to-market.",
-    nl: "Website gebouwd binnen een week. Ons monitoringsysteem volgt het bouwproces en versnelt je time-to-market.",
+    en: "We track how guests find and use your site. Every quarter, we optimize based on real data. Your website gets better over time, not older.",
+    nl: "We volgen hoe gasten je site vinden en gebruiken. Elk kwartaal optimaliseren we op basis van echte data. Je website wordt beter, niet ouder.",
   },
-  card3Title: { en: "Harder. Better.", nl: "Harder. Beter." },
+  card3Title: { en: "Your data stays yours", nl: "Jouw data blijft van jou" },
   card3Desc: {
-    en: "Faster, stronger is what we do. Our automated protocol schedulers optimize every interaction to maximize conversions.",
-    nl: "Sneller en sterker. Dat is wat wij doen. Onze geautomatiseerde protocollen optimaliseren elke interactie voor maximale conversies.",
+    en: "No third-party trackers selling your guest data. No external cookie tools. Everything runs on our infrastructure. We defend your data, not monetize it.",
+    nl: "Geen externe trackers die je gastdata verkopen. Geen externe cookietools. Alles draait op onze infrastructuur. Wij beschermen je data, we verdienen er niet aan.",
   },
 };
 
-// --- Philosophy ---
-export const philosophy = {
-  agencyFocus: {
-    en: "Most agencies focus on:",
-    nl: "De meeste bureaus richten zich op:",
+// --- Vision (replaces Philosophy) ---
+export const vision = {
+  label: { en: "[_our_vision]", nl: "[_onze_visie]" },
+  heading: {
+    en: "Everything your restaurant needs. Nothing it doesn't.",
+    nl: "Alles wat je restaurant nodig heeft. Niets wat het niet nodig heeft.",
   },
-  agencyFocusHighlight: {
-    en: "bloated timelines, generic templates and pricing structures from the middle ages.",
-    nl: "lange doorlooptijden, standaardtemplates en prijsstructuren uit de middeleeuwen.",
-  },
-  ourFocus: { en: "Our focus:", nl: "Onze focus:" },
-  phrases: [
+  paragraphs: [
     {
-      title: { en: "Results", nl: "Resultaten" },
-      text: { en: "Measure and iterate", nl: "Meten en itereren" },
+      en: "Right now, most restaurants pay for 5 or 6 separate tools to run their online presence. Reservations with one provider, cookie consent with another, hosting somewhere else, analytics from a fourth. Each with its own login, its own subscription, its own data silo. None of them talk to each other.",
+      nl: "Op dit moment betalen de meeste restaurants voor 5 of 6 losse tools om hun online aanwezigheid te draaien. Reserveringen bij de ene aanbieder, cookieconsent bij de andere, hosting weer ergens anders, analytics van een vierde. Elk met een eigen login, een eigen abonnement, een eigen datasilos. Niets communiceert met elkaar.",
     },
     {
-      title: { en: "Guests", nl: "Gasten" },
-      text: { en: "User experience and storytelling", nl: "Gebruikerservaring en storytelling" },
+      en: "We built everything ourselves. Not because we wanted to control everything, but because integration is the only way to make it affordable, secure, and fast. By owning the full stack, we control the cost, the quality, and the security. Your data never leaves our infrastructure.",
+      nl: "We hebben alles zelf gebouwd. Niet omdat we alles wilden controleren, maar omdat integratie de enige manier is om het betaalbaar, veilig en snel te maken. Door de volledige stack te bezitten, controleren wij de kosten, de kwaliteit en de beveiliging. Je data verlaat nooit onze infrastructuur.",
     },
     {
-      title: { en: "Architecture", nl: "Architectuur" },
-      text: { en: "Strong foundations and scalability", nl: "Sterke fundamenten en schaalbaarheid" },
-    },
-    {
-      title: { en: "Pricing", nl: "Prijzen" },
-      text: { en: "Extreme value and transparency", nl: "Extreme waarde en transparantie" },
+      en: "The result: significantly lower monthly costs, better service, and a partner who actually knows your restaurant. Not a help desk. Not a ticket system. A team that gets better at serving you over time.",
+      nl: "Het resultaat: aanzienlijk lagere maandkosten, betere service en een partner die je restaurant daadwerkelijk kent. Geen helpdesk. Geen ticketsysteem. Een team dat steeds beter wordt in het bedienen van jou.",
     },
   ],
 };
@@ -123,35 +115,35 @@ export const philosophy = {
 // --- Protocol ---
 export const protocol = {
   heading: {
-    en: "Restaurant website architecture",
-    nl: "Hoe we restaurantwebsites bouwen",
+    en: "How we work",
+    nl: "Hoe wij werken",
   },
   headingAccent: { en: "[_protocols]", nl: "[_protocollen]" },
   steps: [
     {
       step: "01",
-      title: { en: "The Diagnostic Intake", nl: "De diagnostische intake" },
+      title: { en: "The Conversation", nl: "Het Gesprek" },
       desc: {
-        en: "Instant requirement capture via automated protocol. No human bottleneck.",
-        nl: "Directe vastlegging van wensen via geautomatiseerd protocol. Geen menselijke bottleneck.",
+        en: "A 15-minute call to understand your restaurant, your guests, and your goals. We listen first.",
+        nl: "Een gesprek van 15 minuten om je restaurant, je gasten en je doelen te begrijpen. Wij luisteren eerst.",
       },
       timeline: { en: "[~15 minutes]", nl: "[~15 minuten]" },
     },
     {
       step: "02",
-      title: { en: "The Architecture Build", nl: "De architectuur build" },
+      title: { en: "The Build", nl: "De Bouw" },
       desc: {
-        en: "One week build using a precisely crafted system to build your restaurant website architecture.",
-        nl: "Wij bouwen je restaurantwebsite in één week met een zorgvuldig ontworpen systeem.",
+        en: "We design and build your website in one week. Custom, not a template. Yours.",
+        nl: "Wij ontwerpen en bouwen je website in \u00e9\u00e9n week. Op maat, geen template. Van jou.",
       },
       timeline: { en: "[~1 week]", nl: "[~1 week]" },
     },
     {
       step: "03",
-      title: { en: "The Final Optimization", nl: "De eindoptimalisatie" },
+      title: { en: "The Partnership", nl: "Het Partnerschap" },
       desc: {
-        en: "Measure, optimize performance and enhance local findability.",
-        nl: "Meten, prestaties optimaliseren en lokale vindbaarheid verbeteren.",
+        en: "After launch, we measure real guest behavior and improve every quarter. Your website gets better over time.",
+        nl: "Na de lancering meten we echt gastgedrag en verbeteren we elk kwartaal. Je website wordt steeds beter.",
       },
       timeline: { en: "[Ongoing]", nl: "[Doorlopend]" },
     },
@@ -160,24 +152,24 @@ export const protocol = {
 
 // --- Pricing ---
 export const pricing = {
-  heading: { en: "Collaboration foundations", nl: "Samenwerkingsfundamenten" },
+  heading: { en: "Our Menu, Served", nl: "Ons Menu, Geserveerd" },
   subheading: {
-    en: "Choose the architecture that aligns with your restaurant's volume.",
-    nl: "Kies de architectuur die past bij het volume van je restaurant.",
+    en: "Pick the plan that fits your restaurant.",
+    nl: "Kies het plan dat bij jouw restaurant past.",
   },
-  recommended: { en: "RECOMMENDED", nl: "AANBEVOLEN" },
-  viewOfferDetails: { en: "View Offer Details", nl: "Bekijk aanboddetails" },
+  recommended: { en: "MOST ORDERED", nl: "MEEST GEKOZEN" },
+  viewDetails: { en: "See Full Details", nl: "Bekijk alle details" },
   tier1: {
     label: "TIER_01",
     title: { en: "Small Restaurants & Cafes", nl: "Kleine Restaurants & Caf\u00e9s" },
     desc: {
-      en: "Best for local cafes, bistros, and single-location spots requiring an immediate upgrade.",
-      nl: "Ideaal voor lokale caf\u00e9s, bistro's en eenlocatiezaken die direct een upgrade nodig hebben.",
+      en: "The full ecosystem for your cafe or bistro. Website, reservations, privacy, hosting. Live within a week.",
+      nl: "Het volledige ecosysteem voor je caf\u00e9 of bistro. Website, reserveringen, privacy, hosting. Binnen een week live.",
     },
     features: [
-      { en: "Custom restaurant website", nl: "Op maat gemaakte restaurantwebsite" },
-      { en: "Vonzie ReMesa (guest management)", nl: "Vonzie ReMesa (gastenbeheer)" },
-      { en: "Vonzie Nexus (GDPR & privacy)", nl: "Vonzie Nexus (AVG & privacy)" },
+      { en: "Custom-designed restaurant website", nl: "Op maat ontworpen restaurantwebsite" },
+      { en: "Reservation page and guest management", nl: "Reserveringspagina en gastenbeheer" },
+      { en: "Cookie consent and privacy, fully handled", nl: "Cookieconsent en privacy, volledig geregeld" },
       { en: "Enterprise hosting & SSL", nl: "Enterprise hosting & SSL" },
       { en: "Monthly maintenance", nl: "Maandelijks onderhoud" },
     ],
@@ -190,19 +182,18 @@ export const pricing = {
   },
   tier2: {
     label: "TIER_02",
-    title: { en: "Performance", nl: "Performance" },
+    title: { en: "Growing Restaurants", nl: "Groeiende Restaurants" },
     desc: {
-      en: "Growth-focused restaurants wanting highly customized design and deep data analytics.",
-      nl: "Groeigerichte restaurants die een volledig op maat gemaakt design en diepgaande data-analyse willen.",
+      en: "The full ecosystem, plus quarterly optimization. We measure real guest data and improve your site every quarter.",
+      nl: "Het volledige ecosysteem, plus kwartaaloptimalisatie. We meten echte gastdata en verbeteren je site elk kwartaal.",
     },
     features: [
-      { en: "Everything in Tier 1", nl: "Alles uit Tier 1" },
+      { en: "Full ecosystem, plus:", nl: "Volledig ecosysteem, plus:" },
       { en: "Custom UX/UI design", nl: "Op maat gemaakt UX/UI design" },
-      { en: "ReMesa Growth Suite", nl: "ReMesa Growth Suite" },
+      { en: "Live booking widget, floor plan, guest CRM", nl: "Live boekingswidget, plattegrond, gasten-CRM" },
       { en: "Advanced analytics & heatmaps", nl: "Geavanceerde analytics & heatmaps" },
       { en: "Quarterly optimization rounds", nl: "Kwartaaloptimalisatierondes" },
     ],
-    webflowCertified: { en: "Webflow Certified", nl: "Webflow Gecertificeerd" },
     setup: "\u20ac2,500",
     setupLabel: { en: "setup", nl: "eenmalig" },
     retainer: {
@@ -214,102 +205,21 @@ export const pricing = {
     label: "TIER_03",
     title: { en: "Multi-Location & Chains", nl: "Meerdere locaties & ketens" },
     desc: {
-      en: "Enterprise-grade systems for multi-location restaurants requiring centralized architecture.",
-      nl: "Enterprise-systemen voor restaurants met meerdere locaties die gecentraliseerde architectuur nodig hebben.",
+      en: "The full ecosystem across every venue. One dashboard, per-location search visibility, centralized control.",
+      nl: "Het volledige ecosysteem voor al je vestigingen. E\u00e9n dashboard, zoekzichtbaarheid per locatie, centrale regie.",
     },
     features: [
-      { en: "Multi-location architecture", nl: "Multi-locatie architectuur" },
-      { en: "Centralized ReMesa Hub", nl: "Gecentraliseerde ReMesa Hub" },
-      { en: "Per-venue Nexus compliance", nl: "Nexus compliance per vestiging" },
+      { en: "Full ecosystem for every venue, plus:", nl: "Volledig ecosysteem voor elke vestiging, plus:" },
+      { en: "Centralized reservations across all venues", nl: "Gecentraliseerde reserveringen voor alle vestigingen" },
+      { en: "Cookie consent & privacy for every venue", nl: "Cookieconsent & privacy voor elke vestiging" },
       { en: "Dedicated account management", nl: "Dedicated accountmanagement" },
-      { en: "Custom integrations", nl: "Maatwerk integraties" },
+      { en: "Webflow CMS for multi-location scale", nl: "Webflow CMS voor multi-locatieschaal" },
     ],
     customLabel: { en: "Custom", nl: "Op maat" },
     tailoredLabel: {
       en: "Tailored to your portfolio",
       nl: "Afgestemd op je portfolio",
     },
-  },
-};
-
-// --- MembershipContext (Home variant) ---
-export const membershipHome = {
-  label: { en: "[_the_model]", nl: "[_het_model]" },
-  heading: { en: "Why a", nl: "Waarom een" },
-  headingEmphasis: { en: "Membership?", nl: "Lidmaatschap?" },
-  description: {
-    en: "Your website isn't a one-time project. It's a living system. We bundle everything into one predictable retainer so you can focus on your guests, not your tech stack.",
-    nl: "Je website is geen eenmalig project. Het is een levend systeem. We bundelen alles in \u00e9\u00e9n voorspelbaar retainer, zodat jij je kunt richten op je gasten, niet op technische zaken.",
-  },
-  feature1Title: { en: "All-Inclusive Stack", nl: "All-inclusive stack" },
-  feature1Desc: {
-    en: "Hosting, reservation tools, privacy compliance, and maintenance bundled into one retainer. No separate subscriptions.",
-    nl: "Hosting, reserveringstools, privacycompliance en onderhoud gebundeld in \u00e9\u00e9n retainer. Geen aparte abonnementen.",
-  },
-  feature2Title: { en: "Data-Driven Growth", nl: "Datagedreven groei" },
-  feature2Desc: {
-    en: "We continuously gather behavioral data and make informed iterations to drive more guests through your door.",
-    nl: "We verzamelen continu gedragsdata en maken onderbouwde iteraties om meer gasten naar je zaak te trekken.",
-  },
-  feature3Title: { en: "Zero Hidden Costs", nl: "Geen verborgen kosten" },
-  feature3Desc: {
-    en: "Transparent, predictable monthly pricing. No per-transaction fees, no surprise hosting bills.",
-    nl: "Transparante, voorspelbare maandelijkse prijzen. Geen transactiekosten, geen onverwachte hostingfacturen.",
-  },
-};
-
-// --- MembershipContext (Offers variant) ---
-export const membershipOffers = {
-  label: { en: "The Model", nl: "Het Model" },
-  heading: { en: "Why a", nl: "Waarom een" },
-  headingEmphasis: { en: "Membership?", nl: "Lidmaatschap?" },
-  description: [
-    {
-      en: "Building the foundation of the website is just the start. The real value comes from gathering data over time and making calculated iterations based on that data.",
-      nl: "De basis van de website bouwen is pas het begin. De echte waarde komt van het verzamelen van data en het maken van berekende iteraties op basis daarvan.",
-    },
-    {
-      en: "Our membership model ensures your digital presence adapts alongside fast-moving changes in AI, search, and local findability. We get to know your users over time, and based on their behavior, we make informed decisions to maximize your ROI.",
-      nl: "Ons lidmaatschapsmodel zorgt ervoor dat je digitale aanwezigheid meebeweegt met snelle veranderingen in AI, zoekmachines en lokale vindbaarheid. We leren je gebruikers kennen en maken op basis van hun gedrag onderbouwde beslissingen om je ROI te maximaliseren.",
-    },
-    {
-      en: "Every retainer includes full access to our proprietary ecosystem: Vonzie ReMesa for reservation management, Vonzie Nexus for GDPR compliance, enterprise-grade hosting, and ongoing maintenance. These are tools other providers charge separately for. We include them because we believe the complete stack should work as one.",
-      nl: "Elk retainer bevat volledige toegang tot ons eigen ecosysteem: Vonzie ReMesa voor reserveringsbeheer, Vonzie Nexus voor AVG-compliance, enterprise-grade hosting en doorlopend onderhoud. Dit zijn tools waarvoor andere aanbieders apart rekenen. Wij nemen ze op omdat wij geloven dat de complete stack als \u00e9\u00e9n geheel moet werken.",
-    },
-  ],
-  feature1Title: { en: "ReMesa Included", nl: "ReMesa Inbegrepen" },
-  feature1Desc: {
-    en: "Every tier includes Vonzie ReMesa: reservation management that competitors charge \u20ac50\u2013\u20ac80/month plus per-cover fees for. Zero transaction fees, ever.",
-    nl: "Elke tier bevat Vonzie ReMesa: reserveringsbeheer waarvoor concurrenten \u20ac50\u2013\u20ac80/maand plus kosten per couvert rekenen. Nul transactiekosten, altijd.",
-  },
-  feature1Value: {
-    en: "Save \u20ac600\u2013\u20ac960+/year",
-    nl: "Bespaar \u20ac600\u2013\u20ac960+/jaar",
-  },
-  feature2Title: { en: "Nexus Included", nl: "Nexus Inbegrepen" },
-  feature2Desc: {
-    en: "Full GDPR cookie consent, privacy policy generation, and consent analytics included natively. No third-party compliance tools needed.",
-    nl: "Volledige AVG-cookieconsent, privacybeleid generatie en consent-analytics standaard inbegrepen. Geen externe compliance-tools nodig.",
-  },
-  feature2Value: {
-    en: "Save \u20ac84\u2013\u20ac360/year",
-    nl: "Bespaar \u20ac84\u2013\u20ac360/jaar",
-  },
-  feature3Title: { en: "Continuous Optimization", nl: "Continue Optimalisatie" },
-  feature3Desc: {
-    en: "Your digital presence evolves with AI, search algorithms, and user behavior. We iterate based on real data, not guesswork.",
-    nl: "Je digitale aanwezigheid evolueert mee met AI, zoekalgoritmen en gebruikersgedrag. Wij itereren op basis van echte data, niet giswerk.",
-  },
-  feature3Value: { en: "Ongoing ROI", nl: "Doorlopende ROI" },
-  bundledValueLabel: {
-    en: "Total bundled value in every retainer",
-    nl: "Totale gebundelde waarde in elk retainer",
-  },
-  bundledValueAmount: "\u20ac680 \u2013 \u20ac1,320+",
-  bundledValueSuffix: { en: "/year", nl: "/jaar" },
-  bundledValueDesc: {
-    en: "in tools and licenses included at no additional cost, on top of hosting, maintenance, and continuous optimization.",
-    nl: "aan tools en licenties inbegrepen zonder extra kosten, bovenop hosting, onderhoud en continue optimalisatie.",
   },
 };
 
@@ -370,8 +280,8 @@ export const homeFaqs = [
       nl: "Wat zit er in het maandelijkse retainer?",
     },
     answer: {
-      en: "Every retainer includes full access to Vonzie ReMesa (reservation and guest management, no per-cover fees), Vonzie Nexus (GDPR compliance and cookie consent), fast and secure hosting, continuous security monitoring, and local search optimization. These tools alone cost \u20ac55\u2013\u20ac140/month if purchased separately.",
-      nl: "Elk retainer bevat volledige toegang tot Vonzie ReMesa (reserverings- en gastenbeheer, geen kosten per couvert), Vonzie Nexus (AVG-compliance en cookieconsent), snelle en veilige hosting, continue beveiligingsmonitoring en lokale zoekoptimalisatie. Deze tools kosten apart al \u20ac55\u2013\u20ac140/maand.",
+      en: "Every retainer includes full reservation management and guest tools (no per-cover fees), cookie consent and privacy compliance, fast and secure hosting, continuous security monitoring, and local search optimization. These tools alone cost \u20ac55\u2013\u20ac140/month if purchased separately.",
+      nl: "Elk retainer bevat volledig reserveringsbeheer en gastentools (geen kosten per couvert), cookieconsent en privacycompliance, snelle en veilige hosting, continue beveiligingsmonitoring en lokale zoekoptimalisatie. Deze tools kosten apart al \u20ac55\u2013\u20ac140/maand.",
     },
   },
   {
@@ -390,8 +300,8 @@ export const homeFaqs = [
       nl: "Wat gebeurt er na de lancering van mijn website?",
     },
     answer: {
-      en: "Launch is just the start. We continuously gather user behavior data, monitor conversion paths, and make informed iterations to maximize your ROI. Performance tier clients receive quarterly optimization rounds based on heatmaps and analytics.",
-      nl: "De lancering is pas het begin. We verzamelen continu gebruikersgedrag, monitoren conversiepaden en maken onderbouwde iteraties om je ROI te maximaliseren. Performance-tier klanten ontvangen kwartaaloptimalisatierondes op basis van heatmaps en analytics.",
+      en: "Launch is just the start. We continuously gather user behavior data, monitor conversion paths, and make informed iterations to maximize your ROI. Growing Restaurants plan clients receive quarterly optimization rounds based on heatmaps and analytics.",
+      nl: "De lancering is pas het begin. We verzamelen continu gebruikersgedrag, monitoren conversiepaden en maken onderbouwde iteraties om je ROI te maximaliseren. Klanten met het Groeiende Restaurants-plan ontvangen kwartaaloptimalisatierondes op basis van heatmaps en analytics.",
     },
   },
 ];

@@ -58,8 +58,8 @@ export const successTierConfigs = {
       nl: "Alles is geregeld!",
     },
     message: {
-      en: "Given the scale of your project, one of our architects will reach out personally to discuss your requirements and timeline.",
-      nl: "Gezien de omvang van je project neemt een van onze architecten persoonlijk contact op om je wensen en planning te bespreken.",
+      en: "Given the scale of your project, we will reach out personally to discuss your requirements and timeline.",
+      nl: "Gezien de omvang van je project nemen wij persoonlijk contact op om je wensen en planning te bespreken.",
     },
     closing: {
       en: "We'll be in touch shortly.",

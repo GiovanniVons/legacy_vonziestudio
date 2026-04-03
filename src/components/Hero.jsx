@@ -83,14 +83,14 @@ const Hero = () => {
                         </span>
                     </h1>
 
-                    <div ref={btnRef} className="mt-12 inline-block lg:ml-8 opacity-0">
-                        <LangLink to="/builder" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
+                    <div ref={btnRef} className="mt-10 lg:ml-8 opacity-0">
+                        <p className="font-sans text-background/70 text-lg md:text-xl max-w-lg leading-relaxed mb-8">
+                            {t(hero.tagline)}
+                        </p>
+                        <LangLink to="/contact" className="magnetic-button bg-accent text-background px-8 py-4 rounded-[2rem] font-sans font-medium text-lg inline-flex items-center gap-2 group">
                             <span className="relative z-10">{t(hero.cta)}</span>
                             <span className="hover-bg bg-white/20"></span>
                         </LangLink>
-                        <p className="mt-6 font-data text-background/60 text-sm max-w-md leading-relaxed">
-                            {t(hero.tagline)}
-                        </p>
                     </div>
                 </div>
             </div>

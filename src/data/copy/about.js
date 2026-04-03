@@ -6,45 +6,76 @@
 
 export const aboutSeo = {
   title: {
-    en: "About Vonzie Studio | Web Design for Hospitality",
-    nl: "Over Vonzie Studio | Webdesign voor horeca",
+    en: "About Vonzie Studio | The Online Ecosystem for Restaurants",
+    nl: "Over Vonzie Studio | Het Online Ecosysteem voor Restaurants",
   },
   description: {
-    en: "We are a digital studio focused entirely on restaurants and hospitality brands. We understand the chaotic beauty of the kitchen, and build websites that mirror that experience.",
-    nl: "Wij zijn een digitale studio volledig gericht op restaurants en horecamerken. Wij begrijpen de chaotische schoonheid van de keuken en bouwen websites die die ervaring weerspiegelen.",
+    en: "We built every tool your restaurant needs to run online. One ecosystem, one dashboard, one team. No third parties, no per-cover fees, no data selling.",
+    nl: "Wij hebben elke tool gebouwd die je restaurant nodig heeft om online te draaien. E\u00e9n ecosysteem, \u00e9\u00e9n dashboard, \u00e9\u00e9n team. Geen derden, geen kosten per couvert, geen dataverkoop.",
   },
 };
 
+// --- Hero ---
 export const aboutHero = {
   heading: {
-    en: "The mission",
-    nl: "De missie",
+    en: "Why we exist",
+    nl: "Waarom we bestaan",
   },
-  quote: {
-    en: '"Restaurant websites built with and for the AI era. Cheaper, faster AND better."',
-    nl: '"Restaurantwebsites gebouwd met en voor het AI-tijdperk. Goedkoper, sneller \u00e9n beter."',
+  statement: {
+    en: "Restaurants deserve better than the tools they are forced to use.",
+    nl: "Restaurants verdienen beter dan de tools die ze gedwongen worden te gebruiken.",
   },
   body: {
-    en: "We have taken our custom website build procedure which we developed over the last 7 years and created a system to build websites with 250% more speed, more precision and better results.",
-    nl: "Wij hebben onze website-bouwprocedure van de afgelopen 7 jaar omgezet in een systeem dat websites 250% sneller oplevert, met meer precisie en betere resultaten.",
+    en: "You invest everything in your food, your space, your team, your guests. Then you go online and you are stuck with a patchwork of tools that were never built for you. We started Vonzie Studio because that gap should not exist.",
+    nl: "Je investeert alles in je gerechten, je zaak, je team, je gasten. Dan ga je online en zit je vast aan een lappendeken van tools die nooit voor jou zijn gebouwd. Wij zijn Vonzie Studio begonnen omdat die kloof niet zou moeten bestaan.",
   },
 };
 
-export const aboutPillars = {
-  cheaper: {
-    title: { en: "Cheaper", nl: "Goedkoper" },
-    desc: { en: "Obvious value without the agency bloat.", nl: "Duidelijke waarde zonder de overhead van een groot bureau." },
+// --- The Problem ---
+export const aboutProblem = {
+  heading: {
+    en: "The reality for most restaurants",
+    nl: "De realiteit voor de meeste restaurants",
   },
-  faster: {
-    title: { en: "Faster", nl: "Sneller" },
-    desc: { en: "Higher ROI through immediate deployment.", nl: "Hogere ROI door directe oplevering." },
-  },
-  better: {
-    title: { en: "Better", nl: "Beter" },
-    desc: { en: "A fine-tuned instrument for more guests.", nl: "Een fijngestemd instrument voor meer gasten." },
-  },
+  paragraphs: [
+    {
+      en: "A reservation system that charges you per cover. A cookie consent tool that raises its price every year. A hosting provider you have never spoken to. An analytics dashboard you opened once and never understood. A CMS that takes three clicks to change your opening hours.",
+      nl: "Een reserveringssysteem dat per couvert factureert. Een cookieconsenttool die elk jaar duurder wordt. Een hostingprovider waarmee je nog nooit hebt gesproken. Een analytics-dashboard dat je \u00e9\u00e9n keer hebt geopend en nooit hebt begrepen. Een CMS waar je drie klikken nodig hebt om je openingstijden aan te passen.",
+    },
+    {
+      en: "Five subscriptions. Five logins. Five companies that have no idea you are a restaurant. And none of their tools talk to each other.",
+      nl: "Vijf abonnementen. Vijf logins. Vijf bedrijven die geen idee hebben dat je een restaurant bent. En geen van hun tools communiceert met elkaar.",
+    },
+    {
+      en: "This is what we set out to fix.",
+      nl: "Dit is wat wij willen oplossen.",
+    },
+  ],
 };
 
+// --- Our Answer ---
+export const aboutAnswer = {
+  heading: {
+    en: "Our answer",
+    nl: "Ons antwoord",
+  },
+  paragraphs: [
+    {
+      en: "We built everything ourselves. Reservations, privacy, analytics, CMS, hosting. One ecosystem, designed from the ground up for restaurants. Not because we wanted to control everything, but because integration is the only way to make it affordable, secure, and genuinely good.",
+      nl: "We hebben alles zelf gebouwd. Reserveringen, privacy, analytics, CMS, hosting. E\u00e9n ecosysteem, vanaf de grond opgebouwd voor restaurants. Niet omdat we alles wilden controleren, maar omdat integratie de enige manier is om het betaalbaar, veilig en \u00e9cht goed te maken.",
+    },
+    {
+      en: "One team that knows your restaurant. One dashboard where everything lives. One retainer that covers it all. Your guest data stays on our infrastructure because we believe it should be protected, not monetized.",
+      nl: "E\u00e9n team dat je restaurant kent. E\u00e9n dashboard waar alles samenkomt. E\u00e9n retainer dat alles dekt. Je gastdata blijft op onze infrastructuur omdat wij geloven dat het beschermd moet worden, niet te gelde gemaakt.",
+    },
+    {
+      en: "And launch is just the beginning. We measure real guest behavior, track what works, and improve your site every quarter. The longer we work together, the better it gets.",
+      nl: "En de lancering is pas het begin. We meten echt gastgedrag, volgen wat werkt en verbeteren je site elk kwartaal. Hoe langer we samenwerken, hoe beter het wordt.",
+    },
+  ],
+};
+
+// --- The Founder ---
 export const aboutFounder = {
   label: {
     en: "THE FOUNDER",
@@ -55,12 +86,12 @@ export const aboutFounder = {
     nl: "Giovanni Vons",
   },
   bio1: {
-    en: "Vonzie Studio bridges the gap between Giovanni's 7 years experience in the webdesign industry, digital design and 10+ years of firsthand restaurant experience. He understands the pressures of the kitchen, the chaos of the floor, and the absolute necessity of a booking system that actually performs without crashing on Friday night.",
-    nl: "Vonzie Studio overbrugt de kloof tussen Giovanni's 7 jaar ervaring in de webdesign-industrie, digitaal ontwerp en 10+ jaar directe restaurantervaring. Hij begrijpt de druk van de keuken, de chaos op de vloer en de absolute noodzaak van een reserveringssysteem dat daadwerkelijk functioneert zonder te crashen op vrijdagavond.",
+    en: "Giovanni has spent over 7 years in web design and software development. He chose to build exclusively for the hospitality industry because he genuinely loves it and understands its pain points. Booking systems that charge per cover, cookie tools that nobody asked for, hosting providers that have never set foot in a restaurant. He saw an industry being underserved by its own tools and decided to fix it.",
+    nl: "Giovanni heeft meer dan 7 jaar ervaring in webdesign en softwareontwikkeling. Hij koos ervoor om exclusief voor de horeca te bouwen omdat hij oprecht van de industrie houdt en de pijnpunten begrijpt. Boekingssystemen die per couvert factureren, cookietools waar niemand om heeft gevraagd, hostingproviders die nog nooit een voet in een restaurant hebben gezet. Hij zag een industrie die werd onderbedeeld door haar eigen tools en besloot dat te veranderen.",
   },
   bio2: {
-    en: "Now combining these skillsets to build websites exclusively for the restaurant industry in the era of AI, with AI.",
-    nl: "Nu combineert hij deze vaardigheden om websites exclusief voor de restaurantindustrie te bouwen in het tijdperk van AI, met AI.",
+    en: "That conviction is why every tool in the ecosystem exists. Not because it was on a product roadmap, but because restaurants deserve better than what was available.",
+    nl: "Die overtuiging is de reden dat elke tool in het ecosysteem bestaat. Niet omdat het op een productroadmap stond, maar omdat restaurants beter verdienen dan wat er beschikbaar was.",
   },
 };
 
@@ -75,101 +106,74 @@ export const aboutCredential = {
   },
 };
 
-export const aboutValues = {
-  heading: {
-    en: "Core Value Parameters",
-    nl: "Kernwaarden",
-  },
-  industryFocus: {
-    title: { en: "Industry Focus", nl: "Branchefocus" },
-    desc: {
-      en: "Exclusively built for hospitality. No generic e-commerce templates forced into fitting a restaurant menu.",
-      nl: "Exclusief gebouwd voor horeca. Geen generieke e-commerce templates die in een restaurantmenu geperst worden.",
-    },
-  },
-  integratedApps: {
-    title: { en: "Integrated Apps", nl: "Ge\u00efntegreerde apps" },
-    desc: {
-      en: "Vonzie ReMesa reservation management is included in every tier and scales with your needs: Essential for single locations, Growth for performance venues, and Multi-Location for chains. Vonzie Nexus (GDPR & privacy) is included natively across all tiers.",
-      nl: "Vonzie ReMesa reserveringsbeheer zit in elk pakket en schaalt mee met jouw behoeften: Essential voor enkele locaties, Growth voor performance-zaken en Multi-Location voor ketens. Vonzie Nexus (AVG & privacy) is standaard inbegrepen bij alle pakketten.",
-    },
-  },
-  efficiency: {
-    title: { en: "Efficiency", nl: "Effici\u00ebntie" },
-    desc: {
-      en: "Fast delivery, as quick as 1 week for small spots. We optimize the build process so you can get back to service.",
-      nl: "Snelle oplevering, al binnen 1 week voor kleinere zaken. Wij optimaliseren het bouwproces zodat jij je weer op de zaak kunt richten.",
-    },
-  },
-  aiReady: {
-    title: { en: "AI-Ready", nl: "AI-ready" },
-    desc: {
-      en: "Sites are structurally optimized for search engines, voice search, and LLM platforms like ChatGPT data scraping.",
-      nl: "Websites zijn structureel geoptimaliseerd voor zoekmachines, voice search en LLM-platforms zoals ChatGPT.",
-    },
-  },
-  footnote: {
-    en: "* Performance websites only.",
-    nl: "* Alleen performance-websites.",
-  },
-};
-
+// --- Brand Values ---
 export const aboutBrandValues = {
   heading: {
-    en: "Brand Values",
-    nl: "Merkwaarden",
+    en: "What we stand for",
+    nl: "Waar we voor staan",
   },
   values: [
     {
-      label: { en: "01. FOR THE NOW & BEYOND", nl: "01. VOOR NU & DE TOEKOMST" },
+      label: { en: "01. ONE ECOSYSTEM, NO EXCEPTIONS", nl: "01. E\u00c9N ECOSYSTEEM, GEEN UITZONDERINGEN" },
       desc: {
-        en: "Using the absolute best modern tooling for immediate performance results.",
-        nl: "De allerbeste moderne tools inzetten voor directe prestatieresultaten.",
+        en: "We build every tool ourselves. No white-label, no reselling, no third-party dependency. If it touches your guests, we made it.",
+        nl: "We bouwen elke tool zelf. Geen white-label, geen doorverkoop, geen afhankelijkheid van derden. Als het je gasten raakt, hebben wij het gemaakt.",
       },
     },
     {
-      label: { en: "02. BEAUTY + PERFORMANCE", nl: "02. SCHOONHEID + PRESTATIE" },
+      label: { en: "02. YOUR DATA, OUR RESPONSIBILITY", nl: "02. JOUW DATA, ONZE VERANTWOORDELIJKHEID" },
       desc: {
-        en: "High-end design that tastes as good as it looks. Speed without sacrificing aesthetics.",
-        nl: "High-end design dat net zo goed smaakt als het eruitziet. Snelheid zonder concessies aan esthetiek.",
+        en: "We do not sell guest data. We do not share it with advertisers. We built our own privacy and consent tools so your restaurant stays compliant without trusting a third party.",
+        nl: "We verkopen geen gastdata. We delen het niet met adverteerders. We hebben onze eigen privacy- en consenttools gebouwd zodat je restaurant compliant blijft zonder een derde partij te vertrouwen.",
       },
     },
     {
-      label: { en: "03. PARTNERSHIP APPROACH", nl: "03. PARTNERSCHAP" },
+      label: { en: "03. PARTNERSHIP, NOT A PROJECT", nl: "03. PARTNERSCHAP, GEEN PROJECT" },
       desc: {
-        en: 'Long-term commitment. We are not a "build and disappear" agency.',
-        nl: "Langetermijncommitment. Wij zijn geen bureau dat bouwt en verdwijnt.",
+        en: "Your website launches in a week. The real work starts after. We measure, optimize, and improve every quarter. The longer we work together, the better it gets.",
+        nl: "Je website gaat binnen een week live. Het echte werk begint daarna. We meten, optimaliseren en verbeteren elk kwartaal. Hoe langer we samenwerken, hoe beter het wordt.",
       },
     },
     {
-      label: { en: "04. BEST VALUE", nl: "04. BESTE WAARDE" },
+      label: { en: "04. VALUE YOU CAN MEASURE", nl: "04. WAARDE DIE JE KUNT METEN" },
       desc: {
-        en: "Guaranteed return on investment through continued add-ons and memberships.",
-        nl: "Gegarandeerd rendement op je investering door doorlopende add-ons en memberships.",
+        en: "Lower monthly costs than stitching together 5 separate tools. One bill. One login. One team that picks up when you call.",
+        nl: "Lagere maandkosten dan 5 losse tools aan elkaar knopen. E\u00e9n factuur. E\u00e9n login. E\u00e9n team dat opneemt als je belt.",
       },
     },
   ],
 };
 
+// --- FAQ ---
 export const aboutFaqs = [
   {
     question: {
-      en: "Who founded Vonzie Studio?",
-      nl: "Wie heeft Vonzie Studio opgericht?",
+      en: "Who is behind Vonzie Studio?",
+      nl: "Wie zit er achter Vonzie Studio?",
     },
     answer: {
-      en: "Vonzie Studio was founded by Giovanni Vons, a designer, developer, and ex-chef with 10+ years of firsthand restaurant experience.",
-      nl: "Vonzie Studio is opgericht door Giovanni Vons, een ontwerper, ontwikkelaar en voormalig chef-kok met 10+ jaar directe restaurantervaring.",
+      en: "Vonzie Studio was founded by Giovanni Vons, a software architect and designer with over 7 years of web development experience. He chose to build exclusively for restaurants because he understands the industry's pain points and believes it deserves better digital tools than what is currently available.",
+      nl: "Vonzie Studio is opgericht door Giovanni Vons, een software-architect en ontwerper met meer dan 7 jaar webontwikkelingservaring. Hij koos ervoor om exclusief voor restaurants te bouwen omdat hij de pijnpunten van de industrie begrijpt en gelooft dat het betere digitale tools verdient dan wat er momenteel beschikbaar is.",
     },
   },
   {
     question: {
-      en: "Why choose Vonzie Studio over a generic template?",
-      nl: "Waarom Vonzie Studio kiezen boven een standaardtemplate?",
+      en: "Why does Vonzie Studio build everything in-house?",
+      nl: "Waarom bouwt Vonzie Studio alles zelf?",
     },
     answer: {
-      en: "We understand the specific operational needs of a restaurant, like booking systems and local SEO, and build bespoke architectures that perform much better than generic e-commerce templates.",
-      nl: "Wij begrijpen de specifieke operationele behoeften van een restaurant, zoals reserveringssystemen en lokale SEO, en bouwen maatwerkarchitecturen die veel beter presteren dan generieke e-commerce templates.",
+      en: "Because integration is the only way to make it affordable, secure, and genuinely good. When you rely on 5 separate providers, you get 5 bills, 5 data policies, and zero integration. By building the full stack ourselves, we control the cost, the quality, and the security of everything that touches your guests.",
+      nl: "Omdat integratie de enige manier is om het betaalbaar, veilig en \u00e9cht goed te maken. Wanneer je op 5 verschillende aanbieders vertrouwt, krijg je 5 facturen, 5 databeleidsregels en nul integratie. Door de volledige stack zelf te bouwen, controleren wij de kosten, de kwaliteit en de beveiliging van alles wat je gasten raakt.",
+    },
+  },
+  {
+    question: {
+      en: "What does the monthly retainer include?",
+      nl: "Wat zit er in het maandelijkse retainer?",
+    },
+    answer: {
+      en: "Every retainer includes reservation management, cookie consent and privacy compliance, fast and secure hosting, ongoing maintenance, and quarterly search optimization. These are tools that would cost \u20ac55\u2013\u20ac140/month separately at other providers. We bundle everything because the full stack should work as one.",
+      nl: "Elk retainer bevat reserveringsbeheer, cookieconsent en privacycompliance, snelle en veilige hosting, doorlopend onderhoud en kwartaalse zoekoptimalisatie. Dit zijn tools die bij andere aanbieders \u20ac55\u2013\u20ac140/maand apart kosten. Wij bundelen alles omdat de volledige stack als \u00e9\u00e9n geheel moet werken.",
     },
   },
 ];

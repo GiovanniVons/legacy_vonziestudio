@@ -114,8 +114,9 @@ const Contact = ({ standalone }) => {
     }, [searchParams]);
 
     useEffect(() => {
-        if (selectedTier === 'essential') {
-            setIncludedAddons(prev => prev.filter(addon => addon.id !== 'creative'));
+        // Express is only valid for essential tier
+        if (selectedTier !== 'essential') {
+            setIncludedAddons(prev => prev.filter(addon => addon.id !== 'express'));
         }
     }, [selectedTier]);
 
@@ -136,10 +137,8 @@ const Contact = ({ standalone }) => {
 
         includedAddons.forEach(addon => {
             if (addon.id === 'express') oneTimeFee += 500;
-            else if (addon.id === 'creative' && selectedTier !== 'essential') oneTimeFee += 5000;
-            else if (addon.id === 'copywriting') oneTimeFee += (200 * pageMultiplier);
             else if (addon.id === 'branding') oneTimeFee += 1000;
-            else if (addon.id === 'translation') { oneTimeFee += 500; monthlyFee += 45; }
+            else if (addon.id === 'translation') oneTimeFee += 250;
         });
 
         return { oneTimeFee, monthlyFee, pageCount };

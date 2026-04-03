@@ -53,7 +53,11 @@ const TelemetryTypewriter = () => {
     const { t } = useLang();
     const [text, setText] = useState('');
     const [cursorVisible, setCursorVisible] = useState(true);
-    const messages = features.telemetryMessages.map(m => t(m));
+    const messagesRef = useRef(features.telemetryMessages.map(m => t(m)));
+
+    useEffect(() => {
+        messagesRef.current = features.telemetryMessages.map(m => t(m));
+    }, [t]);
 
     useEffect(() => {
         let currentMsgIdx = 0;
@@ -62,7 +66,7 @@ const TelemetryTypewriter = () => {
         let typingTimeout;
 
         const type = () => {
-            const currentMsg = messages[currentMsgIdx];
+            const currentMsg = messagesRef.current[currentMsgIdx];
 
             if (!isDeleting && currentCharIdx <= currentMsg.length) {
                 setText(currentMsg.substring(0, currentCharIdx));
@@ -77,7 +81,7 @@ const TelemetryTypewriter = () => {
                 typingTimeout = setTimeout(type, 2000);
             } else if (isDeleting && currentCharIdx < 0) {
                 isDeleting = false;
-                currentMsgIdx = (currentMsgIdx + 1) % messages.length;
+                currentMsgIdx = (currentMsgIdx + 1) % messagesRef.current.length;
                 typingTimeout = setTimeout(type, 500);
             }
         };
@@ -90,7 +94,7 @@ const TelemetryTypewriter = () => {
             clearTimeout(typingTimeout);
             clearInterval(cursorInterval);
         };
-    }, [messages]);
+    }, []);
 
     return (
         <div className="h-48 bg-textdark rounded-xl p-4 mb-6 relative overflow-hidden flex flex-col justify-end">

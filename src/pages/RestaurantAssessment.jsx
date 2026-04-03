@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ChevronRight, ArrowLeft, Check, Plus, ArrowRight, AlertCircle } from 'lucide-react';
+import { ChevronRight, ArrowLeft, Check, Plus, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import LangLink from '../components/LangLink';
 import { trackAssessmentStep, trackAssessmentComplete } from '../utils/gtm';
@@ -8,18 +8,18 @@ import SEO from '../components/SEO';
 import { useLangOptional } from '../context/LanguageContext';
 import {
     assessmentSeo, assessmentVenueOptions, assessmentLocationOptions,
-    assessmentEssentials, assessmentGoalOptions, assessmentTimelineOptions,
+    assessmentFrustrations, assessmentGoalOptions, assessmentTimelineOptions,
     assessmentAddons, assessmentUI, assessmentResults,
 } from '../data/copy/assessment';
 
 const RestaurantAssessment = ({ standalone }) => {
-    const { lang, t } = useLangOptional();
+    const { t } = useLangOptional();
     const NavLink = standalone ? Link : LangLink;
 
     const [currentStep, setCurrentStep] = useState(0);
     const [scores, setScores] = useState({ small: 0, performance: 0, enterprise: 0 });
     const [venueType, setVenueType] = useState('');
-    const [checkedEssentials, setCheckedEssentials] = useState([]);
+    const [checkedFrustrations, setCheckedFrustrations] = useState([]);
     const [selectedAddons, setSelectedAddons] = useState([]);
     const [isFinished, setIsFinished] = useState(false);
     const [selections, setSelections] = useState([]);
@@ -61,16 +61,32 @@ const RestaurantAssessment = ({ standalone }) => {
         trackAssessmentStep(2, totalSteps, 'location_count', !!standalone);
     };
 
-    const toggleEssential = (id) => {
-        setCheckedEssentials(prev =>
+    const toggleFrustration = (id) => {
+        setCheckedFrustrations(prev =>
             prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
         );
     };
 
-    const handleEssentialsContinue = () => {
-        setSelections(prev => [...prev, { step: 2 }]);
+    const handleFrustrationsContinue = () => {
+        // Add frustration weights to scores
+        const frustrationWeights = checkedFrustrations.reduce((acc, id) => {
+            const frustration = assessmentFrustrations.find(f => f.id === id);
+            if (frustration) {
+                acc.small += frustration.weight.small;
+                acc.performance += frustration.weight.performance;
+                acc.enterprise += frustration.weight.enterprise;
+            }
+            return acc;
+        }, { small: 0, performance: 0, enterprise: 0 });
+
+        setScores(prev => ({
+            small: prev.small + frustrationWeights.small,
+            performance: prev.performance + frustrationWeights.performance,
+            enterprise: prev.enterprise + frustrationWeights.enterprise,
+        }));
+        setSelections(prev => [...prev, { step: 2, weight: frustrationWeights }]);
         setCurrentStep(3);
-        trackAssessmentStep(3, totalSteps, 'essentials_checklist', !!standalone);
+        trackAssessmentStep(3, totalSteps, 'frustrations', !!standalone);
     };
 
     const handleGoalSelect = (weight) => {
@@ -99,7 +115,7 @@ const RestaurantAssessment = ({ standalone }) => {
                 enterprise: scores.enterprise + weight.enterprise,
             };
             const tier = updatedScores.enterprise >= 5 ? 'enterprise' : updatedScores.performance >= 4 ? 'performance' : 'essential';
-            trackAssessmentComplete(tier, checkedEssentials.length, 0, true);
+            trackAssessmentComplete(tier, 0, 0, true);
             setIsFinished(true);
         } else {
             setCurrentStep(5);
@@ -115,7 +131,7 @@ const RestaurantAssessment = ({ standalone }) => {
     const handleFinishAddons = () => {
         trackAssessmentStep(6, totalSteps, 'addons', false);
         const tier = scores.enterprise >= 5 ? 'enterprise' : scores.performance >= 4 ? 'performance' : 'essential';
-        trackAssessmentComplete(tier, checkedEssentials.length, selectedAddons.length, false);
+        trackAssessmentComplete(tier, 0, selectedAddons.length, false);
         setIsFinished(true);
     };
 
@@ -136,14 +152,15 @@ const RestaurantAssessment = ({ standalone }) => {
         if (lastSelection.step === 0) {
             setVenueType('');
         }
+        if (lastSelection.step === 2) {
+            setCheckedFrustrations([]);
+        }
 
         setSelections(prev => prev.slice(0, -1));
         setCurrentStep(currentStep - 1);
     };
 
     // --- DERIVED ---
-
-    const gaps = assessmentEssentials.filter(e => checkedEssentials.includes(e.id));
 
     const getResult = () => {
         if (scores.enterprise >= 5) return t(assessmentResults.tier3.title);
@@ -160,7 +177,7 @@ const RestaurantAssessment = ({ standalone }) => {
     const resetBuilder = () => {
         setScores({ small: 0, performance: 0, enterprise: 0 });
         setVenueType('');
-        setCheckedEssentials([]);
+        setCheckedFrustrations([]);
         setSelectedAddons([]);
         setSelections([]);
         setCurrentStep(0);
@@ -172,7 +189,6 @@ const RestaurantAssessment = ({ standalone }) => {
         const basePath = standalone ? '/ads/contact' : '/contact';
         let url = `${basePath}?tier=${tier}`;
         if (venueType) url += `&venue=${venueType}`;
-        if (gaps.length > 0) url += `&gaps=${gaps.map(g => g.id).join(',')}`;
         if (selectedAddons.length > 0) url += `&addons=${selectedAddons.join(',')}`;
         return url;
     };
@@ -247,7 +263,7 @@ const RestaurantAssessment = ({ standalone }) => {
             );
         }
 
-        // Step 2: Gap Assessment
+        // Step 2: Frustrations
         if (currentStep === 2) {
             return (
                 <>
@@ -256,19 +272,19 @@ const RestaurantAssessment = ({ standalone }) => {
                         {t(assessmentUI.stepOf)} 3 {t(assessmentUI.of)} {totalSteps}
                     </p>
                     <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4 leading-tight">
-                        {t(assessmentUI.essentialsHeading)}
+                        {t(assessmentUI.frustrationHeading)}
                     </h2>
                     <p className="text-primary/70 mb-8">
-                        {t(assessmentUI.essentialsSubheading)}
+                        {t(assessmentUI.frustrationSubheading)}
                     </p>
 
                     <div className="space-y-3 mb-8">
-                        {assessmentEssentials.map((item) => {
-                            const isChecked = checkedEssentials.includes(item.id);
+                        {assessmentFrustrations.map((item) => {
+                            const isChecked = checkedFrustrations.includes(item.id);
                             return (
                                 <button
                                     key={item.id}
-                                    onClick={() => toggleEssential(item.id)}
+                                    onClick={() => toggleFrustration(item.id)}
                                     className={`w-full text-left p-5 rounded-xl border transition-all duration-300 flex items-center gap-4
                                         ${isChecked
                                             ? 'bg-primary/5 border-primary/30'
@@ -291,7 +307,7 @@ const RestaurantAssessment = ({ standalone }) => {
                     </div>
 
                     <button
-                        onClick={handleEssentialsContinue}
+                        onClick={handleFrustrationsContinue}
                         className="magnetic-button w-full bg-primary text-background px-6 py-4 rounded-[2rem] font-sans font-medium text-lg flex items-center justify-center gap-3 hover:bg-primary/90"
                     >
                         <span className="relative z-10">{t(assessmentUI.continue)}</span>
@@ -377,36 +393,28 @@ const RestaurantAssessment = ({ standalone }) => {
                             })
                             .map((addon) => {
                             const isSelected = selectedAddons.includes(addon.id);
-                            const isDisabled = addon.id === 'creative' && currentTier === 'essential';
 
                             return (
                                 <button
                                     key={addon.id}
-                                    onClick={() => !isDisabled && toggleAddon(addon.id)}
-                                    disabled={isDisabled}
+                                    onClick={() => toggleAddon(addon.id)}
                                     className={`text-left p-5 rounded-xl border transition-all duration-300 relative overflow-hidden
-                                        ${isDisabled ? 'bg-primary/5 border-primary/10 opacity-60 cursor-not-allowed' :
-                                            isSelected ? 'bg-primary/5 border-accent shadow-sm' :
-                                                'bg-background/50 border-primary/10 hover:border-primary/30'}
+                                        ${isSelected ? 'bg-primary/5 border-accent shadow-sm' :
+                                            'bg-background/50 border-primary/10 hover:border-primary/30'}
                                     `}
                                 >
                                     <div className="flex justify-between items-start mb-2">
                                         <div>
                                             <span className={`font-sans font-bold block ${isSelected ? 'text-primary' : 'text-primary/80'}`}>{t(addon.title)}</span>
-                                            <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">{addon.price}</span>
+                                            <span className="font-data text-xs text-accent font-bold tracking-widest uppercase mt-1 block">
+                                                {typeof addon.price === 'object' ? t(addon.price) : addon.price}
+                                            </span>
                                         </div>
-                                        {!isDisabled && (
-                                            <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
-                                                <Check size={14} />
-                                            </div>
-                                        )}
+                                        <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 ${isSelected ? 'bg-accent border-accent text-background' : 'border-primary/20 text-transparent'}`}>
+                                            <Check size={14} />
+                                        </div>
                                     </div>
                                     <p className="text-sm text-primary/60 leading-snug">{t(addon.desc)}</p>
-                                    {isDisabled && (
-                                        <p className="text-[10px] font-data font-bold text-accent uppercase tracking-widest mt-2 border-t border-primary/10 pt-2">
-                                            {t(assessmentUI.tierRestrictionNote)}
-                                        </p>
-                                    )}
                                 </button>
                             );
                         })}
@@ -424,8 +432,6 @@ const RestaurantAssessment = ({ standalone }) => {
     };
 
     // --- RESULTS ---
-
-    const featuresNeededFn = assessmentUI.featuresNeeded[lang] || assessmentUI.featuresNeeded.en;
 
     const renderResults = () => (
         <div className="text-center">
@@ -447,44 +453,6 @@ const RestaurantAssessment = ({ standalone }) => {
                     </p>
                 )}
 
-                {/* Gap Analysis Section */}
-                {gaps.length > 0 ? (
-                    <div className="border-t border-background/20 pt-6 mt-4 text-left">
-                        <div className="flex items-center gap-2 mb-4">
-                            <AlertCircle size={16} className="text-accent" />
-                            <p className="font-data text-[10px] tracking-widest uppercase text-accent font-bold">
-                                {featuresNeededFn(gaps.length)}
-                            </p>
-                        </div>
-                        <div className="space-y-4">
-                            {gaps.map((gap) => (
-                                <div key={gap.id} className="bg-background/5 rounded-xl p-4">
-                                    <p className="text-sm text-background/60 mb-1">{t(gap.label)}</p>
-                                    <div className="flex items-center gap-2">
-                                        <ArrowRight size={14} className="text-accent shrink-0" />
-                                        <p className="text-sm text-background font-medium">
-                                            {t(assessmentUI.included)} <span className="text-accent">{t(gap.solution)}</span>
-                                        </p>
-                                    </div>
-                                    <p className="text-xs text-background/40 mt-1">{t(gap.solutionDesc)}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ) : (
-                    <div className="border-t border-background/20 pt-4 mt-4 text-left">
-                        <div className="flex items-center gap-2 mb-2">
-                            <Check size={16} className="text-accent" />
-                            <p className="font-data text-[10px] tracking-widest uppercase text-accent font-bold">
-                                {t(assessmentUI.allEssentialsCovered)}
-                            </p>
-                        </div>
-                        <p className="text-sm text-background/60">
-                            {t(assessmentUI.allEssentialsDesc)}
-                        </p>
-                    </div>
-                )}
-
                 {/* Add-ons */}
                 {selectedAddons.length > 0 && (
                     <div className="border-t border-background/20 pt-4 mt-4 text-left">
@@ -495,7 +463,9 @@ const RestaurantAssessment = ({ standalone }) => {
                                 return (
                                     <li key={id} className="text-sm flex items-start justify-between gap-4 text-background/90 py-1">
                                         <span className="flex items-center gap-2"><Plus size={14} className="text-accent shrink-0" /> {t(addon?.title)}</span>
-                                        <span className="font-data text-xs opacity-70">{addon?.price}</span>
+                                        <span className="font-data text-xs opacity-70">
+                                            {typeof addon?.price === 'object' ? t(addon.price) : addon?.price}
+                                        </span>
                                     </li>
                                 );
                             })}

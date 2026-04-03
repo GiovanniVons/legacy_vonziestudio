@@ -24,8 +24,8 @@ export const contactSeo = {
       nl: "Contact | Vonzie Studio",
     },
     description: {
-      en: "Ready to get started on your restaurant's new website? Get in touch with Vonzie Studio.",
-      nl: "Klaar om te beginnen aan de nieuwe website van je restaurant? Neem contact op met Vonzie Studio.",
+      en: "Ready to get your restaurant's online ecosystem set up? Get in touch with Vonzie Studio.",
+      nl: "Klaar om het online ecosysteem van je restaurant op te zetten? Neem contact op met Vonzie Studio.",
     },
   },
 };
@@ -45,33 +45,6 @@ export const addonDefinitions = [
     price: "\u20ac500",
   },
   {
-    id: "creative",
-    title: {
-      en: "Web Experience Upgrade",
-      nl: "Web Experience Upgrade",
-    },
-    desc: {
-      en: "ALL-OUT interactive website experience.",
-      nl: "De ultieme interactieve website-ervaring.",
-    },
-    price: "\u20ac5,000",
-  },
-  {
-    id: "copywriting",
-    title: {
-      en: "Professional Copywriting",
-      nl: "Professionele Copywriting",
-    },
-    desc: {
-      en: "Done by a professional copywriter.",
-      nl: "Geschreven door een professionele copywriter.",
-    },
-    price: {
-      en: "\u20ac200 / page",
-      nl: "\u20ac200 / pagina",
-    },
-  },
-  {
     id: "branding",
     title: {
       en: "Full Branding Package",
@@ -86,16 +59,16 @@ export const addonDefinitions = [
   {
     id: "translation",
     title: {
-      en: "Geolocation Translation",
-      nl: "Geolocatie Vertaling",
+      en: "Translation",
+      nl: "Vertaling",
     },
     desc: {
-      en: "Up to 3 languages translated, served based on visitor location.",
-      nl: "Tot 3 talen vertaald, geserveerd op basis van bezoekerslocatie.",
+      en: "Your website translated into an additional language.",
+      nl: "Je website vertaald in een extra taal.",
     },
     price: {
-      en: "\u20ac500 + \u20ac45/mo",
-      nl: "\u20ac500 + \u20ac45/mnd",
+      en: "\u20ac250 / language",
+      nl: "\u20ac250 / taal",
     },
   },
 ];
@@ -118,8 +91,8 @@ export const gapDefinitions = {
       nl: "Cookieconsent & Privacy",
     },
     solution: {
-      en: "Vonzie Nexus",
-      nl: "Vonzie Nexus",
+      en: "Cookie consent & privacy",
+      nl: "Cookieconsent & privacy",
     },
   },
   reservations: {
@@ -128,8 +101,8 @@ export const gapDefinitions = {
       nl: "Online Reserveringen",
     },
     solution: {
-      en: "Vonzie ReMesa",
-      nl: "Vonzie ReMesa",
+      en: "Reservation management",
+      nl: "Reserveringsbeheer",
     },
   },
   "mobile-optimized": {
@@ -138,8 +111,8 @@ export const gapDefinitions = {
       nl: "Mobiel-geoptimaliseerd Design",
     },
     solution: {
-      en: "Mobile-first architecture",
-      nl: "Mobile-first architectuur",
+      en: "Mobile-first design",
+      nl: "Mobile-first design",
     },
   },
   "fast-loading": {
@@ -192,8 +165,8 @@ export const tierLabels = {
   },
   performance: {
     label: {
-      en: "Tier 2: Performance",
-      nl: "Tier 2: Performance",
+      en: "Tier 2: Growing Restaurants",
+      nl: "Tier 2: Groeiende Restaurants",
     },
     subtext: {
       en: "\u20ac2,500 setup + \u20ac175/mo",
@@ -221,7 +194,7 @@ export const tierSelector = [
   },
   {
     value: "performance",
-    label: { en: "Tier 2: Performance", nl: "Tier 2: Performance" },
+    label: { en: "Tier 2: Growing Restaurants", nl: "Tier 2: Groeiende Restaurants" },
     subtext: { en: "\u20ac2,500 setup + \u20ac175/mo", nl: "\u20ac2.500 eenmalig + \u20ac175/mnd" },
   },
   {
@@ -290,8 +263,8 @@ export const formErrors = {
 // --- Page Headings ---
 export const contactHeadings = {
   mainHeading: {
-    en: "Almost there. Let's set up your project.",
-    nl: "Bijna klaar. We zetten je project op.",
+    en: "Almost there. Tell us about your restaurant.",
+    nl: "Bijna klaar. Vertel ons over je restaurant.",
   },
   subheading: {
     en: "Fill in your details below and we'll take it from here.",

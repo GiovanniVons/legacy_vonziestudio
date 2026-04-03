@@ -1,89 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ParticleNetwork from './ParticleNetwork';
 import { useLang } from '../context/LanguageContext';
-import { philosophy } from '../data/copy/home';
-
-const TypewriterEffect = () => {
-    const { t } = useLang();
-    const phrases = philosophy.phrases.map(p => ({
-        title: t(p.title),
-        text: t(p.text),
-    }));
-
-    const [index, setIndex] = useState(0);
-    const [subIndex, setSubIndex] = useState(0);
-    const [isDeleting, setIsDeleting] = useState(false);
-
-    useEffect(() => {
-        const currentPhrase = phrases[index];
-        const fullLength = currentPhrase.title.length + currentPhrase.text.length;
-
-        if (subIndex === fullLength && !isDeleting) {
-            const timeout = setTimeout(() => setIsDeleting(true), 2500);
-            return () => clearTimeout(timeout);
-        }
-
-        if (subIndex === 0 && isDeleting) {
-            setIsDeleting(false);
-            setIndex((prev) => (prev + 1) % phrases.length);
-            return;
-        }
-
-        const typingSpeed = isDeleting ? 20 : 50;
-
-        const timeout = setTimeout(() => {
-            setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
-        }, typingSpeed + (Math.random() * 20));
-
-        return () => clearTimeout(timeout);
-    }, [subIndex, index, isDeleting]);
-
-    const currentPhrase = phrases[index];
-    const fullString = currentPhrase.title + currentPhrase.text;
-    const currentString = fullString.substring(0, subIndex);
-
-    let titlePart = "";
-    let textPart = "";
-
-    if (currentString.length <= currentPhrase.title.length) {
-        titlePart = currentString;
-    } else {
-        titlePart = currentPhrase.title;
-        textPart = currentString.substring(currentPhrase.title.length);
-    }
-
-    return (
-        <div className="flex flex-col items-center justify-center min-h-[180px] md:min-h-[200px] w-full mt-2 md:mt-4">
-            {/* Line 1: The Word */}
-            <div className="min-h-[60px] md:min-h-[80px] flex items-center justify-center w-full">
-                <span className="font-data text-2xl md:text-4xl lg:text-5xl text-accent tracking-widest uppercase px-2 transition-all duration-300">
-                    {titlePart.length > 0 ? `[ ${titlePart} ]` : '[ ]'}
-                    {textPart.length === 0 && <span className="inline-block w-1.5 h-[0.8em] bg-accent animate-pulse ml-2 align-middle translate-y-[-2px] opacity-80"></span>}
-                </span>
-            </div>
-
-            {/* Line 2: The Context */}
-            <div className="min-h-[60px] md:min-h-[80px] flex items-center justify-center w-full mt-2 md:mt-4">
-                <span className="font-data text-xs md:text-sm tracking-widest uppercase text-background/80 max-w-2xl text-center transition-all duration-300">
-                    {textPart}
-                    {textPart.length > 0 && <span className="inline-block w-1.5 h-[0.8em] bg-accent animate-pulse ml-2 align-middle translate-y-[-2px] opacity-80"></span>}
-                </span>
-            </div>
-        </div>
-    );
-};
+import { vision } from '../data/copy/home';
 
 const Philosophy = () => {
     const { t } = useLang();
     const containerRef = useRef(null);
     const bgRef = useRef(null);
-    const text1Ref = useRef(null);
-    const text2Ref = useRef(null);
+    const labelRef = useRef(null);
+    const headingRef = useRef(null);
+    const parasRef = useRef([]);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            if (!containerRef.current || !bgRef.current || !text1Ref.current || !text2Ref.current) return;
+            if (!containerRef.current || !bgRef.current) return;
 
             // Background Parallax
             gsap.to(bgRef.current, {
@@ -97,7 +28,7 @@ const Philosophy = () => {
                 }
             });
 
-            // Split text equivalent reveal
+            // Staggered reveal
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: containerRef.current,
@@ -105,12 +36,21 @@ const Philosophy = () => {
                 }
             });
 
-            tl.from(text1Ref.current, {
-                y: 40, opacity: 0, duration: 1, ease: 'power3.out'
-            })
-                .from(text2Ref.current, {
-                    y: 60, opacity: 0, duration: 1.2, ease: 'power3.out'
-                }, "-=0.6");
+            if (labelRef.current) {
+                tl.from(labelRef.current, {
+                    y: 20, opacity: 0, duration: 0.6, ease: 'power3.out'
+                });
+            }
+            if (headingRef.current) {
+                tl.from(headingRef.current, {
+                    y: 40, opacity: 0, duration: 1, ease: 'power3.out'
+                }, '-=0.3');
+            }
+            parasRef.current.filter(Boolean).forEach((el) => {
+                tl.from(el, {
+                    y: 30, opacity: 0, duration: 0.8, ease: 'power3.out'
+                }, '-=0.4');
+            });
 
         }, containerRef);
 
@@ -119,7 +59,7 @@ const Philosophy = () => {
 
     return (
         <section
-            id="philosophy"
+            id="vision"
             ref={containerRef}
             className="relative w-full py-40 overflow-hidden bg-textdark flex items-center justify-center min-h-[80vh]"
         >
@@ -129,25 +69,31 @@ const Philosophy = () => {
                 <ParticleNetwork />
             </div>
 
-            <div className="relative z-20 w-full max-w-6xl mx-auto px-6 text-center flex flex-col items-center pointer-events-none">
+            <div className="relative z-20 w-full max-w-3xl mx-auto px-6 text-center flex flex-col items-center">
                 <p
-                    ref={text1Ref}
-                    className="font-sans text-background/60 text-xl md:text-2xl lg:text-3xl mb-16 max-w-4xl leading-relaxed"
+                    ref={labelRef}
+                    className="font-data text-xs md:text-sm font-bold tracking-widest text-background/60 uppercase mb-8"
                 >
-                    {t(philosophy.agencyFocus)}<br aria-hidden="true" className="hidden md:block" />
-                    <span className="text-background border-b border-primary/30 border-dashed pb-1 md:ml-2">
-                        {t(philosophy.agencyFocusHighlight)}
-                    </span>
+                    {t(vision.label)}
                 </p>
 
-                <div
-                    ref={text2Ref}
-                    className="flex flex-col items-center justify-center w-full mt-4"
+                <h2
+                    ref={headingRef}
+                    className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-background tracking-tight leading-[1.1] mb-16"
                 >
-                    <h2 className="font-heading font-bold text-5xl md:text-7xl lg:text-8xl text-background tracking-tight leading-none text-center">
-                        {t(philosophy.ourFocus)}
-                    </h2>
-                    <TypewriterEffect />
+                    {t(vision.heading)}
+                </h2>
+
+                <div className="flex flex-col gap-8 max-w-2xl">
+                    {vision.paragraphs.map((para, i) => (
+                        <p
+                            key={i}
+                            ref={el => parasRef.current[i] = el}
+                            className="font-sans text-background/70 text-lg md:text-xl leading-relaxed font-light"
+                        >
+                            {t(para)}
+                        </p>
+                    ))}
                 </div>
             </div>
         </section>

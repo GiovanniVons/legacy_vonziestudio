@@ -64,7 +64,7 @@ const Navbar = () => {
     const mobileLinks = [
         { name: t(nav.home), path: '/' },
         { name: t(nav.about), path: '/about' },
-        { name: t(nav.offers), path: '/offers' },
+        { name: t(nav.menu), path: '/offers' },
         { name: t(nav.projects), path: '/projects' },
         { name: t(nav.contact), path: '/contact' },
     ];
@@ -91,7 +91,7 @@ const Navbar = () => {
 
                 <div className="hidden md:flex items-center space-x-8 font-data text-sm">
                     <LangLink to="/about" className="lift-hover hover:text-accent transition-colors">{t(nav.about)}</LangLink>
-                    <LangLink to="/offers" className="lift-hover hover:text-accent transition-colors">{t(nav.offers)}</LangLink>
+                    <LangLink to="/offers" className="lift-hover hover:text-accent transition-colors">{t(nav.menu)}</LangLink>
                     <LangLink to="/projects" className="lift-hover hover:text-accent transition-colors">
                         <NavHighlight>{t(nav.projects)}</NavHighlight>
                     </LangLink>
@@ -103,14 +103,14 @@ const Navbar = () => {
                         className={`hidden md:block font-data text-xs font-bold tracking-widest transition-colors duration-300 ${isScrolled ? 'text-primary hover:text-accent' : 'text-background hover:text-accent'}`}
                     />
 
-                    <LangLink to="/builder" className={`
+                    <LangLink to="/assessment" className={`
                         hidden md:block magnetic-button px-6 py-2.5 rounded-[2rem] font-sans font-medium text-sm transition-colors duration-300
                         ${isScrolled
                             ? 'bg-accent text-background hover:bg-[#B84E2D]'
                             : 'bg-background text-textdark hover:bg-background/90'
                         }
                     `}>
-                        <span className="relative z-10">{t(nav.projectBuilder)}</span>
+                        <span className="relative z-10">{t(nav.findPlan)}</span>
                         <span className="hover-bg bg-black/10"></span>
                     </LangLink>
 
@@ -164,8 +164,8 @@ const Navbar = () => {
                 </div>
 
                 <div className="mobile-link w-full z-10 pt-6 mt-4 shrink-0 relative">
-                    <LangLink to="/builder" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
-                        <span className="font-sans font-medium text-[15px]">{t(nav.projectBuilder)}</span>
+                    <LangLink to="/assessment" onClick={handleLinkClick} className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 rounded-xl group transition-all duration-300 hover:bg-accent border border-transparent shadow-lg hover:shadow-xl">
+                        <span className="font-sans font-medium text-[15px]">{t(nav.findPlan)}</span>
                         <span className="font-sans font-medium text-lg group-hover:translate-x-1 transition-transform">→</span>
                     </LangLink>
                 </div>

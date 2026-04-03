@@ -5,10 +5,10 @@
 
 export const nav = {
   about: { en: "About", nl: "Over ons" },
-  offers: { en: "Offers", nl: "Aanbod" },
+  menu: { en: "Menu", nl: "Menu" },
   projects: { en: "Projects", nl: "Projecten" },
   contact: { en: "Contact", nl: "Contact" },
-  projectBuilder: { en: "Project Builder", nl: "Project Builder" },
+  findPlan: { en: "Find your plan", nl: "Vind je plan" },
   navigation: { en: "Navigation", nl: "Navigatie" },
   home: { en: "Home", nl: "Home" },
   toggleMenu: { en: "Toggle Menu", nl: "Menu wisselen" },
@@ -16,17 +16,17 @@ export const nav = {
 
 export const footer = {
   tagline: {
-    en: "Websites built exclusively for restaurants.",
-    nl: "Websites, speciaal gemaakt voor restaurants.",
+    en: "The online ecosystem for restaurants.",
+    nl: "Het online ecosysteem voor restaurants.",
   },
   openForProjects: { en: "Open For Projects", nl: "Open voor projecten" },
-  startProject: { en: "Start Your Project", nl: "Start je project" },
+  startProject: { en: "Start the conversation", nl: "Start het gesprek" },
   indexHeading: { en: "INDEX", nl: "INDEX" },
   mindHubHeading: { en: "MIND HUB", nl: "KENNISCENTRUM" },
   legalHeading: { en: "LEGAL", nl: "JURIDISCH" },
   home: { en: "Home", nl: "Home" },
   about: { en: "About", nl: "Over ons" },
-  offers: { en: "Offers", nl: "Aanbod" },
+  menu: { en: "Menu", nl: "Menu" },
   webflow: { en: "Webflow", nl: "Webflow" },
   contact: { en: "Contact", nl: "Contact" },
   architectureNotes: { en: "Architecture Notes", nl: "Architectuur Notities" },
@@ -47,11 +47,11 @@ export const layout = {
 
 export const seoDefaults = {
   title: {
-    en: "Vonzie Studio | High-Performance Websites for Restaurants",
-    nl: "Vonzie Studio | Websites voor restaurants",
+    en: "Vonzie Studio | The Online Ecosystem for Restaurants",
+    nl: "Vonzie Studio | Het Online Ecosysteem voor Restaurants",
   },
   description: {
-    en: "We design and develop custom, high-converting digital architecture exclusively for the hospitality industry. Scale your restaurant with Vonzie Studio.",
-    nl: "Wij ontwerpen en bouwen op maat gemaakte, conversiegerichte websites exclusief voor de horeca. Laat je restaurant groeien met Vonzie Studio.",
+    en: "One online ecosystem for your restaurant. Website, reservations, privacy, and analytics. All built in-house, no third parties.",
+    nl: "E\u00e9n online ecosysteem voor jouw restaurant. Website, reserveringen, privacy en analytics. Alles in eigen huis gebouwd, geen derden.",
   },
 };

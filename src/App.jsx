@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView } from './utils/gtm';
 import { LanguageProvider } from './context/LanguageContext';
 import Layout from './layout/Layout';
@@ -18,7 +18,6 @@ const ProjectOlympiana = lazy(() => import('./pages/ProjectOlympiana'));
 const ProjectChinaStarGroup = lazy(() => import('./pages/ProjectChinaStarGroup'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
-const ProjectBuilder = lazy(() => import('./pages/ProjectBuilder'));
 const RestaurantAssessment = lazy(() => import('./pages/RestaurantAssessment'));
 const Audit = lazy(() => import('./pages/Audit'));
 const Insights = lazy(() => import('./pages/Insights'));
@@ -115,7 +114,7 @@ function App() {
                         <Route path="contact" element={<Contact />} />
                         <Route path="webflow" element={<WebflowPage />} />
                         <Route path="audit" element={<Audit />} />
-                        <Route path="builder" element={<ProjectBuilder />} />
+                        <Route path="builder" element={<Navigate to="assessment" replace />} />
                         <Route path="assessment" element={<RestaurantAssessment />} />
                         <Route path="terms" element={<Terms />} />
                         <Route path="success" element={<Success />} />

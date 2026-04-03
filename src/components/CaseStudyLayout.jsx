@@ -81,7 +81,7 @@ const CaseStudyLayout = ({
         primaryLabel = t(caseStudyLabels.defaultPrimaryLabel),
         primaryTo = '/contact',
         secondaryLabel = t(caseStudyLabels.defaultSecondaryLabel),
-        secondaryTo = '/builder',
+        secondaryTo = '/assessment',
         secondaryState,
     } = cta;
 
