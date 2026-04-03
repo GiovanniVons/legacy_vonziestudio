@@ -88,7 +88,7 @@ const doghouse = {
       title: 'Monthly management',
       content: [
         'Google Maps and local search ads become the primary channel. High-intent traffic: people searching "brunch Canggu" or "dog friendly cafe" who are minutes from your door. Meta shifts from broad boosting to retargeting and event promotion.',
-        'Everything feeds into one dashboard: ad performance, website traffic, reservations, and email signups in one place.',
+        'The 10M ad budget goes directly into the platforms. The 4M management fee covers strategy, setup, optimization, reporting, and the unified dashboard. Everything in one place: ad performance, website traffic, reservations, and email signups.',
       ],
       footnote:
         'This is the starting budget based on what you are currently spending. The goal is to get better results, not to spend more. If we identify opportunities to lower the budget while maintaining or improving performance, we will.',
@@ -155,14 +155,14 @@ const doghouse = {
   },
   payment: {
     terms: [
-      { label: 'To start', amount: 'IDR 5.000.000', note: '50%' },
-      { label: 'On completion', amount: 'IDR 5.000.000', note: '50%' },
+      { label: 'One-time setup', amount: 'IDR 10.000.000', note: 'Due on agreement' },
+      { label: 'Monthly (starts same date)', amount: 'IDR 14.000.000', note: 'Per month' },
     ],
   },
   monthlyPricing: {
     lineItems: [
-      { num: '1', label: 'Marketing management (Google + Meta)' },
-      { num: '2', label: 'Ad budget (Google + Meta combined)' },
+      { num: '1', label: 'Marketing management (Google + Meta) -- IDR 4.000.000/mo' },
+      { num: '2', label: 'Ad budget (allocated directly into platforms) -- IDR 10.000.000/mo' },
     ],
     totalLabel: 'Monthly total',
     totalExcl: 'IDR 14.000.000/mo',
