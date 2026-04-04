@@ -37,9 +37,9 @@ const Pricing = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center max-w-7xl mx-auto">
                     {/* Tier 1 */}
-                    <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                    <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col hover:border-accent/30 transition-colors">
                         <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">{pricing.tier1.label}</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">{t(pricing.tier1.title)}</h3>
                         <p className="font-sans text-textdark/60 text-sm mb-4">
@@ -62,7 +62,7 @@ const Pricing = () => {
                     </div>
 
                     {/* Tier 2 (Pops) */}
-                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col h-full relative z-10 xl:-mt-6">
+                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col relative z-10 xl:-mt-6">
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             {t(pricing.recommended)}
                         </div>
@@ -88,7 +88,7 @@ const Pricing = () => {
                     </div>
 
                     {/* Tier 3 */}
-                    <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                    <div className="pricing-card bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col hover:border-accent/30 transition-colors">
                         <span className="font-data text-textdark/40 font-bold text-sm tracking-widest mb-4">{pricing.tier3.label}</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">{t(pricing.tier3.title)}</h3>
                         <p className="font-sans text-textdark/60 text-sm mb-4">
