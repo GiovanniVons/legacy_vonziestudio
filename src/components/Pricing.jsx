@@ -62,7 +62,7 @@ const Pricing = () => {
                     </div>
 
                     {/* Tier 2 (Pops) */}
-                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col h-full relative z-10 xl:-mt-6 xl:-mb-6">
+                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 xl:pb-16 shadow-2xl flex flex-col h-full relative z-10 xl:-mt-6 xl:-mb-6">
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             {t(pricing.recommended)}
                         </div>
