@@ -49,10 +49,10 @@ const Offers = () => {
 
             {/* ---- Tier Cards ---- */}
             <div className="max-w-7xl mx-auto px-6 mb-16">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
 
                     {/* Small Tier */}
-                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col hover:border-accent/30 transition-colors">
                         <span className="font-data text-accent font-bold text-sm tracking-widest mb-4">TIER_01</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">{t(offersPage.tier1Title)}</h3>
                         <p className="text-textdark/60 text-sm mb-6">{t(offersPage.tier1Desc)}</p>
@@ -74,7 +74,7 @@ const Offers = () => {
                     </div>
 
                     {/* Performance Tier */}
-                    <div className="fade-up bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col h-full relative xl:-mt-6 xl:-mb-6 z-10">
+                    <div className="fade-up bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col relative xl:-mt-6 z-10">
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             {t(offersPage.recommended)}
                         </div>
@@ -93,13 +93,13 @@ const Offers = () => {
                                 <li key={i} className="flex items-start gap-3"><div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" /> {t(feature)}</li>
                             ))}
                         </ul>
-                        <LangLink to="/offers/performance" className="magnetic-button flex items-center justify-center w-full bg-accent text-background border border-accent px-6 h-14 rounded-[2rem] font-sans font-medium shadow-lg hover:bg-[#B84E2D] hover:border-[#B84E2D] transition-colors">
+                        <LangLink to="/offers/performance" className="magnetic-button flex items-center justify-center w-full border border-accent bg-accent/90 px-6 h-14 rounded-[2rem] font-sans font-medium hover:bg-accent transition-colors text-background">
                             <span className="relative z-10">{t(offersPage.viewDetails)}</span>
                         </LangLink>
                     </div>
 
                     {/* Multi-Location */}
-                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col h-full hover:border-accent/30 transition-colors">
+                    <div className="fade-up bg-background border border-primary/20 rounded-[2rem] p-8 md:p-10 shadow-sm flex flex-col hover:border-accent/30 transition-colors">
                         <span className="font-data text-textdark/40 font-bold text-sm tracking-widest mb-4">TIER_03</span>
                         <h3 className="font-heading font-bold text-3xl text-primary mb-2">{t(offersPage.tier3Title)}</h3>
                         <p className="text-textdark/60 text-sm mb-6">{t(offersPage.tier3Desc)}</p>
@@ -124,8 +124,8 @@ const Offers = () => {
 
             {/* ---- Always Included strip ---- */}
             <div className="max-w-7xl mx-auto px-6 mb-32">
-                <div className="fade-up border border-primary/10 rounded-[2rem] px-8 py-6 flex flex-col md:flex-row items-center gap-4 md:gap-8">
-                    <p className="font-data text-xs text-primary font-bold tracking-widest uppercase shrink-0">
+                <LangLink to="/ecosystem" className="fade-up border border-primary/10 rounded-[2rem] px-8 py-6 flex flex-col md:flex-row items-center gap-4 md:gap-8 hover:border-accent/30 transition-colors group block">
+                    <p className="font-data text-xs text-primary font-bold tracking-widest uppercase shrink-0 group-hover:text-accent transition-colors">
                         {t(offersPage.alwaysIncludedHeading)}
                     </p>
                     <div className="hidden md:block w-px h-6 bg-primary/15" />
@@ -137,7 +137,7 @@ const Offers = () => {
                             </span>
                         ))}
                     </div>
-                </div>
+                </LangLink>
             </div>
 
             {/* ---- Sides & Extras ---- */}
