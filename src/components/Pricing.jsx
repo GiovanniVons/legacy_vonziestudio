@@ -62,7 +62,7 @@ const Pricing = () => {
                     </div>
 
                     {/* Tier 2 (Pops) */}
-                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 xl:pb-16 shadow-2xl flex flex-col h-full relative z-10 xl:-mt-6 xl:-mb-6">
+                    <div className="pricing-card bg-primary text-background rounded-[2rem] p-8 md:p-10 shadow-2xl flex flex-col h-full relative z-10 xl:-mt-6 xl:-mb-6">
                         <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent px-4 py-1 rounded-full text-xs font-data font-bold tracking-wider text-background shadow-lg">
                             {t(pricing.recommended)}
                         </div>
@@ -82,7 +82,7 @@ const Pricing = () => {
                             </p>
                             <p className="font-data text-xs text-background/50 mt-1">{t(pricing.tier2.retainer)}</p>
                         </div>
-                        <LangLink to="/offers/performance" className="magnetic-button w-full bg-accent text-background border border-accent flex items-center justify-center px-6 h-14 rounded-[2rem] font-sans font-medium shadow-lg hover:bg-[#B84E2D] hover:border-[#B84E2D] transition-colors">
+                        <LangLink to="/offers/performance" className="magnetic-button w-full border border-accent bg-accent/90 flex items-center justify-center px-6 h-14 rounded-[2rem] font-sans font-medium hover:bg-accent transition-colors text-background">
                             <span className="relative z-10">{t(pricing.viewDetails)}</span>
                         </LangLink>
                     </div>
