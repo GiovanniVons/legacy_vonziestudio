@@ -38,7 +38,6 @@ const coreRoutes = [
   '/projects/china-star-group',
   '/contact',
   '/audit',
-  '/builder',
   '/assessment',
   '/terms',
   '/success',
